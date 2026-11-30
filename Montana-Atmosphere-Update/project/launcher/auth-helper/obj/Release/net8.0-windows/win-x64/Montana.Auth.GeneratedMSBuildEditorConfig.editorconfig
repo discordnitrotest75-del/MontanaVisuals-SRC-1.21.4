@@ -14,6 +14,6 @@ build_property.PlatformNeutralAssembly =
 build_property.EnforceExtendedAnalyzerRules = 
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = Montana.Auth
-build_property.ProjectDir = C:\Users\arsen\Desktop\MontanaVisuals-Required-Key-Winter-Source\Montana-Atmosphere-Update\project\launcher\auth-helper\
+build_property.ProjectDir = C:\Users\arsen\Desktop\MontanaVisuals-SRC 1.21.4\Montana-Atmosphere-Update\project\launcher\auth-helper\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 

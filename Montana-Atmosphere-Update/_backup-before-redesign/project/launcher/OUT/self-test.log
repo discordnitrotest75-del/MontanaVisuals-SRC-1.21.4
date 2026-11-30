@@ -1,0 +1,65 @@
+PASS Unsafe download path rejected: ../escape
+PASS Unsafe download path rejected: ..\escape
+PASS Unsafe download path rejected: C:\escape
+PASS Unsafe download path rejected: C:escape
+PASS Unsafe download path rejected: /escape
+PASS Unsafe download path rejected: file:stream
+PASS Unsafe download path rejected: CON.jar
+PASS Unsafe download path rejected: folder\..\escape
+PASS Safe child path accepted
+PASS Unsafe download URL rejected
+PASS Unsafe download URL rejected
+PASS Unsafe download URL rejected
+PASS Unsafe download URL rejected
+PASS Public HTTPS URL accepted
+PASS Bounded response reader
+PASS Oversized metadata rejected
+PASS Missing metadata size is accepted without network access
+PASS Cached size-less Fabric library reused locally
+PASS Missing cached library requires restoration
+PASS Known metadata size is preserved
+PASS Out-of-range download size rejected
+PASS Out-of-range download size rejected
+PASS Application ID format
+PASS Placeholder ID rejected
+PASS Bounded browser callback reader
+PASS Oversized callback rejected
+PASS Cancellation message
+PASS Expired session message
+PASS App registration message
+PASS CmlLib helper bundled beside launcher
+PASS Microsoft login available without custom client ID
+PASS Helper cancellation message
+PASS WebView2 installation guidance
+PASS Helper session routes to library refresh
+PASS Invalid helper profile rejected
+PASS Java argument quoting
+PASS Embedded quote escaping
+PASS Offline profile IDs
+PASS All release launchers require an active license
+PASS Monotonic in-session license clock
+PASS Oversized license rejected
+PASS Invalid license not installed
+PASS Key from whole message
+PASS Invalid signatures rejected
+PASS Missing license cannot enter dashboard
+PASS Invalid license cannot enter dashboard
+PASS Invalid saved file cannot enter dashboard
+PASS Settings cache cannot bypass required key
+PASS Settings round trip
+PASS Montana and Fabric API present in executable
+PASS Bundled mod inventory
+PASS Duplicate mod moved to backup
+PASS Same-size corrupted mod restored
+PASS Required Montana cannot be disabled
+PASS Minecraft-style snowy village background embedded
+PASS Render activation and rejection
+PASS Native metadata cache hit
+PASS Missing native invalidates cache
+PASS Render home
+PASS Render settings 0
+PASS Render settings 2
+PASS Render settings 3
+PASS Render settings 4
+PASS Minimum-size home render
+PASS ALL LOCAL TESTS. Live Microsoft sign-in and Minecraft startup require manual verification.

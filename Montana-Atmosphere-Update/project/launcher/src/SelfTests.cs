@@ -114,7 +114,7 @@ namespace MontanaLauncher
                     {
                         form.Size = new Size(1280, 800); form.Show(); Application.DoEvents();
                         string images = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(log)), "ui-check"); Directory.CreateDirectory(images);
-                        foreach (string page in new[] { "home" }) { form.CapturePage(page, Path.Combine(images, page + ".png")); Check(true, "Render " + page); }
+                        foreach (string page in new[] { "home", "versions" }) { form.CapturePage(page, Path.Combine(images, page + ".png")); Check(true, "Render " + page); }
                         foreach (int category in new[] { SettingsOverlay.Game, SettingsOverlay.Accs, SettingsOverlay.Launcher, SettingsOverlay.Storage })
                         {
                             var dialog = form.OpenSettings(category); form.PerformLayout();

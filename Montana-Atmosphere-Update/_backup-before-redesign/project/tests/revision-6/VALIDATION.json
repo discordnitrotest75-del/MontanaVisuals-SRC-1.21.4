@@ -1,0 +1,34 @@
+{
+  "revision": 6,
+  "build_id": "1.6.7-holiday",
+  "source_checks": {
+    "winter_default": true,
+    "reset_action_winter": true,
+    "old_summer_migration_versioned": true,
+    "movement_enabled_default": true,
+    "movement_only_cancels_if_disabled": true,
+    "no_model_transform_reset": true,
+    "all_six_skin_layers_synced": true,
+    "vanilla_walking_legs_preserved": true,
+    "wheel_two_pages": true,
+    "accessory_matrices_finally": true,
+    "weapon_matrix_finally": true,
+    "no_server_animation_packets": true,
+    "new_holiday_test_in_build": true
+  },
+  "pure_test_results": {
+    "FeatureSelfTest": "PASS dependency-free checks=8424",
+    "AtmosphereSelfTest": "PASS atmosphere/artwork checks=30018",
+    "RevisionSelfTest": "PASS revision checks=125055",
+    "WinterProgressSelfTest": "PASS winter-world checks=652426; world coordinates, monotonic reveal, finite timing",
+    "CombatRevisionSelfTest": "PASS combat revision checks=356684; currency meshes and radial targets",
+    "FinalAuditSelfTest": "PASS final audit checks=5267; config bounds, render math, pooled poses, bounded diagnostics",
+    "HolidaySelfTest": "PASS holiday checks=494764; 16 dances, reused poses, 9 festive weapon meshes"
+  },
+  "java_syntax": "PASS syntax-only Java 21 parsing files=192",
+  "minecraft_compile_and_runtime_run_here": false,
+  "windows_build_run_here": false,
+  "visual_bug_status": "Removed destructive resets; all skin layers copied. Exact screenshot defect NOT runtime-verified. Screenshot requested again.",
+  "sturby": "Original inspired animation, not a claim of exact choreography matching.",
+  "wallpaper": "New user image 748x421 retained in launcher winter and Minecraft winter slot."
+}

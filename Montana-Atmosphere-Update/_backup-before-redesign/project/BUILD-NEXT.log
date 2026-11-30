@@ -1,0 +1,64 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261130182733
+Username: PC-ARSENIY\arsen
+RunAs User: PC-ARSENIY\arsen
+Configuration Name: 
+Machine: PC-ARSENIY (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File C:\Users\arsen\Desktop\MontanaVisuals-SRC 1.21.4\Montana-Atmosphere-Update\project\BUILD-NEXT.ps1 -NoLaunch
+Process ID: 240
+PSVersion: 5.1.26100.10068
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10068
+BuildVersion: 10.0.26100.10068
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+PASS dependency-free checks=8424
+PASS atmosphere/artwork checks=30018
+PASS revision checks=125055
+PASS syntax-only Java 21 parsing files=213
+PASS winter-world checks=652426; world coordinates, monotonic reveal, finite timing
+PASS combat revision checks=413228; currency meshes and radial targets
+PASS final audit checks=5267; config bounds, render math, pooled poses, bounded diagnostics
+PASS holiday checks=494764; 16 dances, reused poses, 9 festive weapon meshes
+PASS visual update checks=102625; continuous snow height, reversible transition, side-oriented zones
+PASS ribbon checks=42019; attached geometry, shared seams, camera independence, stable repeat phase
+Тесты чистой логики прошли. Это НЕ полная сборка Minecraft и не игровая проверка.
+
+PASS MenuAndSkyTest checks=217435; 6/7-tab migration both directions, seventh tab, invalid scrolls, continuous/frozen/re
+sumed sky phase. Not a Minecraft runtime test.
+PASS IdentityMathTest: persistent installation ID, missing/corrupt/oversized IDs rejected, deletion invalidates activati
+on; no hardware access.
+PASS KnifeVisualsTest checks=815442; continuous finite curves, stable timestamps, all model/skin meshes, butterfly parts
+ and persisted hands preference. NOT an in-game FPS/3D-skin test.
+PASS: no HWID collection is required. Installation lifecycle tested without hardware access.
+
+
+
+PASS native launcher/verifier gate checks=46; ephemeral signer only
+Собираю Montana Visuals 0.10.4-renderfix-rc1 для Minecraft 1.21.4...
+For more on this, please refer to https://docs.gradle.org/8.12.1/userguide/command_line_interface.html#sec:command_line_
+warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 22s
+6 actionable tasks: 6 executed
+Визуалы собраны. Теперь собираю лаунчер и Microsoft-модуль...
+Montana Launcher 1.6.13-key-winter - сборка и локальная проверка
+Мод: 0.10.4-renderfix-rc1+1.21.4 / C:\Users\arsen\Desktop\MontanaVisuals-SRC 1.21.4\Montana-Atmosphere-Update\project\launcher\payload\Montana-Visuals-Standard-0.10.4-renderfix-rc1+1.21.4.jar
+Собираю CmlLib + WebView2 модуль входа (первый запуск скачает NuGet-пакеты)...
+
+
+
+Запускаю изолированные тесты и отрисовку страниц...
+Сборка и локальные тесты пройдены. Скриншоты интерфейса: OUT\ui-check.
+Остаётся live-проверка: Microsoft -> Xbox -> профиль Minecraft -> запуск игры.
+Сборка завершена. Для распространения копируй целиком launcher\OUT.
+Нужна игровая проверка: метель, 4 неба, экранные блики, Discord, F2/буфер, леденец, косметика, танцы, Microsoft-вход.
+**********************
+Windows PowerShell transcript end
+End time: 20261130182815
+**********************

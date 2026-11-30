@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "5Hl95VtDb44=",
+  "dgSpecHash": "zn/hSAkwfXE=",
   "success": true,
-  "projectFilePath": "C:\\Users\\arsen\\Desktop\\MontanaVisuals-Required-Key-Winter-Source\\Montana-Atmosphere-Update\\project\\launcher\\auth-helper\\Montana.Auth.csproj",
+  "projectFilePath": "C:\\Users\\arsen\\Desktop\\MontanaVisuals-SRC 1.21.4\\Montana-Atmosphere-Update\\project\\launcher\\auth-helper\\Montana.Auth.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\arsen\\.nuget\\packages\\cmllib.core.auth.microsoft\\3.2.0\\cmllib.core.auth.microsoft.3.2.0.nupkg.sha512",
     "C:\\Users\\arsen\\.nuget\\packages\\cmllib.core.commons\\4.0.0\\cmllib.core.commons.4.0.0.nupkg.sha512",

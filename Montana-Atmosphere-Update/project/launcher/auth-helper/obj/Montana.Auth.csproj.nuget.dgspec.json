@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\arsen\\Desktop\\MontanaVisuals-Required-Key-Winter-Source\\Montana-Atmosphere-Update\\project\\launcher\\auth-helper\\Montana.Auth.csproj": {}
+    "C:\\Users\\arsen\\Desktop\\MontanaVisuals-SRC 1.21.4\\Montana-Atmosphere-Update\\project\\launcher\\auth-helper\\Montana.Auth.csproj": {}
   },
   "projects": {
-    "C:\\Users\\arsen\\Desktop\\MontanaVisuals-Required-Key-Winter-Source\\Montana-Atmosphere-Update\\project\\launcher\\auth-helper\\Montana.Auth.csproj": {
+    "C:\\Users\\arsen\\Desktop\\MontanaVisuals-SRC 1.21.4\\Montana-Atmosphere-Update\\project\\launcher\\auth-helper\\Montana.Auth.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\arsen\\Desktop\\MontanaVisuals-Required-Key-Winter-Source\\Montana-Atmosphere-Update\\project\\launcher\\auth-helper\\Montana.Auth.csproj",
+        "projectUniqueName": "C:\\Users\\arsen\\Desktop\\MontanaVisuals-SRC 1.21.4\\Montana-Atmosphere-Update\\project\\launcher\\auth-helper\\Montana.Auth.csproj",
         "projectName": "Montana.Auth",
-        "projectPath": "C:\\Users\\arsen\\Desktop\\MontanaVisuals-Required-Key-Winter-Source\\Montana-Atmosphere-Update\\project\\launcher\\auth-helper\\Montana.Auth.csproj",
+        "projectPath": "C:\\Users\\arsen\\Desktop\\MontanaVisuals-SRC 1.21.4\\Montana-Atmosphere-Update\\project\\launcher\\auth-helper\\Montana.Auth.csproj",
         "packagesPath": "C:\\Users\\arsen\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\arsen\\Desktop\\MontanaVisuals-Required-Key-Winter-Source\\Montana-Atmosphere-Update\\project\\launcher\\auth-helper\\obj\\",
+        "outputPath": "C:\\Users\\arsen\\Desktop\\MontanaVisuals-SRC 1.21.4\\Montana-Atmosphere-Update\\project\\launcher\\auth-helper\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\arsen\\Desktop\\MontanaVisuals-Required-Key-Winter-Source\\Montana-Atmosphere-Update\\project\\launcher\\auth-helper\\NuGet.Config",
+          "C:\\Users\\arsen\\Desktop\\MontanaVisuals-SRC 1.21.4\\Montana-Atmosphere-Update\\project\\launcher\\auth-helper\\NuGet.Config",
           "C:\\Users\\arsen\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [

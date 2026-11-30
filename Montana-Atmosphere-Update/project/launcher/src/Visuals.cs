@@ -1,11 +1,10 @@
-// Montana Launcher - графика в стиле Montana HUD: анимированная сцена, кнопка «Играть», карточки, аватарки.
+// Montana Launcher - visuals: version wallpaper scene, hero with the Play button, avatars, logo.
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
-using System.Drawing.Text;
 using System.Windows.Forms;
 using WTimer = System.Windows.Forms.Timer;
 
@@ -21,7 +20,7 @@ namespace MontanaLauncher
     {
         public static void Draw(Graphics g, Account a, RectangleF r, float rad)
         {
-            using (var p = Ui.Round(r, rad))
+            using (var p = Ui.Round(r, Math.Min(rad, 4)))
             {
                 Image img = a == null ? null : Heads.Get(a);
                 if (img != null)
@@ -35,50 +34,60 @@ namespace MontanaLauncher
                 }
                 else
                 {
-                    using (var b = new LinearGradientBrush(r, Theme.A1, Theme.A2, 45f)) g.FillPath(b, p);
+                    using (var b = new SolidBrush(Color.White)) g.FillPath(b, p);
                     string ch = a == null || string.IsNullOrEmpty(a.Name) ? "?" : a.Name.Substring(0, 1).ToUpperInvariant();
-                    using (var f = new Font("Segoe UI", Math.Max(6f, r.Height * 0.42f), FontStyle.Bold, GraphicsUnit.Pixel))
-                    using (var b = new SolidBrush(Color.White)) g.DrawString(ch, f, b, r, Ui.Center);
+                    Pixel.Draw(g, ch, Math.Max(1, (float)Math.Floor(r.Height / 12)), Color.Black, r, StringAlignment.Center);
                 }
             }
         }
     }
 
-    // Пиксельный логотип «M» с градиентом Montana
+    // Pixel "M" logo, solid white
     static class Logo
     {
         static readonly string[] M = { "X.....X", "XX...XX", "X.X.X.X", "X..X..X", "X.....X" };
         public static float Width(float h) { return h / 5f * 7f; }
-        public static void Draw(Graphics g, float x, float y, float h)
+        public static void Draw(Graphics g, float x, float y, float h) { Draw(g, x, y, h, Color.White); }
+        public static void Draw(Graphics g, float x, float y, float h, Color color)
         {
-            float c = h / 5f;
+            float c = Math.Max(1, (float)Math.Round(h / 5f));
+            x = (float)Math.Round(x); y = (float)Math.Round(y);
             var old = g.SmoothingMode; g.SmoothingMode = SmoothingMode.None;
-            using (var b = new LinearGradientBrush(new RectangleF(x - 1, y - 1, c * 7 + 2, h + 2), Theme.A1, Theme.A2, 35f))
+            using (var b = new SolidBrush(color))
                 for (int i = 0; i < 5; i++)
                     for (int j = 0; j < 7; j++)
-                        if (M[i][j] == 'X') g.FillRectangle(b, x + j * c, y + i * c, c + 0.4f, c + 0.4f);
+                        if (M[i][j] == 'X') g.FillRectangle(b, x + j * c, y + i * c, c, c);
             g.SmoothingMode = old;
         }
     }
 
+    // Icon keys for Icons.Draw (PixelUI.cs).
     static class Glyphs
     {
-        public const string Home = "\uE80F", Mods = "\uEA86", Gear = "\uE713", Folder = "\uE8B7", User = "\uE77B", Add = "\uE710",
-            Close = "\uE8BB", Min = "\uE921", Max = "\uE922", Key = "\uE8D7", Check = "\uE73E", Delete = "\uE74D", Refresh = "\uE72C",
-            Search = "\uE721", Down = "\uE70D", Globe = "\uE774", Game = "\uE7FC", Paste = "\uE77F", Doc = "\uE8A5", Brush = "\uE790";
+        public const string Home = "home", Mods = "layers", Gear = "gear", Folder = "folder", User = "user", Add = "add",
+            Close = "close", Min = "min", Max = "max", Key = "key", Check = "check", Delete = "delete", Refresh = "refresh",
+            Search = "search", Down = "down", Right = "right", Globe = "globe", Game = "game", Paste = "paste", Doc = "doc",
+            Brush = "image", Send = "send", Versions = "layers", Play = "play";
     }
 
-    class Star { public float X=0, Y=0, S=0, Sp=0, Ph=0, A=0; }
     class Flake { public float X, Y, R, Speed, Drift, Phase; public int A; }
 
-    // Ночная сцена Montana: небо, сияние, мерцающие звёзды, пиксельные горы, парящие блоки, снег.
-    // Всё статичное рисуется один раз в битмапы, каждый кадр - только дешёвые слои.
+    // Wallpapers: one per Minecraft version the launcher supports, plus an optional custom image.
     static class Artwork
     {
+        // Embedded by build-launcher.ps1 as art/winter.jpg; now the monochrome forest wallpaper for 1.21.4.
         public static readonly Image Winter = Load("art/winter.jpg");
+        static readonly string[][] VersionArt = { new[] { Cfg.McVersion, "art/winter.jpg" } };
         static Image custom;
         public static int Revision;
+        public static bool HasCustom { get { return custom != null; } }
         public static Image Selected(bool winter) { return custom ?? Winter; }
+        // Built-in wallpaper of a version (custom wallpaper is not applied to version cards).
+        public static Image ForVersion(string version)
+        {
+            foreach (var v in VersionArt) if (v[0] == version) return v[1] == "art/winter.jpg" ? Winter : Load(v[1]) ?? Winter;
+            return Winter;
+        }
         public static void SetCustom(bool enabled)
         {
             Image next = null;
@@ -89,6 +98,7 @@ namespace MontanaLauncher
                 using (var stream = System.IO.File.OpenRead(path)) using (var image = Image.FromStream(stream))
                 { if (image.Width <= 4096 && image.Height <= 4096) next = new Bitmap(image); }
             } catch { }
+            if (next == null && custom == null) return; // nothing changed: avoid rebuilding the scene
             var old = custom; custom = next; Revision++; if (old != null) old.Dispose();
         }
         static Image Load(string name)
@@ -103,14 +113,31 @@ namespace MontanaLauncher
             float w = rect.Width / scale, h = rect.Height / scale;
             g.DrawImage(image, rect, new RectangleF((image.Width - w) / 2, (image.Height - h) / 2, w, h), GraphicsUnit.Pixel);
         }
+        // Black / white treatment for any image (custom wallpapers are shown in monochrome too).
+        public static readonly ImageAttributes Mono = MakeMono();
+        static ImageAttributes MakeMono()
+        {
+            var m = new ColorMatrix(new[] {
+                new[] { 0.299f, 0.299f, 0.299f, 0, 0 }, new[] { 0.587f, 0.587f, 0.587f, 0, 0 }, new[] { 0.114f, 0.114f, 0.114f, 0, 0 },
+                new[] { 0f, 0, 0, 1, 0 }, new[] { 0f, 0, 0, 0, 1 } });
+            var a = new ImageAttributes(); a.SetColorMatrix(m); return a;
+        }
+        public static void CoverMono(Graphics g, Image image, RectangleF rect)
+        {
+            if (image == null || rect.Width <= 0 || rect.Height <= 0) return;
+            float scale = Math.Max(rect.Width / image.Width, rect.Height / image.Height);
+            float w = rect.Width / scale, h = rect.Height / scale;
+            g.DrawImage(image, Rectangle.Round(rect), (image.Width - w) / 2, (image.Height - h) / 2, w, h, GraphicsUnit.Pixel, Mono);
+        }
     }
 
+    // Wallpaper scene: static layers are pre-rendered once per size; each frame only draws the cached bitmap and particles.
     class Scene : IDisposable
     {
         Bitmap background;
         Size size;
-        bool winter, builtWinter; int builtArtworkRevision;
-        public bool Snow;
+        bool winter, builtWinter; int builtArtworkRevision = -1;
+        public bool Snow;   // "particles" setting: slow drifting dust in the light
         public bool Winter { get { return winter; } set { if (winter != value) { winter = value; Build(); } } }
         readonly List<Flake> flakes = new List<Flake>();
         readonly Random random = new Random(17);
@@ -125,24 +152,37 @@ namespace MontanaLauncher
             {
                 g.Clear(Theme.Bg); g.InterpolationMode = InterpolationMode.HighQualityBicubic;
                 var rect = new RectangleF(0, 0, size.Width, size.Height);
-                Artwork.Cover(g, Artwork.Selected(winter), rect);
-                using (var shade = new LinearGradientBrush(rect, Color.FromArgb(45, 3, 8, 16), Color.FromArgb(12, 3, 8, 16), 0f)) g.FillRectangle(shade, rect);
-                using (var shade = new LinearGradientBrush(rect, Color.FromArgb(0, 5, 9, 16), Color.FromArgb(175, 5, 9, 16), 90f)) g.FillRectangle(shade, rect);
+                Artwork.CoverMono(g, Artwork.Selected(winter), rect);
+                // readable left side and bottom, light kept on the right
+                var left = new RectangleF(0, 0, size.Width * 0.62f, size.Height);
+                using (var shade = new LinearGradientBrush(new RectangleF(left.X - 1, 0, left.Width + 2, size.Height), Color.FromArgb(185, 0, 0, 0), Color.FromArgb(0, 0, 0, 0), 0f)) g.FillRectangle(shade, left);
+                var bottom = new RectangleF(0, size.Height * 0.45f, size.Width, size.Height * 0.55f + 1);
+                using (var shade = new LinearGradientBrush(new RectangleF(0, bottom.Y - 1, size.Width, bottom.Height + 2), Color.FromArgb(0, 0, 0, 0), Color.FromArgb(215, 0, 0, 0), 90f)) g.FillRectangle(shade, bottom);
             }
             flakes.Clear();
-            for (int i = 0; i < 42; i++) flakes.Add(new Flake { X = (float)random.NextDouble() * size.Width, Y = (float)random.NextDouble() * size.Height, R = 1 + (float)random.NextDouble(), Speed = 12 + random.Next(18), Drift = 3 + random.Next(6), Phase = random.Next(6), A = 45 + random.Next(95) });
+            for (int i = 0; i < 36; i++) flakes.Add(new Flake { X = (float)random.NextDouble() * size.Width, Y = (float)random.NextDouble() * size.Height, R = 1 + random.Next(2), Speed = 6 + random.Next(12), Drift = 4 + random.Next(8), Phase = random.Next(6), A = 40 + random.Next(110) });
         }
         public void Step(float dt)
         {
             if (!Snow) return;
-            foreach (var f in flakes) { f.Y += f.Speed * dt; f.Phase += dt * 0.7f; if (f.Y > size.Height + 5) f.Y = -5; }
+            foreach (var f in flakes) { f.Y -= f.Speed * dt; f.Phase += dt * 0.6f; if (f.Y < -5) { f.Y = size.Height + 5; f.X = (float)random.NextDouble() * size.Width; } }
         }
         public void Draw(Graphics g, float t, bool animate)
         {
             if (background == null || builtWinter != winter || builtArtworkRevision != Artwork.Revision) Build();
             if (background != null) g.DrawImageUnscaled(background, 0, 0);
-            if (Snow) using (var brush = new SolidBrush(Color.White)) foreach (var f in flakes)
-            { brush.Color = Color.FromArgb(f.A, 235, 243, 255); g.FillEllipse(brush, f.X + (float)Math.Sin(f.Phase) * f.Drift, f.Y, f.R * 2, f.R * 2); }
+            if (Snow)
+            {
+                var mode = g.SmoothingMode; g.SmoothingMode = SmoothingMode.None;
+                using (var brush = new SolidBrush(Color.White))
+                    foreach (var f in flakes)
+                    {
+                        int a = (int)(f.A * (0.55 + 0.45 * Math.Sin(f.Phase * 2.3)));
+                        brush.Color = Color.FromArgb(Math.Max(0, Math.Min(255, a)), 255, 255, 255);
+                        g.FillRectangle(brush, (float)Math.Round(f.X + Math.Sin(f.Phase) * f.Drift), (float)Math.Round(f.Y), f.R * 2, f.R * 2);
+                    }
+                g.SmoothingMode = mode;
+            }
         }
     }
 
@@ -150,47 +190,52 @@ namespace MontanaLauncher
     {
         public readonly Scene Scene = new Scene();
         public bool Animated = true, StatusError, Busy;
-        public string Title = "ЗАПУСТИТЬ ИГРУ", Sub = "", Status = "";
+        public string Title = "ИГРАТЬ", Sub = "", Status = "";
         public double Progress = -1;
         public event Action PlayClick, GearClick;
         readonly WTimer timer = new WTimer();
         readonly Stopwatch clock = Stopwatch.StartNew();
-        readonly Font wordmark = new Font("Segoe UI", 38, FontStyle.Bold, GraphicsUnit.Pixel);
-        float last, hover;
+        float last, hover, hoverGear, intro = 0;
         bool hot, hotGear;
         public HeroPanel()
         {
-            TabStop = true; AccessibleName = "Запустить Montana"; AccessibleRole = AccessibleRole.PushButton;
+            TabStop = true; AccessibleName = "Играть"; AccessibleRole = AccessibleRole.PushButton;
             timer.Interval = 33; timer.Tick += (s, e) => Frame();
         }
         public void SetFps(bool smooth) { timer.Interval = smooth ? 16 : 33; }
-        RectangleF ButtonRect { get { return new RectangleF(28, Height - 92, Math.Min(312, Width - 102), 56); } }
-        RectangleF GearRect { get { var b = ButtonRect; return new RectangleF(b.Right + 10, b.Y, 52, 56); } }
+        RectangleF ButtonRect { get { return new RectangleF(32, Height - 104, Math.Min(260, Math.Max(120, Width - 132)), 52); } }
+        RectangleF GearRect { get { var b = ButtonRect; return new RectangleF(b.Right + 8, b.Y, 52, 52); } }
+        bool Moving { get { return Math.Abs((hot && !Busy ? 1 : 0) - hover) > 0.01f || Math.Abs((hotGear ? 1 : 0) - hoverGear) > 0.01f || intro < 1; } }
         public void UpdateAnimation()
         {
             var form = FindForm();
             bool show = Visible && form != null && form.Visible && form.WindowState != FormWindowState.Minimized;
-            timer.Enabled = show && (Busy || (Animated && Scene.Snow) || Math.Abs((hot && !Busy ? 1 : 0) - hover) > 0.01f);
+            bool want = show && (Busy || (Animated && Scene.Snow) || Moving);
+            if (want && !timer.Enabled) last = (float)clock.Elapsed.TotalSeconds;
+            timer.Enabled = want;
         }
         protected override void OnVisibleChanged(EventArgs e) { base.OnVisibleChanged(e); UpdateAnimation(); }
         void Frame()
         {
             float now = (float)clock.Elapsed.TotalSeconds, dt = Math.Min(0.1f, now - last); last = now;
-            var form = FindForm(); if (!Visible || form == null || !form.Visible || form.WindowState == FormWindowState.Minimized) return;
-            float target = hot && !Busy ? 1 : 0; bool moving = Math.Abs(target - hover) > 0.01f;
-            hover += (target - hover) * Math.Min(1, dt * 12);
+            var form = FindForm(); if (!Visible || form == null || !form.Visible || form.WindowState == FormWindowState.Minimized) { UpdateAnimation(); return; }
+            bool introRunning = intro < 1;
+            intro = Animated ? Math.Min(1, intro + dt / 0.45f) : 1;
+            hover = Ui.Approach(hover, hot && !Busy ? 1 : 0, dt, 12);
+            hoverGear = Ui.Approach(hoverGear, hotGear ? 1 : 0, dt, 12);
             if (Animated) Scene.Step(dt);
-            if (Animated && Scene.Snow) Invalidate();
-            else if (Busy || moving) Invalidate(Rectangle.Ceiling(RectangleF.Inflate(ButtonRect, 3, 3)));
+            if ((Animated && Scene.Snow) || introRunning) Invalidate();
+            else Invalidate(Rectangle.Ceiling(RectangleF.Inflate(RectangleF.Union(ButtonRect, GearRect), 8, 8)));
             UpdateAnimation();
         }
         protected override void OnResize(EventArgs e) { base.OnResize(e); Scene.Resize(Size); Invalidate(); }
         protected override void OnMouseMove(MouseEventArgs e)
         {
-            hot = ButtonRect.Contains(e.Location); hotGear = GearRect.Contains(e.Location);
-            Cursor = (!Busy && hot) || hotGear ? Cursors.Hand : Cursors.Default; UpdateAnimation(); Invalidate(Rectangle.Ceiling(RectangleF.Union(ButtonRect, GearRect))); base.OnMouseMove(e);
+            bool h = ButtonRect.Contains(e.Location), hg = GearRect.Contains(e.Location);
+            if (h != hot || hg != hotGear) { hot = h; hotGear = hg; Cursor = (!Busy && hot) || hotGear ? Cursors.Hand : Cursors.Default; UpdateAnimation(); }
+            base.OnMouseMove(e);
         }
-        protected override void OnMouseLeave(EventArgs e) { hot = hotGear = false; UpdateAnimation(); Invalidate(Rectangle.Ceiling(RectangleF.Union(ButtonRect, GearRect))); base.OnMouseLeave(e); }
+        protected override void OnMouseLeave(EventArgs e) { hot = hotGear = false; Cursor = Cursors.Default; UpdateAnimation(); base.OnMouseLeave(e); }
         protected override void OnMouseClick(MouseEventArgs e)
         {
             if (e.Button == MouseButtons.Left) { if (hot && !Busy && PlayClick != null) PlayClick(); else if (hotGear && GearClick != null) GearClick(); }
@@ -198,109 +243,81 @@ namespace MontanaLauncher
         }
         protected override bool IsInputKey(Keys keyData) { return keyData == Keys.Space || keyData == Keys.Enter || base.IsInputKey(keyData); }
         protected override void OnKeyDown(KeyEventArgs e) { if ((e.KeyCode == Keys.Enter || e.KeyCode == Keys.Space) && !Busy && PlayClick != null) { PlayClick(); e.Handled = true; } base.OnKeyDown(e); }
-        protected override void Dispose(bool disposing) { if (disposing) { timer.Dispose(); wordmark.Dispose(); Scene.Dispose(); } base.Dispose(disposing); }
+        protected override void OnGotFocus(EventArgs e) { Invalidate(); base.OnGotFocus(e); }
+        protected override void OnLostFocus(EventArgs e) { Invalidate(); base.OnLostFocus(e); }
+        protected override void Dispose(bool disposing) { if (disposing) { timer.Dispose(); Scene.Dispose(); } base.Dispose(disposing); }
         protected override void OnPaint(PaintEventArgs e)
         {
             if (Width < 5 || Height < 5) return;
             var g = e.Graphics; Ui.Hq(g); g.Clear(BackColor);
             var rect = new RectangleF(0.5f, 0.5f, Width - 1.5f, Height - 1.5f);
-            using (var path = Ui.Round(rect, 14))
+            float k = Ease.Out(intro), lift = (1 - k) * 10;
+            using (var path = Ui.Round(rect, 6))
             {
                 var saved = g.Save(); g.SetClip(path); Scene.Draw(g, (float)clock.Elapsed.TotalSeconds, Animated);
-                Fnt.Text(g, "JAVA EDITION", Fnt.Body, Theme.A2, new RectangleF(32, 26, Width - 64, 20), Ui.Left);
-                Fnt.Text(g, "MONTANA", wordmark, Color.White, new RectangleF(28, 60, Width - 56, 64), null);
-
-                Fnt.Text(g, "VISUALS / SNOW EDITION", Fnt.H2, Color.FromArgb(220, 231, 244), new RectangleF(32, 124, Width - 64, 30), Ui.Left);
-                Fnt.Text(g, Sub, Fnt.Body, Color.FromArgb(215, 224, 237), new RectangleF(30, Height - 122, Width - 60, 22), Ui.Left);
+                int ta = (int)(255 * k);
                 var button = ButtonRect;
-                using (var bp = Ui.Round(button, 9))
+                float wordCell = Width > 760 ? 8 : 6;
+                float wordY = button.Y - 28 - Pixel.Height(wordCell) + lift;
+                Pixel.Draw(g, Sub, 2, Ui.Alpha(Color.White, (int)(150 * k)), new RectangleF(34, wordY - 30, Width - 68, 16), StringAlignment.Near);
+                Pixel.Draw(g, "MONTANA", wordCell, Ui.Alpha(Color.White, ta), new RectangleF(32, wordY, Width - 64, Pixel.Height(wordCell)), StringAlignment.Near);
+
+                // Play button: solid white; hover pushes the arrow and draws an outer ring.
+                if (hover > 0.01f)
+                    using (var ring = new Pen(Ui.Alpha(Color.White, (int)(110 * hover)), 1f))
+                    using (var rp = Ui.Round(RectangleF.Inflate(button, 3 + 2 * hover, 3 + 2 * hover), 6)) g.DrawPath(ring, rp);
+                using (var bp = Ui.Round(button, 4))
                 {
-                    using (var fill = new SolidBrush(Busy ? Color.FromArgb(30, 42, 59) : Ui.Mix(Theme.A1, Color.FromArgb(178, 207, 255), hover))) g.FillPath(fill, bp);
+                    using (var fill = new SolidBrush(Busy ? Color.FromArgb(230, 18, 18, 18) : Color.White)) g.FillPath(fill, bp);
+                    string label = Busy ? "ПОДГОТОВКА" + (Progress >= 0 ? " " + (int)(Progress * 100) + "%" : "...") : Title;
+                    var labelRect = new RectangleF(button.X + 22, button.Y, button.Width - 44, button.Height);
                     if (Busy)
                     {
-                        var state = g.Save(); g.SetClip(bp, CombineMode.Intersect);
                         float w = Progress < 0 ? button.Width * 0.3f : button.Width * (float)Math.Max(0, Math.Min(1, Progress));
-                        float x = Progress < 0 ? button.X + ((float)clock.Elapsed.TotalSeconds * 100 % (button.Width * 1.3f)) - w : button.X;
-                        using (var fill = new SolidBrush(Color.FromArgb(65, Theme.A1))) g.FillRectangle(fill, x, button.Y, w, button.Height);
+                        float x = Progress < 0 ? button.X + ((float)clock.Elapsed.TotalSeconds * 160 % (button.Width * 1.3f)) - w : button.X;
+                        var bar = new RectangleF(x, button.Y, w, button.Height);
+                        Pixel.Draw(g, label, 2, Color.White, labelRect, StringAlignment.Near);
+                        var state = g.Save(); g.SetClip(bp, CombineMode.Intersect); g.SetClip(bar, CombineMode.Intersect);
+                        using (var fill = new SolidBrush(Color.White)) g.FillRectangle(fill, bar);
+                        Pixel.Draw(g, label, 2, Color.Black, labelRect, StringAlignment.Near);
                         g.Restore(state);
                     }
-                    Fnt.Text(g, Busy ? "ПОДГОТОВКА" + (Progress >= 0 ? "  " + (int)(Progress * 100) + "%" : "…") : Title, Fnt.H2, Busy ? Color.White : Color.FromArgb(5, 18, 34), button, Ui.Center);
-                    if (Focused) using (var pen = new Pen(Theme.A2)) g.DrawPath(pen, bp);
+                    else
+                    {
+                        Pixel.Draw(g, label, 3, Color.Black, labelRect, StringAlignment.Near);
+                        Icons.Draw(g, Glyphs.Play, Color.Black, new RectangleF(button.Right - 40 + 4 * hover, button.Y, 18, button.Height), 2);
+                    }
+                    if (Focused && ShowFocusCues) using (var pen = new Pen(Busy ? Color.White : Color.Black)) using (var fp = Ui.Round(RectangleF.Inflate(button, -4, -4), 2)) g.DrawPath(pen, fp);
                 }
                 var gear = GearRect;
-                using (var gp = Ui.Round(gear, 9)) using (var fill = new SolidBrush(Color.FromArgb(hotGear ? 230 : 190, 17, 24, 35))) g.FillPath(fill, gp);
-                Fnt.Text(g, Glyphs.Gear, Fnt.Icon, Color.White, gear, Ui.Center);
-                if (Status.Length > 0) Fnt.Text(g, Status, Fnt.Small, StatusError ? Theme.Red : Color.FromArgb(207, 219, 233), new RectangleF(30, Height - 29, Width - 60, 21), Ui.Left);
+                using (var gp = Ui.Round(gear, 4))
+                {
+                    using (var fill = new SolidBrush(Color.FromArgb(150 + (int)(60 * hoverGear), 0, 0, 0))) g.FillPath(fill, gp);
+                    using (var pen = new Pen(Ui.Alpha(Color.White, 60 + (int)(170 * hoverGear)))) g.DrawPath(pen, gp);
+                }
+                Icons.Draw(g, Glyphs.Gear, Color.White, gear, 2);
+                if (Status.Length > 0) Fnt.Text(g, Status, Fnt.Small, StatusError ? Theme.Red : Color.FromArgb(200, 200, 200), new RectangleF(34, Height - 40, Width - 68, 22), Ui.Left);
                 g.Restore(saved);
-                using (var pen = new Pen(Color.FromArgb(36, 255, 255, 255))) g.DrawPath(pen, path);
+                using (var pen = new Pen(Color.FromArgb(40, 255, 255, 255))) g.DrawPath(pen, path);
             }
         }
     }
 
-    // Карточка новости (как Latest News у Lunar), картинка рисуется кодом.
-    class NewsCard : Fx
-    {
-        public string Badge = "", Body = "", Glyph = Glyphs.Brush;
-        public int Style = 0;
-        public Action OnOpen;
-        float hover; bool over;
-        readonly WTimer anim = new WTimer();
-        readonly Font fTitle = Theme.Semi(10.5f), fBody = Theme.F(8.8f, false), fTag = Theme.Semi(7.5f);
-        public NewsCard()
-        {
-            Cursor = Cursors.Hand;
-            anim.Interval = 15;
-            anim.Tick += (s, e) => { float tg = over ? 1 : 0; hover += (tg - hover) * 0.25f; if (Math.Abs(tg - hover) < 0.01f) { hover = tg; anim.Stop(); } Invalidate(); };
-        }
-        protected override void OnMouseEnter(EventArgs e) { over = true; anim.Start(); base.OnMouseEnter(e); }
-        protected override void OnMouseLeave(EventArgs e) { over = false; anim.Start(); base.OnMouseLeave(e); }
-        protected override void OnClick(EventArgs e) { if (OnOpen != null) OnOpen(); base.OnClick(e); }
-        protected override void Dispose(bool disposing) { if (disposing) anim.Dispose(); base.Dispose(disposing); }
-
-        static readonly Color[][] Pal = {
-            new[] { Color.FromArgb(24, 60, 140), Color.FromArgb(20, 150, 190) },
-            new[] { Color.FromArgb(30, 40, 90), Color.FromArgb(110, 70, 200) },
-            new[] { Color.FromArgb(12, 70, 80), Color.FromArgb(30, 160, 120) },
-            new[] { Color.FromArgb(80, 24, 40), Color.FromArgb(200, 60, 80) } };
-
-        protected override void OnPaint(PaintEventArgs e)
-        {
-            var g = e.Graphics; Ui.Hq(g); g.Clear(BackColor);
-            var r = new RectangleF(0.5f, 0.5f, Width - 1.5f, Height - 1.5f);
-            using (var p = Ui.Round(r, 12))
-            {
-                using (var b = new SolidBrush(Theme.Card)) g.FillPath(b, p);
-                var st = g.Save(); g.SetClip(p);
-                var art = new RectangleF(r.X, r.Y, r.Width, r.Height * 0.40f);
-                Artwork.Cover(g, Artwork.Winter, art);
-                using (var shade = new SolidBrush(Color.FromArgb(Style == 2 ? 155 : 50, 9, 17, 30))) g.FillRectangle(shade, art);
-                if (Style == 2) Fnt.Text(g, "FPS +", Fnt.H1, Theme.A2, art, Ui.Center);
-                g.Restore(st);
-                using (var pen = new Pen(Ui.Mix(Theme.Line, Theme.A1, hover * 0.8f), 1f)) g.DrawPath(pen, p);
-            }
-            float y = Height * 0.40f + 10;
-            if (Badge.Length > 0)
-            {
-                float tw = g.MeasureString(Badge, fTag).Width + 12;
-                var tr = new RectangleF(12, y, tw, 18);
-                using (var p = Ui.Round(tr, 9)) using (var b = new SolidBrush(Ui.Alpha(Theme.A1, 50))) g.FillPath(b, p);
-                using (var b = new SolidBrush(Theme.A2)) g.DrawString(Badge, fTag, b, tr, Ui.Center);
-                y += 24;
-            }
-            using (var b = new SolidBrush(Theme.Text)) g.DrawString(Text, fTitle, b, new RectangleF(12, y, Width - 24, 20), Ui.Left);
-            using (var b = new SolidBrush(Theme.Dim)) g.DrawString(Body, fBody, b, new RectangleF(12, y + 21, Width - 24, Math.Max(10, Height - y - 25)));
-        }
-    }
-
-    // Крутилка ожидания
+    // Waiting spinner: pixel blocks running around a square.
     static class Spinner
     {
         public static void Draw(Graphics g, PointF c, float r, float t)
         {
-            var rect = new RectangleF(c.X - r, c.Y - r, r * 2, r * 2);
-            using (var pen = new Pen(Theme.Card2, 4f)) g.DrawEllipse(pen, rect);
-            using (var b = new LinearGradientBrush(rect, Theme.A1, Theme.A2, t * 200f))
-            using (var pen = new Pen(b, 4f)) { pen.StartCap = pen.EndCap = LineCap.Round; g.DrawArc(pen, rect, t * 300f % 360, 110 + 60 * (float)Math.Sin(t * 2)); }
+            int n = 8; float cell = Math.Max(3, (float)Math.Round(r / 3));
+            var mode = g.SmoothingMode; g.SmoothingMode = SmoothingMode.None;
+            for (int i = 0; i < n; i++)
+            {
+                double ang = i * Math.PI * 2 / n;
+                float x = (float)Math.Round(c.X + Math.Cos(ang) * r - cell / 2), y = (float)Math.Round(c.Y + Math.Sin(ang) * r - cell / 2);
+                float phase = (float)((t * 1.6 - i / (double)n) % 1.0); if (phase < 0) phase += 1;
+                using (var b = new SolidBrush(Color.FromArgb(40 + (int)(215 * (1 - phase)), 255, 255, 255))) g.FillRectangle(b, x, y, cell, cell);
+            }
+            g.SmoothingMode = mode;
         }
     }
 }

@@ -1,0 +1,41 @@
+{
+  "revision": "0.10.1-beta-revision-2",
+  "target": "Minecraft 1.21.4 / Fabric / Java 21",
+  "status": "source-update-needs-windows-build-and-game-test",
+  "executed": {
+    "java21_syntax_files": 181,
+    "feature_self_test_checks": 8424,
+    "atmosphere_self_test_checks": 30018,
+    "revision_self_test_checks": 125055,
+    "new_snow_shader_webgl2_compile": "pass",
+    "new_snow_shader_webgl2_link": "pass",
+    "json_parse": "pass",
+    "sound_references": "all present",
+    "private_owner_key": "not packaged"
+  },
+  "not_executed": [
+    "Full Fabric Loom dependency/type compilation and remap",
+    "Mixin injection validation against a running Minecraft client",
+    "Windows launcher/admin/installer compilation and launch",
+    "Full in-game visual QA",
+    "Iris/Sodium integration run",
+    "Live weather request success",
+    "Real Discord IPC and account-side icon upload",
+    "FPS/performance benchmarks"
+  ],
+  "network_probe": {
+    "url": "https://services.gradle.org/distributions/gradle-8.12.1-bin.zip.sha256",
+    "outcome": "URLError: [Errno -2] Name or service not known"
+  },
+  "important_limits": [
+    "Weather depends on external city database; no all-cities guarantee",
+    "Item Zones are configurable previews, not server-authoritative plugin shapes",
+    "Word timing is estimated from line LRC",
+    "Snow accumulation is uniform timed visual growth, not per-flake physical mass",
+    "Snow wet/ice material has local Fresnel/specular highlights, not SSR reflections",
+    "Render artifact fixes are candidates; original issue was not reproduced in-game",
+    "Midnight palette unified in source; not live-synchronized theme switching across processes",
+    "Some runtime bugs may remain until a full build and game test"
+  ],
+  "previous_reports": "Other existing reports are historical and not evidence about revision 2"
+}

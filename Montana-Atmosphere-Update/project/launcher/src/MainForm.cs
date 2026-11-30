@@ -1,4 +1,4 @@
-// Montana Launcher 1.1 - главное окно (раскладка как у Lunar, стиль Montana HUD).
+// Montana Launcher - главное окно (чёрно-белый минимализм, пиксельные иконки).
 using System;
 using System.Diagnostics;
 using System.Drawing;
@@ -72,7 +72,8 @@ namespace MontanaLauncher
         readonly Settings S;
         readonly BufferedPanel top = new BufferedPanel(), side = new BufferedPanel(), body = new BufferedPanel();
         readonly HomePage home = new HomePage();
-        readonly NavItem sbHome = new NavItem(), sbSettings = new NavItem(), sbAccount = new NavItem(), sbFolder = new NavItem();
+        readonly VersionsPage versions = new VersionsPage();
+        readonly NavItem sbHome = new NavItem(), sbVersions = new NavItem(), sbSettings = new NavItem(), sbAccount = new NavItem(), sbFolder = new NavItem(), sbTelegram = new NavItem();
         readonly Pill accPill = new Pill();
         readonly FxButton btnMin = new FxButton(), btnMax = new FxButton(), btnClose = new FxButton();
         Process game;
@@ -106,12 +107,13 @@ namespace MontanaLauncher
             try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
             // Managed optimizers remain installed. Hiding their UI does not remove them.
             lock (ModSync.Off) ModSync.Off.Clear(); S.ModsOff = "";
-            top.Dock = DockStyle.Top; top.Height = 48; top.BackColor = Theme.Bar;
+            top.Dock = DockStyle.Top; top.Height = 44; top.BackColor = Theme.Bar;
             top.Paint += (s, e) =>
             {
                 var g = e.Graphics; Ui.Hq(g);
-                Fnt.Text(g, "MONTANA  /  LAUNCHER", Fnt.Tiny, Theme.Dim, new RectangleF(24, 0, 300, 48), Ui.Left);
-                using (var pen = new Pen(Theme.Line)) g.DrawLine(pen, 0, 47, top.Width, 47);
+                Logo.Draw(g, 20, 17, 10);
+                Pixel.Draw(g, "MONTANA", 2, Theme.Text, new RectangleF(44, 0, 200, 44), StringAlignment.Near);
+                using (var pen = new Pen(Theme.Line)) g.DrawLine(pen, 0, 43, top.Width, 43);
             };
             top.MouseDown += (s, e) => { if (e.Clicks == 1) Win.Drag(this, e); };
             top.DoubleClick += (s, e) => ToggleMax(); top.Resize += (s, e) => LayoutTop();
@@ -120,17 +122,20 @@ namespace MontanaLauncher
             WinBtn(btnClose, Glyphs.Close, true); btnClose.Click += (s, e) => Close();
             accPill.ShowAccount = true; accPill.Click += (s, e) => OpenAccountMenu();
             top.Controls.AddRange(new Control[] { accPill, btnMin, btnMax, btnClose });
-            side.Dock = DockStyle.Left; side.Width = 200; side.BackColor = Theme.Side;
-            Nav(sbHome, Glyphs.Home, "Главная", 102, () => ShowPage(home)); sbHome.Selected = true;
-            Nav(sbAccount, Glyphs.User, "Аккаунты", 158, () => OpenSettings(SettingsOverlay.Accs));
-            Nav(sbSettings, Glyphs.Gear, "Настройки", 214, () => OpenSettings(SettingsOverlay.Game));
-            Nav(sbFolder, Glyphs.Folder, "Скриншоты", 270, () => { var folder = Path.Combine(Cfg.GameDir, "screenshots"); Directory.CreateDirectory(folder); Fnt.Open(folder); });
-            var telegram = new NavItem();Nav(telegram,Glyphs.Globe,"Telegram",326,()=>Fnt.Open("https://t.me/montanavisuals"));
+            side.Dock = DockStyle.Left; side.Width = 184; side.BackColor = Theme.Side;
+            Nav(sbHome, Glyphs.Home, "Главная", 20, () => ShowPage(home)); sbHome.Selected = true;
+            Nav(sbVersions, Glyphs.Versions, "Версии", 64, () => ShowPage(versions));
+            Nav(sbAccount, Glyphs.User, "Аккаунты", 108, () => OpenSettings(SettingsOverlay.Accs));
+            Nav(sbSettings, Glyphs.Gear, "Настройки", 152, () => OpenSettings(SettingsOverlay.Game));
+            Nav(sbFolder, Glyphs.Brush, "Скриншоты", 212, () => { var folder = Path.Combine(Cfg.GameDir, "screenshots"); Directory.CreateDirectory(folder); Fnt.Open(folder); });
+            Nav(sbTelegram, Glyphs.Send, "Telegram", 256, () => OpenLink("https://t.me/montanavisuals"));
             side.Paint += PaintSide;
             body.Dock = DockStyle.Fill; body.BackColor = Theme.Bg;
             home.Dock = DockStyle.Fill; body.Controls.Add(home);
+            versions.Dock = DockStyle.Fill; versions.Visible = false; body.Controls.Add(versions);
+            versions.PlayRequested += Play; versions.SettingsRequested += () => OpenSettings(SettingsOverlay.Game);
             Controls.Add(body); Controls.Add(side); Controls.Add(top);
-            home.Hero.Sub = "Minecraft " + Cfg.McVersion + "  /  Fabric  /  Java 21";
+            home.Hero.Sub = "Minecraft " + Cfg.McVersion + " · Fabric";
             home.Hero.PlayClick += Play; home.Hero.GearClick += () => OpenSettings(SettingsOverlay.Game);
             home.Profile.OnOpen = OpenAccountMenu;
             home.Build.OnOpen = () => OpenSettings(SettingsOverlay.Game);
@@ -155,32 +160,29 @@ namespace MontanaLauncher
         }
         void Nav(NavItem b, string glyph, string text, int y, Action action)
         {
-            b.Glyph = glyph; b.Text = text; b.Bounds = new Rectangle(16, y, 168, 46);
+            b.Glyph = glyph; b.Text = text; b.Bounds = new Rectangle(0, y, 183, 40); b.AccessibleName = text;
             b.Click += (s, e) => action(); side.Controls.Add(b);
         }
+        void OpenLink(string url) { try { Process.Start(url); } catch (Exception ex) { MessageBox.Show(this, ex.Message, "Montana Launcher", MessageBoxButtons.OK, MessageBoxIcon.Warning); } }
         void PaintSide(object sender, PaintEventArgs e)
         {
             var g = e.Graphics; Ui.Hq(g);
-            Logo.Draw(g, 24, 29, 18);
-            Fnt.Text(g, "MONTANA", Fnt.H2, Theme.Text, new RectangleF(60, 20, 130, 30), Ui.Left);
-            Fnt.Text(g, "VISUALS CLIENT", Fnt.Tiny, Theme.Dim, new RectangleF(60, 48, 130, 20), Ui.Left);
             using (var pen = new Pen(Theme.Line))
             {
-                g.DrawLine(pen, 20, 84, 180, 84); g.DrawLine(pen, 199, 0, 199, side.Height);
-                g.DrawLine(pen, 20, side.Height - 92, 180, side.Height - 92);
+                g.DrawLine(pen, side.Width - 1, 0, side.Width - 1, side.Height);
+                g.DrawLine(pen, 16, 204, side.Width - 17, 204);
             }
-            Fnt.Text(g, "MONTANA VISUALS", Fnt.Tiny, Theme.Dim, new RectangleF(24, side.Height - 78, 156, 20), Ui.Left);
-            Fnt.Text(g, "Minecraft " + Cfg.McVersion, Fnt.Small, Theme.Text, new RectangleF(24, side.Height - 51, 156, 22), Ui.Left);
-            Fnt.Text(g, "Launcher " + Cfg.LauncherVersion, Fnt.Tiny, Theme.Dim, new RectangleF(24, side.Height - 28, 156, 18), Ui.Left);
+            // Display label only. Cfg.LauncherVersion (updates, user agent, logs, build checks) is unchanged.
+            Fnt.Text(g, "1.1 beta", Fnt.Tiny, Theme.Dim, new RectangleF(16, side.Height - 32, side.Width - 32, 18), null);
         }
         void WinBtn(FxButton b, string glyph, bool danger)
-        { b.Glyph = glyph; b.Ghost = true; b.Danger = danger; b.Radius = 0; b.Size = new Size(46, 48); b.BackColor = Theme.Bar; b.TabStop = false; }
+        { b.Glyph = glyph; b.Ghost = true; b.Danger = danger; b.Radius = 0; b.Size = new Size(46, 43); b.BackColor = Theme.Bar; b.TabStop = false; }
         void LayoutTop()
         {
             if (top == null || btnClose == null) return;
             int w = top.Width;
             btnClose.Location = new Point(w - 46, 0); btnMax.Location = new Point(w - 92, 0); btnMin.Location = new Point(w - 138, 0);
-            accPill.Width = Math.Min(240, accPill.Preferred()); accPill.Location = new Point(w - 158 - accPill.Width, 8);
+            accPill.Width = Math.Min(240, accPill.Preferred()); accPill.Location = new Point(w - 150 - accPill.Width, 6);
         }
         void ToggleMax()
         {
@@ -198,10 +200,17 @@ namespace MontanaLauncher
         }
         internal void CapturePage(string name, string path)
         {
-            CloseOverlays(); PerformLayout(); home.PerformLayout();
+            CloseOverlays(); ShowPage(name == "versions" ? (Control)versions : home); PerformLayout(); home.PerformLayout(); versions.PerformLayout();
             using (var image = new Bitmap(ClientSize.Width, ClientSize.Height)) { DrawToBitmap(image, ClientRectangle); image.Save(path); }
         }
-        internal void ShowPage(Control page) { current = home; home.Visible = true; home.BringToFront(); }
+        internal void ShowPage(Control page)
+        {
+            if (page != versions) page = home;
+            current = page;
+            home.Visible = page == home; versions.Visible = page == versions; page.BringToFront();
+            sbHome.Selected = page == home; sbVersions.Selected = page == versions;
+            home.Hero.UpdateAnimation();
+        }
         void ApplySettings()
         {
             Artwork.SetCustom(S.CustomWallpaper);
@@ -216,8 +225,8 @@ namespace MontanaLauncher
             home.Profile.Title = acc == null ? "Подключить Microsoft" : acc.Name;
             home.Profile.Detail = acc == null ? "Войти в Minecraft: Java Edition" : (acc.IsMs ? "Microsoft / Java Edition" : "Локальный профиль");
             home.Profile.Glyph = Glyphs.User;
-            home.Build.Title = "Minecraft " + Cfg.McVersion;
-            home.Build.Detail = "Fabric " + Cfg.LoaderVersion + "  ·  " + (S.Ram / 1024.0).ToString("0.#") + " ГБ памяти";
+            home.Build.Title = "Память " + (S.Ram / 1024.0).ToString("0.#") + " ГБ";
+            home.Build.Detail = S.WindowWidth + " × " + S.WindowHeight + (S.Fullscreen ? " · полный экран" : "");
             home.Build.Glyph = Glyphs.Game;
             home.Profile.Invalidate(); home.Build.Invalidate(); home.Invalidate(); accPill.Invalidate(); LayoutTop();
         }
@@ -314,7 +323,7 @@ namespace MontanaLauncher
         void ResetPlay()
         {
             busy = false;
-            home.Hero.Busy = false; home.Hero.Progress = -1; home.Hero.Title = "ЗАПУСТИТЬ ИГРУ"; home.Hero.UpdateAnimation(); home.Hero.Invalidate();
+            home.Hero.Busy = false; home.Hero.Progress = -1; home.Hero.Title = "ИГРАТЬ"; home.Hero.UpdateAnimation(); home.Hero.Invalidate();
         }
 
         void OnFailed(Exception ex)
@@ -329,7 +338,7 @@ namespace MontanaLauncher
             forceVerify = false; busy = false;
             game = proc;
             DateTime started = DateTime.Now;
-            home.Hero.Busy = false; home.Hero.Title = "ИГРА ЗАПУЩЕНА"; home.Hero.UpdateAnimation(); home.Hero.Invalidate();
+            home.Hero.Busy = false; home.Hero.Title = "В ИГРЕ"; home.Hero.UpdateAnimation(); home.Hero.Invalidate();
             SetStatus("Minecraft запускается. Проверяем Montana в Fabric…", false);
             var monitor = new WTimer(); monitor.Interval = 500;
             monitor.Tick += (s, e) =>

@@ -1,4 +1,4 @@
-// Montana Launcher - свои красивые контролы (кнопки, ползунок, переключатель, поле ввода, прогресс).
+// Montana Launcher - controls in a black / white minimal style (buttons, slider, toggle, input, progress).
 using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -10,33 +10,24 @@ namespace MontanaLauncher
 {
     static class Theme
     {
-        public static readonly Color Bg = Color.FromArgb(12, 16, 27);
-        public static readonly Color Side = Color.FromArgb(9, 12, 21);
-        public static readonly Color Bar = Color.FromArgb(9, 12, 21);
-        public static readonly Color Card = Color.FromArgb(22, 27, 35);
-        public static readonly Color Card2 = Color.FromArgb(30, 37, 48);
-        public static readonly Color Line = Color.FromArgb(44, 53, 67);
-        public static readonly Color Text = Color.FromArgb(242, 244, 248);
-        public static readonly Color Dim = Color.FromArgb(161, 172, 190);
-        public static readonly Color A1 = Color.FromArgb(143, 207, 255);   // Montana HUD: синий
-        public static readonly Color A2 = Color.FromArgb(215, 239, 255);   // Montana HUD: бирюзовый
-        public static readonly Color Red = Color.FromArgb(240, 82, 92);
-        public static readonly Color Green = Color.FromArgb(52, 211, 120);
-        public static string IconFont = "Segoe MDL2 Assets";
+        public static readonly Color Bg = Color.FromArgb(0, 0, 0);
+        public static readonly Color Side = Color.FromArgb(0, 0, 0);
+        public static readonly Color Bar = Color.FromArgb(0, 0, 0);
+        public static readonly Color Card = Color.FromArgb(10, 10, 10);
+        public static readonly Color Card2 = Color.FromArgb(22, 22, 22);
+        public static readonly Color Line = Color.FromArgb(38, 38, 38);
+        public static readonly Color Text = Color.FromArgb(245, 245, 245);
+        public static readonly Color Dim = Color.FromArgb(128, 128, 128);
+        public static readonly Color A1 = Color.FromArgb(255, 255, 255);   // accent: white
+        public static readonly Color A2 = Color.FromArgb(214, 214, 214);   // accent: light grey
+        public static readonly Color Red = Color.FromArgb(232, 90, 90);    // errors only
+        public static readonly Color Green = Color.FromArgb(255, 255, 255);
+        public static string IconFont = "Segoe MDL2 Assets";               // kept for compatibility; icons are drawn by Icons
 
         public static Font F(float size, bool bold) { return new Font("Segoe UI", size, bold ? FontStyle.Bold : FontStyle.Regular, GraphicsUnit.Point); }
         public static Font Semi(float size) { try { return new Font("Segoe UI Semibold", size, FontStyle.Regular, GraphicsUnit.Point); } catch { return F(size, true); } }
-        static readonly System.Collections.Generic.Dictionary<string, Font> inlineIcons = new System.Collections.Generic.Dictionary<string, Font>();
-        public static Font Icon(float size) { return new Font(IconFont, size, FontStyle.Regular, GraphicsUnit.Point); }
-        public static Font InlineIcon(float size)
-        {
-            lock (inlineIcons)
-            {
-                string key = IconFont + ":" + size.ToString(System.Globalization.CultureInfo.InvariantCulture); Font font;
-                if (!inlineIcons.TryGetValue(key, out font)) { font = new Font(IconFont, size, FontStyle.Regular, GraphicsUnit.Point); inlineIcons[key] = font; }
-                return font;
-            }
-        }
+        public static Font Icon(float size) { return F(size, false); }
+        public static Font InlineIcon(float size) { return Fnt.Small; }
     }
 
     static class Ui
@@ -66,6 +57,12 @@ namespace MontanaLauncher
             return Color.FromArgb((int)(a.A + (b.A - a.A) * t), (int)(a.R + (b.R - a.R) * t), (int)(a.G + (b.G - a.G) * t), (int)(a.B + (b.B - a.B) * t));
         }
         public static Color Alpha(Color c, int a) { return Color.FromArgb(Math.Max(0, Math.Min(255, a)), c); }
+        // Frame-rate independent easing step toward a target (used by every hover animation).
+        public static float Approach(float value, float target, float dt, float speed)
+        {
+            float next = value + (target - value) * Math.Min(1f, dt * speed);
+            return Math.Abs(target - next) < 0.01f ? target : next;
+        }
         public static readonly StringFormat Center = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center, Trimming = StringTrimming.EllipsisCharacter, FormatFlags = StringFormatFlags.NoWrap };
         public static readonly StringFormat Left = new StringFormat { Alignment = StringAlignment.Near, LineAlignment = StringAlignment.Center, Trimming = StringTrimming.EllipsisCharacter, FormatFlags = StringFormatFlags.NoWrap };
     }
@@ -79,7 +76,7 @@ namespace MontanaLauncher
         }
     }
 
-    // Панель без мерцания
+    // Panel without flicker
     class BufferedPanel : Panel
     {
         public BufferedPanel()
@@ -88,41 +85,60 @@ namespace MontanaLauncher
         }
     }
 
-    // Анимированная кнопка. Primary = градиентная "ИГРАТЬ".
+    // A small animation clock shared by hover effects: runs only while something moves.
+    class Tween
+    {
+        readonly WTimer timer = new WTimer();
+        readonly System.Diagnostics.Stopwatch clock = System.Diagnostics.Stopwatch.StartNew();
+        double last;
+        readonly Func<float, bool> step;
+        public Tween(Func<float, bool> step) { this.step = step; timer.Interval = 15; timer.Tick += (s, e) => Tick(); }
+        public void Start() { if (!timer.Enabled) { last = clock.Elapsed.TotalSeconds; timer.Start(); } }
+        void Tick()
+        {
+            double now = clock.Elapsed.TotalSeconds; float dt = (float)Math.Min(0.05, now - last); last = now;
+            if (!step(dt)) timer.Stop();
+        }
+        public void Dispose() { timer.Dispose(); }
+    }
+
+    // Button. Primary = solid white with black label; default = outline; Ghost = window buttons.
     class FxButton : Fx
     {
         public bool Primary;
-        public bool Ghost;          // прозрачная (для кнопок окна)
-        public bool Danger;         // красная подсветка (закрыть)
-        public string Glyph = "";        // иконка Segoe MDL2
-        public string Sub = "";          // вторая строка мелким шрифтом
-        public float Radius = 10;
-        float hover, shine;
+        public bool Ghost;
+        public bool Danger;
+        public string Glyph = "";       // key from Glyphs
+        public string Sub = "";
+        public float Radius = 4;
+        float hover, press;
         bool over, down;
-        readonly WTimer anim = new WTimer();
+        readonly Tween anim;
 
         public FxButton()
         {
             Cursor = Cursors.Hand;
-            Font = Theme.Semi(10f);
-            anim.Interval = 15;
-            anim.Tick += (s, e) =>
+            Font = Theme.Semi(9.75f);
+            anim = new Tween(dt =>
             {
-                float target = over && Enabled ? 1f : 0f;
-                hover += (target - hover) * 0.22f;
-                if (Primary && Enabled) { shine += 0.012f; if (shine > 1.6f) shine = -0.6f; }
-                if (Math.Abs(target - hover) < 0.01f) { hover = target; anim.Stop(); }
+                hover = Ui.Approach(hover, over && Enabled ? 1f : 0f, dt, 14f);
+                press = Ui.Approach(press, down ? 1f : 0f, dt, 24f);
                 Invalidate();
-            };
+                return hover != (over && Enabled ? 1f : 0f) || press != (down ? 1f : 0f);
+            });
         }
 
         public void StartIdle() { Invalidate(); }
         protected override void OnMouseEnter(EventArgs e) { over = true; anim.Start(); base.OnMouseEnter(e); }
         protected override void OnMouseLeave(EventArgs e) { over = false; down = false; anim.Start(); base.OnMouseLeave(e); }
-        protected override void OnMouseDown(MouseEventArgs e) { down = true; Invalidate(); base.OnMouseDown(e); }
-        protected override void OnMouseUp(MouseEventArgs e) { down = false; Invalidate(); base.OnMouseUp(e); }
+        protected override void OnMouseDown(MouseEventArgs e) { if (e.Button == MouseButtons.Left) { down = true; anim.Start(); } base.OnMouseDown(e); }
+        protected override void OnMouseUp(MouseEventArgs e) { down = false; anim.Start(); base.OnMouseUp(e); }
         protected override void OnEnabledChanged(EventArgs e) { anim.Start(); Invalidate(); base.OnEnabledChanged(e); }
         protected override void OnTextChanged(EventArgs e) { Invalidate(); base.OnTextChanged(e); }
+        protected override void OnGotFocus(EventArgs e) { Invalidate(); base.OnGotFocus(e); }
+        protected override void OnLostFocus(EventArgs e) { Invalidate(); base.OnLostFocus(e); }
+        protected override bool IsInputKey(Keys key) { return key == Keys.Enter || key == Keys.Space || base.IsInputKey(key); }
+        protected override void OnKeyDown(KeyEventArgs e) { if (e.KeyCode == Keys.Enter || e.KeyCode == Keys.Space) { OnClick(EventArgs.Empty); e.Handled = true; } base.OnKeyDown(e); }
         protected override void Dispose(bool disposing) { if (disposing) anim.Dispose(); base.Dispose(disposing); }
 
         protected override void OnPaint(PaintEventArgs e)
@@ -131,111 +147,54 @@ namespace MontanaLauncher
             Ui.Hq(g);
             g.Clear(BackColor);
             var r = new RectangleF(0.5f, 0.5f, Width - 1.5f, Height - 1.5f);
-            if (down) r.Inflate(-1.5f, -1.5f);
+            if (press > 0.01f) r.Inflate(-1.5f * press, -1.5f * press);
+            Color fg;
             using (var path = Ui.Round(r, Radius))
             {
                 if (Primary)
                 {
-                    Color c1 = Enabled ? Ui.Mix(Theme.A1, Color.White, hover * 0.12f) : Theme.Card2;
-                    Color c2 = Enabled ? Ui.Mix(Theme.A2, Color.White, hover * 0.12f) : Theme.Card2;
-                    using (var b = new LinearGradientBrush(r, c1, c2, 0f)) g.FillPath(b, path);
-                    if (Enabled)
-                    {
-                        // бегущий блик
-                        float x = r.X + shine * r.Width;
-                        var sr = new RectangleF(x - 60, r.Y, 120, r.Height);
-                        using (var sb = new LinearGradientBrush(sr, Color.FromArgb(0, 255, 255, 255), Color.FromArgb(0, 255, 255, 255), 0f))
-                        {
-                            var cb = new ColorBlend();
-                            cb.Positions = new[] { 0f, 0.5f, 1f };
-                            cb.Colors = new[] { Color.FromArgb(0, 255, 255, 255), Color.FromArgb(55, 255, 255, 255), Color.FromArgb(0, 255, 255, 255) };
-                            sb.InterpolationColors = cb;
-                            var old = g.Clip; g.SetClip(path); g.FillRectangle(sb, sr); g.Clip = old;
-                        }
-                    }
+                    Color fill = Enabled ? Ui.Mix(Color.White, Color.FromArgb(205, 205, 205), hover * 0.6f + press * 0.4f) : Theme.Card2;
+                    using (var b = new SolidBrush(fill)) g.FillPath(b, path);
+                    fg = Enabled ? Color.Black : Theme.Dim;
                 }
                 else if (Ghost)
                 {
                     if (hover > 0.01f)
-                        using (var b = new SolidBrush(Ui.Alpha(Danger ? Theme.Red : Color.White, (int)((Danger ? 220 : 26) * hover)))) g.FillPath(b, path);
+                        using (var b = new SolidBrush(Ui.Alpha(Danger ? Theme.Red : Color.White, (int)((Danger ? 230 : 22) * hover)))) g.FillPath(b, path);
+                    fg = Enabled ? Ui.Mix(Theme.Dim, Color.White, hover) : Theme.Line;
                 }
                 else
                 {
-                    using (var b = new SolidBrush(Ui.Mix(Theme.Card2, Ui.Mix(Theme.Card2, Theme.A1, 0.55f), hover))) g.FillPath(b, path);
-                    using (var pen = new Pen(Ui.Mix(Theme.Line, Theme.A1, hover), 1f)) g.DrawPath(pen, path);
+                    using (var b = new SolidBrush(Ui.Mix(Theme.Card, Theme.Card2, hover))) g.FillPath(b, path);
+                    using (var pen = new Pen(Ui.Mix(Theme.Line, Color.FromArgb(170, 170, 170), hover), 1f)) g.DrawPath(pen, path);
+                    fg = Enabled ? ForeColor : Theme.Dim;
                 }
+                if (Focused && ShowFocusCues && !Ghost)
+                    using (var pen = new Pen(Primary ? Color.Black : Color.White, 1f)) { var fr = RectangleF.Inflate(r, -3, -3); using (var fp = Ui.Round(fr, Math.Max(0, Radius - 2))) g.DrawPath(pen, fp); }
             }
 
-            Color fg = Enabled ? (Primary ? Color.FromArgb(5, 18, 34) : ForeColor) : Theme.Dim;
-            if (!string.IsNullOrEmpty(Glyph) && string.IsNullOrEmpty(Text))
-            {
-                using (var f = Theme.Icon(Height > 40 ? 14f : 10f)) using (var b = new SolidBrush(fg)) g.DrawString(Glyph, f, b, r, Ui.Center);
-                return;
-            }
-            float textLeft = r.X, textW = r.Width;
-            if (!string.IsNullOrEmpty(Glyph))
-            {
-                using (var f = Theme.Icon(Font.Size + 1)) using (var b = new SolidBrush(fg))
-                {
-                    var sz = g.MeasureString(Text, Font);
-                    float total = sz.Width + 26;
-                    float gx = r.X + (r.Width - total) / 2;
-                    g.DrawString(Glyph, f, b, new RectangleF(gx, r.Y, 22, r.Height), Ui.Center);
-                    textLeft = gx + 26; textW = sz.Width + 4;
-                    g.DrawString(Text, Font, b, new RectangleF(textLeft, r.Y, textW, r.Height), Ui.Left);
-                }
-                return;
-            }
+            float cell = Height >= 40 ? 2 : 1;
+            if (!string.IsNullOrEmpty(Glyph) && string.IsNullOrEmpty(Text)) { Icons.Draw(g, Glyph, fg, r, Ghost ? 1 : cell); return; }
             using (var b = new SolidBrush(fg))
             {
+                if (!string.IsNullOrEmpty(Glyph))
+                {
+                    var sz = g.MeasureString(Text, Font);
+                    float iconW = 9 * cell, total = sz.Width + iconW + 10;
+                    float gx = r.X + Math.Max(8, (r.Width - total) / 2);
+                    Icons.Draw(g, Glyph, fg, new RectangleF(gx, r.Y, iconW, r.Height), cell);
+                    g.DrawString(Text, Font, b, new RectangleF(gx + iconW + 10, r.Y, Math.Max(10, r.Right - gx - iconW - 14), r.Height), Ui.Left);
+                    return;
+                }
                 if (string.IsNullOrEmpty(Sub)) g.DrawString(Text, Font, b, r, Ui.Center);
                 else
                 {
                     var top = new RectangleF(r.X, r.Y + r.Height * 0.12f, r.Width, r.Height * 0.5f);
                     var bot = new RectangleF(r.X, r.Y + r.Height * 0.55f, r.Width, r.Height * 0.32f);
                     g.DrawString(Text, Font, b, top, Ui.Center);
-                    using (var f2 = Theme.F(8.5f, false)) using (var b2 = new SolidBrush(Ui.Alpha(fg, 200))) g.DrawString(Sub, f2, b2, bot, Ui.Center);
+                    using (var b2 = new SolidBrush(Ui.Alpha(fg, 170))) g.DrawString(Sub, Fnt.Small, b2, bot, Ui.Center);
                 }
             }
-        }
-    }
-
-    // Кнопка бокового меню
-    class NavButton : Fx
-    {
-        public string Glyph = "";
-        bool sel, over;
-        float hl;
-        readonly WTimer anim = new WTimer();
-        public bool Selected { get { return sel; } set { sel = value; anim.Start(); } }
-        public NavButton()
-        {
-            Cursor = Cursors.Hand;
-            Size = new Size(72, 64);
-            Font = Theme.F(7.5f, false);
-            anim.Interval = 15;
-            anim.Tick += (s, e) =>
-            {
-                float t = sel ? 1f : (over ? 0.5f : 0f);
-                hl += (t - hl) * 0.25f;
-                if (Math.Abs(t - hl) < 0.01f) { hl = t; anim.Stop(); }
-                Invalidate();
-            };
-        }
-        protected override void OnMouseEnter(EventArgs e) { over = true; anim.Start(); base.OnMouseEnter(e); }
-        protected override void OnMouseLeave(EventArgs e) { over = false; anim.Start(); base.OnMouseLeave(e); }
-        protected override void Dispose(bool disposing) { if (disposing) anim.Dispose(); base.Dispose(disposing); }
-        protected override void OnPaint(PaintEventArgs e)
-        {
-            var g = e.Graphics; Ui.Hq(g); g.Clear(BackColor);
-            var box = new RectangleF(12, 6, Width - 24, Height - 12);
-            if (hl > 0.01f)
-                using (var p = Ui.Round(box, 12)) using (var b = new SolidBrush(Ui.Alpha(Theme.A1, (int)(48 * hl)))) g.FillPath(b, p);
-            if (sel)
-                using (var p = Ui.Round(new RectangleF(0, Height / 2f - 14, 4, 28), 2)) using (var b = new LinearGradientBrush(new RectangleF(0, Height / 2f - 14, 4, 28), Theme.A1, Theme.A2, 90f)) g.FillPath(b, p);
-            Color fg = Ui.Mix(Theme.Dim, Theme.Text, Math.Max(hl, sel ? 1 : 0));
-            using (var f = Theme.Icon(15f)) using (var b = new SolidBrush(fg)) g.DrawString(Glyph, f, b, new RectangleF(0, 8, Width, 30), Ui.Center);
-            using (var b = new SolidBrush(fg)) g.DrawString(Text, Font, b, new RectangleF(0, 38, Width, 18), Ui.Center);
         }
     }
 
@@ -243,7 +202,7 @@ namespace MontanaLauncher
     {
         public int Min = 1024, Max = 8192, Step = 512;
         int v = 4096;
-        bool drag;
+        bool drag, over;
         public event EventHandler ValueChanged;
         public int Value
         {
@@ -257,38 +216,50 @@ namespace MontanaLauncher
                 if (ValueChanged != null) ValueChanged(this, EventArgs.Empty);
             }
         }
-        public FxSlider() { Cursor = Cursors.Hand; Height = 28; }
-        void SetX(int x) { double f = (x - 10.0) / Math.Max(1, Width - 20.0); Value = (int)(Min + f * (Max - Min)); }
-        protected override void OnMouseDown(MouseEventArgs e) { drag = true; SetX(e.X); base.OnMouseDown(e); }
+        public FxSlider() { Cursor = Cursors.Hand; Height = 28; TabStop = true; }
+        void SetX(int x) { double f = (x - 10.0) / Math.Max(1, Width - 20.0); Value = (int)Math.Round(Min + f * (Max - Min)); }
+        protected override void OnMouseDown(MouseEventArgs e) { drag = true; Focus(); SetX(e.X); base.OnMouseDown(e); }
         protected override void OnMouseMove(MouseEventArgs e) { if (drag) SetX(e.X); base.OnMouseMove(e); }
-        protected override void OnMouseUp(MouseEventArgs e) { drag = false; base.OnMouseUp(e); }
+        protected override void OnMouseUp(MouseEventArgs e) { drag = false; Invalidate(); base.OnMouseUp(e); }
+        protected override void OnMouseEnter(EventArgs e) { over = true; Invalidate(); base.OnMouseEnter(e); }
+        protected override void OnMouseLeave(EventArgs e) { over = false; Invalidate(); base.OnMouseLeave(e); }
+        protected override bool IsInputKey(Keys key) { return key == Keys.Left || key == Keys.Right || base.IsInputKey(key); }
+        protected override void OnKeyDown(KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Left) { Value = v - Step; e.Handled = true; }
+            else if (e.KeyCode == Keys.Right) { Value = v + Step; e.Handled = true; }
+            base.OnKeyDown(e);
+        }
         protected override void OnPaint(PaintEventArgs e)
         {
             var g = e.Graphics; Ui.Hq(g); g.Clear(BackColor);
-            float cy = Height / 2f;
-            var track = new RectangleF(10, cy - 3, Width - 20, 6);
-            using (var p = Ui.Round(track, 3)) using (var b = new SolidBrush(Theme.Card2)) g.FillPath(b, p);
+            float cy = (float)Math.Round(Height / 2f);
             float f = Max > Min ? (float)(v - Min) / (Max - Min) : 0;
-            float kx = 10 + f * (Width - 20);
-            var fill = new RectangleF(10, cy - 3, Math.Max(6, kx - 10), 6);
-            using (var p = Ui.Round(fill, 3)) using (var b = new LinearGradientBrush(new RectangleF(10, 0, Width - 20, 6), Theme.A1, Theme.A2, 0f)) g.FillPath(b, p);
-            using (var b = new SolidBrush(Ui.Alpha(Theme.A1, 70))) g.FillEllipse(b, kx - 12, cy - 12, 24, 24);
-            using (var b = new SolidBrush(Color.White)) g.FillEllipse(b, kx - 8, cy - 8, 16, 16);
+            float kx = (float)Math.Round(10 + f * (Width - 20));
+            g.SmoothingMode = SmoothingMode.None;
+            using (var b = new SolidBrush(Theme.Line)) g.FillRectangle(b, 10, cy - 1, Width - 20, 2);
+            using (var b = new SolidBrush(Color.White)) g.FillRectangle(b, 10, cy - 1, kx - 10, 2);
+            int k = drag || over ? 7 : 6;
+            using (var b = new SolidBrush(Color.White)) g.FillRectangle(b, kx - k, cy - k, k * 2, k * 2);
+            using (var b = new SolidBrush(Color.Black)) g.FillRectangle(b, kx - 2, cy - 2, 4, 4);
         }
     }
 
     class FxToggle : Fx
     {
-        bool on;
-        float a;
-        readonly WTimer anim = new WTimer();
+        bool on, over;
+        float a, h;
+        readonly Tween anim;
         public event EventHandler Changed;
         public bool Checked { get { return on; } set { on = value; a = on ? 1 : 0; Invalidate(); } }
         public FxToggle()
         {
-            Cursor = Cursors.Hand; Height = 32; Font = Theme.F(10f, false);
-            anim.Interval = 15;
-            anim.Tick += (s, e) => { float t = on ? 1 : 0; a += (t - a) * 0.3f; if (Math.Abs(t - a) < 0.01f) { a = t; anim.Stop(); } Invalidate(); };
+            Cursor = Cursors.Hand; Height = 32; Font = Theme.F(10f, false); TabStop = true;
+            anim = new Tween(dt =>
+            {
+                a = Ui.Approach(a, on ? 1 : 0, dt, 16f); h = Ui.Approach(h, over ? 1 : 0, dt, 14f); Invalidate();
+                return a != (on ? 1 : 0) || h != (over ? 1 : 0);
+            });
         }
         protected override void OnClick(EventArgs e)
         {
@@ -296,24 +267,26 @@ namespace MontanaLauncher
             if (Changed != null) Changed(this, EventArgs.Empty);
             base.OnClick(e);
         }
+        protected override void OnMouseEnter(EventArgs e) { over = true; anim.Start(); base.OnMouseEnter(e); }
+        protected override void OnMouseLeave(EventArgs e) { over = false; anim.Start(); base.OnMouseLeave(e); }
+        protected override bool IsInputKey(Keys key) { return key == Keys.Space || base.IsInputKey(key); }
+        protected override void OnKeyDown(KeyEventArgs e) { if (e.KeyCode == Keys.Space) { OnClick(EventArgs.Empty); e.Handled = true; } base.OnKeyDown(e); }
         protected override void Dispose(bool disposing) { if (disposing) anim.Dispose(); base.Dispose(disposing); }
         protected override void OnPaint(PaintEventArgs e)
         {
             var g = e.Graphics; Ui.Hq(g); g.Clear(BackColor);
-            using (var b = new SolidBrush(ForeColor)) g.DrawString(Text, Font, b, new RectangleF(0, 0, Width - 60, Height), Ui.Left);
-            var sw = new RectangleF(Width - 48, Height / 2f - 12, 46, 24);
-            using (var p = Ui.Round(sw, 12))
-            {
-                using (var b = new SolidBrush(Theme.Card2)) g.FillPath(b, p);
-                if (a > 0.01f)
-                    using (var b = new LinearGradientBrush(sw, Ui.Alpha(Theme.A1, (int)(255 * a)), Ui.Alpha(Theme.A2, (int)(255 * a)), 0f)) g.FillPath(b, p);
-            }
-            float kx = sw.X + 3 + a * (sw.Width - 24);
-            using (var b = new SolidBrush(Color.White)) g.FillEllipse(b, kx, sw.Y + 3, 18, 18);
+            using (var b = new SolidBrush(Ui.Mix(Theme.Text, Color.White, h))) g.DrawString(Text, Font, b, new RectangleF(0, 0, Width - 60, Height), Ui.Left);
+            g.SmoothingMode = SmoothingMode.None;
+            var sw = new Rectangle(Width - 46, Height / 2 - 10, 42, 20);
+            using (var b = new SolidBrush(Ui.Mix(Theme.Card2, Color.White, a))) g.FillRectangle(b, sw);
+            using (var pen = new Pen(Ui.Mix(Theme.Line, Color.White, Math.Max(a, h * 0.6f)))) g.DrawRectangle(pen, sw.X, sw.Y, sw.Width - 1, sw.Height - 1);
+            float kx = sw.X + 3 + a * (sw.Width - 20);
+            using (var b = new SolidBrush(Ui.Mix(Theme.Dim, Color.Black, a))) g.FillRectangle(b, kx, sw.Y + 3, 14, 14);
+            if (Focused && ShowFocusCues) using (var pen = new Pen(Theme.Dim) { DashStyle = DashStyle.Dot }) g.DrawRectangle(pen, sw.X - 3, sw.Y - 3, sw.Width + 5, sw.Height + 5);
         }
     }
 
-    // Поле ввода с скруглённой рамкой и иконкой
+    // Input field with frame and pixel icon
     class FxInput : Fx
     {
         public readonly TextBox Box = new TextBox();
@@ -323,7 +296,7 @@ namespace MontanaLauncher
         {
             Height = 46;
             Box.BorderStyle = BorderStyle.None;
-            Box.BackColor = Theme.Card2;
+            Box.BackColor = Theme.Card;
             Box.ForeColor = Theme.Text;
             Box.Font = Theme.F(11f, false);
             Controls.Add(Box);
@@ -344,17 +317,15 @@ namespace MontanaLauncher
         {
             var g = e.Graphics; Ui.Hq(g); g.Clear(BackColor);
             var r = new RectangleF(0.5f, 0.5f, Width - 1.5f, Height - 1.5f);
-            using (var p = Ui.Round(r, 10))
+            using (var p = Ui.Round(r, 4))
             {
-                using (var b = new SolidBrush(Theme.Card2)) g.FillPath(b, p);
-                if (Box.Focused) using (var pen = new LinearGradientBrush(r, Theme.A1, Theme.A2, 0f)) using (var pn = new Pen(pen, 1.6f)) g.DrawPath(pn, p);
-                else using (var pn = new Pen(Theme.Line, 1f)) g.DrawPath(pn, p);
+                using (var b = new SolidBrush(Theme.Card)) g.FillPath(b, p);
+                using (var pn = new Pen(Box.Focused ? Color.White : Theme.Line, 1f)) g.DrawPath(pn, p);
             }
-            if (!string.IsNullOrEmpty(Glyph))
-                using (var f = Theme.Icon(12f)) using (var b = new SolidBrush(Box.Focused ? Theme.A2 : Theme.Dim)) g.DrawString(Glyph, f, b, new RectangleF(8, 0, 32, Height), Ui.Center);
+            if (!string.IsNullOrEmpty(Glyph)) Icons.Draw(g, Glyph, Box.Focused ? Color.White : Theme.Dim, new RectangleF(8, 0, 30, Height), 2);
             if (Box.TextLength == 0 && !Box.Focused && Placeholder.Length > 0)
             {
-                // подсказка рисуется поверх пустого TextBox (он того же цвета)
+                // placeholder is painted over the empty TextBox (same colour)
                 Box.Visible = false;
                 using (var b = new SolidBrush(Theme.Dim)) g.DrawString(Placeholder, Box.Font, b, new RectangleF(Box.Left - 2, 0, Width - Box.Left, Height), Ui.Left);
             }
@@ -370,24 +341,17 @@ namespace MontanaLauncher
         public double Value { get { return v; } set { v = value; if (v < 0) anim.Start(); else anim.Stop(); Invalidate(); } }
         public FxProgress()
         {
-            Height = 6;
+            Height = 4;
             anim.Interval = 16;
             anim.Tick += (s, e) => { t += 0.015f; if (t > 1.3f) t = -0.3f; Invalidate(); };
         }
         protected override void Dispose(bool disposing) { if (disposing) anim.Dispose(); base.Dispose(disposing); }
         protected override void OnPaint(PaintEventArgs e)
         {
-            var g = e.Graphics; Ui.Hq(g); g.Clear(BackColor);
-            var r = new RectangleF(0, 0, Width, Height);
-            using (var p = Ui.Round(r, Height / 2f)) using (var b = new SolidBrush(Theme.Card2)) g.FillPath(b, p);
-            RectangleF fr;
-            if (v < 0) fr = new RectangleF(t * Width - Width * 0.15f, 0, Width * 0.3f, Height);
-            else fr = new RectangleF(0, 0, (float)(Width * Math.Min(1, v)), Height);
-            if (fr.Width < 1) return;
-            var old = g.Clip;
-            using (var clip = Ui.Round(r, Height / 2f)) g.SetClip(clip);
-            using (var p = Ui.Round(fr, Height / 2f)) using (var b = new LinearGradientBrush(new RectangleF(0, 0, Width, Height), Theme.A1, Theme.A2, 0f)) g.FillPath(b, p);
-            g.Clip = old;
+            var g = e.Graphics; g.Clear(BackColor);
+            using (var b = new SolidBrush(Theme.Line)) g.FillRectangle(b, 0, 0, Width, Height);
+            RectangleF fr = v < 0 ? new RectangleF(t * Width - Width * 0.15f, 0, Width * 0.3f, Height) : new RectangleF(0, 0, (float)(Width * Math.Min(1, v)), Height);
+            if (fr.Width >= 1) using (var b = new SolidBrush(Color.White)) g.FillRectangle(b, fr);
         }
     }
 }

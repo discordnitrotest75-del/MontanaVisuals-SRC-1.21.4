@@ -50,17 +50,29 @@ namespace MontanaAdmin {
   }
   static byte[] Decode(string x){x=x.Replace('-','+').Replace('_','/');while(x.Length%4!=0)x+="=";return Convert.FromBase64String(x);}
  }
+ // Black / white header: monochrome wallpaper fading into black, pixel title, page switcher.
  class Header : Panel {
-  Image art;
-  public Header(){DoubleBuffered=true;try{using(var s=Assembly.GetExecutingAssembly().GetManifestResourceStream("Montana.AdminArt.jpg"))using(var b=Image.FromStream(s)){art=new Bitmap(b);}}catch{} }
-  protected override void OnPaint(PaintEventArgs e){base.OnPaint(e);var g=e.Graphics;g.Clear(Color.FromArgb(17,23,33));
-   if(art!=null){float z=Math.Max((float)Width/art.Width,(float)Height/art.Height);float w=art.Width*z,h=art.Height*z;g.DrawImage(art,(Width-w)/2,(Height-h)/2,w,h);}
-   using(var b=new LinearGradientBrush(ClientRectangle,Color.FromArgb(240,13,18,26),Color.FromArgb(65,13,18,26),0f))g.FillRectangle(b,ClientRectangle);
-   using(var f=new Font("Segoe UI",12,FontStyle.Bold))using(var b=new SolidBrush(Color.FromArgb(175,204,244)))g.DrawString("MONTANA / OWNER TOOLS",f,b,28,25);
-   using(var f=new Font("Segoe UI",27,FontStyle.Bold))using(var b=new SolidBrush(Color.White))g.DrawString("Ключи активации",f,b,25,59);
-   using(var f=new Font("Segoe UI",11))using(var b=new SolidBrush(Color.FromArgb(225,231,240)))g.DrawString("Локальные ключи · без сервера, HWID и срока",f,b,28,117);
+  Image art;float intro;readonly Tween fade;
+  public Header(){DoubleBuffered=true;SetStyle(ControlStyles.ResizeRedraw,true);try{using(var s=Assembly.GetExecutingAssembly().GetManifestResourceStream("Montana.AdminArt.jpg"))using(var b=Image.FromStream(s)){art=new Bitmap(b);}}catch{}
+   fade=new Tween(dt=>{intro=Math.Min(1f,intro+dt/0.45f);Invalidate();return intro<1f;});}
+  protected override void OnHandleCreated(EventArgs e){base.OnHandleCreated(e);fade.Start();}
+  protected override void OnPaint(PaintEventArgs e){var g=e.Graphics;g.Clear(Pal.Bg);
+   if(art!=null){float z=Math.Max((float)Width/art.Width,(float)Height/art.Height);float w=art.Width*z,h=art.Height*z;
+    g.InterpolationMode=InterpolationMode.HighQualityBicubic;
+    float ease=1f-(1f-intro)*(1f-intro);
+    using(var ia=new System.Drawing.Imaging.ImageAttributes()){var cm=new System.Drawing.Imaging.ColorMatrix();cm.Matrix33=ease;ia.SetColorMatrix(cm);
+     g.DrawImage(art,new Rectangle((int)((Width-w)/2),(int)((Height-h)/2+(1f-ease)*8f),(int)w,(int)h),0,0,art.Width,art.Height,GraphicsUnit.Pixel,ia);}}
+   var full=new Rectangle(0,0,Math.Max(1,Width),Math.Max(1,Height));
+   using(var b=new LinearGradientBrush(full,Color.FromArgb(250,0,0,0),Color.FromArgb(40,0,0,0),0f)){var blend=new ColorBlend();blend.Colors=new[]{Color.FromArgb(252,0,0,0),Color.FromArgb(215,0,0,0),Color.FromArgb(40,0,0,0)};blend.Positions=new[]{0f,0.45f,1f};b.InterpolationColors=blend;g.FillRectangle(b,full);}
+   using(var b=new LinearGradientBrush(full,Color.FromArgb(0,0,0,0),Color.FromArgb(255,0,0,0),90f)){var blend=new ColorBlend();blend.Colors=new[]{Color.FromArgb(0,0,0,0),Color.FromArgb(0,0,0,0),Color.FromArgb(255,0,0,0)};blend.Positions=new[]{0f,0.6f,1f};b.InterpolationColors=blend;g.FillRectangle(b,full);}
+   PxIcons.Draw(g,"logo",Color.White,new RectangleF(28,22,18,18),2);
+   Px.Draw(g,"MONTANA",2,Color.White,new RectangleF(54,22,200,18),StringAlignment.Near);
+   Px.Draw(g,"OWNER",2,Pal.Dim,new RectangleF(54+Px.Measure("MONTANA",2)+12,22,120,18),StringAlignment.Near);
+   Px.Draw(g,"Ключи активации",5,Color.White,new RectangleF(28,54,Math.Max(10,Width-56),40),StringAlignment.Near);
+   TextRenderer.DrawText(g,"Локально · без сервера, HWID и срока",Font,new Point(26,100),Pal.Dim,TextFormatFlags.NoPadding);
+   using(var pen=new Pen(Pal.Line))g.DrawLine(pen,0,Height-1,Width,Height-1);
   }
-  protected override void Dispose(bool disposing){if(disposing&&art!=null)art.Dispose();base.Dispose(disposing);}
+  protected override void Dispose(bool disposing){if(disposing){fade.Dispose();if(art!=null)art.Dispose();}base.Dispose(disposing);}
  }
 
  sealed class LicenseRecord {
@@ -144,66 +156,61 @@ namespace MontanaAdmin {
   readonly List<LicenseRecord> records=new List<LicenseRecord>();bool historyReady;
   Label keyState,summary,notice,dateHint,historyCount;TextBox token,recipient,comment,search,historyToken;ComboBox tier;
   DateTimePicker expiryDate,expiryTime;Button create,copy,forget,historyCopy;Panel left,right;Header header;DataGridView grid;TabControl tabs;
-  Color bg=Color.FromArgb(12,16,27),card=Color.FromArgb(22,27,35),text=Color.FromArgb(242,244,248),dim=Color.FromArgb(161,172,190),accent=Color.FromArgb(154,168,198);
-  public AdminForm(){Text="Montana Admin — выдача и история ключей";StartPosition=FormStartPosition.CenterScreen;MinimumSize=new Size(940,640);ClientSize=new Size(1100,850);BackColor=bg;ForeColor=text;Font=new Font("Segoe UI",10);AutoScaleMode=AutoScaleMode.Dpi;
+  Color bg=Pal.Bg,card=Pal.Card,text=Pal.Text,dim=Pal.Sub;
+  public AdminForm(){Text="Montana Admin — выдача и история ключей";StartPosition=FormStartPosition.CenterScreen;MinimumSize=new Size(940,640);ClientSize=new Size(1100,720);BackColor=bg;ForeColor=text;Font=new Font("Segoe UI",10);AutoScaleMode=AutoScaleMode.Dpi;DoubleBuffered=true;
    try{Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);}catch{}
-   var root=new TableLayoutPanel{Dock=DockStyle.Fill,ColumnCount=1,RowCount=3,Padding=new Padding(0),Margin=new Padding(0)};
-   root.RowStyles.Add(new RowStyle(SizeType.Absolute,176));root.RowStyles.Add(new RowStyle(SizeType.Percent,100));root.RowStyles.Add(new RowStyle(SizeType.Absolute,50));Controls.Add(root);
+   var root=new TableLayoutPanel{Dock=DockStyle.Fill,ColumnCount=1,RowCount=3,Padding=new Padding(0),Margin=new Padding(0),BackColor=bg};
+   root.RowStyles.Add(new RowStyle(SizeType.Absolute,176));root.RowStyles.Add(new RowStyle(SizeType.Percent,100));root.RowStyles.Add(new RowStyle(SizeType.Absolute,40));Controls.Add(root);
    header=new Header{Dock=DockStyle.Fill,Margin=new Padding(0)};root.Controls.Add(header,0,0);
-   var social=new LinkLabel{Text="t.me/montanavisuals",AutoSize=true,Left=30,Top=148,BackColor=Color.Transparent,LinkColor=Color.White,ActiveLinkColor=Color.FromArgb(200,215,240),VisitedLinkColor=Color.White};
+   var social=new LinkLabel{Text="t.me/montanavisuals",AutoSize=true,Top=22,BackColor=Color.Transparent,LinkColor=Pal.Dim,ActiveLinkColor=Color.White,VisitedLinkColor=Pal.Dim,LinkBehavior=LinkBehavior.HoverUnderline,Font=new Font("Segoe UI",9),TabStop=false};
    social.LinkClicked+=(o,e)=>{try{System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("https://t.me/montanavisuals"){UseShellExecute=true});}catch(Exception ex){Error("Не удалось открыть Telegram: "+ex.Message);}};header.Controls.Add(social);
-   tabs=new TabControl{Dock=DockStyle.Fill,Padding=new Point(22,8),Margin=new Padding(20,8,20,4)};root.Controls.Add(tabs,0,1);
-   var issuePage=new TabPage("Выдать ключ"){BackColor=bg,AutoScroll=true};var historyPage=new TabPage("История выдачи"){BackColor=bg};tabs.TabPages.Add(issuePage);tabs.TabPages.Add(historyPage);
-   var tabIcons=new ImageList{ImageSize=new Size(20,20),ColorDepth=ColorDepth.Depth32Bit};tabIcons.Images.Add("key",SmallIcon("key",text));tabIcons.Images.Add("history",SmallIcon("history",text));tabs.ImageList=tabIcons;tabs.DrawMode=TabDrawMode.OwnerDrawFixed;tabs.SizeMode=TabSizeMode.Fixed;tabs.ItemSize=new Size(175,38);
-   tabs.DrawItem+=(sender,e)=>{var r=e.Bounds;bool on=e.Index==tabs.SelectedIndex;using(var brush=new SolidBrush(on?card:bg))e.Graphics.FillRectangle(brush,r);e.Graphics.DrawImage(tabIcons.Images[e.Index],r.Left+10,r.Top+(r.Height-20)/2,20,20);TextRenderer.DrawText(e.Graphics,tabs.TabPages[e.Index].Text,tabs.Font,new Rectangle(r.Left+39,r.Top,r.Width-44,r.Height),on?text:dim,TextFormatFlags.Left|TextFormatFlags.VerticalCenter|TextFormatFlags.EndEllipsis);if(on)using(var pen=new Pen(accent,2))e.Graphics.DrawLine(pen,r.Left+6,r.Bottom-2,r.Right-6,r.Bottom-2);};issuePage.ImageKey="key";historyPage.ImageKey="history";FormClosed+=(o,e)=>tabIcons.Dispose();
-   var cards=new TableLayoutPanel{Dock=DockStyle.Top,Height=590,ColumnCount=2,RowCount=1,Padding=new Padding(0)};cards.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,50));cards.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,50));issuePage.Controls.Add(cards);
-   left=new Panel{BackColor=card,Dock=DockStyle.Fill,Margin=new Padding(0,0,10,0)};right=new Panel{BackColor=card,Dock=DockStyle.Fill,Margin=new Padding(10,0,0,0)};cards.Controls.Add(left,0,0);cards.Controls.Add(right,1,0);
-   AddLabel(left,"1. Ключ владельца",20,14,380,26,13,true);
-   keyState=AddLabel(left,"Проверка сохранённого ключа…",20,46,380,38,10,false);
-   var load=AddButton(left,"Импортировать XML и запомнить",20,90,380,36,false);load.Click+=LoadKey;
-   forget=AddButton(left,"Забыть сохранённый ключ",20,134,380,32,false);forget.Click+=ForgetKey;
-   AddLabel(left,"2. Получатель и тип ключа",20,181,380,27,13,true);
-   AddLabel(left,"Кому выдать (ник / @Discord)",20,216,380,23,10,false);
-   recipient=Input(left,20,244,380,29,false);recipient.MaxLength=120;
-   AddLabel(left,"Тип лицензии",20,284,380,22,10,false);
-   tier=new ComboBox{DropDownStyle=ComboBoxStyle.DropDownList,Font=new Font("Segoe UI",11)};tier.Items.AddRange(new object[]{"Standard","Media"});tier.SelectedIndex=0;tier.SetBounds(20,311,380,30);left.Controls.Add(tier);
-   AddLabel(left,"Без срока · поля даты отключены",20,352,380,22,10,false);
-   var dateRow=new TableLayoutPanel{Left=20,Top=380,Width=380,Height=34,ColumnCount=2,RowCount=1,Margin=new Padding(0)};dateRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,65));dateRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,35));left.Controls.Add(dateRow);
+   social.MouseEnter+=(o,e)=>social.LinkColor=Color.White;social.MouseLeave+=(o,e)=>social.LinkColor=Pal.Dim;
+   Action placeSocial=()=>social.Left=Math.Max(300,header.ClientSize.Width-social.Width-26);header.Resize+=(o,e)=>placeSocial();header.Layout+=(o,e)=>placeSocial();social.SizeChanged+=(o,e)=>placeSocial();placeSocial();
+   tabs=new PageHost{Dock=DockStyle.Fill,Margin=new Padding(24,18,24,0)};root.Controls.Add(tabs,0,1);
+   var issuePage=new TabPage("Выдать ключ"){BackColor=bg,UseVisualStyleBackColor=false,AutoScroll=true};var historyPage=new TabPage("История выдачи"){BackColor=bg,UseVisualStyleBackColor=false};tabs.TabPages.Add(issuePage);tabs.TabPages.Add(historyPage);
+   var nav=new NavStrip(new string[]{issuePage.Text,"История"},new string[]{"key","history"}){Left=20,Top=134,Width=360,Height=34};header.Controls.Add(nav);
+   nav.Picked+=i=>tabs.SelectedIndex=i;tabs.SelectedIndexChanged+=(o,e)=>nav.SetActive(tabs.SelectedIndex);
+   var cards=new TableLayoutPanel{Dock=DockStyle.Top,Height=470,ColumnCount=2,RowCount=1,Padding=new Padding(0),BackColor=bg};cards.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,50));cards.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,50));issuePage.Controls.Add(cards);
+   left=Card(new Padding(0,0,10,0));right=Card(new Padding(10,0,0,0));cards.Controls.Add(left,0,0);cards.Controls.Add(right,1,0);
+   AddLabel(left,"1. Ключ владельца",20,18,380,22,13,true);
+   keyState=AddLabel(left,"Проверка сохранённого ключа…",20,50,380,40,10,false);
+   keyState.ForeColorChanged+=(o,e)=>{var c=keyState.ForeColor;if(c.R!=c.G||c.G!=c.B)keyState.ForeColor=text;};
+   var load=AddButton(left,"Импортировать XML и запомнить",20,96,380,38,false);load.Click+=LoadKey;
+   forget=AddButton(left,"Забыть сохранённый ключ",20,142,380,34,false);forget.Click+=ForgetKey;
+   AddLabel(left,"2. Получатель",20,200,380,22,13,true);
+   AddLabel(left,"Кому выдать (ник / @Discord)",20,234,380,22,10,false);
+   recipient=Input(left,20,260,380,29,false);recipient.MaxLength=120;
+   AddLabel(left,"Тип лицензии",20,302,380,22,10,false);
+   tier=new ComboBox{DropDownStyle=ComboBoxStyle.DropDownList,FlatStyle=FlatStyle.Flat,BackColor=Pal.Card2,ForeColor=text,Font=new Font("Segoe UI",11)};tier.Items.AddRange(new object[]{"Standard","Media"});tier.SelectedIndex=0;tier.SetBounds(20,328,380,30);left.Controls.Add(tier);
+   // Keys are issued without a term: the old date pickers were always disabled, so they stay in code but are hidden.
+   var dateRow=new TableLayoutPanel{Left=20,Top=380,Width=380,Height=34,ColumnCount=2,RowCount=1,Margin=new Padding(0),Visible=false};dateRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,65));dateRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,35));left.Controls.Add(dateRow);
    expiryDate=new DateTimePicker{Format=DateTimePickerFormat.Custom,CustomFormat="dd MMMM yyyy",MinDate=DateTime.Today,MaxDate=DateTime.Today.AddYears(10),Value=DateTime.Today.AddDays(30),Dock=DockStyle.Fill};
    expiryTime=new DateTimePicker{Format=DateTimePickerFormat.Custom,CustomFormat="HH:mm",ShowUpDown=true,Value=DateTime.Now,Dock=DockStyle.Fill};dateRow.Controls.Add(expiryDate,0,0);dateRow.Controls.Add(expiryTime,1,0);
-   var quick=new TableLayoutPanel{Left=20,Top=424,Width=380,Height=34,ColumnCount=5,RowCount=1};left.Controls.Add(quick);
+   var quick=new TableLayoutPanel{Left=20,Top=424,Width=380,Height=34,ColumnCount=5,RowCount=1,Visible=false};left.Controls.Add(quick);
    string[] labels={"1 день","7 дней","30 дней","90 дней","Год"};int[] days={1,7,30,90,365};
    for(int i=0;i<5;i++){quick.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,20));int period=days[i];var b=AddButton(quick,labels[i],0,0,68,30,false);b.Font=new Font("Segoe UI",9);b.Dock=DockStyle.Fill;b.Margin=new Padding(2,0,2,0);quick.SetCellPosition(b,new TableLayoutPanelCellPosition(i,0));b.Click+=(o,e)=>{var until=DateTime.Now.AddDays(period);expiryDate.Value=until;expiryTime.Value=until;UpdateDateHint();};}
    dateRow.Enabled=false;quick.Enabled=false;
-   dateHint=AddLabel(left,"",20,470,380,46,9,false);expiryDate.ValueChanged+=(o,e)=>UpdateDateHint();expiryTime.ValueChanged+=(o,e)=>UpdateDateHint();UpdateDateHint();
-   create=AddButton(left,"Создать и записать в историю",20,534,380,40,true);create.Enabled=false;create.Click+=Generate;
-   AddLabel(right,"3. Комментарий и готовый ключ",20,14,380,27,13,true);
-   AddLabel(right,"Заметка о выдаче (необязательно)",20,53,380,23,10,false);
-   comment=Input(right,20,84,380,72,true);comment.MaxLength=500;
-   AddLabel(right,"Подписанный ключ без HWID и сервера.\nЛокальная активация без срока.",20,163,380,48,10,false);
-   token=Input(right,20,223,380,176,true);token.ReadOnly=true;token.Font=new Font("Consolas",10);
-   summary=AddLabel(right,"История доступна во второй вкладке.\nКлюч не привязан к компьютеру; проверка локальная.",20,416,380,70,10,false);
-   copy=AddButton(right,"Скопировать ключ",20,534,380,40,false);copy.Enabled=false;copy.Click+=(o,e)=>CopyToken(token.Text);
+   dateHint=AddLabel(left,"",20,470,380,46,9,false);dateHint.Visible=false;expiryDate.ValueChanged+=(o,e)=>UpdateDateHint();expiryTime.ValueChanged+=(o,e)=>UpdateDateHint();UpdateDateHint();
+   create=AddButton(left,"Создать и записать в историю",20,408,380,42,true);create.Enabled=false;create.Click+=Generate;
+   AddLabel(right,"3. Готовый ключ",20,18,380,22,13,true);
+   AddLabel(right,"Заметка о выдаче (необязательно)",20,50,380,22,10,false);
+   comment=Input(right,20,76,380,56,true);comment.MaxLength=500;
+   token=Input(right,20,144,380,196,true);token.ReadOnly=true;token.Font=new Font("Consolas",10);
+   summary=AddLabel(right,"Ключ появится здесь после создания.",20,348,380,56,10,false);
+   copy=AddButton(right,"Скопировать ключ",20,408,380,42,false);copy.Enabled=false;copy.Click+=(o,e)=>CopyToken(token.Text);
    left.Resize+=(o,e)=>Fit(left);right.Resize+=(o,e)=>Fit(right);
    BuildHistory(historyPage);
-   notice=AddLabel(root,"Локальное хранение: шифрование Windows для текущего пользователя. Не передавай админку и приватный XML игрокам.",0,0,900,46,9,false);notice.Dock=DockStyle.Fill;notice.Padding=new Padding(22,6,22,0);root.SetCellPosition(notice,new TableLayoutPanelCellPosition(0,2));
+   notice=AddLabel(root,"Только для владельца: не передавай админку и приватный XML игрокам. Данные зашифрованы Windows для текущего пользователя.",0,0,900,40,9,false);notice.ForeColor=Pal.Dim;notice.Dock=DockStyle.Fill;notice.Padding=new Padding(24,10,24,0);root.SetCellPosition(notice,new TableLayoutPanelCellPosition(0,2));
    Shown+=(o,e)=>{Fit(left);Fit(right);LoadLocal();};FormClosed+=(o,e)=>{if(signer!=null)signer.Dispose();};
    var area=Screen.FromControl(this).WorkingArea;Size=new Size(Math.Min(Width,area.Width),Math.Min(Height,area.Height));
   }
+  Panel Card(Padding margin){var p=new Panel{BackColor=card,Dock=DockStyle.Fill,Margin=margin};p.Paint+=(o,e)=>{using(var pen=new Pen(Pal.Line))e.Graphics.DrawRectangle(pen,0,0,p.ClientSize.Width-1,p.ClientSize.Height-1);};p.Resize+=(o,e)=>p.Invalidate();return p;}
   void Fit(Panel panel){foreach(Control c in panel.Controls)c.Width=Math.Max(100,panel.ClientSize.Width-40);}
   TextBox Input(Control p,int x,int y,int w,int h,bool multiline){var box=new TextBox{Multiline=multiline,ScrollBars=multiline?ScrollBars.Vertical:ScrollBars.None,BackColor=bg,ForeColor=text,BorderStyle=BorderStyle.FixedSingle,Font=new Font("Segoe UI",11)};box.SetBounds(x,y,w,h);p.Controls.Add(box);return box;}
-  Label AddLabel(Control p,string t,int x,int y,int w,int h,float size,bool bold){var l=new Label{Text=t,ForeColor=bold?text:dim,Font=new Font("Segoe UI",size,bold?FontStyle.Bold:FontStyle.Regular),AutoSize=false};l.SetBounds(x,y,w,h);p.Controls.Add(l);return l;}
-  Button AddButton(Control p,string t,int x,int y,int w,int h,bool primary){var b=new Button{Text=t,FlatStyle=FlatStyle.Flat,BackColor=primary?accent:Color.FromArgb(38,49,66),ForeColor=primary?bg:text,Font=new Font("Segoe UI",10,FontStyle.Bold),Cursor=Cursors.Hand};b.FlatAppearance.BorderSize=0;
-   if(w>=180){string kind=t.Contains("Скоп")?"copy":t.Contains("Забыть")?"trash":t.Contains("Импорт")?"import":t.Contains("Создать")?"key":t.Contains("истор")?"history":"action";b.Image=SmallIcon(kind,primary?bg:text);b.ImageAlign=ContentAlignment.MiddleLeft;b.TextImageRelation=TextImageRelation.ImageBeforeText;b.Padding=new Padding(10,0,10,0);b.Disposed+=(sender,e)=>{if(b.Image!=null)b.Image.Dispose();};}
+  Label AddLabel(Control p,string t,int x,int y,int w,int h,float size,bool bold){Label l=bold?new PixelLabel():new Label();l.Text=t;l.ForeColor=bold?text:dim;l.BackColor=Color.Transparent;l.Font=new Font("Segoe UI",size,bold?FontStyle.Bold:FontStyle.Regular);l.AutoSize=false;l.SetBounds(x,y,w,h);p.Controls.Add(l);return l;}
+  Button AddButton(Control p,string t,int x,int y,int w,int h,bool primary){var b=new FlatButton{Text=t,Primary=primary};
+   if(w>=140)b.Glyph=t.Contains("Скоп")?"copy":t.Contains("Забыть")?"delete":t.Contains("Импорт")?"import":t.Contains("Создать")?"key":t.Contains("Папка")?"folder":t.Contains("истор")?"history":"check";
    b.SetBounds(x,y,w,h);p.Controls.Add(b);return b;}
-  static Bitmap SmallIcon(string kind,Color color){var image=new Bitmap(20,20);using(var g=Graphics.FromImage(image))using(var p=new Pen(color,1.7f)){g.SmoothingMode=SmoothingMode.AntiAlias;p.StartCap=LineCap.Round;p.EndCap=LineCap.Round;
-   if(kind=="copy"){g.DrawRectangle(p,7,6,9,11);g.DrawLines(p,new[]{new Point(4,13),new Point(3,13),new Point(3,3),new Point(12,3)});}
-   else if(kind=="key"){g.DrawEllipse(p,2,2,7,7);g.DrawLine(p,8,8,17,17);g.DrawLine(p,12,12,15,9);g.DrawLine(p,15,15,18,12);}
-   else if(kind=="trash"){g.DrawLine(p,4,5,16,5);g.DrawLine(p,7,2,13,2);g.DrawLines(p,new[]{new Point(5,8),new Point(6,17),new Point(14,17),new Point(15,8)});}
-   else if(kind=="history"){g.DrawEllipse(p,3,3,14,14);g.DrawLine(p,10,6,10,10);g.DrawLine(p,10,10,14,12);}
-   else if(kind=="import"){g.DrawLines(p,new[]{new Point(3,9),new Point(3,17),new Point(17,17),new Point(17,9)});g.DrawLine(p,10,2,10,12);g.DrawLine(p,6,8,10,12);g.DrawLine(p,10,12,14,8);}
-   else{g.DrawEllipse(p,3,3,14,14);g.DrawLines(p,new[]{new Point(6,10),new Point(9,13),new Point(14,7)});}
-  }return image;}
   void Error(string message){MessageBox.Show(this,message,"Montana Admin",MessageBoxButtons.OK,MessageBoxIcon.Warning);}
   DateTime Expiry(){DateTime local=DateTime.SpecifyKind(expiryDate.Value.Date.Add(expiryTime.Value.TimeOfDay).AddSeconds(-expiryTime.Value.Second).AddMilliseconds(-expiryTime.Value.Millisecond),DateTimeKind.Local);if(TimeZoneInfo.Local.IsInvalidTime(local)||TimeZoneInfo.Local.IsAmbiguousTime(local))throw new ArgumentException("Выбрано неоднозначное время перевода часов. Выбери другой час.");return local;}
   void UpdateDateHint(){if(dateHint!=null)dateHint.Text="Без срока и HWID. Сервер для ключа не нужен.";}
@@ -234,19 +241,21 @@ namespace MontanaAdmin {
   }catch(Exception ex){Error("Новая выдача не завершена.\n"+ex.Message);}}
   void CopyToken(string value){if(string.IsNullOrEmpty(value))return;try{Clipboard.SetDataObject(value,true,8,50);}catch(Exception ex){Error("Буфер обмена занят. Попробуй снова.\n"+ex.Message);}}
   void BuildHistory(TabPage page){
-   var layout=new TableLayoutPanel{Dock=DockStyle.Fill,ColumnCount=1,RowCount=4,Padding=new Padding(12)};layout.RowStyles.Add(new RowStyle(SizeType.Absolute,38));layout.RowStyles.Add(new RowStyle(SizeType.Percent,100));layout.RowStyles.Add(new RowStyle(SizeType.Absolute,78));layout.RowStyles.Add(new RowStyle(SizeType.Absolute,42));page.Controls.Add(layout);
-   search=new TextBox{Dock=DockStyle.Fill,BackColor=card,ForeColor=text,Font=new Font("Segoe UI",11)};search.AccessibleName="Поиск по получателю, заметке, типу и датам";layout.Controls.Add(search,0,0);search.TextChanged+=(o,e)=>RefreshHistory();
-   grid=new DataGridView{Dock=DockStyle.Fill,ReadOnly=true,AllowUserToAddRows=false,AllowUserToDeleteRows=false,AllowUserToResizeRows=false,MultiSelect=false,SelectionMode=DataGridViewSelectionMode.FullRowSelect,AutoSizeColumnsMode=DataGridViewAutoSizeColumnsMode.Fill,RowHeadersVisible=false,BackgroundColor=bg,BorderStyle=BorderStyle.None,EnableHeadersVisualStyles=false};
-   grid.DefaultCellStyle.BackColor=card;grid.DefaultCellStyle.ForeColor=text;grid.DefaultCellStyle.SelectionBackColor=Color.FromArgb(55,72,104);grid.DefaultCellStyle.SelectionForeColor=Color.White;grid.DefaultCellStyle.WrapMode=DataGridViewTriState.False;grid.ColumnHeadersDefaultCellStyle.BackColor=Color.FromArgb(30,39,55);grid.ColumnHeadersDefaultCellStyle.ForeColor=text;grid.ColumnHeadersHeight=36;grid.RowTemplate.Height=32;
+   var layout=new TableLayoutPanel{Dock=DockStyle.Fill,ColumnCount=1,RowCount=4,Padding=new Padding(0),BackColor=bg};layout.RowStyles.Add(new RowStyle(SizeType.Absolute,40));layout.RowStyles.Add(new RowStyle(SizeType.Percent,100));layout.RowStyles.Add(new RowStyle(SizeType.Absolute,78));layout.RowStyles.Add(new RowStyle(SizeType.Absolute,46));page.Controls.Add(layout);
+   search=new TextBox{Dock=DockStyle.Fill,BackColor=Pal.Card2,ForeColor=text,BorderStyle=BorderStyle.FixedSingle,Font=new Font("Segoe UI",11),Margin=new Padding(0,0,0,8)};search.AccessibleName="Поиск по получателю, заметке, типу и датам";layout.Controls.Add(search,0,0);search.TextChanged+=(o,e)=>RefreshHistory();
+   grid=new DataGridView{Dock=DockStyle.Fill,ReadOnly=true,AllowUserToAddRows=false,AllowUserToDeleteRows=false,AllowUserToResizeRows=false,MultiSelect=false,SelectionMode=DataGridViewSelectionMode.FullRowSelect,AutoSizeColumnsMode=DataGridViewAutoSizeColumnsMode.Fill,RowHeadersVisible=false,BackgroundColor=bg,BorderStyle=BorderStyle.None,EnableHeadersVisualStyles=false,
+    GridColor=Pal.Line,CellBorderStyle=DataGridViewCellBorderStyle.SingleHorizontal,ColumnHeadersBorderStyle=DataGridViewHeaderBorderStyle.None,ColumnHeadersHeightSizeMode=DataGridViewColumnHeadersHeightSizeMode.DisableResizing};
+   grid.DefaultCellStyle.BackColor=card;grid.DefaultCellStyle.ForeColor=text;grid.DefaultCellStyle.SelectionBackColor=Pal.Select;grid.DefaultCellStyle.SelectionForeColor=Color.White;grid.DefaultCellStyle.WrapMode=DataGridViewTriState.False;grid.DefaultCellStyle.Padding=new Padding(8,0,8,0);
+   grid.ColumnHeadersDefaultCellStyle.BackColor=Pal.Card2;grid.ColumnHeadersDefaultCellStyle.ForeColor=Pal.Sub;grid.ColumnHeadersDefaultCellStyle.SelectionBackColor=Pal.Card2;grid.ColumnHeadersDefaultCellStyle.Font=Pal.Semi(9);grid.ColumnHeadersDefaultCellStyle.Padding=new Padding(8,0,8,0);grid.ColumnHeadersHeight=36;grid.RowTemplate.Height=32;
    foreach(string title in new string[]{"Создан (местное)","Кому","Тип","Действует до","Срок","Комментарий"})grid.Columns.Add("c"+grid.Columns.Count,title);
    grid.Columns[0].FillWeight=130;grid.Columns[1].FillWeight=120;grid.Columns[2].FillWeight=65;grid.Columns[3].FillWeight=130;grid.Columns[4].FillWeight=80;grid.Columns[5].FillWeight=140;
    grid.Columns[0].ValueType=typeof(DateTime);grid.Columns[0].DefaultCellStyle.Format="dd.MM.yyyy HH:mm";grid.Columns[3].ValueType=typeof(DateTime);grid.Columns[3].DefaultCellStyle.Format="dd.MM.yyyy HH:mm";
    layout.Controls.Add(grid,0,1);grid.SelectionChanged+=(o,e)=>SelectHistory();grid.CellDoubleClick+=(o,e)=>{if(e.RowIndex>=0)CopySelected();};
-   historyToken=new TextBox{Dock=DockStyle.Fill,Multiline=true,ReadOnly=true,ScrollBars=ScrollBars.Vertical,BackColor=bg,ForeColor=text,Font=new Font("Consolas",9)};layout.Controls.Add(historyToken,0,2);
-   var bottom=new TableLayoutPanel{Dock=DockStyle.Fill,ColumnCount=3,RowCount=1};bottom.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,100));bottom.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute,185));bottom.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute,155));layout.Controls.Add(bottom,0,3);
-   historyCount=AddLabel(bottom,"Поиск: получатель, заметка, тип, дата",0,0,300,38,9,false);historyCount.Dock=DockStyle.Fill;bottom.SetCellPosition(historyCount,new TableLayoutPanelCellPosition(0,0));
-   historyCopy=AddButton(bottom,"Скопировать ключ",0,0,180,34,false);historyCopy.Dock=DockStyle.Fill;historyCopy.Enabled=false;bottom.SetCellPosition(historyCopy,new TableLayoutPanelCellPosition(1,0));historyCopy.Click+=(o,e)=>CopySelected();
-   var folder=AddButton(bottom,"Папка данных",0,0,150,34,false);folder.Dock=DockStyle.Fill;bottom.SetCellPosition(folder,new TableLayoutPanelCellPosition(2,0));folder.Click+=(o,e)=>{try{Directory.CreateDirectory(OwnerStore.Root);System.Diagnostics.Process.Start("explorer.exe",OwnerStore.Root);}catch(Exception ex){Error(ex.Message);}};
+   historyToken=new TextBox{Dock=DockStyle.Fill,Multiline=true,ReadOnly=true,ScrollBars=ScrollBars.Vertical,BackColor=bg,ForeColor=text,BorderStyle=BorderStyle.FixedSingle,Font=new Font("Consolas",9),Margin=new Padding(0,8,0,0)};layout.Controls.Add(historyToken,0,2);
+   var bottom=new TableLayoutPanel{Dock=DockStyle.Fill,ColumnCount=3,RowCount=1,BackColor=bg,Margin=new Padding(0,6,0,0)};bottom.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,100));bottom.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute,195));bottom.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute,165));layout.Controls.Add(bottom,0,3);
+   historyCount=AddLabel(bottom,"Поиск: получатель, заметка, тип, дата",0,0,300,38,9,false);historyCount.ForeColor=Pal.Dim;historyCount.TextAlign=ContentAlignment.MiddleLeft;historyCount.Dock=DockStyle.Fill;bottom.SetCellPosition(historyCount,new TableLayoutPanelCellPosition(0,0));
+   historyCopy=AddButton(bottom,"Скопировать ключ",0,0,180,34,false);historyCopy.Dock=DockStyle.Fill;historyCopy.Margin=new Padding(6,2,0,2);historyCopy.Enabled=false;bottom.SetCellPosition(historyCopy,new TableLayoutPanelCellPosition(1,0));historyCopy.Click+=(o,e)=>CopySelected();
+   var folder=AddButton(bottom,"Папка данных",0,0,150,34,false);folder.Dock=DockStyle.Fill;folder.Margin=new Padding(6,2,0,2);bottom.SetCellPosition(folder,new TableLayoutPanelCellPosition(2,0));folder.Click+=(o,e)=>{try{Directory.CreateDirectory(OwnerStore.Root);System.Diagnostics.Process.Start("explorer.exe",OwnerStore.Root);}catch(Exception ex){Error(ex.Message);}};
    tabs.SelectedIndexChanged+=(o,e)=>{if(tabs.SelectedIndex==1)RefreshHistory();};
   }
   void RefreshHistory(){if(grid==null)return;string query=search==null?"":search.Text.Trim();grid.Rows.Clear();
@@ -258,6 +267,203 @@ namespace MontanaAdmin {
   }
   void SelectHistory(){if(historyToken==null||historyCopy==null)return;var row=grid.CurrentRow;var record=row==null?null:row.Tag as LicenseRecord;historyToken.Text=record==null?"":record.Token;historyCopy.Enabled=record!=null;}
   void CopySelected(){var row=grid.CurrentRow;if(row!=null){var record=row.Tag as LicenseRecord;if(record!=null)CopyToken(record.Token);}}
+ }
+
+ // ===== Visual layer (black / white, matches the Montana launcher) =====
+ // Everything below is drawing only: palette, 5x7 pixel font, 9x9 pixel icons, animated controls.
+ static class Pal {
+  internal static readonly Color Bg=Color.FromArgb(0,0,0),Card=Color.FromArgb(10,10,10),Card2=Color.FromArgb(22,22,22),Line=Color.FromArgb(38,38,38),
+   Text=Color.FromArgb(245,245,245),Sub=Color.FromArgb(170,170,170),Dim=Color.FromArgb(128,128,128),Select=Color.FromArgb(44,44,44);
+  internal static Color Mix(Color a,Color b,float t){t=Math.Max(0,Math.Min(1,t));return Color.FromArgb((int)(a.A+(b.A-a.A)*t),(int)(a.R+(b.R-a.R)*t),(int)(a.G+(b.G-a.G)*t),(int)(a.B+(b.B-a.B)*t));}
+  internal static float Approach(float v,float target,float dt,float speed){float n=v+(target-v)*Math.Min(1f,dt*speed);return Math.Abs(target-n)<0.01f?target:n;}
+  internal static Font Semi(float size){try{return new Font("Segoe UI Semibold",size);}catch{return new Font("Segoe UI",size,FontStyle.Bold);}}
+ }
+ // Same 5x7 bitmap font as the launcher (Latin, digits, Cyrillic capitals).
+ static class Px {
+  static readonly Dictionary<char,string[]> map=new Dictionary<char,string[]>();
+  static void Add(string chars,string rows){var r=rows.Split('|');foreach(char c in chars)map[c]=r;}
+  static Px(){
+   Add("AА", ".XXX.|X...X|X...X|XXXXX|X...X|X...X|X...X");
+   Add("BВ", "XXXX.|X...X|X...X|XXXX.|X...X|X...X|XXXX.");
+   Add("CС", ".XXX.|X...X|X....|X....|X....|X...X|.XXX.");
+   Add("D", "XXXX.|X...X|X...X|X...X|X...X|X...X|XXXX.");
+   Add("EЕЁ", "XXXXX|X....|X....|XXXX.|X....|X....|XXXXX");
+   Add("F", "XXXXX|X....|X....|XXXX.|X....|X....|X....");
+   Add("G", ".XXX.|X...X|X....|X.XXX|X...X|X...X|.XXXX");
+   Add("HН", "X...X|X...X|X...X|XXXXX|X...X|X...X|X...X");
+   Add("I", ".XXX.|..X..|..X..|..X..|..X..|..X..|.XXX.");
+   Add("J", "..XXX|...X.|...X.|...X.|...X.|X..X.|.XX..");
+   Add("KК", "X...X|X..X.|X.X..|XX...|X.X..|X..X.|X...X");
+   Add("L", "X....|X....|X....|X....|X....|X....|XXXXX");
+   Add("MМ", "X...X|XX.XX|X.X.X|X.X.X|X...X|X...X|X...X");
+   Add("N", "X...X|X...X|XX..X|X.X.X|X..XX|X...X|X...X");
+   Add("OО0", ".XXX.|X...X|X...X|X...X|X...X|X...X|.XXX.");
+   Add("PР", "XXXX.|X...X|X...X|XXXX.|X....|X....|X....");
+   Add("Q", ".XXX.|X...X|X...X|X...X|X.X.X|X..X.|.XX.X");
+   Add("R", "XXXX.|X...X|X...X|XXXX.|X.X..|X..X.|X...X");
+   Add("S", ".XXXX|X....|X....|.XXX.|....X|....X|XXXX.");
+   Add("TТ", "XXXXX|..X..|..X..|..X..|..X..|..X..|..X..");
+   Add("U", "X...X|X...X|X...X|X...X|X...X|X...X|.XXX.");
+   Add("V", "X...X|X...X|X...X|X...X|X...X|.X.X.|..X..");
+   Add("W", "X...X|X...X|X...X|X.X.X|X.X.X|X.X.X|.X.X.");
+   Add("XХ", "X...X|X...X|.X.X.|..X..|.X.X.|X...X|X...X");
+   Add("Y", "X...X|X...X|.X.X.|..X..|..X..|..X..|..X..");
+   Add("Z", "XXXXX|....X|...X.|..X..|.X...|X....|XXXXX");
+   Add("1", "..X..|.XX..|..X..|..X..|..X..|..X..|.XXX.");
+   Add("2", ".XXX.|X...X|....X|...X.|..X..|.X...|XXXXX");
+   Add("3З", "XXXX.|....X|....X|.XXX.|....X|....X|XXXX.");
+   Add("4", "...X.|..XX.|.X.X.|X..X.|XXXXX|...X.|...X.");
+   Add("5", "XXXXX|X....|XXXX.|....X|....X|X...X|.XXX.");
+   Add("6", "..XX.|.X...|X....|XXXX.|X...X|X...X|.XXX.");
+   Add("7", "XXXXX|....X|...X.|..X..|.X...|.X...|.X...");
+   Add("8", ".XXX.|X...X|X...X|.XXX.|X...X|X...X|.XXX.");
+   Add("9", ".XXX.|X...X|X...X|.XXXX|....X|...X.|.XX..");
+   Add("Б", "XXXXX|X....|X....|XXXX.|X...X|X...X|XXXX.");
+   Add("Г", "XXXXX|X....|X....|X....|X....|X....|X....");
+   Add("Д", ".XXX.|.X.X.|.X.X.|.X.X.|.X.X.|XXXXX|X...X");
+   Add("Ж", "X.X.X|X.X.X|.XXX.|..X..|.XXX.|X.X.X|X.X.X");
+   Add("И", "X...X|X...X|X..XX|X.X.X|XX..X|X...X|X...X");
+   Add("Й", ".X.X.|..X..|X...X|X..XX|X.X.X|XX..X|X...X");
+   Add("Л", "..XXX|.X..X|.X..X|.X..X|.X..X|.X..X|X...X");
+   Add("П", "XXXXX|X...X|X...X|X...X|X...X|X...X|X...X");
+   Add("У", "X...X|X...X|X...X|.XXXX|....X|....X|XXXX.");
+   Add("Ф", "..X..|.XXX.|X.X.X|X.X.X|X.X.X|.XXX.|..X..");
+   Add("Ц", "X..X.|X..X.|X..X.|X..X.|X..X.|XXXXX|....X");
+   Add("Ч", "X...X|X...X|X...X|.XXXX|....X|....X|....X");
+   Add("Ш", "X...X|X...X|X.X.X|X.X.X|X.X.X|X.X.X|XXXXX");
+   Add("Щ", "X.X.X|X.X.X|X.X.X|X.X.X|X.X.X|XXXXX|....X");
+   Add("Ъ", "XX...|.X...|.X...|.XXX.|.X..X|.X..X|.XXX.");
+   Add("Ы", "X...X|X...X|X...X|XXX.X|X.X.X|X.X.X|XXX.X");
+   Add("Ь", "X....|X....|X....|XXXX.|X...X|X...X|XXXX.");
+   Add("Э", "XXXX.|....X|....X|.XXXX|....X|....X|XXXX.");
+   Add("Ю", "X..X.|X.X.X|X.X.X|XXX.X|X.X.X|X.X.X|X..X.");
+   Add("Я", ".XXXX|X...X|X...X|.XXXX|..X.X|.X..X|X...X");
+   Add(".", ".|.|.|.|.|.|X");
+   Add(",", ".|.|.|.|.|X|X");
+   Add(":", ".|.|X|.|.|X|.");
+   Add("·", ".|.|.|X|.|.|.");
+   Add("!", "X|X|X|X|X|.|X");
+   Add("?", ".XXX.|X...X|....X|...X.|..X..|.....|..X..");
+   Add("/", "....X|....X|...X.|..X..|.X...|X....|X....");
+   Add("-", "...|...|...|XXX|...|...|...");
+   Add("+", ".....|..X..|..X..|XXXXX|..X..|..X..|.....");
+   Add("%", "XX..X|XX..X|...X.|..X..|.X...|X..XX|X..XX");
+   Add("(", ".X|X.|X.|X.|X.|X.|.X");
+   Add(")", "X.|.X|.X|.X|.X|.X|X.");
+   Add("×", "...|...|X.X|.X.|X.X|...|...");
+   Add("_", "....|....|....|....|....|....|XXXX");
+  }
+  static string Norm(string s){return (s??"").Replace("…","...").ToUpperInvariant();}
+  internal static float Measure(string s,float cell){s=Norm(s);float w=0;foreach(char ch in s){string[] g;w+=(map.TryGetValue(ch,out g)?g[0].Length:3)+1;}return Math.Max(0,w-1)*cell;}
+  internal static void Draw(Graphics g,string s,float cell,Color color,RectangleF r,StringAlignment align){
+   s=Norm(s);if(s.Length==0||color.A==0)return;cell=Math.Max(1,(float)Math.Round(cell));
+   while(cell>1&&Measure(s,cell)>r.Width)cell--;
+   float w=Measure(s,cell);float x=align==StringAlignment.Center?r.X+(r.Width-w)/2:align==StringAlignment.Far?r.Right-w:r.X;float y=r.Y+(r.Height-7*cell)/2;
+   x=(float)Math.Round(x);y=(float)Math.Round(y);var rects=new List<RectangleF>(s.Length*12);
+   foreach(char ch in s){string[] glyph;if(!map.TryGetValue(ch,out glyph)){x+=4*cell;continue;}if(x+glyph[0].Length*cell>r.Right+0.5f)break;
+    for(int i=0;i<glyph.Length;i++)for(int j=0;j<glyph[i].Length;j++)if(glyph[i][j]=='X')rects.Add(new RectangleF(x+j*cell,y+i*cell,cell,cell));
+    x+=(glyph[0].Length+1)*cell;}
+   if(rects.Count==0)return;var mode=g.SmoothingMode;var off=g.PixelOffsetMode;g.SmoothingMode=SmoothingMode.None;g.PixelOffsetMode=PixelOffsetMode.Half;
+   using(var b=new SolidBrush(color))g.FillRectangles(b,rects.ToArray());g.SmoothingMode=mode;g.PixelOffsetMode=off;}
+ }
+ // Same 9x9 pixel icon set as the launcher, plus copy / import / history / logo for this tool.
+ static class PxIcons {
+  static readonly Dictionary<string,string[]> map=new Dictionary<string,string[]>();
+  static void Add(string key,string rows){map[key]=rows.Split('|');}
+  static PxIcons(){
+   Add("home", "....X....|...XXX...|..XX.XX..|.XX...XX.|XX.....XX|.X.....X.|.X.XXX.X.|.X.X.X.X.|.XXX.XXX.");
+   Add("user", "...XXX...|..X...X..|..X...X..|..X...X..|...XXX...|.........|..XXXXX..|.X.....X.|X.......X");
+   Add("gear", "....X....|.X.XXX.X.|..X...X..|.X.....X.|XX..X..XX|.X.....X.|..X...X..|.X.XXX.X.|....X....");
+   Add("folder", ".........|XXXX.....|X...X....|X....XXXX|X.......X|X.......X|X.......X|XXXXXXXXX|.........");
+   Add("send", "........X|.....XXXX|..XXX..X.|XX....X..|.XX..X...|...XX....|....X....|....X....|.........");
+   Add("close", "X.......X|.X.....X.|..X...X..|...X.X...|....X....|...X.X...|..X...X..|.X.....X.|X.......X");
+   Add("min", ".........|.........|.........|.........|XXXXXXXXX|.........|.........|.........|.........");
+   Add("max", "XXXXXXXXX|X.......X|X.......X|X.......X|X.......X|X.......X|X.......X|X.......X|XXXXXXXXX");
+   Add("key", "..XXX....|.X...X...|.X...X...|.X...X...|..XXX....|...X.....|...XX....|...X.....|...XX....");
+   Add("check", ".........|.........|........X|.......X.|X.....X..|.X...X...|..X.X....|...X.....|.........");
+   Add("delete", "...XXX...|XXXXXXXXX|.X.....X.|.X.X.X.X.|.X.X.X.X.|.X.X.X.X.|.X.X.X.X.|.X.....X.|..XXXXX..");
+   Add("refresh", "..XXXX...|.X....X.X|X......XX|X.....XXX|X........|X.......X|X......X.|.X....X..|..XXXX...");
+   Add("search", ".XXXX....|X....X...|X....X...|X....X...|X....X...|.XXXX....|.....XX..|......XX.|.......XX");
+   Add("down", ".........|.........|X.......X|.X.....X.|..X...X..|...X.X...|....X....|.........|.........");
+   Add("right", "..X......|...X.....|....X....|.....X...|......X..|.....X...|....X....|...X.....|..X......");
+   Add("game", "XXXXXXXXX|X.......X|X.......X|X.......X|X.......X|XXXXXXXXX|....X....|...XXX...|.........");
+   Add("paste", "..XXXXX..|XXX...XXX|X.......X|X.XXXXX.X|X.......X|X.XXXXX.X|X.......X|X.XXX...X|XXXXXXXXX");
+   Add("doc", "XXXXX....|X...XX...|X...X.X..|X...XXXX.|X......X.|X.XXXX.X.|X......X.|X.XXXX.X.|XXXXXXXX.");
+   Add("image", "XXXXXXXXX|X.......X|X.XX....X|X.XX....X|X....X..X|X...XXX.X|X..XXXXXX|XXXXXXXXX|.........");
+   Add("add", "....X....|....X....|....X....|....X....|XXXXXXXXX|....X....|....X....|....X....|....X....");
+   Add("layers", "....X....|..XX.XX..|XX.....XX|..XX.XX..|X...X...X|.XX...XX.|...XXX...|.........|.........");
+   Add("play", "XX.......|XXXX.....|XXXXXX...|XXXXXXXX.|XXXXXXXXX|XXXXXXXX.|XXXXXX...|XXXX.....|XX.......");
+   Add("globe", "...XXX...|.XX.X.XX.|.X..X..X.|XXXXXXXXX|X...X...X|XXXXXXXXX|.X..X..X.|.XX.X.XX.|...XXX...");
+   Add("copy", "..XXXXXXX|..X.....X|XXXXXXX.X|X.....X.X|X.....X.X|X.....X.X|X.....XXX|X.....X..|XXXXXXX..");
+   Add("import", "....X....|....X....|....X....|..X.X.X..|...XXX...|X...X...X|X.......X|X.......X|XXXXXXXXX");
+   Add("history", "..XXXXX..|.X.....X.|X...X...X|X...X...X|X...XXX.X|X.......X|X.......X|.X.....X.|..XXXXX..");
+   Add("logo", "XXXXXXXXX|X.......X|X.X...X.X|X.XX.XX.X|X.X.X.X.X|X.X...X.X|X.X...X.X|X.......X|XXXXXXXXX");
+  }
+  internal static bool Has(string key){return key!=null&&map.ContainsKey(key);}
+  internal static void Draw(Graphics g,string key,Color color,RectangleF r,float cell){
+   string[] rows;if(key==null||!map.TryGetValue(key,out rows)||color.A==0)return;cell=Math.Max(1,(float)Math.Round(cell));
+   float x=(float)Math.Round(r.X+(r.Width-9*cell)/2),y=(float)Math.Round(r.Y+(r.Height-9*cell)/2);var rects=new List<RectangleF>(40);
+   for(int i=0;i<rows.Length;i++)for(int j=0;j<rows[i].Length;j++)if(rows[i][j]=='X')rects.Add(new RectangleF(x+j*cell,y+i*cell,cell,cell));
+   var mode=g.SmoothingMode;var off=g.PixelOffsetMode;g.SmoothingMode=SmoothingMode.None;g.PixelOffsetMode=PixelOffsetMode.Half;
+   using(var b=new SolidBrush(color))g.FillRectangles(b,rects.ToArray());g.SmoothingMode=mode;g.PixelOffsetMode=off;}
+ }
+ // Animation clock that only ticks while something is moving.
+ sealed class Tween {
+  readonly System.Windows.Forms.Timer timer=new System.Windows.Forms.Timer();readonly System.Diagnostics.Stopwatch clock=System.Diagnostics.Stopwatch.StartNew();double last;readonly Func<float,bool> step;
+  internal Tween(Func<float,bool> step){this.step=step;timer.Interval=15;timer.Tick+=(s,e)=>{double now=clock.Elapsed.TotalSeconds;float dt=(float)Math.Min(0.05,now-last);last=now;if(!this.step(dt))timer.Stop();};}
+  internal void Start(){if(!timer.Enabled){last=clock.Elapsed.TotalSeconds;timer.Start();}}
+  internal void Dispose(){timer.Dispose();}
+ }
+ // Button: white solid (primary) or black outline; eased hover and press, pixel icon.
+ class FlatButton : Button {
+  internal bool Primary;internal string Glyph;float hover,press;bool over,down;readonly Tween anim;
+  public FlatButton(){SetStyle(ControlStyles.UserPaint|ControlStyles.AllPaintingInWmPaint|ControlStyles.OptimizedDoubleBuffer|ControlStyles.ResizeRedraw,true);FlatStyle=FlatStyle.Flat;FlatAppearance.BorderSize=0;Cursor=Cursors.Hand;BackColor=Pal.Card;ForeColor=Pal.Text;Font=Pal.Semi(9.75f);
+   anim=new Tween(dt=>{float th=over&&Enabled?1f:0f,tp=down?1f:0f;hover=Pal.Approach(hover,th,dt,14f);press=Pal.Approach(press,tp,dt,24f);Invalidate();return hover!=th||press!=tp;});}
+  protected override void OnMouseEnter(EventArgs e){over=true;anim.Start();base.OnMouseEnter(e);}
+  protected override void OnMouseLeave(EventArgs e){over=false;down=false;anim.Start();base.OnMouseLeave(e);}
+  protected override void OnMouseDown(MouseEventArgs e){if(e.Button==MouseButtons.Left){down=true;anim.Start();}base.OnMouseDown(e);}
+  protected override void OnMouseUp(MouseEventArgs e){down=false;anim.Start();base.OnMouseUp(e);}
+  protected override void OnEnabledChanged(EventArgs e){anim.Start();Invalidate();base.OnEnabledChanged(e);}
+  protected override void Dispose(bool disposing){if(disposing)anim.Dispose();base.Dispose(disposing);}
+  protected override void OnPaint(PaintEventArgs e){var g=e.Graphics;Color back=Parent!=null?Parent.BackColor:Pal.Bg;g.Clear(back);g.SmoothingMode=SmoothingMode.None;
+   var r=new Rectangle(0,0,Width-1,Height-1);int inset=(int)Math.Round(1.5f*press);if(inset>0)r.Inflate(-inset,-inset);Color fg;
+   if(Primary){Color fill=Enabled?Pal.Mix(Color.White,Color.FromArgb(205,205,205),hover*0.6f+press*0.4f):Pal.Card2;using(var b=new SolidBrush(fill))g.FillRectangle(b,r);fg=Enabled?Color.Black:Pal.Dim;}
+   else{using(var b=new SolidBrush(Pal.Mix(Pal.Card,Pal.Card2,hover)))g.FillRectangle(b,r);using(var pen=new Pen(Enabled?Pal.Mix(Pal.Line,Color.FromArgb(170,170,170),hover):Pal.Line))g.DrawRectangle(pen,r);fg=Enabled?Pal.Text:Pal.Dim;}
+   if(Focused&&ShowFocusCues){var fr=Rectangle.Inflate(r,-3,-3);using(var pen=new Pen(Primary?Color.Black:Color.White){DashStyle=DashStyle.Dot})g.DrawRectangle(pen,fr);}
+   float cell=Height>=28?2:1;var flags=TextFormatFlags.VerticalCenter|TextFormatFlags.NoPadding|TextFormatFlags.EndEllipsis|TextFormatFlags.SingleLine;
+   if(PxIcons.Has(Glyph)){var sz=TextRenderer.MeasureText(g,Text,Font,Size.Empty,TextFormatFlags.NoPadding);float iw=9*cell;int total=(int)(iw+10+sz.Width);int x=r.X+Math.Max(10,(r.Width-total)/2);
+    PxIcons.Draw(g,Glyph,fg,new RectangleF(x,r.Y,iw,r.Height),cell);TextRenderer.DrawText(g,Text,Font,new Rectangle(x+(int)iw+10,r.Y,Math.Max(10,r.Right-x-(int)iw-14),r.Height),fg,flags|TextFormatFlags.Left);}
+   else TextRenderer.DrawText(g,Text,Font,r,fg,flags|TextFormatFlags.HorizontalCenter);}
+ }
+ // Section title in the pixel font.
+ class PixelLabel : Label {
+  public PixelLabel(){SetStyle(ControlStyles.UserPaint|ControlStyles.AllPaintingInWmPaint|ControlStyles.OptimizedDoubleBuffer|ControlStyles.ResizeRedraw,true);}
+  protected override void OnPaint(PaintEventArgs e){e.Graphics.Clear(Parent!=null?Parent.BackColor:Pal.Bg);Px.Draw(e.Graphics,Text,2,ForeColor,new RectangleF(0,0,Width,Height),StringAlignment.Near);}
+ }
+ // Tab host without the system tab strip and 3D border; pages are switched from the header.
+ class PageHost : TabControl {
+  public PageHost(){Appearance=TabAppearance.FlatButtons;ItemSize=new Size(0,1);SizeMode=TabSizeMode.Fixed;}
+  protected override void WndProc(ref Message m){if(m.Msg==0x1328&&!DesignMode){m.Result=(IntPtr)1;return;}base.WndProc(ref m);}
+ }
+ // Page switcher in the header: pixel labels + icons, white marker slides to the active page.
+ class NavStrip : Control {
+  internal readonly string[] Items,Glyphs;internal int Selected;internal event Action<int> Picked;
+  float marker;int hot=-1;float[] glow;readonly Tween anim;const int ItemW=176;
+  public NavStrip(string[] items,string[] glyphs){Items=items;Glyphs=glyphs;glow=new float[items.Length];Cursor=Cursors.Hand;
+   SetStyle(ControlStyles.UserPaint|ControlStyles.AllPaintingInWmPaint|ControlStyles.OptimizedDoubleBuffer|ControlStyles.ResizeRedraw|ControlStyles.SupportsTransparentBackColor,true);BackColor=Color.Transparent;
+   anim=new Tween(dt=>{bool moving=false;marker=Pal.Approach(marker,Selected,dt,16f);if(marker!=Selected)moving=true;
+    for(int i=0;i<glow.Length;i++){float t=i==hot?1f:0f;glow[i]=Pal.Approach(glow[i],t,dt,14f);if(glow[i]!=t)moving=true;}Invalidate();return moving;});}
+  internal void SetActive(int index){if(index<0||index>=Items.Length)return;Selected=index;anim.Start();}
+  int At(int x){int i=x/ItemW;return i>=0&&i<Items.Length?i:-1;}
+  protected override void OnMouseMove(MouseEventArgs e){int h=At(e.X);if(h!=hot){hot=h;anim.Start();}base.OnMouseMove(e);}
+  protected override void OnMouseLeave(EventArgs e){hot=-1;anim.Start();base.OnMouseLeave(e);}
+  protected override void OnMouseClick(MouseEventArgs e){int i=At(e.X);if(i>=0&&e.Button==MouseButtons.Left){SetActive(i);if(Picked!=null)Picked(i);}base.OnMouseClick(e);}
+  protected override void Dispose(bool disposing){if(disposing)anim.Dispose();base.Dispose(disposing);}
+  protected override void OnPaint(PaintEventArgs e){var g=e.Graphics;
+   for(int i=0;i<Items.Length;i++){bool on=i==Selected;Color c=on?Color.White:Pal.Mix(Pal.Dim,Pal.Sub,glow[i]);var r=new RectangleF(i*ItemW,0,ItemW-8,Height-4);
+    if(glow[i]>0.01f&&!on)using(var b=new SolidBrush(Color.FromArgb((int)(22*glow[i]),255,255,255)))g.FillRectangle(b,r);
+    PxIcons.Draw(g,Glyphs[i],c,new RectangleF(r.X+8,r.Y,18,r.Height),2);Px.Draw(g,Items[i],2,c,new RectangleF(r.X+34,r.Y,r.Width-38,r.Height),StringAlignment.Near);}
+   using(var b=new SolidBrush(Color.White))g.FillRectangle(b,marker*ItemW,Height-2,ItemW-8,2);}
  }
  static class Program {
   [STAThread] static int Main(string[] args){

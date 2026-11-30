@@ -1,0 +1,5 @@
+PASS atmosphere/artwork checks=30018
+
+PASS syntax-only Java 21 parsing files=176
+
+PASS dependency-free checks=8424

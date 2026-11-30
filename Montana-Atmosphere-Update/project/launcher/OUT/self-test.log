@@ -57,6 +57,7 @@ PASS Render activation and rejection
 PASS Native metadata cache hit
 PASS Missing native invalidates cache
 PASS Render home
+PASS Render versions
 PASS Render settings 0
 PASS Render settings 2
 PASS Render settings 3

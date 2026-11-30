@@ -1,0 +1,712 @@
+--- revision-2/BUILD-RELEASE.ps1
++++ revision-3/BUILD-RELEASE.ps1
+@@ -16,14 +16,14 @@
+     $adminSource=Join-Path $root 'admin-src\Admin.cs'
+     if([IO.File]::ReadAllText($adminSource).Contains('@@MODULUS@@')){throw 'В исходник админки не подставлен публичный ключ. Сборка остановлена.'}
+     Write-Host 'Собираю отдельную админ-панель...' -ForegroundColor Cyan
+-    $compile=@('/nologo','/target:winexe','/optimize+','/platform:anycpu',('/out:'+ $admin),('/win32icon:'+(Join-Path $root 'packaging\montana.ico')),('/resource:'+(Join-Path $root 'art\minecraft-morning.jpg')+',Montana.AdminArt.jpg'),'/r:System.dll','/r:System.Core.dll','/r:System.Xml.dll','/r:System.Drawing.dll','/r:System.Windows.Forms.dll',$adminSource)
++    $compile=@('/nologo','/target:winexe','/optimize+','/platform:anycpu',('/out:'+ $admin),('/win32icon:'+(Join-Path $root 'packaging\montana.ico')),('/resource:'+(Join-Path $root 'art\minecraft-morning.jpg')+',Montana.AdminArt.jpg'),'/r:System.dll','/r:System.Core.dll','/r:System.Security.dll','/r:System.Xml.dll','/r:System.Drawing.dll','/r:System.Windows.Forms.dll',$adminSource)
+     & $csc @compile
+     if($LASTEXITCODE -ne 0){throw 'Админка не скомпилировалась.'}
+     $testLog=Join-Path $owner 'admin-self-test.log'
+     $test=Start-Process -FilePath $admin -ArgumentList ('--self-test "'+$testLog+'"') -PassThru
+     if(-not $test.WaitForExit(60000)){try{$test.Kill()}catch{};throw 'Самопроверка админки не завершилась за минуту.'}
+     if($test.ExitCode -ne 0){throw 'Самопроверка подписи админки не пройдена. Смотри Release\Owner\admin-self-test.log.'}
+-    [IO.File]::WriteAllText((Join-Path $owner 'README.txt'),'Только владельцу. Открой Montana-Admin.exe и выбери свой приватный XML-файл. Он не включён в этот комплект. Нельзя отправлять админку или приватный ключ игрокам. Офлайн-лицензии не поддерживают серверный отзыв. Публичный ключ остался прежним.',[Text.Encoding]::UTF8)
++    [IO.File]::WriteAllText((Join-Path $owner 'README.txt'),'Только владельцу. Открой Montana-Admin.exe и импортируй приватный XML один раз. Он шифруется Windows для текущего пользователя и далее загружается автоматически. История выдачи хранится в %LOCALAPPDATA%\Montana\OwnerTools в зашифрованном виде. Исходный XML сохрани отдельно в безопасном месте; его нет в комплекте. Нельзя отправлять админку или приватный ключ игрокам. Офлайн-лицензии не поддерживают серверный отзыв. Публичный ключ остался прежним.',[Text.Encoding]::UTF8)
+     if($AdminOnly){Write-Host 'Админка собрана и криптографическая самопроверка пройдена. Нужна визуальная проверка Windows.' -ForegroundColor Green;return}
+     Write-Host 'Собираю новый мод и лаунчер. Старый JAR не будет использован вместо нового.' -ForegroundColor Cyan
+     $projectBuild=Join-Path $root 'project\BUILD-NEXT.ps1'
+--- revision-2/admin-src/Admin.cs
++++ revision-3/admin-src/Admin.cs
+@@ -7,6 +7,9 @@
+ using System.Windows.Forms;
+ using System.Xml;
+ using System.Reflection;
++using System.Collections.Generic;
++using System.Globalization;
++using System.Threading;
+ 
+ namespace MontanaAdmin {
+  static class Signing {
+@@ -60,47 +63,200 @@
+   }
+   protected override void Dispose(bool disposing){if(disposing&&art!=null)art.Dispose();base.Dispose(disposing);}
+  }
++
++ sealed class LicenseRecord {
++  internal string Id,Recipient,Comment,Tier,Token;
++  internal DateTime CreatedUtc,ExpiresUtc;
++ }
++ static class OwnerStore {
++  internal static readonly string Root=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Montana","OwnerTools");
++  const int MaxBytes=16777216;
++  static readonly byte[] Entropy=Encoding.UTF8.GetBytes("Montana.OwnerTools.v1.WindowsCurrentUser");
++  internal static void Save(string root,string name,byte[] plain){
++   if(plain==null||plain.Length>MaxBytes)throw new IOException("Локальные данные превышают допустимый размер.");
++   Directory.CreateDirectory(root);byte[] encrypted=null;
++   string target=Path.Combine(root,name),temp=target+"."+Guid.NewGuid().ToString("N")+".tmp";
++   try{
++    encrypted=ProtectedData.Protect(plain,Entropy,DataProtectionScope.CurrentUser);
++    using(var file=new FileStream(temp,FileMode.CreateNew,FileAccess.Write,FileShare.None)){file.Write(encrypted,0,encrypted.Length);file.Flush(true);}
++    if(File.Exists(target))File.Replace(temp,target,null);else File.Move(temp,target);
++   }finally{if(encrypted!=null)Array.Clear(encrypted,0,encrypted.Length);if(File.Exists(temp))File.Delete(temp);}
++  }
++  internal static byte[] Load(string root,string name){
++   string path=Path.Combine(root,name);var file=new FileInfo(path);
++   if(!file.Exists)return null;
++   if(file.Length<1||file.Length>MaxBytes+65536)throw new IOException("Повреждён или слишком велик файл локальных данных.");
++   byte[] data=File.ReadAllBytes(path);try{return ProtectedData.Unprotect(data,Entropy,DataProtectionScope.CurrentUser);}finally{Array.Clear(data,0,data.Length);}
++  }
++  internal static XmlDocument Parse(byte[] data){
++   var doc=new XmlDocument();doc.XmlResolver=null;
++   var settings=new XmlReaderSettings{DtdProcessing=DtdProcessing.Prohibit,XmlResolver=null,MaxCharactersInDocument=MaxBytes};
++   using(var mem=new MemoryStream(data,false))using(var reader=XmlReader.Create(mem,settings))doc.Load(reader);
++   return doc;
++  }
++  internal static RSACryptoServiceProvider Import(byte[] data,bool production){
++   if(data.Length>65536)throw new IOException("XML слишком большой.");
++   var doc=Parse(data);var rsa=Signing.Provider();
++   try{rsa.FromXmlString(doc.OuterXml);if(rsa.PublicOnly)throw new CryptographicException("Нужен приватный RSA-ключ, а не публичный.");if(production&&!Signing.Matches(rsa))throw new CryptographicException("Этот XML не соответствует публичному ключу Montana. Существующие лицензии не изменены.");return rsa;}
++   catch{rsa.Dispose();throw;}
++  }
++  static void Field(XmlDocument doc,XmlElement node,string name,string value){var e=doc.CreateElement(name);e.InnerText=value??"";node.AppendChild(e);}
++  internal static void SaveHistory(string root,List<LicenseRecord> records){
++   if(records.Count>50000)throw new IOException("Достигнут лимит 50 000 записей. Сохрани архив истории перед дальнейшей выдачей.");
++   var doc=new XmlDocument();var parent=doc.CreateElement("MontanaOwnerHistory");parent.SetAttribute("version","1");doc.AppendChild(parent);
++   foreach(var r in records){var n=doc.CreateElement("License");parent.AppendChild(n);
++    Field(doc,n,"Id",r.Id);Field(doc,n,"Recipient",r.Recipient);Field(doc,n,"Comment",r.Comment);Field(doc,n,"Tier",r.Tier);Field(doc,n,"Token",r.Token);
++    Field(doc,n,"CreatedUtc",r.CreatedUtc.ToString("o",CultureInfo.InvariantCulture));Field(doc,n,"ExpiresUtc",r.ExpiresUtc.ToString("o",CultureInfo.InvariantCulture));
++   }
++   byte[] plain=Encoding.UTF8.GetBytes(doc.OuterXml);try{Save(root,"history.dpapi",plain);}finally{Array.Clear(plain,0,plain.Length);}
++  }
++  static string Value(XmlNode n,string field,int max){var child=n.SelectSingleNode(field);if(child==null||child.InnerText.Length>max)throw new IOException("Повреждена запись истории: "+field);return child.InnerText;}
++  internal static List<LicenseRecord> LoadHistory(string root){
++   var list=new List<LicenseRecord>();byte[] plain=Load(root,"history.dpapi");if(plain==null)return list;
++   try{var doc=Parse(plain);if(doc.DocumentElement==null||doc.DocumentElement.Name!="MontanaOwnerHistory"||doc.DocumentElement.GetAttribute("version")!="1")throw new IOException("Неизвестный формат истории.");
++    foreach(XmlNode n in doc.DocumentElement.ChildNodes){if(n.NodeType!=XmlNodeType.Element)continue;if(n.Name!="License"||list.Count>=50000)throw new IOException("Некорректная история.");
++     var r=new LicenseRecord{Id=Value(n,"Id",64),Recipient=Value(n,"Recipient",120),Comment=Value(n,"Comment",500),Tier=Value(n,"Tier",16),Token=Value(n,"Token",8192)};
++     r.CreatedUtc=DateTime.ParseExact(Value(n,"CreatedUtc",64),"o",CultureInfo.InvariantCulture,DateTimeStyles.RoundtripKind).ToUniversalTime();
++     r.ExpiresUtc=DateTime.ParseExact(Value(n,"ExpiresUtc",64),"o",CultureInfo.InvariantCulture,DateTimeStyles.RoundtripKind).ToUniversalTime();
++     if(r.Tier!="STANDARD"&&r.Tier!="MEDIA")throw new IOException("Неизвестный тип лицензии в истории.");list.Add(r);
++    }return list;
++   }finally{Array.Clear(plain,0,plain.Length);}
++  }
++  internal static string SelfTest(){
++   string dir=Path.Combine(Path.GetTempPath(),"Montana-owner-test-"+Guid.NewGuid().ToString("N"));int checks=0;
++   try{
++    byte[] plain=Encoding.UTF8.GetBytes("ephemeral fixture: not an owner key");Save(dir,"sample.dpapi",plain);var back=Load(dir,"sample.dpapi");if(Encoding.UTF8.GetString(back)!=Encoding.UTF8.GetString(plain))throw new Exception("DPAPI roundtrip");checks++;
++    if(Encoding.UTF8.GetString(File.ReadAllBytes(Path.Combine(dir,"sample.dpapi"))).Contains("ephemeral fixture"))throw new Exception("Plaintext at rest");checks++;
++    Save(dir,"sample.dpapi",Encoding.UTF8.GetBytes("replacement"));if(Encoding.UTF8.GetString(Load(dir,"sample.dpapi"))!="replacement")throw new Exception("Atomic replacement");checks++;
++    var list=new List<LicenseRecord>();list.Add(new LicenseRecord{Id=Guid.NewGuid().ToString("N"),Recipient="Тест & <ник>",Comment="Комментарий: 🏔",Tier="STANDARD",Token="fixture.only",CreatedUtc=DateTime.UtcNow,ExpiresUtc=DateTime.UtcNow.AddDays(30)});
++    SaveHistory(dir,list);var loaded=LoadHistory(dir);if(loaded.Count!=1||loaded[0].Recipient!=list[0].Recipient||loaded[0].Comment!=list[0].Comment||loaded[0].Token!="fixture.only"||loaded[0].ExpiresUtc!=list[0].ExpiresUtc)throw new Exception("History roundtrip");checks++;
++    list.Add(new LicenseRecord{Id=Guid.NewGuid().ToString("N"),Recipient="Другой",Comment="",Tier="MEDIA",Token="second.fixture",CreatedUtc=DateTime.UtcNow,ExpiresUtc=DateTime.UtcNow.AddDays(1)});SaveHistory(dir,list);if(LoadHistory(dir).Count!=2)throw new Exception("History append");checks++;
++    using(var fixture=Signing.Provider()){byte[] xml=Encoding.UTF8.GetBytes(fixture.ToXmlString(true));try{Save(dir,"owner-key.dpapi",xml);using(var restored=Import(Load(dir,"owner-key.dpapi"),false)){byte[] msg=Encoding.UTF8.GetBytes("test");if(!fixture.VerifyData(msg,"SHA256",restored.SignData(msg,"SHA256")))throw new Exception("Private key restore");checks++;}
++     bool rejected=false;try{using(var ignored=Import(xml,true)){} }catch(CryptographicException){rejected=true;}if(!rejected)throw new Exception("Foreign key accepted");checks++;
++    }finally{Array.Clear(xml,0,xml.Length);}}
++    var damaged=File.ReadAllBytes(Path.Combine(dir,"sample.dpapi"));damaged[damaged.Length/2]^=1;File.WriteAllBytes(Path.Combine(dir,"sample.dpapi"),damaged);bool bad=false;try{Load(dir,"sample.dpapi");}catch(CryptographicException){bad=true;}if(!bad)throw new Exception("Damaged DPAPI accepted");checks++;
++    bad=false;try{Parse(Encoding.UTF8.GetBytes("<!DOCTYPE x [<!ENTITY y SYSTEM 'file:///C:/not-a-real-file'>]><x>&y;</x>"));}catch(XmlException){bad=true;}if(!bad)throw new Exception("DTD accepted");checks++;
++    return "PASS: owner-store checks="+checks+"; isolated temporary fixtures only; no production owner key loaded.\r\n";
++   }finally{if(Directory.Exists(dir))Directory.Delete(dir,true);}
++  }
++ }
+  class AdminForm : Form {
+   RSACryptoServiceProvider signer;
+-  Label keyState,summary,notice;TextBox token;ComboBox tier;DateTimePicker expiry;Button create,copy;Panel left,right,footer;Header header;
++  readonly List<LicenseRecord> records=new List<LicenseRecord>();bool historyReady;
++  Label keyState,summary,notice,dateHint,historyCount;TextBox token,recipient,comment,search,historyToken;ComboBox tier;
++  DateTimePicker expiryDate,expiryTime;Button create,copy,forget,historyCopy;Panel left,right;Header header;DataGridView grid;TabControl tabs;
+   Color bg=Color.FromArgb(12,16,27),card=Color.FromArgb(22,27,35),text=Color.FromArgb(242,244,248),dim=Color.FromArgb(161,172,190),accent=Color.FromArgb(154,168,198);
+-  public AdminForm(){Text="Montana Admin — ключи лицензии";StartPosition=FormStartPosition.CenterScreen;ClientSize=new Size(980,710);MinimumSize=new Size(920,760);BackColor=bg;ForeColor=text;Font=new Font("Segoe UI",10);AutoScaleMode=AutoScaleMode.Dpi;
++  public AdminForm(){Text="Montana Admin — выдача и история ключей";StartPosition=FormStartPosition.CenterScreen;MinimumSize=new Size(940,640);ClientSize=new Size(1100,850);BackColor=bg;ForeColor=text;Font=new Font("Segoe UI",10);AutoScaleMode=AutoScaleMode.Dpi;
+    try{Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);}catch{}
+-   header=new Header();header.SetBounds(0,0,980,176);Controls.Add(header);
+-   left=new Panel{BackColor=card};right=new Panel{BackColor=card};Controls.Add(left);Controls.Add(right);
+-   AddLabel(left,"1. Ключ владельца",22,20,380,28,14,true);
+-   keyState=AddLabel(left,"Ключ не загружен",22,59,380,45,11,false);
+-   var load=AddButton(left,"Выбрать приватный XML…",22,111,380,42,false);load.Click+=LoadKey;
+-   AddLabel(left,"2. Параметры лицензии",22,177,380,28,14,true);
+-   AddLabel(left,"Тип",22,218,380,22,10,false);
+-   tier=new ComboBox{DropDownStyle=ComboBoxStyle.DropDownList,Font=new Font("Segoe UI",11)};tier.Items.AddRange(new object[]{"Standard","Media"});tier.SelectedIndex=0;tier.SetBounds(22,245,380,30);left.Controls.Add(tier);
+-   AddLabel(left,"Действует до (местное время)",22,290,380,24,10,false);
+-   expiry=new DateTimePicker{Format=DateTimePickerFormat.Custom,CustomFormat="dd.MM.yyyy HH:mm",Value=DateTime.Now.AddDays(30),Font=new Font("Segoe UI",11)};expiry.SetBounds(22,320,380,30);left.Controls.Add(expiry);
+-   create=AddButton(left,"Создать ключ",22,374,380,44,true);create.Enabled=false;create.Click+=Generate;
+-   AddLabel(right,"3. Готовый ключ",22,20,380,28,14,true);
+-   AddLabel(right,"Скопируй его и передай получателю лично.",22,57,380,42,11,false);
+-   token=new TextBox{Multiline=true,ReadOnly=true,ScrollBars=ScrollBars.Vertical,WordWrap=true,BackColor=bg,ForeColor=text,BorderStyle=BorderStyle.FixedSingle,Font=new Font("Consolas",10)};token.SetBounds(22,111,380,190);right.Controls.Add(token);
+-   summary=AddLabel(right,"Здесь появятся срок и тип лицензии.",22,313,380,46,11,false);
+-   copy=AddButton(right,"Скопировать ключ",22,374,380,44,false);copy.Enabled=false;copy.Click+=(s,e)=>{try{Clipboard.SetDataObject(token.Text,true,8,50);summary.Text="Ключ скопирован. Передай его получателю лично.";}catch(Exception ex){Error("Буфер обмена занят. Попробуй снова.\n"+ex.Message);}};
+-   footer=new Panel{BackColor=bg};Controls.Add(footer);notice=AddLabel(footer,"Только для владельца. Не отправляй эту панель и приватный XML игрокам.\nОфлайн-ключи не дают серверного отзыва и не являются панелью управления чужими ПК.",0,0,920,50,10,false);
+-   Resize+=(s,e)=>LayoutCards();FormClosed+=(s,e)=>{if(signer!=null)signer.Dispose();};LayoutCards();
+-  }
+-  void LayoutCards(){header.SetBounds(0,0,ClientSize.Width,176);int w=(ClientSize.Width-72)/2;left.SetBounds(24,196,w,442);right.SetBounds(48+w,196,w,442);footer.SetBounds(24,654,ClientSize.Width-48,52);notice.Width=footer.Width;
+-   foreach(Control c in left.Controls)if(c.Width>200)c.Width=left.Width-44;
+-   foreach(Control c in right.Controls)if(c.Width>200)c.Width=right.Width-44;
+-  }
++   var root=new TableLayoutPanel{Dock=DockStyle.Fill,ColumnCount=1,RowCount=3,Padding=new Padding(0),Margin=new Padding(0)};
++   root.RowStyles.Add(new RowStyle(SizeType.Absolute,176));root.RowStyles.Add(new RowStyle(SizeType.Percent,100));root.RowStyles.Add(new RowStyle(SizeType.Absolute,50));Controls.Add(root);
++   header=new Header{Dock=DockStyle.Fill,Margin=new Padding(0)};root.Controls.Add(header,0,0);
++   tabs=new TabControl{Dock=DockStyle.Fill,Padding=new Point(22,8),Margin=new Padding(20,8,20,4)};root.Controls.Add(tabs,0,1);
++   var issuePage=new TabPage("Выдать ключ"){BackColor=bg,AutoScroll=true};var historyPage=new TabPage("История выдачи"){BackColor=bg};tabs.TabPages.Add(issuePage);tabs.TabPages.Add(historyPage);
++   var cards=new TableLayoutPanel{Dock=DockStyle.Top,Height=590,ColumnCount=2,RowCount=1,Padding=new Padding(0)};cards.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,50));cards.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,50));issuePage.Controls.Add(cards);
++   left=new Panel{BackColor=card,Dock=DockStyle.Fill,Margin=new Padding(0,0,10,0)};right=new Panel{BackColor=card,Dock=DockStyle.Fill,Margin=new Padding(10,0,0,0)};cards.Controls.Add(left,0,0);cards.Controls.Add(right,1,0);
++   AddLabel(left,"1. Ключ владельца",20,14,380,26,13,true);
++   keyState=AddLabel(left,"Проверка сохранённого ключа…",20,46,380,38,10,false);
++   var load=AddButton(left,"Импортировать XML и запомнить",20,90,380,36,false);load.Click+=LoadKey;
++   forget=AddButton(left,"Забыть сохранённый ключ",20,134,380,32,false);forget.Click+=ForgetKey;
++   AddLabel(left,"2. Получатель и срок",20,181,380,27,13,true);
++   AddLabel(left,"Кому выдать (ник / @Discord)",20,216,380,23,10,false);
++   recipient=Input(left,20,244,380,29,false);recipient.MaxLength=120;
++   AddLabel(left,"Тип лицензии",20,284,380,22,10,false);
++   tier=new ComboBox{DropDownStyle=ComboBoxStyle.DropDownList,Font=new Font("Segoe UI",11)};tier.Items.AddRange(new object[]{"Standard","Media"});tier.SelectedIndex=0;tier.SetBounds(20,311,380,30);left.Controls.Add(tier);
++   AddLabel(left,"Действует до — дата и время",20,352,380,22,10,false);
++   var dateRow=new TableLayoutPanel{Left=20,Top=380,Width=380,Height=34,ColumnCount=2,RowCount=1,Margin=new Padding(0)};dateRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,65));dateRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,35));left.Controls.Add(dateRow);
++   expiryDate=new DateTimePicker{Format=DateTimePickerFormat.Custom,CustomFormat="dd MMMM yyyy",MinDate=DateTime.Today,MaxDate=DateTime.Today.AddYears(10),Value=DateTime.Today.AddDays(30),Dock=DockStyle.Fill};
++   expiryTime=new DateTimePicker{Format=DateTimePickerFormat.Custom,CustomFormat="HH:mm",ShowUpDown=true,Value=DateTime.Now,Dock=DockStyle.Fill};dateRow.Controls.Add(expiryDate,0,0);dateRow.Controls.Add(expiryTime,1,0);
++   var quick=new TableLayoutPanel{Left=20,Top=424,Width=380,Height=34,ColumnCount=5,RowCount=1};left.Controls.Add(quick);
++   string[] labels={"1 день","7 дней","30 дней","90 дней","Год"};int[] days={1,7,30,90,365};
++   for(int i=0;i<5;i++){quick.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,20));int period=days[i];var b=AddButton(quick,labels[i],0,0,68,30,false);b.Font=new Font("Segoe UI",9);b.Dock=DockStyle.Fill;b.Margin=new Padding(2,0,2,0);quick.SetCellPosition(b,new TableLayoutPanelCellPosition(i,0));b.Click+=(o,e)=>{var until=DateTime.Now.AddDays(period);expiryDate.Value=until;expiryTime.Value=until;UpdateDateHint();};}
++   dateHint=AddLabel(left,"",20,470,380,46,9,false);expiryDate.ValueChanged+=(o,e)=>UpdateDateHint();expiryTime.ValueChanged+=(o,e)=>UpdateDateHint();UpdateDateHint();
++   create=AddButton(left,"Создать и записать в историю",20,534,380,40,true);create.Enabled=false;create.Click+=Generate;
++   AddLabel(right,"3. Комментарий и готовый ключ",20,14,380,27,13,true);
++   AddLabel(right,"Заметка о выдаче (необязательно)",20,53,380,23,10,false);
++   comment=Input(right,20,84,380,72,true);comment.MaxLength=500;
++   AddLabel(right,"Ключ сохранится в истории перед показом.",20,175,380,38,10,false);
++   token=Input(right,20,223,380,176,true);token.ReadOnly=true;token.Font=new Font("Consolas",10);
++   summary=AddLabel(right,"История доступна во второй вкладке.\nПолучатель не привязывает лицензию к аккаунту.",20,416,380,70,10,false);
++   copy=AddButton(right,"Скопировать ключ",20,534,380,40,false);copy.Enabled=false;copy.Click+=(o,e)=>CopyToken(token.Text);
++   left.Resize+=(o,e)=>Fit(left);right.Resize+=(o,e)=>Fit(right);
++   BuildHistory(historyPage);
++   notice=AddLabel(root,"Локальное хранение: шифрование Windows для текущего пользователя. Не передавай админку и приватный XML игрокам.",0,0,900,46,9,false);notice.Dock=DockStyle.Fill;notice.Padding=new Padding(22,6,22,0);root.SetCellPosition(notice,new TableLayoutPanelCellPosition(0,2));
++   Shown+=(o,e)=>{Fit(left);Fit(right);LoadLocal();};FormClosed+=(o,e)=>{if(signer!=null)signer.Dispose();};
++   var area=Screen.FromControl(this).WorkingArea;Size=new Size(Math.Min(Width,area.Width),Math.Min(Height,area.Height));
++  }
++  void Fit(Panel panel){foreach(Control c in panel.Controls)c.Width=Math.Max(100,panel.ClientSize.Width-40);}
++  TextBox Input(Control p,int x,int y,int w,int h,bool multiline){var box=new TextBox{Multiline=multiline,ScrollBars=multiline?ScrollBars.Vertical:ScrollBars.None,BackColor=bg,ForeColor=text,BorderStyle=BorderStyle.FixedSingle,Font=new Font("Segoe UI",11)};box.SetBounds(x,y,w,h);p.Controls.Add(box);return box;}
+   Label AddLabel(Control p,string t,int x,int y,int w,int h,float size,bool bold){var l=new Label{Text=t,ForeColor=bold?text:dim,Font=new Font("Segoe UI",size,bold?FontStyle.Bold:FontStyle.Regular),AutoSize=false};l.SetBounds(x,y,w,h);p.Controls.Add(l);return l;}
+-  Button AddButton(Control p,string t,int x,int y,int w,int h,bool primary){var b=new Button{Text=t,FlatStyle=FlatStyle.Flat,BackColor=primary?accent:Color.FromArgb(38,49,66),ForeColor=primary?bg:text,Font=new Font("Segoe UI",11,FontStyle.Bold),Cursor=Cursors.Hand};b.FlatAppearance.BorderSize=0;b.SetBounds(x,y,w,h);p.Controls.Add(b);return b;}
++  Button AddButton(Control p,string t,int x,int y,int w,int h,bool primary){var b=new Button{Text=t,FlatStyle=FlatStyle.Flat,BackColor=primary?accent:Color.FromArgb(38,49,66),ForeColor=primary?bg:text,Font=new Font("Segoe UI",10,FontStyle.Bold),Cursor=Cursors.Hand};b.FlatAppearance.BorderSize=0;b.SetBounds(x,y,w,h);p.Controls.Add(b);return b;}
+   void Error(string message){MessageBox.Show(this,message,"Montana Admin",MessageBoxButtons.OK,MessageBoxIcon.Warning);}
+-  void LoadKey(object sender,EventArgs e){using(var d=new OpenFileDialog{Title="Приватный XML владельца — не публичный ключ",Filter="RSA XML (*.xml)|*.xml",CheckFileExists=true}){if(d.ShowDialog(this)!=DialogResult.OK)return;RSACryptoServiceProvider next=null;
+-   try{var info=new FileInfo(d.FileName);if(info.Length>65536)throw new Exception("XML слишком большой.");var settings=new XmlReaderSettings{DtdProcessing=DtdProcessing.Prohibit,XmlResolver=null};var doc=new XmlDocument();doc.XmlResolver=null;using(var reader=XmlReader.Create(d.FileName,settings))doc.Load(reader);
+-    next=Signing.Provider();next.FromXmlString(doc.OuterXml);if(next.PublicOnly)throw new Exception("Нужен приватный ключ, а выбран публичный.");if(!Signing.Matches(next))throw new Exception("Этот приватный ключ не соответствует публичному ключу данного лаунчера. Старые лицензии и ключи приложения не изменены.");
+-    if(signer!=null)signer.Dispose();signer=next;next=null;keyState.Text="Ключ владельца загружен.\nОн используется только в памяти.";keyState.ForeColor=Color.FromArgb(143,218,178);create.Enabled=true;
+-   }catch(Exception ex){Error("Не удалось загрузить ключ.\n"+ex.Message);}finally{if(next!=null)next.Dispose();}
++  DateTime Expiry(){DateTime local=DateTime.SpecifyKind(expiryDate.Value.Date.Add(expiryTime.Value.TimeOfDay).AddSeconds(-expiryTime.Value.Second).AddMilliseconds(-expiryTime.Value.Millisecond),DateTimeKind.Local);if(TimeZoneInfo.Local.IsInvalidTime(local)||TimeZoneInfo.Local.IsAmbiguousTime(local))throw new ArgumentException("Выбрано неоднозначное время перевода часов. Выбери другой час.");return local;}
++  void UpdateDateHint(){if(dateHint==null)return;try{var date=Expiry();double hours=(date.ToUniversalTime()-DateTime.UtcNow).TotalHours;dateHint.Text=(hours>0?"Осталось примерно "+Math.Ceiling(hours/24).ToString("0")+" д. · ":"Укажи срок в будущем · ")+TimeZoneInfo.Local.StandardName;}catch(Exception ex){dateHint.Text=ex.Message;}}
++  void LoadLocal(){
++   try{records.AddRange(OwnerStore.LoadHistory(OwnerStore.Root));historyReady=true;}
++   catch(Exception ex){historyReady=false;Error("Не удалось прочитать историю. Выдача отключена, чтобы не затереть записи.\nСохрани резервную копию папки данных и восстанови history.dpapi.\n"+ex.Message);}
++   RefreshHistory();byte[] xml=null;
++   try{xml=OwnerStore.Load(OwnerStore.Root,"owner-key.dpapi");if(xml!=null){signer=OwnerStore.Import(xml,true);keyState.Text="Ключ восстановлен автоматически.\nЗашифрован для твоего пользователя Windows.";keyState.ForeColor=Color.FromArgb(143,218,178);}else keyState.Text="Импортируй приватный XML один раз.\nПри следующих запусках он загрузится сам.";}
++   catch(Exception ex){keyState.Text="Сохранённый ключ недоступен. Импортируй исходный XML заново.";Error("Автозагрузка ключа не удалась. Это возможно при смене пользователя или повреждении файла.\n"+ex.Message);}
++   finally{if(xml!=null)Array.Clear(xml,0,xml.Length);create.Enabled=signer!=null&&historyReady;forget.Enabled=signer!=null||File.Exists(Path.Combine(OwnerStore.Root,"owner-key.dpapi"));}
++  }
++  void LoadKey(object sender,EventArgs e){using(var d=new OpenFileDialog{Title="Приватный XML владельца — импорт один раз",Filter="RSA XML (*.xml)|*.xml",CheckFileExists=true}){
++   if(d.ShowDialog(this)!=DialogResult.OK)return;RSACryptoServiceProvider next=null;byte[] xml=null;
++   try{if(new FileInfo(d.FileName).Length>65536)throw new IOException("XML слишком большой.");xml=File.ReadAllBytes(d.FileName);next=OwnerStore.Import(xml,true);OwnerStore.Save(OwnerStore.Root,"owner-key.dpapi",xml);
++    if(signer!=null)signer.Dispose();signer=next;next=null;keyState.Text="Ключ сохранён. Повторный импорт не нужен.\nШифрование Windows / текущий пользователь.";keyState.ForeColor=Color.FromArgb(143,218,178);create.Enabled=historyReady;forget.Enabled=true;
++   }catch(Exception ex){Error("Не удалось импортировать и сохранить ключ.\n"+ex.Message);}finally{if(next!=null)next.Dispose();if(xml!=null)Array.Clear(xml,0,xml.Length);}
+   }}
+-  void Generate(object sender,EventArgs e){try{if(signer==null||!Signing.Matches(signer))throw new Exception("Сначала загрузи подходящий приватный ключ.");string t=tier.SelectedIndex==1?"MEDIA":"STANDARD";token.Text=Signing.Issue(signer,DateTime.SpecifyKind(expiry.Value,DateTimeKind.Local),t);summary.Text=tier.Text+" · до "+expiry.Value.ToString("dd.MM.yyyy HH:mm")+"\nПодпись проверена перед выдачей.";copy.Enabled=true;}catch(Exception ex){Error(ex.Message);}}
++  void ForgetKey(object sender,EventArgs e){if(MessageBox.Show(this,"Удалить сохранённый ключ с этого компьютера?\nИстория останется. Для новой выдачи потребуется исходный приватный XML.","Забыть ключ",MessageBoxButtons.YesNo,MessageBoxIcon.Question)!=DialogResult.Yes)return;
++   try{string file=Path.Combine(OwnerStore.Root,"owner-key.dpapi");if(File.Exists(file))File.Delete(file);if(signer!=null){signer.Dispose();signer=null;}create.Enabled=false;forget.Enabled=false;keyState.Text="Ключ удалён из локального хранилища.\nИстория выдачи сохранена.";}catch(Exception ex){Error("Не удалось удалить сохранённый ключ.\n"+ex.Message);}
++  }
++  void Generate(object sender,EventArgs e){try{
++   if(!historyReady)throw new Exception("История недоступна. Новая выдача отключена для сохранности данных.");if(signer==null||!Signing.Matches(signer))throw new Exception("Сначала импортируй подходящий приватный ключ.");
++   string who=recipient.Text.Trim();if(who.Length==0){recipient.Focus();throw new Exception("Укажи получателя: ник, имя или @Discord.");}
++   var until=Expiry();string t=tier.SelectedIndex==1?"MEDIA":"STANDARD";string issued=Signing.Issue(signer,until,t);
++   var record=new LicenseRecord{Id=Guid.NewGuid().ToString("N"),Recipient=who,Comment=comment.Text.Trim(),Tier=t,Token=issued,CreatedUtc=DateTime.UtcNow,ExpiresUtc=until.ToUniversalTime()};
++   var next=new List<LicenseRecord>(records);next.Add(record);OwnerStore.SaveHistory(OwnerStore.Root,next);records.Add(record);
++   token.Text=issued;copy.Enabled=true;summary.Text="Получатель: "+who+"\n"+tier.Text+" · до "+until.ToString("dd.MM.yyyy HH:mm")+"\nСохранено в истории; подпись проверена.";RefreshHistory();
++  }catch(Exception ex){Error("Новая выдача не завершена.\n"+ex.Message);}}
++  void CopyToken(string value){if(string.IsNullOrEmpty(value))return;try{Clipboard.SetDataObject(value,true,8,50);}catch(Exception ex){Error("Буфер обмена занят. Попробуй снова.\n"+ex.Message);}}
++  void BuildHistory(TabPage page){
++   var layout=new TableLayoutPanel{Dock=DockStyle.Fill,ColumnCount=1,RowCount=4,Padding=new Padding(12)};layout.RowStyles.Add(new RowStyle(SizeType.Absolute,38));layout.RowStyles.Add(new RowStyle(SizeType.Percent,100));layout.RowStyles.Add(new RowStyle(SizeType.Absolute,78));layout.RowStyles.Add(new RowStyle(SizeType.Absolute,42));page.Controls.Add(layout);
++   search=new TextBox{Dock=DockStyle.Fill,BackColor=card,ForeColor=text,Font=new Font("Segoe UI",11)};search.AccessibleName="Поиск по получателю, заметке, типу и датам";layout.Controls.Add(search,0,0);search.TextChanged+=(o,e)=>RefreshHistory();
++   grid=new DataGridView{Dock=DockStyle.Fill,ReadOnly=true,AllowUserToAddRows=false,AllowUserToDeleteRows=false,AllowUserToResizeRows=false,MultiSelect=false,SelectionMode=DataGridViewSelectionMode.FullRowSelect,AutoSizeColumnsMode=DataGridViewAutoSizeColumnsMode.Fill,RowHeadersVisible=false,BackgroundColor=bg,BorderStyle=BorderStyle.None,EnableHeadersVisualStyles=false};
++   grid.DefaultCellStyle.BackColor=card;grid.DefaultCellStyle.ForeColor=text;grid.DefaultCellStyle.SelectionBackColor=Color.FromArgb(55,72,104);grid.DefaultCellStyle.SelectionForeColor=Color.White;grid.DefaultCellStyle.WrapMode=DataGridViewTriState.False;grid.ColumnHeadersDefaultCellStyle.BackColor=Color.FromArgb(30,39,55);grid.ColumnHeadersDefaultCellStyle.ForeColor=text;grid.ColumnHeadersHeight=36;grid.RowTemplate.Height=32;
++   foreach(string title in new string[]{"Создан (местное)","Кому","Тип","Действует до","Срок","Комментарий"})grid.Columns.Add("c"+grid.Columns.Count,title);
++   grid.Columns[0].FillWeight=130;grid.Columns[1].FillWeight=120;grid.Columns[2].FillWeight=65;grid.Columns[3].FillWeight=130;grid.Columns[4].FillWeight=80;grid.Columns[5].FillWeight=140;
++   grid.Columns[0].ValueType=typeof(DateTime);grid.Columns[0].DefaultCellStyle.Format="dd.MM.yyyy HH:mm";grid.Columns[3].ValueType=typeof(DateTime);grid.Columns[3].DefaultCellStyle.Format="dd.MM.yyyy HH:mm";
++   layout.Controls.Add(grid,0,1);grid.SelectionChanged+=(o,e)=>SelectHistory();grid.CellDoubleClick+=(o,e)=>{if(e.RowIndex>=0)CopySelected();};
++   historyToken=new TextBox{Dock=DockStyle.Fill,Multiline=true,ReadOnly=true,ScrollBars=ScrollBars.Vertical,BackColor=bg,ForeColor=text,Font=new Font("Consolas",9)};layout.Controls.Add(historyToken,0,2);
++   var bottom=new TableLayoutPanel{Dock=DockStyle.Fill,ColumnCount=3,RowCount=1};bottom.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,100));bottom.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute,185));bottom.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute,155));layout.Controls.Add(bottom,0,3);
++   historyCount=AddLabel(bottom,"Поиск: получатель, заметка, тип, дата",0,0,300,38,9,false);historyCount.Dock=DockStyle.Fill;bottom.SetCellPosition(historyCount,new TableLayoutPanelCellPosition(0,0));
++   historyCopy=AddButton(bottom,"Скопировать ключ",0,0,180,34,false);historyCopy.Dock=DockStyle.Fill;historyCopy.Enabled=false;bottom.SetCellPosition(historyCopy,new TableLayoutPanelCellPosition(1,0));historyCopy.Click+=(o,e)=>CopySelected();
++   var folder=AddButton(bottom,"Папка данных",0,0,150,34,false);folder.Dock=DockStyle.Fill;bottom.SetCellPosition(folder,new TableLayoutPanelCellPosition(2,0));folder.Click+=(o,e)=>{try{Directory.CreateDirectory(OwnerStore.Root);System.Diagnostics.Process.Start("explorer.exe",OwnerStore.Root);}catch(Exception ex){Error(ex.Message);}};
++   tabs.SelectedIndexChanged+=(o,e)=>{if(tabs.SelectedIndex==1)RefreshHistory();};
++  }
++  void RefreshHistory(){if(grid==null)return;string query=search==null?"":search.Text.Trim();grid.Rows.Clear();
++   for(int i=records.Count-1;i>=0;i--){var r=records[i];string created=r.CreatedUtc.ToLocalTime().ToString("dd.MM.yyyy HH:mm"),end=r.ExpiresUtc.ToLocalTime().ToString("dd.MM.yyyy HH:mm");
++    if(query.Length>0&&(r.Recipient+" "+r.Comment+" "+r.Tier+" "+created+" "+end).IndexOf(query,StringComparison.OrdinalIgnoreCase)<0)continue;
++    int index=grid.Rows.Add(r.CreatedUtc.ToLocalTime(),r.Recipient,r.Tier,r.ExpiresUtc.ToLocalTime(),r.ExpiresUtc>DateTime.UtcNow?"Действует":"Истёк",r.Comment);grid.Rows[index].Tag=r;
++   }
++   if(historyCount!=null)historyCount.Text="Записей: "+grid.Rows.Count+" / "+records.Count+" · поиск по нику / дате";SelectHistory();
++  }
++  void SelectHistory(){if(historyToken==null||historyCopy==null)return;var row=grid.CurrentRow;var record=row==null?null:row.Tag as LicenseRecord;historyToken.Text=record==null?"":record.Token;historyCopy.Enabled=record!=null;}
++  void CopySelected(){var row=grid.CurrentRow;if(row!=null){var record=row.Tag as LicenseRecord;if(record!=null)CopyToken(record.Token);}}
+  }
+  static class Program {
+-  [STAThread] static int Main(string[] args){if(args.Length==2&&args[0]=="--self-test")return Signing.SelfTest(args[1]);Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);Application.Run(new AdminForm());return 0;}
++  [STAThread] static int Main(string[] args){
++   if(args.Length==2&&args[0]=="--self-test"){
++    int code=Signing.SelfTest(args[1]);if(code!=0)return code;
++    try{File.AppendAllText(args[1],OwnerStore.SelfTest());return 0;}catch(Exception ex){File.AppendAllText(args[1],"FAIL owner-store: "+ex.Message+"\r\n");return 1;}
++   }
++   Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);
++   bool owns;string user=System.Security.Principal.WindowsIdentity.GetCurrent().User.Value;
++   using(var mutex=new Mutex(true,"Local\\MontanaOwnerTools-"+user,out owns)){
++    if(!owns){MessageBox.Show("Montana Admin уже открыта. Используй первое окно, чтобы история не перезаписывалась.","Montana Admin",MessageBoxButtons.OK,MessageBoxIcon.Information);return 0;}
++    try{Application.Run(new AdminForm());}finally{mutex.ReleaseMutex();}
++   }return 0;
++  }
+  }
+ }
+--- revision-2/packaging/Montana.iss
++++ revision-3/packaging/Montana.iss
+@@ -11,7 +11,7 @@
+ [Setup]
+ AppId={{5976BE5A-AC6E-4DC3-83D3-916B73790214}
+ AppName=Montana Launcher
+-AppVersion=1.6.1
++AppVersion=1.6.2
+ AppPublisher=Montana
+ DefaultDirName={localappdata}\Montana\Launcher
+ DefaultGroupName=Montana
+@@ -39,10 +39,11 @@
+ [Languages]
+ Name: "russian"; MessagesFile: "compiler:Languages\Russian.isl"
+ [Messages]
+-WelcomeLabel2=Лаунчер будет установлен для текущего пользователя.%n%nПри необходимости будет загружен и установлен подписанный Microsoft WebView2 для входа Microsoft. Нужен интернет.%n%nПосле установки лаунчер откроется. На первом запуске введи ключ Montana и войди в аккаунт. Java, Minecraft и игровые файлы лаунчер скачает сам.%n%nМиры и аккаунты в папке .montana не удаляются.
++WelcomeLabel2=Лаунчер будет установлен для текущего пользователя.%n%nПри необходимости будет загружен и установлен подписанный Microsoft WebView2 для входа Microsoft. Нужен интернет.%n%nПосле установки лаунчер откроется. Ключ Montana вводится перед установкой, затем достаточно войти в аккаунт. Когда срок лицензии закончится, доступ к лаунчеру будет закрыт до ввода нового ключа. Java, Minecraft и игровые файлы лаунчер скачает сам.%n%nМиры и аккаунты в папке .montana не удаляются.
+ [Tasks]
+ Name: "desktopicon"; Description: "Создать ярлык на рабочем столе"; GroupDescription: "Ярлыки:"
+ [Files]
++Source: "{#PublicPayload}\Montana-Launcher.exe"; DestName: "Montana-LicenseCheck.exe"; Flags: dontcopy
+ Source: "{#PublicPayload}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+ Source: "{#PackagingDir}\Verify-WebView.ps1"; Flags: dontcopy
+ [Icons]
+@@ -52,6 +53,66 @@
+ [Run]
+ Filename: "{app}\Montana-Launcher.exe"; Description: "Открыть Montana Launcher"; WorkingDir: "{app}"; Flags: nowait postinstall skipifsilent
+ [Code]
++var LicensePage: TInputQueryWizardPage;
++    AcceptedKey: String;
++
++procedure InitializeWizard;
++begin
++  LicensePage := CreateInputQueryPage(wpWelcome, 'Активация Montana',
++    'Введи пользовательский ключ лицензии',
++    'Ключ проверяется до установки. Действующий ключ сохранится для лаунчера. ' +
++    'После окончания срока понадобится новая лицензия. Приватный XML владельца сюда вводить нельзя.');
++  LicensePage.Add('Ключ Montana:', True);
++  LicensePage.Edits[0].MaxLength := 8192;
++end;
++
++function ValidateLicense(Token: String): Boolean;
++var RequestFile, Verifier: String; Code: Integer;
++begin
++  Result := False;
++  if (Length(Token) < 32) or (Length(Token) > 8192) then exit;
++  RequestFile := ExpandConstant('{tmp}\montana-license-input.txt');
++  try
++    Verifier := ExpandConstant('{tmp}\Montana-LicenseCheck.exe');
++    if not FileExists(Verifier) then ExtractTemporaryFile('Montana-LicenseCheck.exe');
++    if not SaveStringToUTF8File(RequestFile, Token, False) then exit;
++    if Exec(Verifier, '--validate-license "' + RequestFile + '"', '', SW_HIDE,
++      ewWaitUntilTerminated, Code) then Result := Code = 0;
++  finally
++    DeleteFile(RequestFile);
++  end;
++end;
++
++function NextButtonClick(CurPageID: Integer): Boolean;
++begin
++  Result := True;
++  if CurPageID = LicensePage.ID then begin
++    AcceptedKey := '';
++    try
++      if ValidateLicense(Trim(LicensePage.Values[0])) then AcceptedKey := Trim(LicensePage.Values[0]);
++    except
++      AcceptedKey := '';
++    end;
++    Result := AcceptedKey <> '';
++    if not Result then MsgBox('Ключ не прошёл проверку: он неверный, истёк или не удалось запустить проверку .NET Framework 4.8. Скопируй ключ целиком либо запроси новый.', mbError, MB_OK);
++  end;
++end;
++
++procedure CurStepChanged(CurStep: TSetupStep);
++var KeyDir: String;
++begin
++  if CurStep = ssPostInstall then begin
++    KeyDir := ExpandConstant('{userappdata}\.montana\game\montana');
++    if ValidateLicense(AcceptedKey) then begin
++      if not ForceDirectories(KeyDir) then RaiseException('Не удалось создать папку активации.');
++      if not SaveStringToFile(KeyDir + '\license.key', AnsiString(AcceptedKey), False) then
++        RaiseException('Не удалось сохранить лицензию. Введи её при запуске лаунчера.');
++    end else MsgBox('Ключ больше не активен. Лаунчер попросит новую лицензию.', mbInformation, MB_OK);
++    AcceptedKey := '';
++    LicensePage.Values[0] := '';
++  end;
++end;
++
+ function HasWebViewAt(Root: Integer; Base: String): Boolean;
+ var Names: TArrayOfString; I: Integer; ProductName, Version: String;
+ begin
+@@ -79,6 +140,10 @@
+     Result := 'Нужен .NET Framework 4.8. На обновлённых Windows 10/11 он уже установлен. Обнови Windows и повтори установку.';
+     exit;
+   end;
++  if not ValidateLicense(AcceptedKey) then begin
++    Result := 'Лицензия больше не действует. Вернись на страницу активации и введи новый ключ.';
++    exit;
++  end;
+   if HasWebView then exit;
+   try
+     WizardForm.StatusLabel.Caption := 'Загрузка Microsoft WebView2…';
+--- revision-2/project/launcher/build-launcher.ps1
++++ revision-3/project/launcher/build-launcher.ps1
+@@ -11,7 +11,7 @@
+ New-Item -ItemType Directory -Force $out | Out-Null
+ Start-Transcript -Path (Join-Path $out 'build.log') -Force | Out-Null
+ try {
+-    Write-Host 'Montana Launcher 1.4.1-guard - сборка и локальная проверка' -ForegroundColor Cyan
++    Write-Host 'Montana Launcher 1.6.2-license-gate - сборка и локальная проверка' -ForegroundColor Cyan
+     $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+     if (-not (Test-Path $csc)) { $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework\v4.0.30319\csc.exe' }
+     if (-not (Test-Path $csc)) { throw 'Нужен .NET Framework 4.8 (в Windows 10/11 обычно уже установлен).' }
+--- revision-2/project/launcher/src/Core.cs
++++ revision-3/project/launcher/src/Core.cs
+@@ -19,7 +19,7 @@
+         public const string McVersion = "1.21.4";
+         public const string LoaderVersion = "0.16.10";
+         public const string Brand = "Montana Launcher";
+-        public const string LauncherVersion = "1.6-delivery";
++        public const string LauncherVersion = "1.6.2";
+         public const string ModVersion = "@@MOD_VERSION@@";
+         public const string ManifestUrl = "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json";
+         public const string JavaAllUrl = "https://launchermeta.mojang.com/v1/products/java-runtime/2ec0cc96c44e5a76b9c8b7c39df7210883d12871/all.json";
+@@ -49,7 +49,7 @@
+         {
+             return Assembly.GetExecutingAssembly().GetManifestResourceNames().Contains(name);
+         }
+-        public static bool NeedsKey { get { return HasResource("montana.needkey"); } }
++        public static bool NeedsKey { get { return true; } }
+     }
+ 
+     class Settings
+--- revision-2/project/launcher/src/Engine.cs
++++ revision-3/project/launcher/src/Engine.cs
+@@ -458,7 +458,8 @@
+             proc.OutputDataReceived += h;
+             proc.ErrorDataReceived += h;
+             proc.Exited += (s, e) => { Thread.Sleep(300); lock (lk) { try { log.Dispose(); } catch { } } };
+-            proc.Start();
++            if(!LicenseKey.Check(S.Key).Ok){log.Dispose();proc.Dispose();throw new InvalidOperationException("Срок ключа Montana закончился. Активируй новую лицензию.");}
++            try{LicenseKey.Install(S.Key);proc.Start();}catch{log.Dispose();proc.Dispose();throw;}
+             proc.BeginOutputReadLine();
+             proc.BeginErrorReadLine();
+             return proc;
+--- revision-2/project/launcher/src/License.cs
++++ revision-3/project/launcher/src/License.cs
+@@ -16,6 +16,13 @@
+         public string Tier = "";
+     }
+ 
++    static class LicenseTime
++    {
++        static readonly long Start=(long)(DateTime.UtcNow-new DateTime(1970,1,1,0,0,0,DateTimeKind.Utc)).TotalSeconds;
++        static readonly System.Diagnostics.Stopwatch Elapsed=System.Diagnostics.Stopwatch.StartNew();
++        static long last=Start;
++        public static long Now(){lock(Elapsed){long wall=(long)(DateTime.UtcNow-new DateTime(1970,1,1,0,0,0,DateTimeKind.Utc)).TotalSeconds;last=Math.Max(last,Math.Max(wall,Start+(long)Elapsed.Elapsed.TotalSeconds));return last;}}
++    }
+     static class LicenseKey
+     {
+         // Ключ из исходников 0.9.8; сборщик подставляет актуальный из License.java.
+@@ -88,6 +95,7 @@
+         public static KeyResult Check(string text)
+         {
+             var r = new KeyResult();
++            if(text!=null&&text.Length>16384){r.Message="Слишком длинный ключ";return r;}
+             string k = Extract(text);
+             r.Clean = k;
+             if (k.Length == 0) { r.Message = "Вставь ключ Montana"; return r; }
+@@ -108,7 +116,7 @@
+             if (end <= 0 || end > 253402214400L) { r.Message = "Неподдерживаемый срок действия ключа"; return r; }
+             r.Until = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddSeconds(end).ToLocalTime();
+             r.Tier = current ? (f[3] == "MEDIA" ? "Media" : "Standard") : "Standard";
+-            if (MsAuth.Now() >= end) { r.Message = "Срок ключа истёк " + r.Until.ToString("dd.MM.yyyy HH:mm"); return r; }
++            if (LicenseTime.Now() >= end) { r.Message = "Срок ключа истёк " + r.Until.ToString("dd.MM.yyyy HH:mm"); return r; }
+             r.Ok = true;
+             r.Message = "Ключ активен до " + r.Until.ToString("dd.MM.yyyy HH:mm") + " · " + r.Tier;
+             return r;
+@@ -117,9 +125,10 @@
+         // Кладёт ключ туда, где его читает мод: <папка игры>\montana\license.key
+         public static void Install(string text)
+         {
+-            string k = Extract(text);
+-            if (k.Length == 0) return;
+-            if (File.Exists(FilePath) && File.ReadAllText(FilePath, Encoding.UTF8).Trim() == k) return;
++            var checkedKey=Check(text);
++            if(!checkedKey.Ok)throw new InvalidOperationException(checkedKey.Message);
++            string k=checkedKey.Clean;
++            if (File.Exists(FilePath) && new FileInfo(FilePath).Length<=8192 && File.ReadAllText(FilePath, Encoding.UTF8).Trim() == k) return;
+             Directory.CreateDirectory(Path.GetDirectoryName(FilePath));
+             string tmp = FilePath + ".tmp";
+             File.WriteAllText(tmp, k, new UTF8Encoding(false));
+@@ -136,7 +145,7 @@
+             };
+             foreach (var p in places)
+             {
+-                try { if (File.Exists(p)) { string t = File.ReadAllText(p, Encoding.UTF8).Trim(); if (Check(t).Ok) return t; } } catch { }
++                try { if (File.Exists(p)&&new FileInfo(p).Length<=8192) { string t = File.ReadAllText(p, Encoding.UTF8).Trim(); if (Check(t).Ok) return t; } } catch { }
+             }
+             return null;
+         }
+--- revision-2/project/launcher/src/MainForm.cs
++++ revision-3/project/launcher/src/MainForm.cs
+@@ -16,6 +16,11 @@
+         [STAThread]
+         static void Main(string[] args)
+         {
++            // Installer invokes only this offline verifier. The license itself is never a command-line argument.
++            if(args.Length==2&&args[0]=="--validate-license"){
++                try{var file=new FileInfo(args[1]);Environment.ExitCode=file.Exists&&file.Length<=8192&&LicenseKey.Check(File.ReadAllText(file.FullName,System.Text.Encoding.UTF8)).Ok?0:2;}
++                catch{Environment.ExitCode=2;}return;
++            }
+             if (args.Length > 0 && args[0] == "--self-test")
+             {
+                 Application.EnableVisualStyles(); Application.SetCompatibleTextRenderingDefault(false);
+@@ -73,6 +78,8 @@
+         Process game;
+         bool forceVerify, busy;
+         volatile bool closing;
++        bool activationOpen,closingForLicense;
++        readonly WTimer licenseMonitor=new WTimer();
+         Control current;
+ 
+         public static void CheckIconFont()
+@@ -87,7 +94,8 @@
+             }
+             catch { }
+         }
+-        public MainForm()
++        public MainForm():this(true){}
++        internal MainForm(bool monitorLicense)
+         {
+             S = Settings.Load(); Accounts.Load(S);
+             Text = Cfg.Brand; FormBorderStyle = FormBorderStyle.None;
+@@ -129,6 +137,20 @@
+             VisibleChanged += (s, e) => home.Hero.UpdateAnimation();
+             Resize += (s, e) => home.Hero.UpdateAnimation();
+             current = home; ApplySettings(); RefreshAll(); LayoutTop();
++            if(monitorLicense){licenseMonitor.Interval=1000;licenseMonitor.Tick+=(sender,e)=>CheckLicenseLive();Shown+=(sender,e)=>{licenseMonitor.Start();CheckLicenseLive();};}
++            FormClosed+=(sender,e)=>licenseMonitor.Dispose();
++        }
++        void CheckLicenseLive(){
++            if(closing||IsDisposed||activationOpen||ActivationGate.CanEnter(S))return;
++            activationOpen=true;licenseMonitor.Stop();CloseOverlays();
++            body.Enabled=false;side.Enabled=false;accPill.Enabled=false;Hide();
++            try{
++                if(!ActivationGate.Ensure(S,this)){closingForLicense=true;Close();return;}
++                body.Enabled=true;side.Enabled=true;accPill.Enabled=true;
++                bool running=false;try{running=game!=null&&!game.HasExited;}catch{}
++                if(!running||!S.HideOnPlay){Show();Activate();}
++                RefreshAll();
++            }finally{activationOpen=false;if(!closing&&!IsDisposed)licenseMonitor.Start();}
+         }
+         void Nav(NavItem b, string glyph, string text, int y, Action action)
+         {
+@@ -355,9 +377,9 @@
+ 
+         protected override void OnFormClosing(FormClosingEventArgs e)
+         {
+-            if (busy && MessageBox.Show(this, "Подготовка игры ещё идёт. Закрыть лаунчер? Подготовка будет прервана; игра не запустится.", "Montana", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
++            if (!closingForLicense && busy && MessageBox.Show(this, "Подготовка игры ещё идёт. Закрыть лаунчер? Подготовка будет прервана; игра не запустится.", "Montana", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+             { e.Cancel = true; return; }
+-            closing = true; CloseOverlays(); Heads.Updated -= HeadsUpdated;
++            closing = true; licenseMonitor.Stop(); CloseOverlays(); Heads.Updated -= HeadsUpdated;
+             S.Save(); Accounts.Save(); base.OnFormClosing(e);
+         }
+     }
+--- revision-2/project/launcher/src/SelfTests.cs
++++ revision-3/project/launcher/src/SelfTests.cs
+@@ -47,6 +47,11 @@
+                     Check(Engine.Quote("plain") == "plain" && Engine.Quote("hello world") == "\"hello world\"", "Java argument quoting");
+                     Check(Engine.Quote("a\"b") == "\"a\\\"b\"", "Embedded quote escaping");
+                     Check(Engine.OfflineUuid("Player").Length == 32 && Engine.OfflineUuid("Player") != Engine.OfflineUuid("player"), "Offline profile IDs");
++                    Check(Cfg.NeedsKey,"All release launchers require an active license");
++                    long firstClock=LicenseTime.Now();Check(LicenseTime.Now()>=firstClock,"Monotonic in-session license clock");
++                    Check(!LicenseKey.Check(new string('x',20000)).Ok,"Oversized license rejected");
++                    bool installRejected=false;try{LicenseKey.Install("not-a-license");}catch(InvalidOperationException){installRejected=true;}
++                    Check(installRejected&&!File.Exists(LicenseKey.FilePath),"Invalid license not installed");
+                     string fake = "TU9OVEFOQTJ8MTIzNDU2Nzg5MDEyfDAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxfFNUQU5EQVJE.ABCDEFGHIJKLMNOPQRST";
+                     Check(LicenseKey.Extract("Key: " + fake + "\nExpires: tomorrow") == fake, "Key from whole message");
+                     Check(!LicenseKey.Check(fake).Ok && !LicenseKey.Check("").Ok, "Invalid signatures rejected");
+@@ -83,7 +88,7 @@
+                     var nativeJars = new System.Collections.Generic.List<string> { jarA };
+                     NativeCache.Save(nativeJars, nativeDir); Check(NativeCache.Ready(nativeJars, nativeDir), "Native metadata cache hit");
+                     File.Delete(dllA); Check(!NativeCache.Ready(nativeJars, nativeDir), "Missing native invalidates cache");
+-                    using (var form = new MainForm())
++                    using (var form = new MainForm(false))
+                     {
+                         form.Size = new Size(1280, 800); form.Show(); Application.DoEvents();
+                         string images = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(log)), "ui-check"); Directory.CreateDirectory(images);
+--- revision-2/project/launcher/src/StudioUI.cs
++++ revision-3/project/launcher/src/StudioUI.cs
+@@ -96,6 +96,8 @@
+             exit.Text = "Закрыть"; exit.BackColor = Theme.Bg; exit.Bounds = new Rectangle(450, 366, 178, 48);
+             exit.Click += (sender, e) => { DialogResult = DialogResult.Cancel; Close(); };
+             Controls.AddRange(new Control[] { input, activate, exit });
++            var previous=LicenseKey.Check(s.Key);
++            if(!string.IsNullOrWhiteSpace(s.Key)&&!previous.Ok){message=previous.Message+". Введи новый ключ.";error=true;}
+             Shown += (sender, e) => input.Box.Focus();
+         }
+         void Submit()
+--- revision-2/project/tests/revision-2/RUN-TESTS.ps1
++++ revision-3/project/tests/revision-2/RUN-TESTS.ps1
+@@ -11,9 +11,10 @@
+ $files=@(
+  (Join-Path $project 'tests\FeatureSelfTest.java'),
+  (Join-Path $project 'tests\AtmosphereSelfTest.java'),
+- (Join-Path $here 'RevisionSelfTest.java')
++ (Join-Path $here 'RevisionSelfTest.java'),
++ (Join-Path $project 'tests\revision-3\WinterProgressSelfTest.java')
+ )
+-foreach($relative in @('knife\KnifeModels.java','knife\Mesh.java','knife\Skin.java','cosmetics\EmoteTimeline.java','util\ImageClipboard.java','util\DiscordArtwork.java','util\LicenseClock.java','fx\AtmosphereMath.java','hud\LyricChunks.java','hud\KaraokeTiming.java')){$files+=Join-Path $src ('dev\montana\'+$relative)}
++foreach($relative in @('knife\KnifeModels.java','knife\Mesh.java','knife\Skin.java','cosmetics\EmoteTimeline.java','util\ImageClipboard.java','util\DiscordArtwork.java','util\LicenseClock.java','fx\AtmosphereMath.java','fx\WinterProgress.java','hud\LyricChunks.java','hud\KaraokeTiming.java')){$files+=Join-Path $src ('dev\montana\'+$relative)}
+ & $java --module jdk.compiler/com.sun.tools.javac.Main --release 21 -encoding UTF-8 -d $out @files
+ if($LASTEXITCODE -ne 0){throw 'Компиляция независимых тестов не прошла.'}
+ & $java '-Djava.awt.headless=true' -cp $out FeatureSelfTest (Join-Path $out 'candy-mesh.json')
+@@ -24,4 +25,6 @@
+ if($LASTEXITCODE -ne 0){throw 'RevisionSelfTest failed'}
+ & $java --source 21 (Join-Path $project 'tests\ParseSources.java') $src
+ if($LASTEXITCODE -ne 0){throw 'Разбор синтаксиса Java не прошёл.'}
++& $java -cp $out WinterProgressSelfTest
++if($LASTEXITCODE -ne 0){throw 'WinterProgressSelfTest failed'}
+ Write-Host 'Тесты чистой логики прошли. Это НЕ полная сборка Minecraft и не игровая проверка.' -ForegroundColor Green
+--- revision-2/project/visuals/src/main/java/dev/montana/fx/WinterWorld.java
++++ revision-3/project/visuals/src/main/java/dev/montana/fx/WinterWorld.java
+@@ -36,6 +36,7 @@
+ 
+     public static volatile boolean active;
+     private static volatile int thickness = 1;
++    private static volatile int revealStage = 16;
+     private static volatile boolean drifts = true, snowyGrass = true, buryPlants = true, winterTint = true, snowSteps = true;
+ 
+     private static final Direction[] SIDES = {Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST};
+@@ -48,7 +49,7 @@
+     // ------------------------------------------------------------------ settings
+ 
+     /** Called every client tick by Snowfall. Changes that affect the meshes are debounced, then all chunks are re-meshed once. */
+-    public static void configure(boolean on, int depth, boolean drift, boolean grass, boolean plants, boolean tint, boolean steps) {
++    public static void configure(boolean on, int depth, boolean drift, boolean grass, boolean plants, boolean tint, boolean steps, float progress) {
+         int t = MathHelper.clamp(depth, 1, 3);
+         thickness = t;
+         drifts = drift;
+@@ -56,8 +57,9 @@
+         buryPlants = plants;
+         winterTint = tint;
+         snowSteps = steps;
+-        active = on;
+-        int sig = on ? 1 | t << 1 | (drift ? 8 : 0) | (grass ? 16 : 0) | (plants ? 32 : 0) | (tint ? 64 : 0) : 0;
++        revealStage=WinterProgress.stage(progress);
++        active = on && revealStage>0;
++        int sig = active ? 1 | t << 1 | (drift ? 8 : 0) | (grass ? 16 : 0) | (plants ? 32 : 0) | (tint ? 64 : 0) | revealStage << 8 : 0;
+         if (sig == applied) { pending = -1; return; }
+         if (sig != pending) { pending = sig; pendingTicks = 0; return; }
+         if (++pendingTicks >= 8) { applied = sig; pending = -1; remesh(); }
+@@ -79,6 +81,7 @@
+ 
+     /** Block state the chunk mesher should see at x,y,z instead of {@code real}, or null to keep the real one. */
+     public static BlockState adjust(BlockRenderView v, int x, int y, int z, BlockState real) {
++        if (!active || !WinterProgress.covered(x,z,revealStage)) return null;
+         if (real.isAir() || buryPlants && isPlant(real)) {
+             BlockPos.Mutable p = POS.get();
+             p.set(x, y - 1, z);
+@@ -132,6 +135,7 @@
+     /** True when the winter world shows snow lying on top of {@code ground}. */
+     public static boolean snowOn(World world, BlockPos ground) {
+         if (!active || !snowSteps || world == null) return false;
++        if(!WinterProgress.covered(ground.getX(),ground.getZ(),revealStage))return false;
+         BlockPos up = ground.up();
+         BlockState above = world.getBlockState(up);
+         if (!(above.isAir() || buryPlants && isPlant(above))) return false;
+--- revision-2/project/visuals/src/main/java/dev/montana/modules/Snowfall.java
++++ revision-3/project/visuals/src/main/java/dev/montana/modules/Snowfall.java
+@@ -23,12 +23,11 @@
+  private final NumberSetting heading=num("Направление ветра",-180,180,5,-35),gusts=num("Порывы ветра",0,1,.05,.8),blurFar=num("Размытие вдали",0,1,.05,.55);
+  private final BoolSetting glowFlakes=bool("Свечение снежинок",false);
+  {group("Снег на земле");}
+- private final BoolSetting groundSnow=bool("Снег на всём мире",true),drifts=bool("Сугробы у стен и холмики",true),snowyGrass=bool("Заснеженные бока травы",true),buryPlants=bool("Засыпать траву и папоротник",true),winterTint=bool("Зимние оттенки листвы",true),snowSteps=bool("Хруст снега под ногами",true);
++ private final BoolSetting groundSnow=bool("Снег на всём мире",true),snowyGrass=bool("Заснеженные бока травы",true),buryPlants=bool("Засыпать траву и папоротник",true),winterTint=bool("Зимние оттенки листвы",false),snowSteps=bool("Хруст снега под ногами",true);
+  private final NumberSetting snowDepth=num("Толщина снега",1,3,1,1);
+- private final BoolSetting volume=bool("Объёмный снег",true),accumulate=bool("Постепенное накопление",true),natural=bool("Улучшать обычный снег",true);
+- private final NumberSetting accumulationTime=num("Время накопления (сек)",5,300,5,60),groundRange=num("Радиус объёмного снега",8,40,1,20),driftHeight=num("Высота сугробов",0,.6,.02,.2),sparkle=num("Сила снежных бликов",0,1,.05,.4);
+- private final ModeSetting material=mode("Материал снега","Пушистый","Пушистый","Искристый","Мокрый","Ледяной");
+- private float accumulated;
++ private final BoolSetting accumulate=bool("Плавное появление снега",true);
++ private final NumberSetting accumulationTime=num("Время появления (сек)",10,300,5,60);
++ private double groundSeconds;private float groundProgress;private long nextGroundUpdate;
+ 
+  private static final int MAX=1536;
+  private static final Identifier ATLAS=Identifier.of("montana","textures/misc/snowflakes.png");
+@@ -36,13 +35,13 @@
+  private final long[] keys=new long[2048];private final int[] heights=new int[2048],stamp=new int[2048];
+  private ClientWorld world;private double vx,vz;
+  private static final class Flake{double x,y,z,px,py,pz,roof;int gx,gz;float age,size,phase,fall,spin;}
+- public Snowfall(){super("Snowfall","Объёмная метель с порывами ветра и зимним миром (локально)",Category.VISUALS,"cloud-snow");I=this;Arrays.fill(keys,Long.MIN_VALUE);for(var s:java.util.List.of(drifts,snowyGrass,buryPlants,winterTint,snowSteps,snowDepth))s.visibleIf(groundSnow::on);button("Пресет: метель",this::reference);}
++ public Snowfall(){super("Snowfall","Снегопад и обычные снежные слои во всех загруженных чанках (локально)",Category.VISUALS,"cloud-snow");I=this;Arrays.fill(keys,Long.MIN_VALUE);for(var s:java.util.List.of(snowyGrass,buryPlants,winterTint,snowSteps,snowDepth,accumulate,accumulationTime))s.visibleIf(groundSnow::on);button("Пресет: метель",this::reference);}
+  public void reference(){style.set("Метель");groundSnow.set(true);snowOnly.set(false);heading.set(-35.0);flakeColor.set(0xffeef7ff);density.set(180.0);radius.set(24.0);fallSpeed.set(1.8);flakeSize.set(.035);wind.set(.75);gusts.set(.8);glowFlakes.set(false);setEnabled(true);}
+  public static float storm(){return I!=null&&I.isEnabled()&&I.style.is("Метель")?Math.abs(I.wind.f()):0;}
+- @Override public void onEnable(){clear();}
++ @Override public void onEnable(){clear();groundSeconds=0;groundProgress=0;nextGroundUpdate=0;}
+  @Override public void onDisable(){clear();dev.montana.fx.WinterWorld.disable();dev.montana.fx.SnowCover.clear();}
+  private void remove(int i){Flake f=flakes[i];flakes[i]=flakes[--count];flakes[count]=null;if(freeCount<MAX)free[freeCount++]=f;}
+- private void clear(){accumulated=0;dev.montana.fx.SnowCover.clear();while(count>0)remove(count-1);world=null;ticks=0;Arrays.fill(keys,Long.MIN_VALUE);Arrays.fill(stamp,0);}
++ private void clear(){dev.montana.fx.SnowCover.clear();while(count>0)remove(count-1);world=null;ticks=0;Arrays.fill(keys,Long.MIN_VALUE);Arrays.fill(stamp,0);}
+  private double roof(int x,int z){
+   int slot=AtmosphereMath.columnSlot(x,z);long key=((long)x<<32)^(z&0xffffffffL);
+   if(keys[slot]==key&&ticks-stamp[slot]<20)return heights[slot];
+@@ -50,15 +49,16 @@
+   roofQueries++;int y=world.getTopY(Heightmap.Type.MOTION_BLOCKING,x,z);keys[slot]=key;heights[slot]=y;stamp[slot]=ticks;return y;
+  }
+  @Override public void onTick(){
+-  var mc=MinecraftClient.getInstance();if(mc.player==null||mc.world==null||mc.world.getRegistryKey()!=World.OVERWORLD){if(world!=null)clear();dev.montana.fx.WinterWorld.disable();return;}
++  var mc=MinecraftClient.getInstance();if(mc.player==null||mc.world==null||mc.world.getRegistryKey()!=World.OVERWORLD){if(world!=null)clear();if(mc.world==null){groundSeconds=0;groundProgress=0;nextGroundUpdate=0;}dev.montana.fx.WinterWorld.disable();return;}
+   if(world!=mc.world){clear();world=mc.world;}
+   if(mc.isPaused())return;
+-  if(!accumulate.on())accumulated=1;
+-  dev.montana.fx.WinterWorld.configure(groundSnow.on()&&!volume.on()&&(!accumulate.on()||accumulated>.98f),snowDepth.i(),drifts.on(),snowyGrass.on(),buryPlants.on(),winterTint.on(),snowSteps.on());
+-  if(volume.on()&&(groundSnow.on()||natural.on())){
+-   dev.montana.fx.SnowCover.options(accumulate.on()?accumulationTime.f():0,driftHeight.f(),material.get(),sparkle.f(),!groundSnow.on());
+-   dev.montana.fx.SnowCover.tick(mc.world,mc.player.getX(),mc.player.getZ(),groundRange.d(),snowDepth.f()*.1f,groundSnow.on()&&(!snowOnly.on()||mc.world.getBiome(mc.player.getBlockPos()).value().getPrecipitation(mc.player.getBlockPos(),mc.world.getSeaLevel())==Biome.Precipitation.SNOW)?1:0,drifts.on());
+-  }else dev.montana.fx.SnowCover.clear();
++  // The same progress is used for all loaded/newly loaded chunks, never centred on the player.
++  if(groundSnow.on())groundSeconds+=.05;else {groundSeconds=0;groundProgress=0;nextGroundUpdate=0;}
++  float targetProgress=accumulate.on()?dev.montana.fx.WinterProgress.amount(groundSeconds,accumulationTime.d()):1;
++  long now=System.nanoTime();
++  // Bounded remeshing: at most one world reload per 3 s during the transition; none after it.
++  if(!accumulate.on()||now>=nextGroundUpdate||targetProgress>=1){groundProgress=targetProgress;nextGroundUpdate=now+3_000_000_000L;}
++  dev.montana.fx.WinterWorld.configure(groundSnow.on(),snowDepth.i(),false,snowyGrass.on(),buryPlants.on(),winterTint.on(),snowSteps.on(),groundProgress);
+   ticks++;roofQueries=0;boolean storm=style.is("Метель");double R=radius.d(),px=mc.player.getX(),py=mc.player.getY(),pz=mc.player.getZ();
+   double angle=Math.toRadians(heading.d()),speed=wind.d()*(storm?6:2)*AtmosphereMath.gust(ticks*.05,gusts.f());vx=Math.cos(angle)*speed;vz=Math.sin(angle)*speed;
+   for(int i=count-1;i>=0;i--){Flake f=flakes[i];f.px=f.x;f.py=f.y;f.pz=f.z;f.age+=.05f;
+@@ -66,7 +66,7 @@
+    double dx=f.x-px,dz=f.z-pz;if(dx*dx+dz*dz>(R+4)*(R+4)||f.y<py-10||f.y>py+30){remove(i);continue;}
+    int bx=(int)Math.floor(f.x),bz=(int)Math.floor(f.z);
+    if(bx!=f.gx||bz!=f.gz||(ticks+i)%20==0){double ground=roof(bx,bz);if(Double.isFinite(ground)){f.roof=ground;f.gx=bx;f.gz=bz;}else f.roof=Double.NaN;}
+-   if(f.y<=f.roof+.02){if(accumulate.on())accumulated=Math.min(1,accumulated+.05f/Math.max(5,accumulationTime.f()));remove(i);}
++   if(f.y<=f.roof+.02){remove(i);}
+   }
+   boolean here=!snowOnly.on()||world.getBiome(mc.player.getBlockPos()).value().getPrecipitation(mc.player.getBlockPos(),world.getSeaLevel())==Biome.Precipitation.SNOW;
+   int target=here?AtmosphereMath.target(density.d(),R,Optimization.fxScale(),storm):0;
+@@ -84,7 +84,6 @@
+  }
+  @Override public void onRender3D(float td){
+   if(world==null)return;
+-  if(volume.on()&&(groundSnow.on()||natural.on()))dev.montana.fx.SnowCover.render(material.is("Искристый")||material.is("Ледяной")||material.is("Мокрый"));
+   if(count==0)return;float partial=AtmosphereMath.clamp(td,0,1);double R=radius.d(),r2=R*R;
+   boolean storm=style.is("Метель"),simple=storm||style.is("Мягкие хлопья")||Optimization.lowQuality();float blur=blurFar.f();
+   var mc=MinecraftClient.getInstance();double focal=mc.getWindow().getFramebufferHeight()/(2*Math.tan(Math.toRadians(mc.options.getFov().getValue())*.5));

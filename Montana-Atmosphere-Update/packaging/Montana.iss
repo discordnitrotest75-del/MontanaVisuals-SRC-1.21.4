@@ -24,14 +24,15 @@ OutputDir={#ReleaseDir}\ForFriend
 OutputBaseFilename=Montana-Setup
 SetupIconFile={#PackagingDir}\montana.ico
 UninstallDisplayIcon={app}\Montana-Launcher.exe
-WizardStyle=modern dark polar includetitlebar
-WizardBackColor=$1B100C
-WizardImageBackColor=$1B100C
+WizardStyle=modern dark includetitlebar
+WizardStyleFile={#PackagingDir}\montana-dark.vsf
+WizardBackColor=$000000
+WizardImageBackColor=$000000
 WizardSizePercent=110
 WizardResizable=yes
 DisableWelcomePage=no
-WizardImageFile={#PackagingDir}\wizard.bmp
-WizardSmallImageFile={#PackagingDir}\wizard-small.bmp
+WizardImageFile={#PackagingDir}\wizard.bmp,{#PackagingDir}\wizard-240.bmp,{#PackagingDir}\wizard-336.bmp,{#PackagingDir}\wizard-430.bmp
+WizardSmallImageFile={#PackagingDir}\wizard-small.bmp,{#PackagingDir}\wizard-small-77.bmp,{#PackagingDir}\wizard-small-97.bmp,{#PackagingDir}\wizard-small-124.bmp
 WizardImageStretch=yes
 Compression=lzma2/normal
 SolidCompression=yes
@@ -41,7 +42,25 @@ SetupLogging=yes
 [Languages]
 Name: "russian"; MessagesFile: "compiler:Languages\Russian.isl"
 [Messages]
-WelcomeLabel2=Лаунчер будет установлен для текущего пользователя.%n%nПри необходимости будет загружен и установлен подписанный Microsoft WebView2 для входа Microsoft. Нужен интернет.%n%nПосле установки лаунчер откроется. Ключ Montana вводится перед установкой, затем достаточно войти в аккаунт. Активация действует без срока до удаления Montana; после удаления ключ можно ввести снова. Java, Minecraft и игровые файлы лаунчер скачает сам.%n%nМиры и аккаунты в папке .montana не удаляются.
+WelcomeLabel1=Установка [name]
+ClickNext=Нажми «Далее», чтобы продолжить, или «Отмена», чтобы выйти.
+WelcomeLabel2=Лаунчер установится только для тебя, права администратора не нужны.%n%nНа следующем шаге введи ключ Montana. Java, Minecraft и игровые файлы лаунчер скачает сам, поэтому нужен интернет.%n%nДля входа в аккаунт Microsoft нужен WebView2. Если его нет, установщик сам скачает и поставит подписанную версию от Microsoft.%n%nМиры и аккаунты в папке .montana при удалении остаются.
+SelectDirDesc=Куда установить [name]?
+SelectDirLabel3=[name] будет установлен в эту папку.
+SelectDirBrowseLabel=Нажми «Далее», чтобы продолжить, или «Обзор», чтобы выбрать другую папку.
+WizardSelectTasks=Дополнительно
+SelectTasksDesc=Что ещё сделать при установке?
+SelectTasksLabel2=Отметь нужное и нажми «Далее»:
+ReadyLabel1=Проверь, что всё верно.
+ReadyLabel2a=Нажми «Установить», чтобы начать, или «Назад», чтобы что-то изменить.
+ReadyLabel2b=Нажми «Установить», чтобы начать.
+PreparingDesc=Подготовка к установке [name].
+InstallingLabel=Подожди, пока [name] устанавливается.
+FinishedHeadingLabel=[name] установлен
+FinishedLabelNoIcons=Всё готово.
+FinishedLabel=Лаунчер можно открыть из меню «Пуск» или ярлыком на рабочем столе.
+ClickFinish=Нажми «Завершить», чтобы закрыть установщик.
+ExitSetupMessage=Установка не завершена. Если выйти сейчас, лаунчер не будет установлен.%n%nУстановщик можно запустить снова позже.%n%nВыйти из установки?
 [Tasks]
 Name: "desktopicon"; Description: "Создать ярлык на рабочем столе"; GroupDescription: "Ярлыки:"
 [Files]
@@ -65,16 +84,16 @@ procedure StyleInstallerControl(Control: TControl);
 var I: Integer; Container: TWinControl;
 begin
   Control.StyleElements := Control.StyleElements - [seFont];
-  if Control is TNewButton then TNewButton(Control).Font.Color := $00FFF7EF;
+  if Control is TNewButton then TNewButton(Control).Font.Color := $00F5F5F5;
   if Control is TNewCheckListBox then begin
-    TNewCheckListBox(Control).Color := $001B100C;
-    TNewCheckListBox(Control).Font.Color := $00FFF7EF;
+    TNewCheckListBox(Control).Color := $00000000;
+    TNewCheckListBox(Control).Font.Color := $00F5F5F5;
   end;
-  if Control is TNewStaticText then TNewStaticText(Control).Font.Color := $00FFF7EF;
-  if Control is TLabel then TLabel(Control).Font.Color := $00FFF7EF;
+  if Control is TNewStaticText then TNewStaticText(Control).Font.Color := $00F5F5F5;
+  if Control is TLabel then TLabel(Control).Font.Color := $00F5F5F5;
   if Control is TNewEdit then begin
-    TNewEdit(Control).Color := $00362518;
-    TNewEdit(Control).Font.Color := $00FFFAF6;
+    TNewEdit(Control).Color := $00161616;
+    TNewEdit(Control).Font.Color := $00FFFFFF;
   end;
   if Control is TWinControl then begin
     Container := TWinControl(Control);
@@ -84,24 +103,24 @@ end;
 procedure ApplyInstallerTheme;
 var I: Integer;
 begin
-  WizardForm.Color := $001B100C;
-  WizardForm.Font.Color := $00FFF7EF;
-  WizardForm.MainPanel.Color := $001B100C;
-  WizardForm.InnerPage.Color := $001B100C;
+  WizardForm.Color := $00000000;
+  WizardForm.Font.Color := $00F5F5F5;
+  WizardForm.MainPanel.Color := $00000000;
+  WizardForm.InnerPage.Color := $00000000;
   { TNewNotebook does not expose Color to Pascal Script; style its pages. }
   for I := 0 to WizardForm.OuterNotebook.PageCount - 1 do
-    WizardForm.OuterNotebook.Pages[I].Color := $001B100C;
+    WizardForm.OuterNotebook.Pages[I].Color := $00000000;
   { TNewNotebook does not expose Color to Pascal Script; style its pages. }
   for I := 0 to WizardForm.InnerNotebook.PageCount - 1 do
-    WizardForm.InnerNotebook.Pages[I].Color := $001B100C;
-  WizardForm.TasksList.Color := $001B100C;
-  WizardForm.TasksList.Font.Color := $00FFF7EF;
-  WizardForm.ComponentsList.Color := $001B100C;
-  WizardForm.ComponentsList.Font.Color := $00FFF7EF;
+    WizardForm.InnerNotebook.Pages[I].Color := $00000000;
+  WizardForm.TasksList.Color := $00000000;
+  WizardForm.TasksList.Font.Color := $00F5F5F5;
+  WizardForm.ComponentsList.Color := $00000000;
+  WizardForm.ComponentsList.Font.Color := $00F5F5F5;
   StyleInstallerControl(WizardForm);
-  WizardForm.NextButton.Font.Color := $00FFF7EF;
-  WizardForm.BackButton.Font.Color := $00FFF7EF;
-  WizardForm.CancelButton.Font.Color := $00FFF7EF;
+  WizardForm.NextButton.Font.Color := $00F5F5F5;
+  WizardForm.BackButton.Font.Color := $00F5F5F5;
+  WizardForm.CancelButton.Font.Color := $00F5F5F5;
 end;
 procedure CurPageChanged(CurPageID: Integer);
 begin
@@ -115,9 +134,9 @@ begin
     'Введи подписанный ключ Montana. Проверка локальная, без HWID и сервера. ' +
     'Активация действует до удаления Montana. Приватный XML владельца сюда вводить нельзя.');
   LicensePage.Add('Ключ Montana:', True);
-  LicensePage.Surface.Color := $001B100C;
-  LicensePage.Edits[0].Color := $00362518;
-  LicensePage.Edits[0].Font.Color := $00FFFAF6;
+  LicensePage.Surface.Color := $00000000;
+  LicensePage.Edits[0].Color := $00161616;
+  LicensePage.Edits[0].Font.Color := $00FFFFFF;
   LicensePage.Edits[0].MaxLength := 8192;
   AcceptedKey := '';
   LicensePage.Values[0] := '';

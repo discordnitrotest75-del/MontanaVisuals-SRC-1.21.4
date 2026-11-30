@@ -1,0 +1,40 @@
+{
+  "revision": 4,
+  "date": "2026-11-10",
+  "status": "source-only; NOT full Minecraft/Windows build",
+  "java_syntax": "PASS syntax-only Java 21 parsing files=188",
+  "fresh_dependency_free_tests": {
+    "FeatureSelfTest": "PASS dependency-free checks=8424",
+    "AtmosphereSelfTest": "PASS atmosphere/artwork checks=30018",
+    "RevisionSelfTest": "PASS revision checks=125055",
+    "WinterProgressSelfTest": "PASS winter-world checks=652426; world coordinates, monotonic reveal, finite timing",
+    "CombatRevisionSelfTest": "PASS combat revision checks=356684; currency meshes and radial targets"
+  },
+  "structural_checks": {
+    "csharp_lexical_balance_files": 16,
+    "admin_dpapi_current_user": true,
+    "admin_persist_before_display": true,
+    "admin_no_external_key_path_saved": true,
+    "admin_history_and_copy": true,
+    "admin_security_reference": true,
+    "setup_and_cli_validator_match": true,
+    "setup_key_write_without_bom": true,
+    "launcher_clock_check": true,
+    "launcher_live_gate": true,
+    "launcher_check_before_java": true,
+    "snow_no_local_ground_renderer": true,
+    "snow_vanilla_chunk_mesh_hook": true,
+    "snow_world_coordinate_progress": true
+  },
+  "literal_icon_references_missing": [],
+  "not_run": [
+    "Gradle/Fabric full build",
+    "Minecraft runtime and mixin application",
+    "classic/slim skin and armor render",
+    "Windows .NET compilation and execution",
+    "Inno Setup compilation/execution",
+    "FunTime server measurement",
+    "Discord owner asset verification"
+  ],
+  "technical_preview": "currency-preview.png is a software geometry preview, not a game screenshot"
+}

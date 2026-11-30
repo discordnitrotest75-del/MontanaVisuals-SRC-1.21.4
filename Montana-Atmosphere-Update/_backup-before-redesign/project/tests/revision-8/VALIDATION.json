@@ -1,0 +1,18 @@
+{
+  "RibbonSelfTest": "PASS ribbon checks=42019; attached geometry, shared seams, camera independence, stable repeat phase",
+  "FeatureSelfTest": "PASS dependency-free checks=8424",
+  "AtmosphereSelfTest": "PASS atmosphere/artwork checks=30018",
+  "RevisionSelfTest": "PASS revision checks=125055",
+  "WinterProgressSelfTest": "PASS winter-world checks=652426; world coordinates, monotonic reveal, finite timing",
+  "CombatRevisionSelfTest": "PASS combat revision checks=413228; currency meshes and radial targets",
+  "FinalAuditSelfTest": "PASS final audit checks=5267; config bounds, render math, pooled poses, bounded diagnostics",
+  "HolidaySelfTest": "PASS holiday checks=494764; 16 dances, reused poses, 9 festive weapon meshes",
+  "VisualUpdateSelfTest": "PASS visual update checks=102625; continuous snow height, reversible transition, side-oriented zones",
+  "syntax": "PASS syntax-only Java 21 parsing files=197",
+  "scope": "This revision specifically changes Trails text. Cape/outer skin layers, Player Glow, Item Zones, and Fast Swap are unchanged from 1.6.8, not claimed fixed by this archive.",
+  "limitations": [
+    "No live Minecraft/Fabric type-check, game/GL validation or FPS benchmark",
+    "Retained eight suites re-run from 1.6.8 compiled pure helpers; new RibbonMath compiled freshly",
+    "Windows .NET, Inno and PowerShell not executed locally"
+  ]
+}
