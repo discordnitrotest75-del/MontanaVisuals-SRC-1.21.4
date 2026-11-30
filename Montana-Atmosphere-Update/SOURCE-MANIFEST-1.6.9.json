@@ -1,0 +1,62 @@
+{
+  "build": "1.6.9-trails",
+  "base": "1.6.8-glass",
+  "full_source": true,
+  "bat_preserved": true,
+  "changed": [
+    {
+      "path": "CHANGELOG-1.6.9.txt",
+      "sha256": "720fed4326b8ffc8519aeb3240127e5ac9decab532da1bc0aaf8329d7564d0fd"
+    },
+    {
+      "path": "START-1.6.9.txt",
+      "sha256": "3165032c2f10f1a5bdf893759f0723d539b161ea41797108ed97067a2946b5db"
+    },
+    {
+      "path": "packaging/Montana.iss",
+      "sha256": "220a36d6be5177fa477cb889faf02fe8a8593abb6460a29bafe6ec82d90d1e28"
+    },
+    {
+      "path": "project/BUILD-NEXT.ps1",
+      "sha256": "739216747f898eb70d81be328905e4abe855febbec2f842d753f03e6f845246e"
+    },
+    {
+      "path": "project/launcher/build-launcher.ps1",
+      "sha256": "dd4b48f5a539c8d0b80f762fd9e5662b16c68b2e86d93218501018f7740ac40f"
+    },
+    {
+      "path": "project/launcher/src/BuildStamp.cs",
+      "sha256": "6e743ada3ca4de3a6f0f796de25266c6821bd054c6ea6678520b7624419c8af6"
+    },
+    {
+      "path": "project/launcher/src/Core.cs",
+      "sha256": "b6139aae8c3497e242fe07ce324634c006d18c3149ed761605c2826cb6f5da2e"
+    },
+    {
+      "path": "project/tests/revision-2/RUN-TESTS.ps1",
+      "sha256": "84e5c7554fc01f2011129f40b0fb8e7f72833bf73d29523255ca614b84debcc4"
+    },
+    {
+      "path": "project/tests/revision-8/RibbonSelfTest.java",
+      "sha256": "356d5137f4fe2a83bb01c7b777145f8e443dedd6512f9e06a65ee251bc74b784"
+    },
+    {
+      "path": "project/tests/revision-8/VALIDATION.json",
+      "sha256": "aee1462d910c0fb165d69f322e96b9cf2ea2e06e1ca2b473a398035bdf41a0fa"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/fx/RibbonMath.java",
+      "sha256": "277939f0a8d1b036b3247983655798b5a41a1e91d483b33b470cc889e86eb3f0"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/modules/VisualEffects.java",
+      "sha256": "bac93ff0a073c4c05371b5a7a5a247fde616fc556da753ce0d1300cb0bdbc392"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/render/Font.java",
+      "sha256": "f42fb74032a77296e281528df92e7b76a09f58def2df89b640423360e534af91"
+    }
+  ],
+  "scope": "This revision specifically changes Trails text. Cape/outer skin layers, Player Glow, Item Zones, and Fast Swap are unchanged from 1.6.8, not claimed fixed by this archive.",
+  "validation": "project/tests/revision-8/VALIDATION.json"
+}

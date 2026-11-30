@@ -1,0 +1,240 @@
+{
+  "build": "1.6.8-glass",
+  "kind": "full-source",
+  "base": "Revision 5",
+  "cumulative": true,
+  "changed_or_new": [
+    {
+      "path": "CHANGELOG-1.6.8.txt",
+      "sha256": "b98d08ada5fd6992416520a3fc89348201df426703c87495e78180f040922b2b"
+    },
+    {
+      "path": "START-1.6.8.txt",
+      "sha256": "9a29e7923db5d3cb0474ae27792fd28d247e026771ac94bc30ccc0411dc2792c"
+    },
+    {
+      "path": "packaging/Montana.iss",
+      "sha256": "497dc97ad5ae0cf70c8ca8b4209ae7b9de34a2eb411582fd4ecf255b419fd438"
+    },
+    {
+      "path": "project/BUILD-NEXT.ps1",
+      "sha256": "04825f5b70cf51bfa51ca26bcd7466417755eef688982ef283bf9a89dafa48ad"
+    },
+    {
+      "path": "project/launcher/assets/village.png",
+      "sha256": "04bf6588be8c4a0622b88e42a5a9416819a7d536d1c57c8713ed50d7ec743a8d"
+    },
+    {
+      "path": "project/launcher/assets/winter.jpg",
+      "sha256": "5a5060c647eab816792d107abf221d9b73acc733459cbd13684fc9dbe1325e4f"
+    },
+    {
+      "path": "project/launcher/build-launcher.ps1",
+      "sha256": "d0ef48a6f94658fa9f0d880f7eef087c1093fa65689ca718e39e47905762f1fa"
+    },
+    {
+      "path": "project/launcher/src/BuildStamp.cs",
+      "sha256": "afde177983690bc55222c40b498f1ec62603df7e042deb43840d6690af1a7929"
+    },
+    {
+      "path": "project/launcher/src/Core.cs",
+      "sha256": "c847cb0f6521701c0a6d0314c2fd49516c5639097808bf256d3ff31d9080130e"
+    },
+    {
+      "path": "project/launcher/src/Engine.cs",
+      "sha256": "0a8a1fb5ce83170f716b6501a071a5ce4d7d2d8bd3c66ff324481170ca475378"
+    },
+    {
+      "path": "project/launcher/src/MainForm.cs",
+      "sha256": "959df9dbf3f80adb9b605e721c579c04cff7bfaa310fac97fd0c8624c415d9ed"
+    },
+    {
+      "path": "project/launcher/src/Pages.cs",
+      "sha256": "10f0b13bc0dd7958b2a9853dfed09ad4957c1e253b4e64ac2211a5417bf9e592"
+    },
+    {
+      "path": "project/launcher/src/SelfTests.cs",
+      "sha256": "9c55a46a7fea4c9313a12acc64b522e5070e590ad5bdb21172e8ca5f627f1f30"
+    },
+    {
+      "path": "project/launcher/src/Visuals.cs",
+      "sha256": "255437a8d7dccde1f6688b169762bfc1353c4a363bbaf74246303e43e87a23af"
+    },
+    {
+      "path": "project/tests/revision-2/RUN-TESTS.ps1",
+      "sha256": "842e8599e86c1d37ab90484f320bb44df0e8dc855d72c105a8d53f914ff49d73"
+    },
+    {
+      "path": "project/tests/revision-4/CombatRevisionSelfTest.java",
+      "sha256": "ae25ab5246efcb01cce49eb436623670c7a3605b52b15a00b8d1aa6d9e6a346f"
+    },
+    {
+      "path": "project/tests/revision-6/HolidaySelfTest.java",
+      "sha256": "2f0cbf03b4e1d9da0b444f4e215e5d73bb75921c64e637e0f4ab3cecb6b81c53"
+    },
+    {
+      "path": "project/tests/revision-6/VALIDATION.json",
+      "sha256": "5b54551229ad82bb58361339655957a4f14272787989b4c9d85c8719c755bf05"
+    },
+    {
+      "path": "project/tests/revision-7/VALIDATION.json",
+      "sha256": "bae72959e4c7050d889cdf0e930b17afba4b40ea92fed7829355844118d55642"
+    },
+    {
+      "path": "project/tests/revision-7/VisualUpdateSelfTest.java",
+      "sha256": "148ddcfd5b85237b5107bbeb6f17fd481bd51821c1bc51de37873e10d759e06f"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/Montana.java",
+      "sha256": "72261ec1f1202674cf1b2213498f3d0fb31949478e79aa12e9fedcd2e83865f8"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/core/ColorSetting.java",
+      "sha256": "8b4eaa1991f8ee60080984656e5e95419176e1eef2f6e8c389d6b659ebbd5ee7"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/core/ConfigManager.java",
+      "sha256": "4eb5e42a09b000051c819c772e9cdeffbf20dcd6118475ddb08fb72a8cd2cd84"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/cosmetics/AccessoryFeature.java",
+      "sha256": "1140b4711cafc0d99db3585b2c009491c13dd9b23d15535ec54b9c214cb587ac"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/cosmetics/EmoteCatalog.java",
+      "sha256": "afa9de11eb8cfcbf42e9b14b506b77525949572f6942b4b64106a3173714bb33"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/cosmetics/EmoteTimeline.java",
+      "sha256": "5afc1ef585e6e788e1d5ce4efccf4fd28aa0578e60b4bf2054e6271a890a0f3b"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/fx/CurrencyMesh.java",
+      "sha256": "081af9b3e532d25434e9594bc82a8fb2fd4345e7988a1846ccd4c7cbf232cf42"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/fx/Particles.java",
+      "sha256": "8162a324e209ec09d806b88ac4c2999187c1b1f492148f48fa2166347e4eae34"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/fx/SnowSurface.java",
+      "sha256": "e90b922325dad4b297f298a95dca66cb82abc40ec48450150a397c2233204bf0"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/fx/SnowTransition.java",
+      "sha256": "7e0d410ab825139cf3eb271a2e3de8b467881dbd912077ace32d54f5f56be3c5"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/fx/VisualWeather.java",
+      "sha256": "d2561bea7ccc052ae9352143adc3ea3b46547abf5294b2e43fd8c3a6fc8be5f5"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/fx/WinterWorld.java",
+      "sha256": "a1695fb2db1fd79cee73e09937bac710263a3e2f78368cbdb6a7e9ef43f3e7a4"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/fx/ZoneBounds.java",
+      "sha256": "bfabd0079a8eb5264be214f43dda9316ec6044dffcd4d3f34d78d5fb403c435c"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/gui/ClickGui.java",
+      "sha256": "dbd8c4f72d0cce325d509a2aa0358e3aa33debf51aff39b899eae67eb6ce7032"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/gui/EmoteWheelScreen.java",
+      "sha256": "251b2c325ee16c53a2a0c52c7430b0beedc9999d037c592ee5c89b598e718a16"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/knife/KnifeModels.java",
+      "sha256": "232ed12000f07e6950d0ec0f9644fe291d281ed8b170f506b198a6c1450b94af"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/knife/Skin.java",
+      "sha256": "1eb48ba467b396461eff8a4eca025e3ed8f53c29cfc4056fdb818717ea2216dc"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/mixin/WeatherMixin.java",
+      "sha256": "62ab2ba587f90ebcf03ae2c05430a64e38be8aa1721363fad9b893567f3a5e48"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/mixin/WorldVisualMixin.java",
+      "sha256": "9e00ec4c0c82062a7b90b8175379587be9d413751253c4468939e96ec44f33ca"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/modules/Cosmetics.java",
+      "sha256": "a3236a665dadfc329cd5b3c1df916d08ab5990c9fa51ecdf5ab9fcdd9487282e"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/modules/Emotes.java",
+      "sha256": "26f2f65301af6796f6247672923931f3994ef0aab71eaa7049a7a46bcb7cd53a"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/modules/ItemZones.java",
+      "sha256": "4db65613b2f8c19f58d64b341a52ff88cf4da9e48258a6045fd543c4694cba91"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/modules/KnifeSkinsModule.java",
+      "sha256": "3d4b11c35861aba946faed1609c18796ab8ed8d7e8d18726087736e8f88ecbb3"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/modules/RealisticRain.java",
+      "sha256": "64051d0a38d8be27fdd90790f7e9c0aa8611ed6f676dc777ec8656f2cb2ddb26"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/modules/Snowfall.java",
+      "sha256": "b5ddddd97984f7b82efeca1244d7bf0a0f59f0e23207a61038900810441ddce0"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/modules/StyledInventory.java",
+      "sha256": "4bac0a95eea7c59d5b0ac0c96c201939ce88418e7d9622bac866c601bbffa044"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/modules/ThemeModule.java",
+      "sha256": "a2d1ee8dfaa650cd98491f0f3d771019d53c7782e99ffacd429bb920d3d3abea"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/modules/VisualEffects.java",
+      "sha256": "34e412088c8de31bf73ea69735da6c3b93f4acf80110625772df781c201097ce"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/render/AnimatedWallpaper.java",
+      "sha256": "b5ce1ea79f071ba5b50b600e7ca46d9799745db87f48c74373eb20a8ea9583cf"
+    },
+    {
+      "path": "project/visuals/src/main/resources/assets/montana/WALLPAPER_CREDITS.txt",
+      "sha256": "820913404409df6efbd785d17bff13c523d01dfa86fff29ca2e293976e4d04c2"
+    },
+    {
+      "path": "project/visuals/src/main/resources/assets/montana/shaders/core/landscape.fsh",
+      "sha256": "5bc27001d616a8c9b4ae212ed4d55490ac8eec6b231665367a22a05e237c1841"
+    },
+    {
+      "path": "project/visuals/src/main/resources/assets/montana/textures/gui/winter.png",
+      "sha256": "a893185c05044c51d0905679f40c87377c60e3131d3eeab9e95b1878605d7d09"
+    },
+    {
+      "path": "project/visuals/src/main/resources/assets/montana/textures/gui/winter_village.png",
+      "sha256": "04bf6588be8c4a0622b88e42a5a9416819a7d536d1c57c8713ed50d7ec743a8d"
+    }
+  ],
+  "removed": [
+    "project/launcher/assets/landscape.jpg",
+    "project/visuals/src/main/resources/assets/montana/textures/gui/landscape.png",
+    "project/visuals/src/main/resources/assets/montana/textures/gui/liquid_marble.png",
+    "project/visuals/src/main/resources/assets/montana/textures/gui/lock_reference.png",
+    "project/visuals/src/main/resources/assets/montana/textures/gui/minecraft_dusk.png",
+    "project/visuals/src/main/resources/assets/montana/textures/gui/minecraft_morning.png",
+    "project/visuals/src/main/resources/assets/montana/textures/gui/newyear_night.png",
+    "project/visuals/src/main/resources/assets/montana/textures/gui/newyear_tree.png",
+    "project/visuals/src/main/resources/assets/montana/textures/gui/purple_liquid.png",
+    "project/visuals/src/main/resources/assets/montana/textures/gui/rose_landscape.png",
+    "project/visuals/src/main/resources/assets/montana/textures/gui/sakura.png",
+    "project/visuals/src/main/resources/assets/montana/textures/gui/violet_chrome.png",
+    "project/visuals/src/main/resources/assets/montana/textures/gui/wallpaper_atlas.png",
+    "project/visuals/src/main/resources/assets/montana/wallpaper/winter.mvw",
+    "project/visuals/src/main/resources/assets/montana/wallpapers/winter_evening.mvw"
+  ],
+  "bat_bytes_preserved": true,
+  "full_file_count": 606,
+  "validation": "project/tests/revision-7/VALIDATION.json"
+}

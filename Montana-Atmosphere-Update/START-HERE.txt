@@ -1,0 +1,5 @@
+SOURCE UPDATE 1.6.13-key-winter
+
+Admin-issued key remains REQUIRED. No HWID and no activation server.
+Run BUILD-RELEASE.bat; then test the newly built Release/ForFriend/Montana-Setup.exe.
+Stale prebuilt EXEs are excluded. See KEY-AND-WINTER-README.md for build/test details.

@@ -1,0 +1,14 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "dev.montana.mixin.winter",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "SodiumLevelSliceMixin",
+    "SodiumSectionManagerMixin",
+    "EntitySnowStepMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

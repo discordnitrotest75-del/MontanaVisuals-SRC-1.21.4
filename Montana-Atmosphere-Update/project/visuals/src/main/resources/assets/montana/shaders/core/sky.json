@@ -1,0 +1,63 @@
+{
+  "vertex": "montana:core/sky",
+  "fragment": "montana:core/sky",
+  "samplers": [],
+  "uniforms": [
+    {
+      "name": "InvViewProj",
+      "type": "matrix4x4",
+      "count": 16,
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "SkyParams",
+      "type": "float",
+      "count": 4,
+      "values": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "name": "SkyTint",
+      "type": "float",
+      "count": 4,
+      "values": [
+        0.5,
+        0.3,
+        0.9,
+        1
+      ]
+    },
+    {
+      "name": "SkyVisual",
+      "type": "float",
+      "count": 4,
+      "values": [
+        0.65,
+        0.7,
+        0.6,
+        0
+      ]
+    }
+  ]
+}

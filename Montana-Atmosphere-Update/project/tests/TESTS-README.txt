@@ -1,0 +1,3 @@
+Scope: pure Java helper/regression tests; syntax-only parsing; adapted WebGL2 sky compilation/rendering. No fake Minecraft dependency stubs are included or used to claim a game build.
+Compile AtmosphereSelfTest with fx/AtmosphereMath.java and util/DiscordArtwork.java using javac --release 21 -encoding UTF-8; run with java. Compile FeatureSelfTest with knife/{KnifeModels,Mesh,Skin}, cosmetics/EmoteTimeline and util/ImageClipboard; run with -Djava.awt.headless=true and a JSON output path argument. ParseSources uses only the JDK compiler parser, not dependency/type resolution.
+check-sky-webgl2.js needs Node + Playwright Chromium; run in project/tests, set CHROMIUM_PATH for a system Chromium. Technical sky PNGs are shader previews, not in-game screenshots.

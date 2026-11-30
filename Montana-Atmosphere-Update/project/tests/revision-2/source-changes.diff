@@ -1,0 +1,1342 @@
+--- before/VALIDATION.json
++++ after/VALIDATION.json
+@@ -1,249 +1,41 @@
+ {
+-  "release": "0.10.1-beta+1.21.4",
+-  "java_runtime": "Corretto 25; real javac --release 21",
+-  "unit_and_regression_log": "atmosphere-self-tests.log",
+-  "java_check": "syntax-only parser, not full dependency/type checking",
+-  "json_resources": 32,
+-  "licence_unchanged": [
+-    "java/dev/montana/License.java",
+-    "resources/montana-build.properties"
++  "revision": "0.10.1-beta-revision-2",
++  "target": "Minecraft 1.21.4 / Fabric / Java 21",
++  "status": "source-update-needs-windows-build-and-game-test",
++  "executed": {
++    "java21_syntax_files": 181,
++    "feature_self_test_checks": 8424,
++    "atmosphere_self_test_checks": 30018,
++    "revision_self_test_checks": 125055,
++    "new_snow_shader_webgl2_compile": "pass",
++    "new_snow_shader_webgl2_link": "pass",
++    "json_parse": "pass",
++    "sound_references": "all present",
++    "private_owner_key": "not packaged"
++  },
++  "not_executed": [
++    "Full Fabric Loom dependency/type compilation and remap",
++    "Mixin injection validation against a running Minecraft client",
++    "Windows launcher/admin/installer compilation and launch",
++    "Full in-game visual QA",
++    "Iris/Sodium integration run",
++    "Live weather request success",
++    "Real Discord IPC and account-side icon upload",
++    "FPS/performance benchmarks"
+   ],
+-  "minecraft_runtime": "NOT TESTED",
+-  "windows_installer": "NOT BUILT HERE",
+-  "discord_live_ipc": "NOT TESTED; owner must upload app/art assets",
+-  "full_gradle_build": {
+-    "success": false,
+-    "reason": "Available Java 25 is incompatible with Gradle 8.12.1: Unsupported class file major version 69",
+-    "windows_requirement": "JDK 21",
+-    "log": "project/tests/gradle-build.log"
++  "network_probe": {
++    "url": "https://services.gradle.org/distributions/gradle-8.12.1-bin.zip.sha256",
++    "outcome": "URLError: [Errno -2] Name or service not known"
+   },
+-  "shader_test": {
+-    "tests": [
+-      {
+-        "mode": 0,
+-        "quality": 0.25,
+-        "min": 6,
+-        "max": 70
+-      },
+-      {
+-        "mode": 0,
+-        "quality": 0.65,
+-        "min": 6,
+-        "max": 70
+-      },
+-      {
+-        "mode": 0,
+-        "quality": 1,
+-        "min": 6,
+-        "max": 69
+-      },
+-      {
+-        "mode": 1,
+-        "quality": 0.25,
+-        "min": 5,
+-        "max": 65
+-      },
+-      {
+-        "mode": 1,
+-        "quality": 0.65,
+-        "min": 5,
+-        "max": 66
+-      },
+-      {
+-        "mode": 1,
+-        "quality": 1,
+-        "min": 5,
+-        "max": 64
+-      },
+-      {
+-        "mode": 2,
+-        "quality": 0.25,
+-        "min": 33,
+-        "max": 118
+-      },
+-      {
+-        "mode": 2,
+-        "quality": 0.65,
+-        "min": 33,
+-        "max": 118
+-      },
+-      {
+-        "mode": 2,
+-        "quality": 1,
+-        "min": 33,
+-        "max": 117
+-      },
+-      {
+-        "mode": 3,
+-        "quality": 0.25,
+-        "min": 5,
+-        "max": 37
+-      },
+-      {
+-        "mode": 3,
+-        "quality": 0.65,
+-        "min": 5,
+-        "max": 36
+-      },
+-      {
+-        "mode": 3,
+-        "quality": 1,
+-        "min": 6,
+-        "max": 37
+-      },
+-      {
+-        "mode": 4,
+-        "quality": 0.25,
+-        "min": 6,
+-        "max": 75
+-      },
+-      {
+-        "mode": 4,
+-        "quality": 0.65,
+-        "min": 6,
+-        "max": 75
+-      },
+-      {
+-        "mode": 4,
+-        "quality": 1,
+-        "min": 6,
+-        "max": 75
+-      },
+-      {
+-        "mode": 5,
+-        "quality": 0.25,
+-        "min": 84,
+-        "max": 199
+-      },
+-      {
+-        "mode": 5,
+-        "quality": 0.65,
+-        "min": 80,
+-        "max": 199
+-      },
+-      {
+-        "mode": 5,
+-        "quality": 1,
+-        "min": 82,
+-        "max": 199
+-      },
+-      {
+-        "mode": 6,
+-        "quality": 0.25,
+-        "min": 58,
+-        "max": 226
+-      },
+-      {
+-        "mode": 6,
+-        "quality": 0.65,
+-        "min": 58,
+-        "max": 226
+-      },
+-      {
+-        "mode": 6,
+-        "quality": 1,
+-        "min": 58,
+-        "max": 226
+-      },
+-      {
+-        "mode": 7,
+-        "quality": 0.25,
+-        "min": 77,
+-        "max": 180
+-      },
+-      {
+-        "mode": 7,
+-        "quality": 0.65,
+-        "min": 77,
+-        "max": 180
+-      },
+-      {
+-        "mode": 7,
+-        "quality": 1,
+-        "min": 77,
+-        "max": 180
+-      },
+-      {
+-        "mode": 8,
+-        "quality": 0.25,
+-        "min": 94,
+-        "max": 206
+-      },
+-      {
+-        "mode": 8,
+-        "quality": 0.65,
+-        "min": 96,
+-        "max": 207
+-      },
+-      {
+-        "mode": 8,
+-        "quality": 1,
+-        "min": 96,
+-        "max": 207
+-      },
+-      {
+-        "mode": 9,
+-        "quality": 0.25,
+-        "min": 97,
+-        "max": 219
+-      },
+-      {
+-        "mode": 9,
+-        "quality": 0.65,
+-        "min": 100,
+-        "max": 227
+-      },
+-      {
+-        "mode": 9,
+-        "quality": 1,
+-        "min": 98,
+-        "max": 225
+-      },
+-      {
+-        "mode": 10,
+-        "quality": 0.25,
+-        "min": 21,
+-        "max": 144
+-      },
+-      {
+-        "mode": 10,
+-        "quality": 0.65,
+-        "min": 21,
+-        "max": 161
+-      },
+-      {
+-        "mode": 10,
+-        "quality": 1,
+-        "min": 21,
+-        "max": 156
+-      },
+-      {
+-        "mode": 11,
+-        "quality": 0.25,
+-        "min": 69,
+-        "max": 218
+-      },
+-      {
+-        "mode": 11,
+-        "quality": 0.65,
+-        "min": 71,
+-        "max": 228
+-      },
+-      {
+-        "mode": 11,
+-        "quality": 1,
+-        "min": 70,
+-        "max": 225
+-      }
+-    ],
+-    "animationDifference": 741629,
+-    "rotationDifference": 4023176,
+-    "renderer": "WebKit WebGL",
+-    "scope": "GLSL 150 shader source adapted only for #version and ES precision; compile/link/render in WebGL2 SwiftShader. NOT native Minecraft/OpenGL runtime testing."
+-  },
+-  "unit_checks": 30018,
+-  "regression_checks": 8424,
+-  "java_syntax_files": 176,
+-  "new_binary_included": false,
+-  "new_binary_substitution_with_old_jar": false
++  "important_limits": [
++    "Weather depends on external city database; no all-cities guarantee",
++    "Item Zones are configurable previews, not server-authoritative plugin shapes",
++    "Word timing is estimated from line LRC",
++    "Snow accumulation is uniform timed visual growth, not per-flake physical mass",
++    "Snow wet/ice material has local Fresnel/specular highlights, not SSR reflections",
++    "Render artifact fixes are candidates; original issue was not reproduced in-game",
++    "Midnight palette unified in source; not live-synchronized theme switching across processes",
++    "Some runtime bugs may remain until a full build and game test"
++  ],
++  "previous_reports": "Other existing reports are historical and not evidence about revision 2"
+ }--- before/admin-src/Admin.cs
++++ after/admin-src/Admin.cs
+@@ -63,7 +63,7 @@
+  class AdminForm : Form {
+   RSACryptoServiceProvider signer;
+   Label keyState,summary,notice;TextBox token;ComboBox tier;DateTimePicker expiry;Button create,copy;Panel left,right,footer;Header header;
+-  Color bg=Color.FromArgb(15,19,26),card=Color.FromArgb(23,30,40),text=Color.FromArgb(239,244,251),dim=Color.FromArgb(171,183,200),accent=Color.FromArgb(168,201,246);
++  Color bg=Color.FromArgb(12,16,27),card=Color.FromArgb(22,27,35),text=Color.FromArgb(242,244,248),dim=Color.FromArgb(161,172,190),accent=Color.FromArgb(154,168,198);
+   public AdminForm(){Text="Montana Admin — ключи лицензии";StartPosition=FormStartPosition.CenterScreen;ClientSize=new Size(980,710);MinimumSize=new Size(920,760);BackColor=bg;ForeColor=text;Font=new Font("Segoe UI",10);AutoScaleMode=AutoScaleMode.Dpi;
+    try{Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);}catch{}
+    header=new Header();header.SetBounds(0,0,980,176);Controls.Add(header);
+--- before/project/BUILD-NEXT.ps1
++++ after/project/BUILD-NEXT.ps1
+@@ -37,6 +37,7 @@
+     if ($version -notmatch 'version "21[.\"]') { throw 'Эта ветка собирается JDK 21. Передай -JavaHome с папкой JDK 21, чтобы не менять остальные Java в системе.' }
+     $env:JAVA_HOME = $JavaHome
+     $env:PATH = (Join-Path $JavaHome 'bin') + ';' + $env:PATH
++    & (Join-Path $root 'tests\revision-2\RUN-TESTS.ps1') -JavaHome $JavaHome
+     $tools = Join-Path $root '.build-tools'
+     $gradle = Join-Path $tools 'gradle-8.12.1\bin\gradle.bat'
+     if (-not (Test-Path $gradle)) {
+@@ -62,7 +63,7 @@
+     Add-Type -AssemblyName System.IO.Compression.FileSystem
+     $zip = [IO.Compression.ZipFile]::OpenRead($mod)
+     try {
+-        foreach ($name in @('META-INF/montana-protection.json','dev/montana/modules/ScreenBokeh.class','dev/montana/fx/AtmosphereMath.class','assets/montana/textures/misc/lens_bokeh.png','dev/montana/modules/Emotes.class','dev/montana/util/AppearanceUpgrade.class','dev/montana/util/ImageClipboard.class','dev/montana/mixin/ScreenshotClipboardMixin.class','assets/montana/textures/gui/minecraft_morning.png')) {
++        foreach ($name in @('META-INF/montana-protection.json','dev/montana/modules/ScreenBokeh.class','dev/montana/fx/AtmosphereMath.class','assets/montana/textures/misc/lens_bokeh.png','dev/montana/modules/Emotes.class','dev/montana/modules/ItemZones.class','dev/montana/gui/WallpaperScreen.class','dev/montana/gui/EmoteWheelScreen.class','dev/montana/hud/LyricChunks.class','dev/montana/util/LicenseClock.class','assets/montana/textures/misc/white.png','dev/montana/util/AppearanceUpgrade.class','dev/montana/util/ImageClipboard.class','dev/montana/mixin/ScreenshotClipboardMixin.class','assets/montana/textures/gui/minecraft_morning.png')) {
+             if (-not $zip.GetEntry($name)) { throw ('В новом JAR отсутствует: ' + $name) }
+         }
+     } finally { $zip.Dispose() }
+--- before/project/launcher/src/Controls.cs
++++ after/project/launcher/src/Controls.cs
+@@ -10,16 +10,16 @@
+ {
+     static class Theme
+     {
+-        public static readonly Color Bg = Color.FromArgb(15, 18, 24);
+-        public static readonly Color Side = Color.FromArgb(8, 10, 14);
+-        public static readonly Color Bar = Color.FromArgb(8, 10, 14);
++        public static readonly Color Bg = Color.FromArgb(12, 16, 27);
++        public static readonly Color Side = Color.FromArgb(9, 12, 21);
++        public static readonly Color Bar = Color.FromArgb(9, 12, 21);
+         public static readonly Color Card = Color.FromArgb(22, 27, 35);
+         public static readonly Color Card2 = Color.FromArgb(30, 37, 48);
+         public static readonly Color Line = Color.FromArgb(44, 53, 67);
+         public static readonly Color Text = Color.FromArgb(242, 244, 248);
+         public static readonly Color Dim = Color.FromArgb(161, 172, 190);
+-        public static readonly Color A1 = Color.FromArgb(139, 178, 240);   // Montana HUD: синий
+-        public static readonly Color A2 = Color.FromArgb(198, 219, 255);   // Montana HUD: бирюзовый
++        public static readonly Color A1 = Color.FromArgb(154, 168, 198);   // Montana HUD: синий
++        public static readonly Color A2 = Color.FromArgb(208, 219, 239);   // Montana HUD: бирюзовый
+         public static readonly Color Red = Color.FromArgb(240, 82, 92);
+         public static readonly Color Green = Color.FromArgb(52, 211, 120);
+         public static string IconFont = "Segoe MDL2 Assets";
+--- before/project/visuals/src/main/java/dev/montana/License.java
++++ after/project/visuals/src/main/java/dev/montana/License.java
+@@ -12,7 +12,7 @@
+  private static volatile boolean active=false;
+  private static long expires=0;
+  private static String message="Лицензия не найдена или недействительна";
+- public static boolean allowed(){return Mf0bd75af0e.p(1,active?1:0,expires,System.currentTimeMillis()/1000);}
++ public static boolean allowed(){return Mf0bd75af0e.p(1,active?1:0,expires,dev.montana.util.LicenseClock.now());}
+  public static String message(){return message;}
+  static long validate(String text,long now)throws Exception{
+   String[] parts=text.trim().split("\\.",-1);if(parts.length!=2||text.length()>4096)throw new Exception("format");
+@@ -30,7 +30,9 @@
+  public static void load(Path gameDir){
+   if(!REQUIRE_LICENSE){active=true;expires=Long.MAX_VALUE;message="Owner build: license not required";return;}
+   active=false;expires=0;try{
+-  String text=Files.readString(gameDir.resolve("montana").resolve("license.key"),StandardCharsets.UTF_8);
+-  expires=validate(text,System.currentTimeMillis()/1000);active=true;message="Лицензия активна";
++  Path file=gameDir.resolve("montana").resolve("license.key");
++  if(Files.size(file)>8192)throw new Exception("license size");
++  String text=Files.readString(file,StandardCharsets.UTF_8);
++  expires=validate(text,dev.montana.util.LicenseClock.now());active=true;message="Лицензия активна";
+  }catch(Exception e){message="Лицензия Montana недействительна или срок истёк";}}
+ }
+--- before/project/visuals/src/main/java/dev/montana/Montana.java
++++ after/project/visuals/src/main/java/dev/montana/Montana.java
+@@ -66,8 +66,7 @@
+         });
+         Modules.registerAll();
+         ConfigManager.loadStartup();
+-        dev.montana.util.AppearanceUpgrade.apply();
+-        dev.montana.util.AtmosphereUpgrade.apply();
++        // Keep the user's existing settings; reference presets are explicitly selected in the menu.
+         initialized = true;
+ 
+         guiKey = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.montana.gui", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_SHIFT, "Montana Visuals"));
+@@ -174,13 +173,16 @@
+                 m.onRender3D(td);
+             } catch (Throwable e) {
+                 LOG.error("render3D " + m.name, e);
+-            }
++            } finally { W3D.blend=W3D.ADD;W3D.solid=false; }
++
+         }
+         W3D.flush();
+         dev.montana.modules.Marks marks = ModuleManager.get(dev.montana.modules.Marks.class);
+         if (marks != null && marks.isEnabled()) {
+             try { marks.renderWorldLabels(td); } catch (Throwable e) { LOG.error("world marks", e); }
+         }
++        var trail=ModuleManager.get(dev.montana.modules.VisualEffects.Trails.class);
++        if(trail!=null&&trail.isEnabled()){try{trail.renderLabels();}catch(Throwable e){LOG.error("trail text",e);}}
+         dev.montana.hud.MediaHud media = ModuleManager.get(dev.montana.hud.MediaHud.class);
+         if (!skipMedia && media != null && media.isEnabled()) {
+             try { media.renderWorldText(td); } catch (Throwable e) { LOG.error("world lyrics", e); }
+@@ -267,7 +269,9 @@
+         MinecraftClient mc = MinecraftClient.getInstance();
+         int code = -100 - button;
+         if (mc.currentScreen != null) {
+-            dev.montana.hud.MediaHud media = ModuleManager.get(dev.montana.hud.MediaHud.class);
++            var trail=ModuleManager.get(dev.montana.modules.VisualEffects.Trails.class);
++        if(trail!=null&&trail.isEnabled()){try{trail.renderLabels();}catch(Throwable e){LOG.error("trail text",e);}}
++        dev.montana.hud.MediaHud media = ModuleManager.get(dev.montana.hud.MediaHud.class);
+             if (media != null && media.isEnabled() && media.seekClick(button, action)) return true;
+             if (action == GLFW.GLFW_RELEASE) for (Module m : ModuleManager.all()) if (m.bind.hold && m.bind.get() == code) m.setEnabled(false);
+             return false;
+--- before/project/visuals/src/main/java/dev/montana/core/ConfigManager.java
++++ after/project/visuals/src/main/java/dev/montana/core/ConfigManager.java
+@@ -39,6 +39,10 @@
+     public static JsonObject serialize() {
+         JsonObject root = new JsonObject();
+         root.addProperty("version", Montana.VERSION);
++        if(dev.montana.modules.ThemeModule.I!=null){
++            root.addProperty("menuWallpaper",dev.montana.modules.ThemeModule.I.wallpaper.get());
++            root.addProperty("menuWallpaperMotion",dev.montana.modules.ThemeModule.I.wallpaperMotion.on());
++        }
+         JsonObject mods = new JsonObject();
+         for (Module m : ModuleManager.all()) {
+             JsonObject o = new JsonObject();
+@@ -68,6 +72,12 @@
+     public static void apply(JsonObject root) {
+         if (root == null || !root.has("modules")) return;
+         JsonObject mods = root.getAsJsonObject("modules");
++        var theme=dev.montana.modules.ThemeModule.I;
++        if(theme!=null){
++            if(root.has("menuWallpaper"))theme.wallpaper.load(root.get("menuWallpaper"));
++            else if(mods.has("Theme")){var legacy=mods.getAsJsonObject("Theme");if(legacy.has("settings")){var settings=legacy.getAsJsonObject("settings");if(settings.has("Фон меню"))theme.wallpaper.load(settings.get("Фон меню"));}}
++            if(root.has("menuWallpaperMotion"))theme.wallpaperMotion.load(root.get("menuWallpaperMotion"));
++        }
+         for (Module m : ModuleManager.all()) {
+             if (!mods.has(m.name)) continue;
+             try {
+@@ -79,7 +89,10 @@
+                         JsonElement e = s.get(key(st));
+                         if (e == null) e = s.get(st.name);
+                         if (e == null && m.name.equals("Cosmetics") && st.name.equals("Вариант косметики")) e=s.get("Вариант плаща");
+-                        if (e != null) st.load(e);
++                        if(e!=null){
++                            if(m==dev.montana.modules.ThemeModule.I&&st==dev.montana.modules.ThemeModule.I.preset){String old=e.getAsString();if(old.equals("Minecraft")||old.equals("Mono"))e=new com.google.gson.JsonPrimitive("Обычная");}
++                            st.load(e);
++                        }
+                     }
+                 }
+                 if (m instanceof HudModule h) {
+@@ -132,6 +145,7 @@
+     public static boolean load(String name) {
+         Path f = file(name);
+         if (!Files.exists(f)) return false;
++        try{if(Files.size(f)>2*1024*1024)return false;}catch(IOException e){return false;}
+         try {
+             JsonObject root = JsonParser.parseString(Files.readString(f, StandardCharsets.UTF_8)).getAsJsonObject();
+             if (!root.has("modules") || !root.get("modules").isJsonObject()) throw new IllegalArgumentException("Missing modules");
+--- before/project/visuals/src/main/java/dev/montana/core/NumberSetting.java
++++ after/project/visuals/src/main/java/dev/montana/core/NumberSetting.java
+@@ -27,7 +27,7 @@
+     public double d() { return value; }
+ 
+     public void set(Double v) {
+-        double x = Math.max(min, Math.min(max, v));
++        double x = v==null||!Double.isFinite(v)?def:Math.max(min, Math.min(max, v));
+         if (step > 0) x = Math.round((x - min) / step) * step + min;
+         x = Math.max(min, Math.min(max, x));
+         value = Math.round(x * 10000.0) / 10000.0;
+--- before/project/visuals/src/main/java/dev/montana/cosmetics/EmoteTimeline.java
++++ after/project/visuals/src/main/java/dev/montana/cosmetics/EmoteTimeline.java
+@@ -12,6 +12,10 @@
+    case "Шаффл"->{p[12]=sin*.65f;p[15]=-sin*.65f;p[14]=cos*.10f;p[17]=-cos*.10f;p[6]=-.35f-sin*.45f;p[9]=-.35f+sin*.45f;p[8]=-.15f;p[11]=.15f;p[1]=sin*.10f;p[2]=cos*.12f;}
+    case "Робот"->{float step=smooth((Math.sin(a*.5)+1)*.5);p[6]=-.3f-step*1.1f;p[7]=-.55f;p[9]=-1.4f+step*1.1f;p[10]=.55f;p[1]=(step-.5f)*.55f;p[4]=-(step-.5f)*.55f;p[12]=sin*.16f;p[15]=-sin*.16f;}
+    case "Победа"->{p[6]=-2.6f;p[9]=-2.6f;p[8]=-.4f-sin*.18f;p[11]=.4f+sin*.18f;p[2]=sin*.13f;p[3]=-.12f;p[12]=cos*.15f;p[15]=-cos*.15f;}
++   case "Поклон"->{p[0]=.65f*(.5f-.5f*cos);p[3]=.25f;p[6]=-.2f;p[9]=-.2f;}
++   case "Разминка"->{p[8]=sin*1.1f;p[11]=-sin*1.1f;p[2]=sin*.08f;p[12]=cos*.12f;p[15]=-cos*.12f;}
++   case "Даб"->{p[6]=-1.6f;p[8]=-1.0f;p[9]=-1.3f;p[10]=-.7f;p[11]=-.3f;p[4]=-.45f;p[2]=-.12f;}
++   case "Дирижёр"->{p[6]=-1.1f+sin*.5f;p[9]=-1.1f+cos*.5f;p[8]=-.25f;p[11]=.25f;p[1]=sin*.08f;}
+    default->{return p;}
+   }
+   for(int i=0;i<p.length;i++)p[i]*=w;return p;
+--- before/project/visuals/src/main/java/dev/montana/fx/Particles.java
++++ after/project/visuals/src/main/java/dev/montana/fx/Particles.java
+@@ -14,6 +14,7 @@
+     public static final class P {
+         public double x, y, z, vx, vy, vz;
+         public float age, life, size, offset, spin, gravity = 0, drag = 1.2f;
++        public boolean collision,settled;public float bounce=.2f,groundFriction=7f,restLife=1.5f,restAge;
+         public int kind; // 0 orb, 1 star, 2 spark (stretched along velocity)
+     }
+ 
+@@ -50,13 +51,16 @@
+             if (p.age >= p.life) { list.remove(i); continue; }
+             float k = (float) Math.exp(-p.drag * dt);
+             p.vx *= k; p.vz *= k; p.vy = p.vy * k - p.gravity * dt;
+-            p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt;
++            if(p.collision)move(p,dt);else {p.x += p.vx * dt;p.y += p.vy * dt;p.z += p.vz * dt;}
++            if(p.settled){p.restAge+=dt;if(p.restAge>=p.restLife){list.remove(i);continue;}}
+             float t = p.age / p.life;
+             float fade = t < 0.12f ? t / 0.12f : (1 - t) / 0.88f;
++            if(p.settled)fade*=Math.min(1,Math.max(0,(p.restLife-p.restAge)/.4f));
+             fade = Math.max(0, fade);
+             int c = Colors.mulAlpha(color.get(p.offset), opacity * fade);
+             float s = p.size * (0.55f + 0.45f * (1 - t));
+             switch (p.kind) {
++                case 5,6,7 -> glyph(p,s,c);
+                 case 1 -> W3D.star5(p.x, p.y, p.z, s * 1.7f, p.spin * p.age * .35f, c);
+                 case 4 -> W3D.heart(p.x, p.y, p.z, s * 1.7f, p.spin * p.age * .15f, c);
+                 case 3 -> W3D.galaxy(p.x, p.y, p.z, s * 2.2f, p.spin * p.age, c);
+@@ -70,4 +74,38 @@
+             }
+         }
+     }
++    private static void move(P p,float dt){
++        var mc=net.minecraft.client.MinecraftClient.getInstance();
++        if(mc.world==null||mc.player==null)return;
++        if(p.settled){
++            var bp=net.minecraft.util.math.BlockPos.ofFloored(p.x,p.y-.02,p.z);
++            if(mc.world.getBlockState(bp).getCollisionShape(mc.world,bp).isEmpty()){p.settled=false;p.restAge=0;}
++            else {p.vx=p.vy=p.vz=0;return;}
++        }
++        int steps=Math.min(8,Math.max(1,(int)Math.ceil(Math.sqrt(p.vx*p.vx+p.vy*p.vy+p.vz*p.vz)*dt/.18)));
++        double h=dt/steps;
++        for(int i=0;i<steps;i++){
++            var a=new net.minecraft.util.math.Vec3d(p.x,p.y,p.z);var b=a.add(p.vx*h,p.vy*h,p.vz*h);
++            var hit=mc.world.raycast(new net.minecraft.world.RaycastContext(a,b,net.minecraft.world.RaycastContext.ShapeType.COLLIDER,net.minecraft.world.RaycastContext.FluidHandling.NONE,mc.player));
++            if(hit.getType()!=net.minecraft.util.hit.HitResult.Type.MISS){
++                var side=hit.getSide();var at=hit.getPos().add(side.getOffsetX()*.006,side.getOffsetY()*.006,side.getOffsetZ()*.006);p.x=at.x;p.y=at.y;p.z=at.z;
++                switch(side.getAxis()){case X->p.vx=-p.vx*p.bounce;case Y->p.vy=-p.vy*p.bounce;case Z->p.vz=-p.vz*p.bounce;}
++                if(side==net.minecraft.util.math.Direction.UP){p.vx*=Math.exp(-p.groundFriction*dt);p.vz*=Math.exp(-p.groundFriction*dt);if(Math.abs(p.vy)<.5){p.settled=true;p.vx=p.vy=p.vz=0;}}
++            }else{p.x=b.x;p.y=b.y;p.z=b.z;}
++        }
++    }
++    private static void glyph(P p,float size,int color){
++        double[][] points;
++        if(p.kind==5)points=new double[][]{{.65,.7},{.2,1},{-.45,.8},{-.7,.2},{-.7,-.3},{-.4,-.85},{.15,-1},{.65,-.7}};
++        else if(p.kind==6)points=new double[][]{{-.6,-.8},{.6,.8},{0,.8},{-.3,.6},{.3,-.6},{0,-.8},{-.6,-.8}};
++        else points=new double[][]{{0,1},{.32,.28},{1,0},{.32,-.28},{0,-1},{-.32,-.28},{-1,0},{-.32,.28},{0,1}};
++        for(int i=0;i<points.length-1;i++)segment(p,size,color,points[i][0],points[i][1],points[i+1][0],points[i+1][1]);
++        if(p.kind==5){segment(p,size,color,-.95,.22,.35,.22);segment(p,size,color,-.95,-.2,.25,-.2);}
++    }
++    private static void segment(P p,float s,int c,double x0,double y0,double x1,double y1){
++        double ax=p.settled?1:W3D.rx,ay=p.settled?0:W3D.ry,az=p.settled?0:W3D.rz;
++        double bx=p.settled?0:W3D.ux,by=p.settled?0:W3D.uy,bz=p.settled?1:W3D.uz;
++        W3D.line(p.x+s*(ax*x0+bx*y0),p.y+s*(ay*x0+by*y0),p.z+s*(az*x0+bz*y0),p.x+s*(ax*x1+bx*y1),p.y+s*(ay*x1+by*y1),p.z+s*(az*x1+bz*y1),s*.12f,c,c);
++    }
++
+ }
+--- before/project/visuals/src/main/java/dev/montana/fx/SnowCover.java
++++ after/project/visuals/src/main/java/dev/montana/fx/SnowCover.java
+@@ -65,7 +65,11 @@
+     private static ClientWorld world;
+     private static int centerX, centerZ, radius, ticks, scanZ = Integer.MIN_VALUE;
+     private static float cover, thickness = .14f;
+-    private static boolean drifts = true;
++    private static boolean drifts = true, naturalOnly;
++    private static float accumulationSeconds=60,driftAmount=.2f,glitter=.4f;
++    private static String material="Пушистый";
++    public static void options(float seconds,float drift,String surface,float glints,boolean onlyNatural){accumulationSeconds=seconds;driftAmount=drift;material=surface;glitter=glints;naturalOnly=onlyNatural;}
++
+     private static long lastNanos;
+     private static final ArrayList<float[]> rects = new ArrayList<>(), scratch = new ArrayList<>();
+ 
+@@ -87,8 +91,8 @@
+         if (w != world) { clear(); world = w; }
+         thickness = Math.max(.04f, height * 1.6f);
+         drifts = drift;
+-        float target = coverage <= 0 ? 0 : Math.max(.2f, Math.min(1f, coverage));
+-        cover += (target - cover) * (target > cover ? .06f : .01f);
++        float target=naturalOnly?1:Math.max(0,Math.min(1f,coverage));
++        if(accumulationSeconds<=0)cover=target;else if(cover<target)cover=Math.min(target,cover+.05f/Math.max(5,accumulationSeconds));else cover=Math.max(target,cover-.05f/30);
+         int r = (int) Math.max(8, Math.min(48, distance));
+         int bx = (int) Math.floor(px), bz = (int) Math.floor(pz);
+         ticks++;
+@@ -102,7 +106,7 @@
+             scanZ = -r;
+             next = new HashMap<>(live.size() + 64);
+         }
+-        int rows = live.isEmpty() ? 2 * radius + 1 : Math.max(3, (2 * radius + 1) / 8);
++        int rows = Math.max(2, (2 * radius + 1) / 10);
+         for (int k = 0; k < rows && scanZ <= radius; k++, scanZ++) {
+             int span = (int) Math.sqrt(Math.max(0, radius * radius - scanZ * scanZ));
+             for (int dx = -span; dx <= span; dx++) sample(centerX + dx, centerZ + scanZ);
+@@ -120,6 +124,8 @@
+         if (top <= w.getBottomY()) return;
+         BlockPos pos = new BlockPos(x, top - 1, z), up = pos.up();
+         BlockState state = w.getBlockState(pos);
++        boolean realSnow=state.isOf(Blocks.SNOW)||state.isOf(Blocks.SNOW_BLOCK)||w.getBlockState(up).isOf(Blocks.SNOW);
++        if(naturalOnly&&!realSnow)return;
+         if (state.isAir() || !state.getFluidState().isEmpty()) return;
+         Col c = new Col(x, z);
+         c.py = pos.getY();
+@@ -212,7 +218,10 @@
+                 if (Double.isNaN(c.base)) continue;
+                 float b = (float) (c.base - c.py);
+                 for (int s = 0; s < 4; s++) {
+-                    if (c.nTop[s] < b + .9f) continue;
++                    boolean wall=false;
++                    var pos=new BlockPos(c.x+NDX[s],(int)Math.floor(c.base),c.z+NDZ[s]);
++                    if(world!=null&&world.isChunkLoaded(pos.getX()>>4,pos.getZ()>>4))wall=!world.getBlockState(pos).getCollisionShape(world,pos).isEmpty();
++                    if(c.nTop[s]<b+.9f&&!wall)continue;
+                     mark(corners, c, s == 0 ? 0 : s == 1 ? 3 : s == 2 ? 0 : 1);
+                     mark(corners, c, s == 0 ? 1 : s == 1 ? 2 : s == 2 ? 3 : 2);
+                 }
+@@ -268,14 +277,14 @@
+             fa = fog.alpha();
+         }
+         double R = radius;
+-        float t0 = thickness * cover, driftH = .2f * cover * (thickness / .14f);
++        float t0 = thickness * cover, driftH = driftAmount * cover * (thickness / .14f);
+         int oldBlend = W3D.blend;
+         BufferBuilder b = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_COLOR);
+         for (Col c : m.values()) {
+             c.appear = Math.min(1f, c.appear + dt * 2f);
+             double dx = c.x + .5 - W3D.cx, dz = c.z + .5 - W3D.cz, dy = c.maxTop - W3D.cy;
+             double dh = Math.sqrt(dx * dx + dz * dz);
+-            float alpha = c.appear * (1f - smooth(R - 7, R, dh));
++            float alpha = c.appear * (1f - smooth(R - 7, R, dh))*smooth(0,.12,cover);
+             if (alpha < .02f) continue;
+             float dist = (float) Math.sqrt(dh * dh + dy * dy);
+             float fogK = fa <= 0f ? 0f : clamp01((dist - fs) / (fe - fs)) * fa * .85f;
+@@ -311,15 +320,23 @@
+         W3D.blend = oldBlend;
+         BuiltBuffer built = b.endNullable();
+         if (built == null) return;
+-        RenderSystem.setShader(ShaderProgramKeys.POSITION_COLOR);
++        var materialProgram=dev.montana.render.Shaders.program(dev.montana.render.Shaders.SNOW);
++        if(materialProgram!=null){
++            materialProgram=dev.montana.render.Shaders.use(dev.montana.render.Shaders.SNOW);
++            float day=mc.world.getSkyAngle(1f)*(float)(Math.PI*2);
++            dev.montana.render.Shaders.set(materialProgram,"SnowMaterial",material.equals("Мокрый")?1:0,material.equals("Ледяной")?1:0,glitter,W3D.time);
++            dev.montana.render.Shaders.set(materialProgram,"SnowOrigin",(float)(W3D.cx%4096),(float)(W3D.cy%4096),(float)(W3D.cz%4096),0);
++            dev.montana.render.Shaders.set(materialProgram,"SnowLight",(float)Math.cos(day),Math.max(.15f,(float)Math.sin(-day)),.25f,Math.max(.08f,(15-dark)/15f));
++        }else RenderSystem.setShader(ShaderProgramKeys.POSITION_COLOR);
+         RenderSystem.enableDepthTest();
+-        RenderSystem.depthMask(true);
++        RenderSystem.depthMask(false);
+         RenderSystem.disableCull();
+         RenderSystem.enableBlend();
+         RenderSystem.defaultBlendFunc();
+         try {
+             BufferRenderer.drawWithGlobalProgram(built);
+         } finally {
++            RenderSystem.depthMask(true);RenderSystem.defaultBlendFunc();RenderSystem.disableBlend();
+             RenderSystem.enableCull();
+         }
+     }
+@@ -361,11 +378,12 @@
+     /** Tiny view-dependent glints on fresh snow; they twinkle as the camera moves. */
+     private static void glint(Col c, float ox, float oz, float y, float alpha) {
+         float tw = (float) Math.sin(W3D.time * 2.1 + c.hash * 61.0 + W3D.cx * .7 + W3D.cz * .9);
+-        if (tw < .93f) return;
++        if (glitter<=0||tw < .93f) return;
+         float k = (tw - .93f) / .07f;
+         float gx = .18f + .64f * hash(c.x * 31 + 7, c.z * 17 + 3), gz = .18f + .64f * hash(c.x * 13 + 5, c.z * 29 + 11);
+-        W3D.blend = W3D.ADD;
+-        W3D.sprite(W3D.cx + ox + gx, W3D.cy + y + .006, W3D.cz + oz + gz, .018f, Colors.withAlphaF(0xffffff, .85f * k * alpha));
++        int previous=W3D.blend;W3D.blend = W3D.ADD;
++        W3D.sprite(W3D.cx + ox + gx, W3D.cy + y + .006, W3D.cz + oz + gz, .018f, Colors.withAlphaF(material.equals("Ледяной")?0xc8eeff:0xffffff, glitter * k * alpha));
++        W3D.blend=previous;
+     }
+ 
+     private static void v(BufferBuilder b, float x, float y, float z, int c) {
+@@ -377,6 +395,7 @@
+         float lsky = Math.max(0f, sky - dark);
+         float l = curve(Math.max(block, lsky) / 15f, gamma);
+         float bri = .06f + .94f * l;
++        if(material.equals("Мокрый"))bri*=.82f;else if(material.equals("Ледяной"))bri*=.92f;
+         float warm = clamp01((block - lsky) / 9f) * .55f;
+         float r = (.93f + .07f * warm) * bri, g = (.955f - .07f * warm) * bri, bl = (1f - .24f * warm) * bri;
+         r += (fr - r) * fogK;
+--- before/project/visuals/src/main/java/dev/montana/gui/ClickGui.java
++++ after/project/visuals/src/main/java/dev/montana/gui/ClickGui.java
+@@ -444,9 +444,9 @@
+ 
+     private static int visualGroup(Module m) {
+         return switch(m.name){
+-            case "Hit Effects", "Kill Effect", "Target ESP", "Crosshair", "Hit Bubble", "Totem Particles", "No HurtCam", "Combat Feedback" -> 1;
+-            case "Atmosphere", "Shaders", "Motion Blur", "World Particles", "Realistic Rain & Ripples", "Block Overlay", "Item Physics", "Marks" -> 2;
+-            case "Custom Hand", "HandFx", "Swing Animation", "Knife Skins", "China Hat", "Nimb", "Jump Circles", "Trails" -> 3;
++            case "Hit Effects", "Kill Effect", "Target ESP", "Crosshair", "Hit Bubble", "Totem Particles", "No HurtCam", "Combat Feedback", "Prediction", "Hitbox Visualizer", "Item Zones" -> 1;
++            case "Atmosphere", "Shaders", "Motion Blur", "World Particles", "Realistic Rain & Ripples", "Block Overlay", "Item Physics", "Marks", "Snowfall", "Screen Bokeh" -> 2;
++            case "Custom Hand", "HandFx", "Knife Skins", "China Hat", "Nimb", "Jump Circles", "Trails", "Player Glow", "Emotes", "Swing Animation" -> 3;
+             default -> 4;
+         };
+     }
+@@ -698,41 +698,8 @@
+         return v;
+     }
+ 
+-    private static int themeAccent(String name) {
+-        return switch (name) {
+-            case "Minecraft" -> 0x78c850;
+-            case "Deep Blue" -> 0x2563eb;
+-            case "Ocean" -> 0x22d3ee;
+-            case "Ice" -> 0x5aa9ff;
+-            case "Purple" -> 0x9c6aff;
+-            case "Mint" -> 0x31cfa2;
+-            case "Rose" -> 0xf379a5;
+-            case "Mono" -> 0xcccccc;
+-            case "Midnight" -> 0x9aa8c6;
+-            case "Violet" -> 0xab77f5;
+-            case "Новогодняя" -> 0xff5a6a;
+-            case "Своя" -> ThemeModule.I.accent();
+-            default -> 0xdde3ec;
+-        };
+-    }
+-
+-    private static int themeSurface(String name) {
+-        return switch (name) {
+-            case "Minecraft" -> 0xff20271e;
+-            case "Ocean" -> 0xff122735;
+-            case "Ice" -> 0xff182b3d;
+-            case "Purple" -> 0xff211b32;
+-            case "Mint" -> 0xff172a25;
+-            case "Rose" -> 0xff30212a;
+-            case "Mono" -> 0xff242424;
+-            case "Midnight" -> 0xff111522;
+-            case "Violet" -> 0xff211a31;
+-            case "Deep Blue" -> 0xff16233a;
+-            case "Новогодняя" -> 0xff16213a;
+-            case "Своя" -> 0xff20242d;
+-            default -> 0xff202a39;
+-        };
+-    }
++    private static int themeAccent(String name){return name.equals("Новогодняя")?0xff5a6a:name.equals("Midnight")?0x9aa8c6:0x80b9dd;}
++    private static int themeSurface(String name){return name.equals("Новогодняя")?0xff16233a:name.equals("Midnight")?0xff0c101b:0xff181d26;}
+ 
+     /** Compact theme cards, matching the graphite/glass dashboard reference. */
+     private float drawThemePicker(float rx, float ry, float rw) {
+--- before/project/visuals/src/main/java/dev/montana/gui/LockWeather.java
++++ after/project/visuals/src/main/java/dev/montana/gui/LockWeather.java
+@@ -14,7 +14,11 @@
+   if(city.equals(key)&&System.currentTimeMillis()<next)return;
+   key=city;text="Погода · загрузка...";next=System.currentTimeMillis()+15*60_000L;int request=++seq;
+   Thread worker=new Thread(()->{String out;try{
+-   JsonObject geo=get("https://geocoding-api.open-meteo.com/v1/search?name="+URLEncoder.encode(city,StandardCharsets.UTF_8)+"&count=1&language=ru&format=json");
++   String[] query=city.split(",",2);String name=query[0].trim();
++   name=switch(name.toLowerCase(Locale.ROOT)){case "вена","vienna","wien"->"Wien";case "москва"->"Moscow";case "санкт-петербург","питер"->"Saint Petersburg";case "прага"->"Prague";case "мюнхен"->"Munich";default->name;};
++   String region=query.length>1?query[1].trim().toUpperCase(Locale.ROOT):"";
++   String suffix=region.matches("[A-Z]{2}")?"&countryCode="+region:"";
++   JsonObject geo=get("https://geocoding-api.open-meteo.com/v1/search?name="+URLEncoder.encode(name,StandardCharsets.UTF_8)+"&count=5&language=ru&format=json"+suffix);
+    JsonArray results=geo.has("results")?geo.getAsJsonArray("results"):null;
+    if(results==null||results.isEmpty())out="Город не найден · нажмите, чтобы изменить";
+    else {JsonObject place=results.get(0).getAsJsonObject();double lat=place.get("latitude").getAsDouble(),lon=place.get("longitude").getAsDouble();
+@@ -24,9 +28,9 @@
+     out=place.get("name").getAsString()+country+"  ·  "+String.format(Locale.ROOT,"%+d°",temp)+"  ·  "+describe(code);
+    }
+   }catch(Exception ex){out="Погода недоступна · нажмите для повтора";}
+-  if(request==seq)text=out;},"Montana-weather");worker.setDaemon(true);worker.start();
++  if(request==seq){text=out;if(out.startsWith("Погода недоступна")||out.startsWith("Город не найден"))next=System.currentTimeMillis()+30_000L;}},"Montana-weather");worker.setDaemon(true);worker.start();
+  }
+  static synchronized void invalidate(){key="";next=0;seq++;text="";}
+- private static JsonObject get(String url)throws Exception{HttpURLConnection c=(HttpURLConnection)new URI(url).toURL().openConnection();c.setConnectTimeout(5000);c.setReadTimeout(5000);c.setRequestProperty("User-Agent","MontanaVisuals/0.8.11");try(InputStream in=c.getInputStream()){return JsonParser.parseString(new String(in.readNBytes(128_000),StandardCharsets.UTF_8)).getAsJsonObject();}finally{c.disconnect();}}
++ private static JsonObject get(String url)throws Exception{HttpURLConnection c=(HttpURLConnection)new URI(url).toURL().openConnection();c.setInstanceFollowRedirects(false);c.setConnectTimeout(7000);c.setReadTimeout(5000);c.setRequestProperty("User-Agent","MontanaVisuals/0.8.11");try(InputStream in=c.getInputStream()){return JsonParser.parseString(new String(in.readNBytes(128_000),StandardCharsets.UTF_8)).getAsJsonObject();}finally{c.disconnect();}}
+  private static String describe(int c){if(c==0)return "ясно";if(c<=3)return "облачно";if(c<=48)return "туман";if(c<=67||c>=80&&c<=82)return "дождь";if(c<=77||c==85||c==86)return "снег";if(c>=95)return "гроза";return "переменная облачность";}
+ }
+--- before/project/visuals/src/main/java/dev/montana/gui/MiniScreen.java
++++ after/project/visuals/src/main/java/dev/montana/gui/MiniScreen.java
+@@ -28,11 +28,13 @@
+     @Override public void renderBackground(DrawContext c, int x, int y, float d) {}
+     @Override protected void applyBlur() {}
+ 
++    protected float uiScale(){return ThemeModule.I != null ? ThemeModule.I.menuScale.f() : 1f;}
++
+     protected float openAnim() { return Anim.easeOutCubic(Math.min(1, (System.nanoTime() - opened) / 240_000_000f)); }
+ 
+     @Override
+     public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
+-        R2D.uiScale = ThemeModule.I != null ? ThemeModule.I.menuScale.f() : 1f;
++        R2D.uiScale = uiScale();
+         R2D.begin(ctx);
+         building = new ArrayList<>();
+         try {
+--- before/project/visuals/src/main/java/dev/montana/gui/MontanaTitleScreen.java
++++ after/project/visuals/src/main/java/dev/montana/gui/MontanaTitleScreen.java
+@@ -79,8 +79,7 @@
+  @Override public boolean mouseClicked(double x,double y,int button){
+   if(button!=0)return false;float px=R2D.mx(x),py=R2D.my(y);
+   if(inside(px,py,wallX,wallY,30,30)){
+-   if(ThemeModule.I!=null){ThemeModule.I.wallpaper.set("Свои PNG");ConfigManager.saveState();}
+-   try{java.nio.file.Files.createDirectories(Montana.dir());net.minecraft.util.Util.getOperatingSystem().open(Montana.dir().toFile());}catch(Exception ex){Montana.LOG.warn("Cannot open wallpaper folder",ex);}return true;
++   client.setScreen(new WallpaperScreen(this));return true;
+   }
+   if(Math.abs(py-weatherY)<14&&Math.abs(px-R2D.width()/2)<160){editingCity=true;cityInput=ThemeModule.I==null?"":ThemeModule.I.weatherCity.get();return true;}
+   int i=buttonAt(px,py);if(i>=0){selected=i;activate(i);return true;}
+--- before/project/visuals/src/main/java/dev/montana/hud/MediaHud.java
++++ after/project/visuals/src/main/java/dev/montana/hud/MediaHud.java
+@@ -18,6 +18,7 @@
+ public final class MediaHud extends HudModule {
+  private final BoolSetting lyrics=bool("Текст через LRCLIB (интернет)",true),world=bool("Текст в мире",true);
+  private final NumberSetting lyricSize=num("Размер текста в мире",12,52,1,30), lyricDistance=num("Расстояние до текста",2,16,.5,4), lyricHeight=num("Высота текста",-3,5,.1,.7);
++ private final ModeSetting chunkMode=mode("Слов за раз","Строка","Строка","1 слово","2 слова");
+  private final ModeSetting lyricAnchor=mode("Размещение строк","Каждая строка","Каждая строка","На месте","Перед игроком");
+  private final NumberSetting syncAdjust=num("Синхронизация текста (раньше +)",-5,5,.1,0).suffix("с");
+  private final NumberSetting lyricSpread=num("Разброс строк в стороны",0,4,.1,1.2),lyricSpreadY=num("Разброс строк по высоте",0,2,.1,.45);
+@@ -139,6 +140,10 @@
+    for(int i=0;i<lyricLines.size();i++)if(!lyricLines.get(i).text.isBlank()){line=lyricLines.get(i).text;lineIndex=i;break;}
+    for(int i=0;i<lyricLines.size();i++){Line l=lyricLines.get(i);if(l.at>lyricPosition)break;if(!l.text.isBlank()){line=l.text;lineIndex=i;}}
+   }
++  if(lineIndex>=0&&!chunkMode.is("Строка")){
++   double start=lyricLines.get(lineIndex).at,end=lineIndex+1<lyricLines.size()?lyricLines.get(lineIndex+1).at:tr.duration;
++   line=LyricChunks.select(line,chunkMode.is("1 слово")?1:2,start,end,lyricPosition);
++  }
+   if(!line.equals(shownLine)||lineIndex!=shownLineIndex){
+    previousX=textX();previousY=textY();previousZ=textZ();previousLine=shownLine;
+    if(!line.isBlank()&&lyricAnchor.is("Каждая строка"))captureAnchor(true);
+@@ -172,7 +177,7 @@
+  private float sizeWorld(){return lyricSize.f()/30f*.35f;}
+  private int estimatedWordIndex(){
+   Track tr=track;List<Line> ls=lines;int i=shownLineIndex;
+-  if(!wordHighlight.on()||tr==null||i<0||i>=ls.size()||!ls.get(i).text.equals(shownLine)||!lyricsKey.equals(tr.title+"\n"+tr.artist))return -1;
++  if(!chunkMode.is("Строка")||!wordHighlight.on()||tr==null||i<0||i>=ls.size()||!ls.get(i).text.equals(shownLine)||!lyricsKey.equals(tr.title+"\n"+tr.artist))return -1;
+   double start=ls.get(i).at,end=i+1<ls.size()?ls.get(i+1).at:tr.duration;
+   if(end<=start||end-start>25)return -1;
+   double position=tr.position+(tr.playing?Math.min(2,Math.max(0,(System.currentTimeMillis()-tr.sampled)/1000.0)):0)+syncAdjust.d();
+--- before/project/visuals/src/main/java/dev/montana/mixin/LivingRenderMixin.java
++++ after/project/visuals/src/main/java/dev/montana/mixin/LivingRenderMixin.java
+@@ -19,20 +19,37 @@
+ @Mixin(LivingEntityRenderer.class)
+ public abstract class LivingRenderMixin {
+  @Unique private int montana$tint=-1;
++ @Unique private static final net.minecraft.util.Identifier MONTANA_WHITE=net.minecraft.util.Identifier.of("montana","textures/misc/white.png");
++ @Redirect(method="render(Lnet/minecraft/client/render/entity/state/LivingEntityRenderState;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;I)V",at=@At(value="INVOKE",target="Lnet/minecraft/client/render/VertexConsumerProvider;getBuffer(Lnet/minecraft/client/render/RenderLayer;)Lnet/minecraft/client/render/VertexConsumer;"))
++ private VertexConsumer montana$flatBody(VertexConsumerProvider provider,net.minecraft.client.render.RenderLayer layer){
++  if(montana$tint!=-1&&!Ghost.rendering&&VisualEffects.hitFlat()&&VisualEffects.hitTintBody())return new MontanaFlatConsumer(provider.getBuffer(net.minecraft.client.render.RenderLayer.getEntityTranslucent(MONTANA_WHITE)),montana$tint);
++  return provider.getBuffer(layer);
++ }
++
+  @Inject(method="updateRenderState(Lnet/minecraft/entity/LivingEntity;Lnet/minecraft/client/render/entity/state/LivingEntityRenderState;F)V",at=@At("TAIL"))
+  private void montana$state(LivingEntity e,LivingEntityRenderState state,float delta,CallbackInfo ci){int tint=VisualEffects.hitTint(e);((HitTintState)state).montana$setTint(tint);if(tint!=-1)state.hurt=false;}
+  @Inject(method="render(Lnet/minecraft/client/render/entity/state/LivingEntityRenderState;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;I)V",at=@At("HEAD"))
+- private void montana$begin(LivingEntityRenderState state,MatrixStack matrices,VertexConsumerProvider consumers,int light,CallbackInfo ci){montana$tint=((HitTintState)state).montana$getTint();}
++ private void montana$begin(LivingEntityRenderState state,MatrixStack matrices,VertexConsumerProvider consumers,int light,CallbackInfo ci){montana$tint=Ghost.rendering?-1:((HitTintState)state).montana$getTint();}
+  @ModifyArg(method="render(Lnet/minecraft/client/render/entity/state/LivingEntityRenderState;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;I)V",at=@At(value="INVOKE",target="Lnet/minecraft/client/render/entity/model/EntityModel;render(Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumer;III)V"),index=4)
+- private int montana$color(int original){return montana$tint==-1?original:ColorHelper.mix(original,montana$tint);}
++ private int montana$color(int original){return montana$tint==-1||!VisualEffects.hitTintBody()||VisualEffects.hitFlat()?original:ColorHelper.mix(original,montana$tint);}
+  @Redirect(method="render(Lnet/minecraft/client/render/entity/state/LivingEntityRenderState;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;I)V",at=@At(value="INVOKE",target="Lnet/minecraft/client/render/entity/feature/FeatureRenderer;render(Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;ILnet/minecraft/client/render/entity/state/EntityRenderState;FF)V"))
+  private void montana$features(FeatureRenderer feature,MatrixStack matrices,VertexConsumerProvider consumers,int light,EntityRenderState state,float yaw,float pitch){
+   if(Ghost.rendering)return;
+   int tint=montana$tint;
+   if(tint!=-1 && feature instanceof ArmorFeatureRenderer && VisualEffects.hitTintArmor()) {
+-   VertexConsumerProvider wrapped=layer -> new MontanaTintConsumer(consumers.getBuffer(layer),tint);
++   VertexConsumerProvider wrapped=layer -> VisualEffects.hitFlat()?new MontanaFlatConsumer(consumers.getBuffer(net.minecraft.client.render.RenderLayer.getEntityTranslucent(MONTANA_WHITE)),tint):new MontanaTintConsumer(consumers.getBuffer(layer),tint);
+    feature.render(matrices,wrapped,light,state,yaw,pitch);
+   } else feature.render(matrices,consumers,light,state,yaw,pitch);
++ }
++ @Unique private static final class MontanaFlatConsumer implements VertexConsumer {
++  private final VertexConsumer base;private final int tint;
++  MontanaFlatConsumer(VertexConsumer base,int tint){this.base=base;this.tint=tint;}
++  public VertexConsumer vertex(float x,float y,float z){base.vertex(x,y,z);return this;}
++  public VertexConsumer color(int r,int g,int b,int a){base.color(ColorHelper.getRed(tint),ColorHelper.getGreen(tint),ColorHelper.getBlue(tint),ColorHelper.getAlpha(tint));return this;}
++  public VertexConsumer texture(float u,float v){base.texture(.5f,.5f);return this;}
++  public VertexConsumer overlay(int u,int v){base.overlay(u,v);return this;}
++  public VertexConsumer light(int u,int v){base.light(u,v);return this;}
++  public VertexConsumer normal(float x,float y,float z){base.normal(x,y,z);return this;}
+  }
+  @Unique private static final class MontanaTintConsumer implements VertexConsumer {
+   private final VertexConsumer base;private final int tint;
+--- before/project/visuals/src/main/java/dev/montana/modules/DiscordPresence.java
++++ after/project/visuals/src/main/java/dev/montana/modules/DiscordPresence.java
+@@ -29,7 +29,7 @@
+  private String previousId,previousImage;private boolean previousTimer;private Settings cached;
+  private record Settings(String id,String image,boolean timer){}
+  private Settings snapshot(){String rawId=clientId.get(),rawImage=image.get();boolean now=timer.on();if(cached!=null&&rawId.equals(previousId)&&rawImage.equals(previousImage)&&now==previousTimer)return cached;previousId=rawId;previousImage=rawImage;previousTimer=now;String id=rawId.trim();return cached=new Settings(id.isEmpty()?DEFAULT_APP_ID:id,dev.montana.util.DiscordArtwork.normalize(rawImage),now);}
+- public DiscordPresence(){super("Discord Presence","Статус Minecraft 1.21.4 в Discord",Category.UTILITIES,"activity");}
++ public DiscordPresence(){super("Discord Presence","Значок задаётся в Discord Developer Portal: App Icon + Rich Presence asset montana_logo",Category.UTILITIES,"activity");button("Настроить иконку приложения",()->net.minecraft.util.Util.getOperatingSystem().open("https://discord.com/developers/applications/"+snapshot().id()));}
+  private void report(String message){if(!message.equals(lastReport)){lastReport=message;dev.montana.Montana.LOG.info("Discord Presence: {}",message);}}
+  @Override public synchronized void onEnable(){
+   long token=++generation;running=snapshot();pending=running;pendingSince=0;Settings settings=running;
+--- before/project/visuals/src/main/java/dev/montana/modules/Emotes.java
++++ after/project/visuals/src/main/java/dev/montana/modules/Emotes.java
+@@ -11,9 +11,10 @@
+ /** Local F5 emotes. They never send position/animation packets to a server. */
+ public final class Emotes extends Module {
+  public static Emotes I;
+- private final ModeSetting dance=mode("Танец","Волна","Волна","Шаффл","Робот","Победа");
++ private final ModeSetting dance=mode("Танец","Волна","Волна","Шаффл","Робот","Победа","Поклон","Разминка","Даб","Дирижёр");
+  private final NumberSetting duration=num("Продолжительность",2,30,1,8),speed=num("Скорость",.5,2,.1,1);
+  private final BoolSetting thirdPerson=bool("Показывать от третьего лица",true);
++ private final KeySetting wheelKey=key("Колесо эмоций",GLFW.GLFW_KEY_B);
+  private final KeySetting playKey=key("Начать / остановить",GLFW.GLFW_KEY_H);
+  private long started;private Perspective previous;private boolean movedCamera;
+  public Emotes(){super("Emotes","Локальные танцы в F5 · H начать/остановить · движение отменяет",Category.COSMETICS,"sparkles");I=this;button("Начать танец",()->{setEnabled(true);MinecraftClient.getInstance().setScreen(null);start();});button("Остановить",this::stop);}
+@@ -22,7 +23,7 @@
+  private void start(){var mc=MinecraftClient.getInstance();if(!isEnabled()||mc.player==null||mc.world==null||mc.player.isSpectator()||!mc.player.isOnGround()||mc.currentScreen!=null)return;stop();started=System.nanoTime();previous=mc.options.getPerspective();movedCamera=thirdPerson.on()&&previous==Perspective.FIRST_PERSON;if(movedCamera)mc.options.setPerspective(Perspective.THIRD_PERSON_BACK);}
+  public void stop(){var mc=MinecraftClient.getInstance();started=0;if(movedCamera&&mc.options.getPerspective()==Perspective.THIRD_PERSON_BACK)mc.options.setPerspective(previous);movedCamera=false;previous=null;}
+  @Override public void onDisable(){stop();}
+- @Override public boolean onKey(int key,int action){if(key==playKey.get()&&action==GLFW.GLFW_PRESS){if(playing())stop();else start();return true;}return false;}
++ @Override public boolean onKey(int key,int action){if(key==wheelKey.get()&&action==GLFW.GLFW_PRESS){MinecraftClient.getInstance().setScreen(new dev.montana.gui.EmoteWheelScreen());return true;}if(key==playKey.get()&&action==GLFW.GLFW_PRESS){if(playing())stop();else start();return true;}return false;}
+  @Override public void onTick(){if(started==0)return;var mc=MinecraftClient.getInstance();var p=mc.player;
+   if(p==null||mc.world==null||mc.currentScreen!=null||p.isSpectator()||p.isSneaking()||!p.isOnGround()||p.hasVehicle()||p.isUsingItem()||p.hurtTime>0||p.handSwinging||(System.nanoTime()-started)/1e9>=duration.get()){stop();return;}
+   var v=p.getVelocity();if(v.x*v.x+v.z*v.z>.0009)stop();
+@@ -30,7 +31,9 @@
+  public static void apply(PlayerEntityModel model,PlayerEntityRenderState state){var e=I;var mc=MinecraftClient.getInstance();if(e==null||!e.playing()||mc.player==null||state.id!=mc.player.getId()||state.invisible||state.spectator)return;
+   float[] p=EmoteTimeline.sample(e.dance.get(),(System.nanoTime()-e.started)/1e9,e.duration.get(),e.speed.f());
+   add(model.body,p,0);add(model.head,p,3);add(model.leftArm,p,6);add(model.rightArm,p,9);add(model.leftLeg,p,12);add(model.rightLeg,p,15);
+-  model.jacket.copyTransform(model.body);model.hat.copyTransform(model.head);model.leftSleeve.copyTransform(model.leftArm);model.rightSleeve.copyTransform(model.rightArm);model.leftPants.copyTransform(model.leftLeg);model.rightPants.copyTransform(model.rightLeg);
++  rotate(model.jacket,model.body);rotate(model.hat,model.head);rotate(model.leftSleeve,model.leftArm);rotate(model.rightSleeve,model.rightArm);rotate(model.leftPants,model.leftLeg);rotate(model.rightPants,model.rightLeg);
+  }
+- private static void add(ModelPart part,float[] p,int i){part.pitch+=p[i];part.yaw+=p[i+1];part.roll+=p[i+2];}
++ private static void rotate(ModelPart layer,ModelPart base){layer.pitch=base.pitch;layer.yaw=base.yaw;layer.roll=base.roll;}
++ private static float safe(float angle){return Float.isFinite(angle)?Math.max(-3.14f,Math.min(3.14f,angle)):0;}
++ private static void add(ModelPart part,float[] p,int i){part.pitch+=safe(p[i]);part.yaw+=safe(p[i+1]);part.roll+=safe(p[i+2]);}
+ }
+--- before/project/visuals/src/main/java/dev/montana/modules/Modules.java
++++ after/project/visuals/src/main/java/dev/montana/modules/Modules.java
+@@ -26,7 +26,7 @@
+   ModuleManager.register(new ArchiveSounds());
+   ModuleManager.register(new HighFps());
+   ModuleManager.register(new ScreenshotModule());
+-        ModuleManager.register(new Emotes());
++        ModuleManager.register(new Emotes()).setEnabledSilent(true);
+   ModuleManager.register(new StreamerMode());
+   ModuleManager.register(new DiscordPresence());
+   ModuleManager.register(new ToggleSprint()).setEnabledSilent(true);
+@@ -51,6 +51,7 @@
+   ModuleManager.register(new HitboxVisualizer());
+   ModuleManager.register(new PlayerGlow());
+   ModuleManager.register(new Prediction());
++  ModuleManager.register(new ItemZones());
+   ModuleManager.register(new ChatTweaks());
+   ModuleManager.register(new CustomHand());
+   ModuleManager.register(new SwingAnimation());
+--- before/project/visuals/src/main/java/dev/montana/modules/PlayerGlow.java
++++ after/project/visuals/src/main/java/dev/montana/modules/PlayerGlow.java
+@@ -21,7 +21,7 @@
+  public PlayerGlow(){super("Player Glow","Мягкое свечение вокруг видимых игроков, стены его скрывают",Category.VISUALS,"users");range.visibleIf(others::on);}
+  @Override public void onRender3D(float td){
+   var mc=MinecraftClient.getInstance();if(mc.player==null||mc.world==null)return;
+-  float t=dev.montana.Montana.time();int drawn=0;
++  float t=dev.montana.Montana.time();int drawn=0;int previous=W3D.blend;W3D.blend=W3D.ADD;try{
+   for(PlayerEntity p:mc.world.getPlayers()){
+    if(drawn>=24)break;
+    boolean me=p==mc.player;
+@@ -29,11 +29,12 @@
+    else if(!others.on()||p.squaredDistanceTo(mc.player)>range.d()*range.d()||!mc.player.canSee(p))continue;
+    if(!p.isAlive()||p.isSpectator()||p.isInvisibleTo(mc.player))continue;
+    var pos=p.getLerpedPos(td);float h=p.getHeight();
++   if(W3D.dist2(pos.x,pos.y+h*.5,pos.z)<1.2)continue;
+    float k=brightness.f()*(pulse.on()?.82f+.18f*(float)Math.sin(t*2.2+p.getId()):1f);
+    float s=p.getWidth()*.95f*size.f();int c=Colors.withAlphaF(color.get(),k);
+    // Billboards sit in the body centre plane: the model itself hides the middle, so light shows around the silhouette.
+    for(int i=0;i<4;i++)W3D.sprite(pos.x,pos.y+h*(.16+.23*i),pos.z,s*(i==3?.8f:1f),c);
+    drawn++;
+-  }
++  }}finally{W3D.blend=previous;}
+  }
+ }
+--- before/project/visuals/src/main/java/dev/montana/modules/Prediction.java
++++ after/project/visuals/src/main/java/dev/montana/modules/Prediction.java
+@@ -99,12 +99,18 @@
+                 Kind k = kindFor(p, hand);
+                 if (k == null) continue;
+                 Vec3d start = p.getLerpedPos(tickDelta).add(0, p.getStandingEyeHeight() - .1, 0);
+-                drawPath(p, start, launch(p, p.getPitch(tickDelta), p.getYaw(tickDelta), k), k, true);
++                var stack=p.getStackInHand(hand);
++                var charged=stack.get(net.minecraft.component.DataComponentTypes.CHARGED_PROJECTILES);
++                int shots=stack.isOf(Items.CROSSBOW)&&charged!=null?Math.min(3,Math.max(1,charged.getProjectiles().size())):1;
++                for(int shot=0;shot<shots;shot++){
++                    float offset=shots==1?0:shot==0?0:shot%2==1?-10:10;
++                    drawPath(p,start,launch(p,p.getPitch(tickDelta),p.getYaw(tickDelta)+offset,k),k,true);
++                }
+                 break;
+             }
+             if (flying.on()) {
+                 for (Entity e : mc.world.getEntities()) {
+-                    if (e instanceof EnderPearlEntity pearl && pearl.getOwner() == p) {
++                    if (e instanceof EnderPearlEntity pearl && pearl.getOwner() == p && pearl.squaredDistanceTo(p)<128*128) {
+                         drawPath(p, pearl.getLerpedPos(tickDelta), pearl.getVelocity(), PEARL, false);
+                     }
+                 }
+@@ -209,7 +215,7 @@
+     private int lineColor(float progress, int i) {
+         int c = color.get(progress);
+         float a = brightness.f();
+-        if (flow.on()) a = brightness.f() * (.55f + .45f * (float) (.5 + .5 * Math.sin(i * .6 - W3D.time * 8.0)));
++        if (flow.on()) a = brightness.f() * (.55f + .45f * (float) (.5 + .5 * Math.sin(progress * 18.0 - W3D.time * 4.0)));
+         return Colors.mulAlpha(c, a * Math.min(1f, i / 3f));
+     }
+ 
+--- before/project/visuals/src/main/java/dev/montana/modules/ScreenBokeh.java
++++ after/project/visuals/src/main/java/dev/montana/modules/ScreenBokeh.java
+@@ -10,7 +10,9 @@
+ public final class ScreenBokeh extends Module {
+  public static ScreenBokeh I;
+  private static final Identifier ATLAS=Identifier.of("montana","textures/misc/lens_bokeh.png");
+- private final NumberSetting amount=num("Количество бликов",4,40,1,22),strength=num("Сила бликов",0,1,.025,.30),size=num("Размер бликов",.5,2,.05,1);
++ private final NumberSetting amount=num("Количество бликов",4,40,1,22),strength=num("Сила бликов",0,1,.025,.30),size=num("Размер бликов",.5,5,.05,1.7);
++ private final ModeSetting shape=mode("Форма бликов","Смешанная","Смешанная","Кольца","Мягкие диски");
++ private final NumberSetting drift=num("Движение линзы",0,1,.05,.2);
+  private final ColorSetting tint=color("Цвет линзы",ColorSetting.Mode.CUSTOM,0xffffdf9b);
+  private final BoolSetting hideGui=bool("Скрывать в меню",true),hideF1=bool("Скрывать вместе с HUD",false);
+  public ScreenBokeh(){super("Screen Bokeh","Блики на линзе: закреплены на экране, не в небе",Category.VISUALS,"sun");I=this;}
+@@ -27,9 +29,9 @@
+   try{
+    R2D.sprite(w*.56f,h*.39f,h*.16f,0,1,.5f,0,.75f,1,Colors.mulAlpha(color,k*.34f));
+    for(int i=0;i<n;i++){
+-    float r=h*(.005f+AtmosphereMath.random(i,8)*.022f)*size.f();
+-    float pulse=.86f+.14f*(float)Math.sin(t*.30f+i*1.7f);int cell=i%5==0?0:1;
+-    R2D.sprite(w*AtmosphereMath.lensX(i),h*AtmosphereMath.lensY(i),r,i*.71f,1,(cell*256+.5f)/1024f,.5f/256f,((cell+1)*256-.5f)/1024f,255.5f/256f,Colors.mulAlpha(color,k*pulse*(.22f+AtmosphereMath.random(i,4)*.60f)));
++    float r=h*(.016f+AtmosphereMath.random(i,8)*.052f)*size.f();
++    float pulse=.86f+.14f*(float)Math.sin(t*.30f+i*1.7f);int cell=shape.is("Кольца")?0:shape.is("Мягкие диски")?1:i%3==0?0:1;
++    R2D.sprite(w*(AtmosphereMath.lensX(i)+.008f*drift.f()*(float)Math.sin(t*.17+i)),h*(AtmosphereMath.lensY(i)+.012f*drift.f()*(float)Math.cos(t*.13+i)),r,i*.71f,1,(cell*256+.5f)/1024f,.5f/256f,((cell+1)*256-.5f)/1024f,255.5f/256f,Colors.mulAlpha(color,k*pulse*(.12f+AtmosphereMath.random(i,4)*.40f)));
+    }
+   }finally{R2D.spritesEnd();}
+  }
+--- before/project/visuals/src/main/java/dev/montana/modules/Snowfall.java
++++ after/project/visuals/src/main/java/dev/montana/modules/Snowfall.java
+@@ -25,6 +25,11 @@
+  {group("Снег на земле");}
+  private final BoolSetting groundSnow=bool("Снег на всём мире",true),drifts=bool("Сугробы у стен и холмики",true),snowyGrass=bool("Заснеженные бока травы",true),buryPlants=bool("Засыпать траву и папоротник",true),winterTint=bool("Зимние оттенки листвы",true),snowSteps=bool("Хруст снега под ногами",true);
+  private final NumberSetting snowDepth=num("Толщина снега",1,3,1,1);
++ private final BoolSetting volume=bool("Объёмный снег",true),accumulate=bool("Постепенное накопление",true),natural=bool("Улучшать обычный снег",true);
++ private final NumberSetting accumulationTime=num("Время накопления (сек)",5,300,5,60),groundRange=num("Радиус объёмного снега",8,40,1,20),driftHeight=num("Высота сугробов",0,.6,.02,.2),sparkle=num("Сила снежных бликов",0,1,.05,.4);
++ private final ModeSetting material=mode("Материал снега","Пушистый","Пушистый","Искристый","Мокрый","Ледяной");
++ private float accumulated;
++
+  private static final int MAX=1536;
+  private static final Identifier ATLAS=Identifier.of("montana","textures/misc/snowflakes.png");
+  private final Flake[] flakes=new Flake[MAX],free=new Flake[MAX];private int count,freeCount,ticks,roofQueries;
+@@ -35,9 +40,9 @@
+  public void reference(){style.set("Метель");groundSnow.set(true);snowOnly.set(false);heading.set(-35.0);flakeColor.set(0xffeef7ff);density.set(180.0);radius.set(24.0);fallSpeed.set(1.8);flakeSize.set(.035);wind.set(.75);gusts.set(.8);glowFlakes.set(false);setEnabled(true);}
+  public static float storm(){return I!=null&&I.isEnabled()&&I.style.is("Метель")?Math.abs(I.wind.f()):0;}
+  @Override public void onEnable(){clear();}
+- @Override public void onDisable(){clear();dev.montana.fx.WinterWorld.disable();}
++ @Override public void onDisable(){clear();dev.montana.fx.WinterWorld.disable();dev.montana.fx.SnowCover.clear();}
+  private void remove(int i){Flake f=flakes[i];flakes[i]=flakes[--count];flakes[count]=null;if(freeCount<MAX)free[freeCount++]=f;}
+- private void clear(){while(count>0)remove(count-1);world=null;ticks=0;Arrays.fill(keys,Long.MIN_VALUE);Arrays.fill(stamp,0);}
++ private void clear(){accumulated=0;dev.montana.fx.SnowCover.clear();while(count>0)remove(count-1);world=null;ticks=0;Arrays.fill(keys,Long.MIN_VALUE);Arrays.fill(stamp,0);}
+  private double roof(int x,int z){
+   int slot=AtmosphereMath.columnSlot(x,z);long key=((long)x<<32)^(z&0xffffffffL);
+   if(keys[slot]==key&&ticks-stamp[slot]<20)return heights[slot];
+@@ -47,7 +52,13 @@
+  @Override public void onTick(){
+   var mc=MinecraftClient.getInstance();if(mc.player==null||mc.world==null||mc.world.getRegistryKey()!=World.OVERWORLD){if(world!=null)clear();dev.montana.fx.WinterWorld.disable();return;}
+   if(world!=mc.world){clear();world=mc.world;}
+-  dev.montana.fx.WinterWorld.configure(groundSnow.on(),snowDepth.i(),drifts.on(),snowyGrass.on(),buryPlants.on(),winterTint.on(),snowSteps.on());if(mc.isPaused())return;
++  if(mc.isPaused())return;
++  if(!accumulate.on())accumulated=1;
++  dev.montana.fx.WinterWorld.configure(groundSnow.on()&&!volume.on()&&(!accumulate.on()||accumulated>.98f),snowDepth.i(),drifts.on(),snowyGrass.on(),buryPlants.on(),winterTint.on(),snowSteps.on());
++  if(volume.on()&&(groundSnow.on()||natural.on())){
++   dev.montana.fx.SnowCover.options(accumulate.on()?accumulationTime.f():0,driftHeight.f(),material.get(),sparkle.f(),!groundSnow.on());
++   dev.montana.fx.SnowCover.tick(mc.world,mc.player.getX(),mc.player.getZ(),groundRange.d(),snowDepth.f()*.1f,groundSnow.on()&&(!snowOnly.on()||mc.world.getBiome(mc.player.getBlockPos()).value().getPrecipitation(mc.player.getBlockPos(),mc.world.getSeaLevel())==Biome.Precipitation.SNOW)?1:0,drifts.on());
++  }else dev.montana.fx.SnowCover.clear();
+   ticks++;roofQueries=0;boolean storm=style.is("Метель");double R=radius.d(),px=mc.player.getX(),py=mc.player.getY(),pz=mc.player.getZ();
+   double angle=Math.toRadians(heading.d()),speed=wind.d()*(storm?6:2)*AtmosphereMath.gust(ticks*.05,gusts.f());vx=Math.cos(angle)*speed;vz=Math.sin(angle)*speed;
+   for(int i=count-1;i>=0;i--){Flake f=flakes[i];f.px=f.x;f.py=f.y;f.pz=f.z;f.age+=.05f;
+@@ -55,7 +66,7 @@
+    double dx=f.x-px,dz=f.z-pz;if(dx*dx+dz*dz>(R+4)*(R+4)||f.y<py-10||f.y>py+30){remove(i);continue;}
+    int bx=(int)Math.floor(f.x),bz=(int)Math.floor(f.z);
+    if(bx!=f.gx||bz!=f.gz||(ticks+i)%20==0){double ground=roof(bx,bz);if(Double.isFinite(ground)){f.roof=ground;f.gx=bx;f.gz=bz;}else f.roof=Double.NaN;}
+-   if(f.y<=f.roof+.02)remove(i);
++   if(f.y<=f.roof+.02){if(accumulate.on())accumulated=Math.min(1,accumulated+.05f/Math.max(5,accumulationTime.f()));remove(i);}
+   }
+   boolean here=!snowOnly.on()||world.getBiome(mc.player.getBlockPos()).value().getPrecipitation(mc.player.getBlockPos(),world.getSeaLevel())==Biome.Precipitation.SNOW;
+   int target=here?AtmosphereMath.target(density.d(),R,Optimization.fxScale(),storm):0;
+@@ -72,7 +83,9 @@
+   f.size=flakeSize.f()*(.55f+r.nextFloat()*.9f);f.fall=fallSpeed.f()*(.8f+r.nextFloat()*.7f);f.spin=(r.nextFloat()-.5f)*1.2f;flakes[count++]=f;
+  }
+  @Override public void onRender3D(float td){
+-  if(world==null||count==0)return;float partial=AtmosphereMath.clamp(td,0,1);double R=radius.d(),r2=R*R;
++  if(world==null)return;
++  if(volume.on()&&(groundSnow.on()||natural.on()))dev.montana.fx.SnowCover.render(material.is("Искристый")||material.is("Ледяной")||material.is("Мокрый"));
++  if(count==0)return;float partial=AtmosphereMath.clamp(td,0,1);double R=radius.d(),r2=R*R;
+   boolean storm=style.is("Метель"),simple=storm||style.is("Мягкие хлопья")||Optimization.lowQuality();float blur=blurFar.f();
+   var mc=MinecraftClient.getInstance();double focal=mc.getWindow().getFramebufferHeight()/(2*Math.tan(Math.toRadians(mc.options.getFov().getValue())*.5));
+   int old=W3D.blend;W3D.blend=W3D.ALPHA;
+--- before/project/visuals/src/main/java/dev/montana/modules/SwingAnimation.java
++++ after/project/visuals/src/main/java/dev/montana/modules/SwingAnimation.java
+@@ -12,6 +12,8 @@
+  private final ModeSetting preset=mode("Пресет","Пользовательский","Пользовательский","1.7","Плавная","Удар вниз");
+  private final ModeSetting easing=mode("Плавность","Ванильная","Ванильная","Линейная","Плавная","Ускорение","Замедление");
+  private final NumberSetting duration=num("Длительность (тики)",3,20,1,6),x=num("Смещение X",-1,1,.01,0),y=num("Смещение Y",-1,1,.01,0),z=num("Смещение Z",-1,1,.01,0),rx=num("Поворот X",-180,180,1,0),ry=num("Поворот Y",-180,180,1,0),rz=num("Поворот Z",-180,180,1,0),scale=num("Размер",.3,2,.01,1);
++ private final ModeSetting rotation=mode("Вращение в пространстве","Обычное","Обычное","Полный оборот","Орбита","Восьмёрка");
++ private final NumberSetting turns=num("Количество оборотов",.25,3,.25,1),orbit=num("Радиус вращения",0,.5,.01,.10);
+  public SwingAnimation(){super("Swing Animation","Пресеты и настройка анимации удара",Category.VISUALS,"hand");I=this;}
+  public static int duration(int vanilla){return I!=null&&I.isEnabled()?I.duration.i():vanilla;}
+  public static float progress(float v){var s=I;if(s==null||!s.isEnabled())return v;v=Math.max(0,Math.min(1,v));return switch(s.easing.get()){case "Плавная"->v*v*(3-2*v);case "Ускорение"->v*v;case "Замедление"->1-(1-v)*(1-v);default->v;};}
+@@ -21,6 +23,12 @@
+    case "Плавная"->{y+=.06f;z-=.04f;rx-=14;rz-=12;}
+    case "Удар вниз"->{y-=.14f;z-=.12f;rx-=55;rz-=12;}
+   }
++  float phase=(float)(Math.PI*2*progress*s.turns.d());
++  if(s.rotation.is("Полный оборот"))rz+=360*s.turns.f()*progress/Math.max(.001f,a);
++  if(s.rotation.is("Орбита")||s.rotation.is("Восьмёрка")){
++   m.translate(Math.sin(phase)*s.orbit.d()*a,Math.sin(phase*(s.rotation.is("Восьмёрка")?2:1))*s.orbit.d()*a,0);
++   ry+=35*(float)Math.sin(phase);rz+=30*(float)Math.cos(phase);
++  }
+   m.translate(x*side*a,y*a,z*a);m.multiply(new Quaternionf().rotateXYZ((float)Math.toRadians(rx*a),(float)Math.toRadians(ry*side*a),(float)Math.toRadians(rz*side*a)));float size=s.scale.f();m.scale(size,size,size);
+  }
+ }
+--- before/project/visuals/src/main/java/dev/montana/modules/ThemeModule.java
++++ after/project/visuals/src/main/java/dev/montana/modules/ThemeModule.java
+@@ -5,11 +5,11 @@
+ /** Shared appearance settings. Theme colors never recurse through the Client color mode. */
+ public class ThemeModule extends Module {
+  public static ThemeModule I;
+- public final ModeSetting wallpaper=mode("Фон меню", "Minecraft: Рассвет", "Minecraft: Рассвет", "Новогодняя ночь", "Новогодняя ёлка", "Зимний вечер", "Лиловый хром", "Жидкий мрамор", "Розовый закат", "Сакура", "Горный пейзаж", "Оригинал", "Свои PNG");
++ public final ModeSetting wallpaper=mode("Фон меню", "Minecraft: Рассвет", "Minecraft: Рассвет", "Новогодняя ночь", "Новогодняя ёлка", "Зимний вечер", "Свои PNG");
+  public final BoolSetting wallpaperMotion=bool("Движение обоев",false);
+  public final ModeSetting hudStyle=mode("Стиль HUD","Минимализм","Обычный","Минимализм");
+  public final ModeSetting descriptionLanguage=mode("Язык описаний","Русский","Русский","English");
+- public final ModeSetting preset=mode("Тема","Midnight","Новогодняя","Minecraft","Deep Blue","Ocean","Ice","Purple","Mint","Rose","Mono","Graphite Glass","Midnight","Violet","Своя");
++ public final ModeSetting preset=mode("Тема","Midnight","Обычная","Midnight","Новогодняя");
+  public final ColorSetting primary=color("Основной акцент",ColorSetting.Mode.CUSTOM,0xffaaaaaa),secondary=color("Второй акцент",ColorSetting.Mode.CUSTOM,0xffffffff);
+  public final TextSetting weatherCity=text("Город для погоды на экране входа", "");
+  public final BoolSetting rememberMenu=bool("Запоминать место в меню",true);
+@@ -20,12 +20,13 @@
+  public final NumberSetting snowAmount=num("Количество снега",.3,2,.1,1), snowWind=num("Ветер снега",0,1,.05,.3);
+  public final NumberSetting panelOpacity=num("Прозрачность панелей",.25,1,.05,.6), dim=num("Затемнение за меню",0,.85,.05,.5), border=num("Яркость обводки",0,.6,.05,.25), rounded=num("Скругление панелей",.5,1.5,.05,1);
+  public final NumberSetting volume=num("Громкость",0,1,0.05,0.2), scale=num("Масштаб HUD",0.5,2,0.05,1),menuScale=num("Масштаб меню",.7,1.6,.05,1),speed=num("Скорость анимаций",0.2,3,0.1,1);
+- public ThemeModule(){super("Theme","Цвета, стекло, размеры и анимации интерфейса",Category.UTILITIES,"palette");I=this;button("Применить оформление Montana",this::applyMontanaLook);button("Открыть папку для wallpaper.png",()->{try{java.nio.file.Files.createDirectories(dev.montana.Montana.dir());net.minecraft.util.Util.getOperatingSystem().open(dev.montana.Montana.dir().toFile());}catch(Exception e){dev.montana.Montana.LOG.warn("Cannot open wallpaper folder",e);}});primary.visibleIf(()->preset.is("Своя"));secondary.visibleIf(()->preset.is("Своя"));setEnabledSilent(true);}
++ public ThemeModule(){super("Theme","Цвета, стекло, размеры и анимации интерфейса",Category.UTILITIES,"palette");I=this;settings.remove(wallpaper);settings.remove(wallpaperMotion);settings.remove(primary);settings.remove(secondary);button("Применить оформление Montana",this::applyMontanaLook);setEnabledSilent(true);}
+  public void applyMontanaLook(){wallpaper.set("Minecraft: Рассвет");preset.set("Midnight");wallpaperMotion.set(false);hudSnow.set(false);menuSnow.set(false);hoverSounds.set(false);volume.set(Math.min(.2,volume.get()));}
+- private int custom(ColorSetting c){return c.mode==ColorSetting.Mode.CLIENT?c.rgb():c.get()&0xffffff;}
+- public int accent(){return switch(preset.get()){case "Своя"->custom(primary);case "Новогодняя"->0xff5a6a;case "Minecraft"->0x78c850;case "Graphite Glass"->0xdde3ec;case "Midnight"->0x9aa8c6;case "Violet"->0xab77f5;case "Purple"->0x9c6aff;case "Mint"->0x31cfa2;case "Rose"->0xf379a5;case "Mono"->0xaaaaaa;case "Ocean"->0x2e8bff;case "Ice"->0x5aa9ff;default->0x2563eb;};}
+- public int accent2(){return switch(preset.get()){case "Своя"->custom(secondary);case "Новогодняя"->0xffd38a;case "Minecraft"->0xb5e778;case "Graphite Glass"->0xffffff;case "Midnight"->0xd0dbef;case "Violet"->0xe39cff;case "Purple"->0xdb81ff;case "Mint"->0x9af2c6;case "Rose"->0xffb89d;case "Mono"->0xffffff;case "Ocean"->0x22d3ee;case "Ice"->0xbfe6ff;default->0x38bdf8;};}
+- public float hudScale(){return scale.f();} public boolean needsHudBlur(){return !preset.is("Minecraft")&&glass.on()&&blur.on()&&!(Optimization.lowQuality()&&net.minecraft.client.MinecraftClient.getInstance().currentScreen==null);}
+- public int panelTint(){return Colors.withAlphaF(preset.is("Minecraft")?0x20271e:preset.is("Graphite Glass")?0x253248:preset.is("Новогодняя")?0x16233a:preset.is("Midnight")?0x0c101b:0x141414,preset.is("Minecraft")?Math.max(.94f,panelOpacity.f()):panelOpacity.f());} public int borderColor(){return preset.is("Minecraft")?Colors.withAlphaF(0x81916f,Math.max(.68f,border.f())):Colors.withAlphaF(0xffffff,border.f());}
++ public int accent(){return preset.is("Новогодняя")?0xff5a6a:preset.is("Midnight")?0x9aa8c6:0x80b9dd;}
++ public int accent2(){return preset.is("Новогодняя")?0xffd38a:preset.is("Midnight")?0xd0dbef:0xc9e5f7;}
++ public float hudScale(){return scale.f();}
++ public boolean needsHudBlur(){return glass.on()&&blur.on()&&!(Optimization.lowQuality()&&net.minecraft.client.MinecraftClient.getInstance().currentScreen==null);}
++ public int panelTint(){return Colors.withAlphaF(preset.is("Новогодняя")?0x16233a:preset.is("Midnight")?0x0c101b:0x181d26,panelOpacity.f());}
++ public int borderColor(){return Colors.withAlphaF(0xffffff,border.f());}
+  public void onTick(){dev.montana.render.Anim.speedMul=speed.f();}
+ }
+--- before/project/visuals/src/main/java/dev/montana/modules/VisualEffects.java
++++ after/project/visuals/src/main/java/dev/montana/modules/VisualEffects.java
+@@ -38,9 +38,11 @@
+ 
+     public static boolean hitTintArmor() {
+         Module m=ModuleManager.get("Hit Effects");
+-        return m instanceof HitEffects hit && hit.isEnabled() && hit.modelFlash.on() && hit.modelArmor.on();
+-    }
+-
++        return m instanceof HitEffects hit && hit.isEnabled() && hit.modelFlash.on() && hit.modelArmor.on() && !hit.tintTarget.is("Только модель");
++    }
++
++    public static boolean hitFlat(){Module m=ModuleManager.get("Hit Effects");return m instanceof HitEffects h&&h.isEnabled()&&h.tintStyle.is("Заливка");}
++    public static boolean hitTintBody(){Module m=ModuleManager.get("Hit Effects");return !(m instanceof HitEffects h)||!h.tintTarget.is("Только броня");}
+     static final Random RND = Particles.RND;
+ 
+     static boolean firstPerson() { return MinecraftClient.getInstance().options.getPerspective().isFirstPerson(); }
+@@ -291,7 +293,7 @@
+ 
+     // ==================================================================== Hit Effects
+     public static final class HitEffects extends Module {
+-        final ModeSetting style = mode("Стиль", "Искры", "Искры", "Звёзды", "Сердца", "Кольца", "Частицы", "Свечение");
++        final ModeSetting style = mode("Стиль", "Искры", "Искры", "Звёзды", "Сердца", "Кольца", "Частицы", "Свечение", "Евро", "Молнии", "Ромбы");
+         final BoolSetting galaxyMark = bool("Галактика в точке удара", false);
+         final NumberSetting galaxySize = num("Размер галактики", .3, 3, .05, 1);
+         final ColorSetting color = color("Цвет");
+@@ -300,7 +302,10 @@
+         final NumberSetting duration = num("Длительность", .2, 3, .1, .8).suffix("с");
+         final NumberSetting force = num("Сила разлёта", .2, 4, .1, 1);
+         final NumberSetting opacity = num("Прозрачность", .1, 1, .05, .95);
+-        final BoolSetting gravity = bool("Гравитация", true);
++        final BoolSetting gravity = bool("Гравитация", true), collisions=bool("Столкновения с блоками",true);
++        final NumberSetting gravityForce=num("Сила гравитации",0,20,.25,7),bounce=num("Отскок от пола",0,.8,.05,.15),rest=num("На полу (секунды)",.2,5,.1,1.5),friction=num("Трение",0,20,.5,8);
++        final ModeSetting tintStyle=mode("Способ окраски","Заливка","Заливка","Тонирование");
++        final ModeSetting tintTarget=mode("Область окраски","Модель и броня","Модель и броня","Только модель","Только броня");
+         final BoolSetting onlyCrit = bool("Только криты", false);
+         final BoolSetting flash = bool("Вспышка в точке удара", true);
+         final BoolSetting modelFlash = bool("Цвет модели при ударе", true);
+@@ -337,7 +342,8 @@
+             fx.add(new Fx(x, cy, z, System.currentTimeMillis(), RND.nextDouble(), RND.nextDouble(), RND.nextDouble()));
+             while (fx.size() > 30) fx.remove(0);
+             int n = count.i() * (crit ? 2 : 1) / (crit && count.i() > 30 ? 2 : 1);
+-            float g = gravity.on() ? 7f : 0f;
++            float g = gravity.on() ? gravityForce.f() : 0f;
++            int firstParticle=particles.list.size();
+             switch (style.get()) {
+                 case "Искры" -> {
+                     for (int i = 0; i < n; i++) {
+@@ -348,6 +354,9 @@
+                         q.gravity = g; q.drag = 2.2f;
+                     }
+                 }
++                case "Евро", "Молнии", "Ромбы" -> {
++                    particles.burst(x,cy,z,Math.min(n,80),2.2*force.d(),duration.f()+rest.f(),.11f*size.f(),style.is("Евро")?5:style.is("Молнии")?6:7,g);
++                }
+                 case "Звёзды" -> {
+                     particles.burst(x, cy, z, n, 2.2 * force.d(), duration.f(), .09f * size.f(), 1, g * .25f);
+                 }
+@@ -369,6 +378,10 @@
+                 }
+                 default -> {}
+             }
++            for(int i=firstParticle;i<particles.list.size();i++){
++                var q=particles.list.get(i);q.collision=collisions.on();q.bounce=bounce.f();q.restLife=rest.f();q.groundFriction=friction.f();q.gravity=gravity.on()?gravityForce.f():0;
++                if(collisions.on())q.life=Math.max(q.life,duration.f()+rest.f()+1);
++            }
+         }
+ 
+         public int modelTint(LivingEntity entity) {
+@@ -377,7 +390,7 @@
+             float t=(float)((System.currentTimeMillis()-hit)/(modelDuration.d()*1000));
+             if(t>=1)return -1;
+             int c=modelColor.get();float strength=modelOpacity.f()*(1-Math.max(0,t))*((c>>>24)/255f);
+-            return Colors.lerp(0xffffffff,0xff000000|(c&0xffffff),strength);
++            return tintStyle.is("Заливка")?Colors.withAlphaF(c,strength):Colors.lerp(0xffffffff,0xff000000|(c&0xffffff),strength);
+         }
+ 
+         public void onRender3D(float td) {
+@@ -603,6 +616,9 @@
+         final NumberSetting width = num("Толщина", .2, 3, .05, 1);
+         final NumberSetting opacity = num("Прозрачность", .1, 1, .05, .7);
+         final BoolSetting hideFirst = bool("Скрыть от первого лица", true);
++        final TextSetting text=text("Текст на ленте", "MONTANA");
++        final BoolSetting textOn=bool("Текст на следе",false);
++        final NumberSetting textSize=num("Размер надписи",.06,.5,.01,.18),spacing=num("Шаг надписей",.3,3,.1,1.2);
+ 
+         record Pt(double x, double y, double z, long time) {}
+         final Map<Integer, ArrayDeque<Pt>> trails = new HashMap<>();
+@@ -672,6 +688,17 @@
+                 }
+             }
+         }
++        public void renderLabels(){
++            var mc=MinecraftClient.getInstance();if(!textOn.on()||text.get().isBlank()||mc.player==null||hideFirst.on()&&firstPerson())return;
++            String label=text.get().replaceAll("[\\p{Cntrl}]","");if(label.length()>48)label=label.substring(0,48);
++            var q=trails.get(mc.player.getId());if(q==null)return;long now=System.currentTimeMillis();Pt last=null;double passed=0;int drawn=0;
++            for(Pt point:q){if(last!=null)passed+=Math.sqrt(Math.pow(point.x-last.x,2)+Math.pow(point.y-last.y,2)+Math.pow(point.z-last.z,2));last=point;
++                if(passed<spacing.d())continue;passed=0;if(drawn++>=12)break;
++                float fade=Math.max(0,1-(float)((now-point.time)/(length.d()*1000)));if(fade<=.01f)continue;
++                int c=Colors.mulAlpha(color.get(1-fade),opacity.f()*fade);
++                Font.SEMIBOLD.drawWorld(label,point.x,point.y+height.d()*.65,point.z,textSize.f(),c,c,.15f,0,0,false);
++            }
++        }
+     }
+ 
+     // ==================================================================== China Hat
+--- before/project/visuals/src/main/java/dev/montana/render/AnimatedWallpaper.java
++++ after/project/visuals/src/main/java/dev/montana/render/AnimatedWallpaper.java
+@@ -13,12 +13,6 @@
+ /** The original animated atlas is retained; new image backgrounds have gentle shader motion. */
+ public final class AnimatedWallpaper {
+  private static final Identifier MINECRAFT=Identifier.of("montana","textures/gui/minecraft_morning.png");
+- private static final Identifier ORIGINAL=Identifier.of("montana","textures/gui/wallpaper_atlas.png");
+- private static final Identifier SAKURA=Identifier.of("montana","textures/gui/sakura.png");
+- private static final Identifier LANDSCAPE=Identifier.of("montana","textures/gui/landscape.png");
+- private static final Identifier ROSE=Identifier.of("montana","textures/gui/rose_landscape.png");
+- private static final Identifier VIOLET=Identifier.of("montana","textures/gui/violet_chrome.png");
+- private static final Identifier MARBLE=Identifier.of("montana","textures/gui/liquid_marble.png");
+  private static final Identifier NY_NIGHT=Identifier.of("montana","textures/gui/newyear_night.png");
+  private static final Identifier NY_TREE=Identifier.of("montana","textures/gui/newyear_tree.png");
+  private static final Identifier WINTER=Identifier.of("montana","textures/gui/winter.png");
+@@ -46,22 +40,19 @@
+   return loaded;
+  }
+  public static boolean draw(DrawContext ctx,float w,float h){
+-  if(h<=0)return false;var theme=ThemeModule.I;boolean original=theme!=null&&theme.wallpaper.is("Оригинал");
++  if(h<=0)return false;var theme=ThemeModule.I;
+   boolean own=theme!=null&&theme.wallpaper.is("Свои PNG")&&custom();
+-  boolean violet=theme!=null&&theme.wallpaper.is("Лиловый хром");
+-  boolean nyNight=theme==null||theme.wallpaper.is("Новогодняя ночь"),nyTree=theme!=null&&theme.wallpaper.is("Новогодняя ёлка");
+-  boolean marble=theme!=null&&theme.wallpaper.is("Жидкий мрамор");
+   boolean winter=theme!=null&&theme.wallpaper.is("Зимний вечер");
+-  var shader=original?Shaders.WALLPAPER:Shaders.LANDSCAPE;if(Shaders.program(shader)==null)return false;
++  var shader=Shaders.LANDSCAPE;if(Shaders.program(shader)==null)return false;
+   RenderSystem.disableDepthTest();RenderSystem.disableCull();RenderSystem.disableBlend();
+-  var b=Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS,VertexFormats.POSITION_TEXTURE_COLOR);var m=ctx.getMatrices().peek().getPositionMatrix();
+-  b.vertex(m,0,0,0).texture(0,0).color(-1);b.vertex(m,0,h,0).texture(0,1).color(-1);b.vertex(m,w,h,0).texture(1,1).color(-1);b.vertex(m,w,0,0).texture(1,0).color(-1);
+-  Identifier background=theme==null||theme.wallpaper.is("Minecraft: Рассвет")?MINECRAFT:original?ORIGINAL:own?CUSTOM:nyNight?NY_NIGHT:nyTree?NY_TREE:winter?WINTER:violet?VIOLET:marble?MARBLE:theme!=null&&theme.wallpaper.is("Сакура")?SAKURA:theme!=null&&theme.wallpaper.is("Розовый закат")?ROSE:LANDSCAPE;
+-  boolean motion=theme==null||theme.wallpaperMotion.on();
+-  // «Зимний вечер» is a real looping video; the still image covers the first frames while it loads.
+-  int video=winter&&!original&&!own?VideoWallpaper.texture(motion):-1;
+-  if(video>=0)RenderSystem.setShaderTexture(0,video);else RenderSystem.setShaderTexture(0,background);
+-  var p=Shaders.use(shader);if(original)Shaders.set(p,"LiquidParams",motion?Montana.time():0,w/h,0,0);else Shaders.set(p,"SceneParams",Montana.time(),w/h,video>=0?VideoWallpaper.aspect():own?customAspect:(theme==null||theme.wallpaper.is("Minecraft: Рассвет")||violet||marble||winter||nyNight||nyTree)?16f/9f:1.5f,video>=0?0:motion?1:0);
+-  BufferRenderer.drawWithGlobalProgram(b.end());return true;
++  try{
++   var b=Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS,VertexFormats.POSITION_TEXTURE_COLOR);var m=ctx.getMatrices().peek().getPositionMatrix();
++   b.vertex(m,0,0,0).texture(0,0).color(-1);b.vertex(m,0,h,0).texture(0,1).color(-1);b.vertex(m,w,h,0).texture(1,1).color(-1);b.vertex(m,w,0,0).texture(1,0).color(-1);
++   Identifier background=own?CUSTOM:theme!=null&&theme.wallpaper.is("Новогодняя ночь")?NY_NIGHT:theme!=null&&theme.wallpaper.is("Новогодняя ёлка")?NY_TREE:winter?WINTER:MINECRAFT;
++   boolean motion=theme!=null&&theme.wallpaperMotion.on();int video=winter&&!own?VideoWallpaper.texture(motion):-1;
++   if(video>=0)RenderSystem.setShaderTexture(0,video);else RenderSystem.setShaderTexture(0,background);
++   var p=Shaders.use(shader);Shaders.set(p,"SceneParams",motion?Montana.time():0,w/h,video>=0?VideoWallpaper.aspect():own?customAspect:16f/9f,video>=0?0:motion?1:0);
++   BufferRenderer.drawWithGlobalProgram(b.end());return true;
++  }finally{RenderSystem.enableBlend();RenderSystem.defaultBlendFunc();RenderSystem.enableCull();RenderSystem.enableDepthTest();}
+  }
+ }
+--- before/project/visuals/src/main/java/dev/montana/render/Font.java
++++ after/project/visuals/src/main/java/dev/montana/render/Font.java
+@@ -151,7 +151,7 @@
+         drawWorld(text,x,y,z,size,left,right,glow,wave,phase,throughWalls,shaderMode,shaderTime,shaderStrength,wetness,revealMode,revealProgress,wordStart,wordEnd,wordStrength,rainSpeed,0xff9ed9ff);
+     }
+     public void drawWorld(String text,double x,double y,double z,float size,int left,int right,float glow,float wave,float phase,boolean throughWalls,int shaderMode,float shaderTime,float shaderStrength,float wetness,int revealMode,float revealProgress,float wordStart,float wordEnd,float wordStrength,float rainSpeed,int rainColor) {
+-        ensure(); if(!loaded || text==null || text.isBlank() || size<=0) return;
++        ensure(); if(!loaded || text==null || text.isBlank() || !Float.isFinite(size) || size<=0 || !Double.isFinite(x+y+z) || (x-W3D.cx)*W3D.fx+(y-W3D.cy)*W3D.fy+(z-W3D.cz)*W3D.fz<=.08) return;
+         float k=size/em, cx=-width(text,size)/2f, baseline=-(ascent-capHeight/2f)*k;
+         BufferBuilder b=Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS,VertexFormats.POSITION_TEXTURE_COLOR);
+         for(int i=0;i<text.length();i++) {
+--- before/project/visuals/src/main/java/dev/montana/render/Shaders.java
++++ after/project/visuals/src/main/java/dev/montana/render/Shaders.java
+@@ -16,6 +16,7 @@
+     public static final ShaderProgramKey LYRIC_GLASS = key("lyric_glass", VertexFormats.POSITION_TEXTURE_COLOR);
+     public static final ShaderProgramKey SDF = key("sdf", VertexFormats.POSITION_TEXTURE_COLOR);
+     public static final ShaderProgramKey BLUR = key("blur", VertexFormats.POSITION_TEXTURE_COLOR);
++    public static final ShaderProgramKey SNOW = key("snow", VertexFormats.POSITION_COLOR);
+     public static final ShaderProgramKey GLOW = key("glow", VertexFormats.POSITION_TEXTURE_COLOR);
+     public static final ShaderProgramKey PATTERN = key("pattern", VertexFormats.POSITION_TEXTURE_COLOR);
+     public static final ShaderProgramKey ITEMFX = key("itemfx", VertexFormats.POSITION_COLOR_TEXTURE_OVERLAY_LIGHT_NORMAL);
+--- before/project/visuals/src/main/java/dev/montana/render/W3D.java
++++ after/project/visuals/src/main/java/dev/montana/render/W3D.java
+@@ -53,7 +53,7 @@
+         time = t;
+         solid = false;
+         blend = ADD;
+-        active = true;
++        active = true;RenderSystem.setShaderColor(1f,1f,1f,1f);
+     }
+ 
+     private static BufferBuilder glow() {
+@@ -86,7 +86,7 @@
+      */
+     public static void texSprite(net.minecraft.util.Identifier tex, double x, double y, double z, float size, double rot, float squash,
+                                  float u0, float v0, float u1, float v1, int color) {
+-        if ((color >>> 24) < 2 || size <= 0 || tex == null) return;
++        if ((color >>> 24) < 2 || size <= 0 || tex == null || !visibleSprite(x,y,z,size)) return;
+         if (TEX != null && !tex.equals(texId)) return;
+         if (TEX == null) {
+             if (TEX_ALLOC == null) TEX_ALLOC = new BufferAllocator(1 << 19);
+@@ -190,8 +190,12 @@
+     // ------------------------------------------------------------ примитивы
+ 
+     /** Светящаяся точка, всегда повёрнутая к камере. */
++    private static boolean visibleSprite(double x,double y,double z,float size){
++        if(!Double.isFinite(x)||!Double.isFinite(y)||!Double.isFinite(z)||!Float.isFinite(size)||size<=0)return false;
++        return (x-cx)*fx+(y-cy)*fy+(z-cz)*fz>.08;
++    }
+     public static void sprite(double x, double y, double z, float size, int color) {
+-        if ((color >>> 24) < 2) return;
++        if ((color >>> 24) < 2 || !visibleSprite(x,y,z,size)) return;
+         BufferBuilder b = glow();
+         double ax = rx * size, ay = ry * size, az = rz * size, bx = ux * size, by = uy * size, bz = uz * size;
+         gv(b, x - ax - bx, y - ay - by, z - az - bz, -1, -1, color);
+--- before/project/visuals/src/main/java/dev/montana/util/Sounds.java
++++ after/project/visuals/src/main/java/dev/montana/util/Sounds.java
+@@ -7,5 +7,5 @@
+ public final class Sounds {
+  private static final java.util.Map<String,Long> LAST=new java.util.concurrent.ConcurrentHashMap<>();
+  public static final String TOGGLE_ON="ui_toggle_on",TOGGLE_OFF="ui_toggle_off";
+- public static void play(String id,float pitch){try{long now=System.nanoTime();long gap=id.contains("hover")?100_000_000L:id.contains("slider")?65_000_000L:25_000_000L;Long before=LAST.get(id);if(before!=null&&now-before<gap)return;LAST.put(id,now);ThemeModule t=ThemeModule.I;if(t!=null&&(!t.sounds.on()||(id.contains("hover")&&!t.hoverSounds.on())))return;var sound=SoundEvent.of(Identifier.of("montana",id));MinecraftClient.getInstance().getSoundManager().play(PositionedSoundInstance.master(sound,Math.max(.85f,Math.min(1.1f,pitch)),t==null?0.2f:Math.min(.35f,t.volume.f())));}catch(Throwable ignored){}}
++ public static void play(String id,float pitch){try{long now=System.nanoTime();long gap=id.contains("hover")?100_000_000L:id.contains("slider")?65_000_000L:25_000_000L;Long before=LAST.get(id);if(before!=null&&now-before<gap)return;LAST.put(id,now);ThemeModule t=ThemeModule.I;if(t!=null&&(!t.sounds.on()||(id.contains("hover")&&!t.hoverSounds.on())))return;var sound=SoundEvent.of(Identifier.of("montana",id));MinecraftClient.getInstance().getSoundManager().play(PositionedSoundInstance.master(sound,Math.max(.85f,Math.min(1.1f,pitch)),(t==null?0.2f:Math.min(.35f,t.volume.f()))*(id.equals("ui_close")?.55f:1f)));}catch(Throwable ignored){}}
+ }

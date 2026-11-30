@@ -1,0 +1,44 @@
+plugins {
+    id 'fabric-loom' version '1.9-SNAPSHOT'
+}
+
+base.archivesName = 'montana'
+version = "${project.mod_version}+${project.minecraft_version}"
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+}
+
+processResources {
+    inputs.property "version", project.version
+    inputs.property "requireLicense", project.findProperty("requireLicense") ?: "true"
+    filesMatching("montana-build.properties") {
+        expand "requireLicense": project.findProperty("requireLicense") ?: "true"
+    }
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+    options.encoding = 'UTF-8'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+loom {
+    runs {
+        client {
+            programArgs "--width", "1600", "--height", "900"
+        }
+    }
+}
+
+

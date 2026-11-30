@@ -1,0 +1,585 @@
+{
+  "ui_click": {
+    "sounds": [
+      "montana:ui_click"
+    ]
+  },
+  "ui_hover": {
+    "sounds": [
+      "montana:ui_hover"
+    ]
+  },
+  "ui_toggle_on": {
+    "sounds": [
+      "montana:ui_toggle_on"
+    ]
+  },
+  "ui_toggle_off": {
+    "sounds": [
+      "montana:ui_toggle_off"
+    ]
+  },
+  "ui_open": {
+    "sounds": [
+      "montana:ui_open"
+    ]
+  },
+  "ui_close": {
+    "sounds": [
+      "montana:ui_close"
+    ]
+  },
+  "ui_slider": {
+    "sounds": [
+      "montana:ui_slider"
+    ]
+  },
+  "notify": {
+    "sounds": [
+      "montana:notify"
+    ]
+  },
+  "knife_draw": {
+    "sounds": [
+      "montana:knife_draw"
+    ]
+  },
+  "knife_inspect": {
+    "sounds": [
+      "montana:knife_inspect"
+    ]
+  },
+  "knife_swing": {
+    "sounds": [
+      "montana:knife_swing"
+    ]
+  },
+  "knife_hit": {
+    "sounds": [
+      "montana:knife_hit"
+    ]
+  },
+  "hit": {
+    "sounds": [
+      "montana:hit"
+    ]
+  },
+  "crit": {
+    "sounds": [
+      "montana:crit"
+    ]
+  },
+  "kill": {
+    "sounds": [
+      "montana:kill"
+    ]
+  },
+  "jump": {
+    "sounds": [
+      "montana:jump"
+    ]
+  },
+  "mark": {
+    "sounds": [
+      "montana:mark"
+    ]
+  },
+  "knife_butterfly_draw": {
+    "sounds": [
+      "montana:knife_butterfly_draw"
+    ]
+  },
+  "knife_butterfly_inspect": {
+    "sounds": [
+      "montana:knife_butterfly_inspect"
+    ]
+  },
+  "montana_knife_slash": {
+    "sounds": [
+      "montana:montana_knife_slash"
+    ]
+  },
+  "montana_knife_impact": {
+    "sounds": [
+      "montana:montana_knife_impact"
+    ]
+  },
+  "montana_knife_draw": {
+    "sounds": [
+      "montana:montana_knife_draw"
+    ]
+  },
+  "montana_knife_inspect": {
+    "sounds": [
+      "montana:montana_knife_inspect"
+    ]
+  },
+  "montana_knife_butterfly_draw": {
+    "sounds": [
+      "montana:montana_knife_butterfly_draw"
+    ]
+  },
+  "montana_knife_butterfly_inspect": {
+    "sounds": [
+      "montana:montana_knife_butterfly_inspect"
+    ]
+  },
+  "userpack_0": {
+    "sounds": [
+      "montana:userpack/step/grass1",
+      "montana:userpack/step/grass2",
+      "montana:userpack/step/grass3",
+      "montana:userpack/step/grass4"
+    ]
+  },
+  "userpack_1": {
+    "sounds": [
+      "montana:userpack/step/grass1",
+      "montana:userpack/step/grass2",
+      "montana:userpack/step/grass3",
+      "montana:userpack/step/grass4"
+    ]
+  },
+  "userpack_2": {
+    "sounds": [
+      "montana:userpack/dig/grass1",
+      "montana:userpack/dig/grass2",
+      "montana:userpack/dig/grass3",
+      "montana:userpack/dig/grass4"
+    ]
+  },
+  "userpack_3": {
+    "sounds": [
+      "montana:userpack/dig/grass1",
+      "montana:userpack/dig/grass2",
+      "montana:userpack/dig/grass3",
+      "montana:userpack/dig/grass4"
+    ]
+  },
+  "userpack_4": {
+    "sounds": [
+      "montana:userpack/dig/grass1",
+      "montana:userpack/dig/grass2",
+      "montana:userpack/dig/grass3",
+      "montana:userpack/dig/grass4"
+    ]
+  },
+  "userpack_5": {
+    "sounds": [
+      "montana:userpack/step/gravel1",
+      "montana:userpack/step/gravel2",
+      "montana:userpack/step/gravel3",
+      "montana:userpack/step/gravel4"
+    ]
+  },
+  "userpack_6": {
+    "sounds": [
+      "montana:userpack/step/gravel1",
+      "montana:userpack/step/gravel2",
+      "montana:userpack/step/gravel3",
+      "montana:userpack/step/gravel4"
+    ]
+  },
+  "userpack_7": {
+    "sounds": [
+      "montana:userpack/dig/gravel1",
+      "montana:userpack/dig/gravel2",
+      "montana:userpack/dig/gravel3",
+      "montana:userpack/dig/gravel4"
+    ]
+  },
+  "userpack_8": {
+    "sounds": [
+      "montana:userpack/dig/gravel1",
+      "montana:userpack/dig/gravel2",
+      "montana:userpack/dig/gravel3",
+      "montana:userpack/dig/gravel4"
+    ]
+  },
+  "userpack_9": {
+    "sounds": [
+      "montana:userpack/dig/gravel1",
+      "montana:userpack/dig/gravel2",
+      "montana:userpack/dig/gravel3",
+      "montana:userpack/dig/gravel4"
+    ]
+  },
+  "userpack_10": {
+    "sounds": [
+      "montana:userpack/step/sand1",
+      "montana:userpack/step/sand2",
+      "montana:userpack/step/sand3",
+      "montana:userpack/step/sand4"
+    ]
+  },
+  "userpack_11": {
+    "sounds": [
+      "montana:userpack/step/sand1",
+      "montana:userpack/step/sand2",
+      "montana:userpack/step/sand3",
+      "montana:userpack/step/sand4"
+    ]
+  },
+  "userpack_12": {
+    "sounds": [
+      "montana:userpack/dig/sand1",
+      "montana:userpack/dig/sand2",
+      "montana:userpack/dig/sand3",
+      "montana:userpack/dig/sand4"
+    ]
+  },
+  "userpack_13": {
+    "sounds": [
+      "montana:userpack/dig/sand1",
+      "montana:userpack/dig/sand2",
+      "montana:userpack/dig/sand3",
+      "montana:userpack/dig/sand4"
+    ]
+  },
+  "userpack_14": {
+    "sounds": [
+      "montana:userpack/dig/sand1",
+      "montana:userpack/dig/sand2",
+      "montana:userpack/dig/sand3",
+      "montana:userpack/dig/sand4"
+    ]
+  },
+  "userpack_15": {
+    "sounds": [
+      "montana:userpack/step/snow1",
+      "montana:userpack/step/snow2",
+      "montana:userpack/step/snow3",
+      "montana:userpack/step/snow4"
+    ]
+  },
+  "userpack_16": {
+    "sounds": [
+      "montana:userpack/step/snow1",
+      "montana:userpack/step/snow2",
+      "montana:userpack/step/snow3",
+      "montana:userpack/step/snow4"
+    ]
+  },
+  "userpack_17": {
+    "sounds": [
+      "montana:userpack/dig/snow1",
+      "montana:userpack/dig/snow2",
+      "montana:userpack/dig/snow3",
+      "montana:userpack/dig/snow4"
+    ]
+  },
+  "userpack_18": {
+    "sounds": [
+      "montana:userpack/dig/snow1",
+      "montana:userpack/dig/snow2",
+      "montana:userpack/dig/snow3",
+      "montana:userpack/dig/snow4"
+    ]
+  },
+  "userpack_19": {
+    "sounds": [
+      "montana:userpack/dig/snow1",
+      "montana:userpack/dig/snow2",
+      "montana:userpack/dig/snow3",
+      "montana:userpack/dig/snow4"
+    ]
+  },
+  "userpack_20": {
+    "sounds": [
+      "montana:userpack/step/stone1",
+      "montana:userpack/step/stone2",
+      "montana:userpack/step/stone3",
+      "montana:userpack/step/stone4"
+    ]
+  },
+  "userpack_21": {
+    "sounds": [
+      "montana:userpack/step/stone1",
+      "montana:userpack/step/stone2",
+      "montana:userpack/step/stone3",
+      "montana:userpack/step/stone4"
+    ]
+  },
+  "userpack_22": {
+    "sounds": [
+      "montana:userpack/dig/stone1",
+      "montana:userpack/dig/stone2",
+      "montana:userpack/dig/stone3",
+      "montana:userpack/dig/stone4"
+    ]
+  },
+  "userpack_23": {
+    "sounds": [
+      "montana:userpack/dig/stone1",
+      "montana:userpack/dig/stone2",
+      "montana:userpack/dig/stone3",
+      "montana:userpack/dig/stone4"
+    ]
+  },
+  "userpack_24": {
+    "sounds": [
+      "montana:userpack/dig/stone1",
+      "montana:userpack/dig/stone2",
+      "montana:userpack/dig/stone3",
+      "montana:userpack/dig/stone4"
+    ]
+  },
+  "userpack_25": {
+    "sounds": [
+      "montana:userpack/step/wood1",
+      "montana:userpack/step/wood2",
+      "montana:userpack/step/wood3",
+      "montana:userpack/step/wood4"
+    ]
+  },
+  "userpack_26": {
+    "sounds": [
+      "montana:userpack/step/wood1",
+      "montana:userpack/step/wood2",
+      "montana:userpack/step/wood3",
+      "montana:userpack/step/wood4"
+    ]
+  },
+  "userpack_27": {
+    "sounds": [
+      "montana:userpack/dig/wood1",
+      "montana:userpack/dig/wood2",
+      "montana:userpack/dig/wood3",
+      "montana:userpack/dig/wood4"
+    ]
+  },
+  "userpack_28": {
+    "sounds": [
+      "montana:userpack/dig/wood1",
+      "montana:userpack/dig/wood2",
+      "montana:userpack/dig/wood3",
+      "montana:userpack/dig/wood4"
+    ]
+  },
+  "userpack_29": {
+    "sounds": [
+      "montana:userpack/dig/wood1",
+      "montana:userpack/dig/wood2",
+      "montana:userpack/dig/wood3",
+      "montana:userpack/dig/wood4"
+    ]
+  },
+  "userpack_30": {
+    "sounds": [
+      "montana:userpack/step/ladder1",
+      "montana:userpack/step/ladder2",
+      "montana:userpack/step/ladder3",
+      "montana:userpack/step/ladder4",
+      "montana:userpack/step/ladder5"
+    ]
+  },
+  "userpack_31": {
+    "sounds": [
+      "montana:userpack/entity/player/attack/crit1",
+      "montana:userpack/entity/player/attack/crit2",
+      "montana:userpack/entity/player/attack/crit3"
+    ]
+  },
+  "userpack_32": {
+    "sounds": [
+      "montana:userpack/entity/player/attack/strong1",
+      "montana:userpack/entity/player/attack/strong2",
+      "montana:userpack/entity/player/attack/strong3",
+      "montana:userpack/entity/player/attack/strong4",
+      "montana:userpack/entity/player/attack/strong5",
+      "montana:userpack/entity/player/attack/strong6"
+    ]
+  },
+  "userpack_33": {
+    "sounds": [
+      "montana:userpack/entity/player/attack/weak1",
+      "montana:userpack/entity/player/attack/weak2",
+      "montana:userpack/entity/player/attack/weak3",
+      "montana:userpack/entity/player/attack/weak4"
+    ]
+  },
+  "userpack_34": {
+    "sounds": [
+      "montana:userpack/entity/player/attack/sweep1",
+      "montana:userpack/entity/player/attack/sweep2",
+      "montana:userpack/entity/player/attack/sweep3",
+      "montana:userpack/entity/player/attack/sweep4",
+      "montana:userpack/entity/player/attack/sweep5",
+      "montana:userpack/entity/player/attack/sweep6",
+      "montana:userpack/entity/player/attack/sweep7"
+    ]
+  },
+  "userpack_35": {
+    "sounds": [
+      "montana:userpack/entity/player/attack/knockback1",
+      "montana:userpack/entity/player/attack/knockback2",
+      "montana:userpack/entity/player/attack/knockback3",
+      "montana:userpack/entity/player/attack/knockback4"
+    ]
+  },
+  "userpack_36": {
+    "sounds": [
+      "montana:userpack/entity/player/hurt/fire_hurt1",
+      "montana:userpack/entity/player/hurt/fire_hurt2",
+      "montana:userpack/entity/player/hurt/fire_hurt3"
+    ]
+  },
+  "userpack_37": {
+    "sounds": [
+      "montana:userpack/entity/player/hurt/fire_hurt1",
+      "montana:userpack/entity/player/hurt/fire_hurt2",
+      "montana:userpack/entity/player/hurt/fire_hurt3"
+    ]
+  },
+  "userpack_38": {
+    "sounds": [
+      "montana:userpack/random/bow"
+    ]
+  },
+  "userpack_39": {
+    "sounds": [
+      "montana:userpack/random/bowhit1"
+    ]
+  },
+  "userpack_40": {
+    "sounds": [
+      "montana:userpack/random/orb"
+    ]
+  },
+  "userpack_41": {
+    "sounds": [
+      "montana:userpack/random/levelup"
+    ]
+  },
+  "userpack_42": {
+    "sounds": [
+      "montana:userpack/random/burp"
+    ]
+  },
+  "userpack_43": {
+    "sounds": [
+      "montana:userpack/random/drink"
+    ]
+  },
+  "userpack_44": {
+    "sounds": [
+      "montana:userpack/random/break"
+    ]
+  },
+  "userpack_45": {
+    "sounds": [
+      "montana:userpack/random/explode1"
+    ]
+  },
+  "userpack_46": {
+    "sounds": [
+      "montana:userpack/random/creeperfuse"
+    ]
+  },
+  "userpack_47": {
+    "sounds": [
+      "montana:userpack/mob/wither/death"
+    ]
+  },
+  "userpack_48": {
+    "sounds": [
+      "montana:userpack/liquid/splash"
+    ]
+  },
+  "userpack_49": {
+    "sounds": [
+      "montana:userpack/item/totem/use_totem"
+    ]
+  },
+  "userpack_50": {
+    "sounds": [
+      "montana:userpack/random/chestopen"
+    ]
+  },
+  "userpack_51": {
+    "sounds": [
+      "montana:userpack/random/chestclosed"
+    ]
+  },
+  "userpack_52": {
+    "sounds": [
+      "montana:userpack/random/door_open"
+    ]
+  },
+  "userpack_53": {
+    "sounds": [
+      "montana:userpack/random/door_close"
+    ]
+  },
+  "userpack_54": {
+    "sounds": [
+      "montana:userpack/random/anvil_land"
+    ]
+  },
+  "userpack_55": {
+    "sounds": [
+      "montana:userpack/random/anvil_use"
+    ]
+  },
+  "userpack_56": {
+    "sounds": [
+      "montana:userpack/random/anvil_break"
+    ]
+  },
+  "userpack_57": {
+    "sounds": [
+      "montana:userpack/random/fizz"
+    ]
+  },
+  "userpack_58": {
+    "sounds": [
+      "montana:userpack/fire/ignite"
+    ]
+  },
+  "userpack_59": {
+    "sounds": [
+      "montana:userpack/random/click"
+    ]
+  },
+  "userpack_60": {
+    "sounds": [
+      "montana:userpack/random/successful_hit"
+    ]
+  },
+  "csgo_hit": {
+    "sounds": [
+      {
+        "name": "montana:knife_hit",
+        "volume": 1,
+        "pitch": 1
+      }
+    ]
+  },
+  "csgo_wall": {
+    "sounds": [
+      {
+        "name": "montana:knife_hit",
+        "volume": 1,
+        "pitch": 1
+      }
+    ]
+  },
+  "csgo_draw": {
+    "sounds": [
+      {
+        "name": "montana:knife_draw",
+        "volume": 1,
+        "pitch": 1
+      }
+    ]
+  },
+  "csgo_swing": {
+    "sounds": [
+      {
+        "name": "montana:knife_swing",
+        "volume": 1,
+        "pitch": 1
+      }
+    ]
+  }
+}

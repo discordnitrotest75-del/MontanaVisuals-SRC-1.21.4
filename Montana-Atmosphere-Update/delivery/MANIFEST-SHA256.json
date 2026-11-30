@@ -1,0 +1,4957 @@
+[
+  {
+    "path": "BUILD-ADMIN.bat",
+    "bytes": 163,
+    "sha256": "9cb00e7502f97d89343dbe1657a105e492d929535d6a44d82a135072e980a22f"
+  },
+  {
+    "path": "BUILD-RELEASE.bat",
+    "bytes": 152,
+    "sha256": "02252853b1e19903cb5133a1b777252d6c1c771a522bc3d85e13d8d4871c3267"
+  },
+  {
+    "path": "BUILD-RELEASE.ps1",
+    "bytes": 10629,
+    "sha256": "b34e78dac770bcdf5fbfbcad904997abf33a0408d84334472f67eff65bc23da9"
+  },
+  {
+    "path": "BUILD-VISUALS-ONLY.bat",
+    "bytes": 145,
+    "sha256": "1ef5e3b09882060c5e20a15fb18dba43a4241d8994b16d27a2a17b742084ab42"
+  },
+  {
+    "path": "CHANGELOG-1.6.8.txt",
+    "bytes": 6736,
+    "sha256": "b98d08ada5fd6992416520a3fc89348201df426703c87495e78180f040922b2b"
+  },
+  {
+    "path": "CHANGELOG-1.6.9.txt",
+    "bytes": 2999,
+    "sha256": "720fed4326b8ffc8519aeb3240127e5ac9decab532da1bc0aaf8329d7564d0fd"
+  },
+  {
+    "path": "CHANGELOG-REVISION-2.txt",
+    "bytes": 11521,
+    "sha256": "d9cd70e1c500a1298136335bd96c8d32f7752c26660fe5f484145271087a15c1"
+  },
+  {
+    "path": "CHANGELOG-REVISION-3.txt",
+    "bytes": 9137,
+    "sha256": "6ba3378c9cf512d7c9182b550114de22a37097976b8b806a46da0190cdf67bc2"
+  },
+  {
+    "path": "CHANGELOG-REVISION-4.txt",
+    "bytes": 9399,
+    "sha256": "96781493f134245beac40d25be8e9328944654929b4fc4c1ed665d0a6dcfbf59"
+  },
+  {
+    "path": "CHANGELOG-REVISION-5.txt",
+    "bytes": 7843,
+    "sha256": "4c0a1ac22af7658c6c2ee95551cc3a1c0e7c676680407eafc9afb7dec0fd2647"
+  },
+  {
+    "path": "Discord-Assets/FIX-ICON.txt",
+    "bytes": 2087,
+    "sha256": "c80cec6ac5e53396f649d725f2cd142a77b1ff10d988baefde0cb31f868fc2cd"
+  },
+  {
+    "path": "Discord-Assets/READ-ME.txt",
+    "bytes": 2080,
+    "sha256": "667f19b22fa55331544614de6e127b4e9f932bead5eeffe44814f483e5ed5048"
+  },
+  {
+    "path": "Discord-Assets/montana_logo.png",
+    "bytes": 1278996,
+    "sha256": "171931af066768a4862b5661ed239ac54711ccd04afc9cc7cae3d5aefc4c9812"
+  },
+  {
+    "path": "FINAL-REVIEW.txt",
+    "bytes": 6145,
+    "sha256": "3ea19a62f7df7aa31547ee05edb6d88905401207fb074ec006d2f58320fc59e8"
+  },
+  {
+    "path": "OWNER-AND-AI-HANDOFF.txt",
+    "bytes": 3142,
+    "sha256": "8b5f91c4204d0a998305f2689a0bc10288fe4cad25a6facb0e69658c83913b09"
+  },
+  {
+    "path": "README-ATMOSPHERE.txt",
+    "bytes": 7786,
+    "sha256": "b58a9f14d98e877c90b2f1f45bd4431e19b7ab5b66914ca4aa69ce626dfe15fd"
+  },
+  {
+    "path": "README-CORRECTED-SOURCE.md",
+    "bytes": 2249,
+    "sha256": "fc20ca97c566abaab5dabcf837caf7d5c19f81dae954f6b58c31cd4680d4e1a8"
+  },
+  {
+    "path": "README-DELIVERY-PREVIOUS.txt",
+    "bytes": 8323,
+    "sha256": "e7e309cd15590048137aae87338b4462a02f1c4c4da8a760aef11ccc9f121fa9"
+  },
+  {
+    "path": "README.txt",
+    "bytes": 19987,
+    "sha256": "e68fcb620c581fd4232da2da73152e615e1a4f25848f61adc25c8954f3cd0e13"
+  },
+  {
+    "path": "REVISION.txt",
+    "bytes": 155,
+    "sha256": "a485c4a8a4eb74bbd50d41bbad01d93f9bfbc96865f9ccd0b05112335b3387fa"
+  },
+  {
+    "path": "Release/STATUS.txt",
+    "bytes": 303,
+    "sha256": "7a0dc64038694913af350f45371b1180c613b4cd11ceafd56d0eb6f067249bca"
+  },
+  {
+    "path": "SOURCE-MANIFEST-1.6.10.json",
+    "bytes": 2878,
+    "sha256": "b90d6b17787f82d9efd20e779d49cf2319f72617a993c68b81a012730cef6f37"
+  },
+  {
+    "path": "SOURCE-MANIFEST-1.6.8.json",
+    "bytes": 10402,
+    "sha256": "5feb47aede93ec9c4b9d1aea85907c1fbf793157564604ccdd6e95f48a9477e9"
+  },
+  {
+    "path": "SOURCE-MANIFEST-1.6.9.json",
+    "bytes": 2331,
+    "sha256": "38860b8241f3ac5e467417e211522a91294a78856715d9308d536768effa08bb"
+  },
+  {
+    "path": "SOURCE-MANIFEST-REVISION-2.json",
+    "bytes": 114944,
+    "sha256": "cad8b6a64cc9a8681017a6ec7ea9878f9c942f1af610506610ba3c99284e1cd9"
+  },
+  {
+    "path": "SOURCE-MANIFEST-REVISION-3.json",
+    "bytes": 116184,
+    "sha256": "64250913527cb5b3b39ca1ae4f5e9add7e3b658984d513b8d37e6d5607620af8"
+  },
+  {
+    "path": "SOURCE-MANIFEST-REVISION-4.json",
+    "bytes": 106419,
+    "sha256": "e38c6bf3d1b535c9fa2394fe63a7625a1892d139c354c6a3093cfe9e24cc56c3"
+  },
+  {
+    "path": "SOURCE-MANIFEST-REVISION-5.json",
+    "bytes": 108135,
+    "sha256": "9279d2712bb8a35fc43aca93b28aa3a6b581972b54f1b5de1120e35beba4da6f"
+  },
+  {
+    "path": "SOURCE-MANIFEST.json",
+    "bytes": 111379,
+    "sha256": "106080b0422099c9a42b5fe414ac2bdb8d229559a4035b08c191c5e77abfe6e0"
+  },
+  {
+    "path": "START-1.6.8.txt",
+    "bytes": 1224,
+    "sha256": "9a29e7923db5d3cb0474ae27792fd28d247e026771ac94bc30ccc0411dc2792c"
+  },
+  {
+    "path": "START-1.6.9.txt",
+    "bytes": 689,
+    "sha256": "3165032c2f10f1a5bdf893759f0723d539b161ea41797108ed97067a2946b5db"
+  },
+  {
+    "path": "START-HERE-1.6.10.txt",
+    "bytes": 2664,
+    "sha256": "2c6ca83665c8406faa4fdac8d321e769ad0be28b95b46099be51c29ca2385855"
+  },
+  {
+    "path": "START-HERE-HWID-RELEASE.md",
+    "bytes": 6009,
+    "sha256": "b336c6ca81eb8793d70388a1788ab8f41a6125bc4e1ae5531a9a87a9fb2ade80"
+  },
+  {
+    "path": "VALIDATION-PREVIOUS.json",
+    "bytes": 4740,
+    "sha256": "24a486e8c063bebfe9a1e4f195c926547926a9f8717baedabc36cc1126c5b769"
+  },
+  {
+    "path": "VALIDATION.json",
+    "bytes": 4095,
+    "sha256": "f1397ff72578cbf5d8a06ead0e40a05a932ba2fc893fd58382b506c571ed5e48"
+  },
+  {
+    "path": "admin-src/Admin.cs",
+    "bytes": 35973,
+    "sha256": "4f824f6cacacf326c7ddfab8cabeda8ea316cbfc18639804a68e952169b6097a"
+  },
+  {
+    "path": "admin-src/PUBLIC-KEY-SHA256.txt",
+    "bytes": 65,
+    "sha256": "331bc86eb1b85b539c97bcc811ea682879f707954d067008dd33786e3ede6765"
+  },
+  {
+    "path": "art/admin-winter.jpg",
+    "bytes": 77103,
+    "sha256": "a90718d42058d12c5a949e3103f3897a75e6b4cecc599673e58956d54b7fb86a"
+  },
+  {
+    "path": "art/minecraft-morning.jpg",
+    "bytes": 438211,
+    "sha256": "23b51f3498d7c26a94293f5fc44045050f61907e399ee4f548e33711f46a4be2"
+  },
+  {
+    "path": "art/optional/snow-blue-reference.jpg",
+    "bytes": 251106,
+    "sha256": "16a43035e4d0e68c7f3692d6a9839fe8f5c631f0d23e3ec49ee98b706294e5aa"
+  },
+  {
+    "path": "art/optional/snow-blue-reference.png",
+    "bytes": 1119809,
+    "sha256": "a9bdd548945661dea53efc991c6ebb01937ea96fb5ab25251bd55ebf25257bf1"
+  },
+  {
+    "path": "art/optional/snow-blue-wizard.bmp",
+    "bytes": 618006,
+    "sha256": "9cea17f074bdcfec6a9816e7fa7f544b73886170f41582697377dfbf8fcd95f6"
+  },
+  {
+    "path": "art/soft-sounds-preview.wav",
+    "bytes": 179090,
+    "sha256": "b1f08a4c61db66465b04e728fd5aef3134718597828a8991e23e198936f2fc9c"
+  },
+  {
+    "path": "art/sound-audit.json",
+    "bytes": 3201,
+    "sha256": "c449f6a9df58ba1c1fc3a6e881c1e8c30ac7e3e6c35c87474b982b0440989b61"
+  },
+  {
+    "path": "delivery/CHANGED-ORIGINAL-FILES.json",
+    "bytes": 2096,
+    "sha256": "43bbb51f58654d968c80149ad50f7b754a80875ac084feaaba873fae6450e1e5"
+  },
+  {
+    "path": "delivery/LATEST-SOURCE-CHANGES.diff",
+    "bytes": 56914,
+    "sha256": "ab00819789f47057abf4ab8b67ef1d4e5344446bbc02a1d7c57549bec6230196"
+  },
+  {
+    "path": "delivery/MERGE-REPORT.json",
+    "bytes": 36319,
+    "sha256": "39f22ba9c471fad8658eb1d22113c5898661f199ccdab1f7139594aeb12f12e7"
+  },
+  {
+    "path": "delivery/PRESERVED-ORIGINAL-ASSETS.json",
+    "bytes": 5232,
+    "sha256": "ad61fd7d6af4fd3552ae5cab57dd14f247442f73443a5a1511e9b7e4fbbdee7c"
+  },
+  {
+    "path": "delivery/REQUEST-AUDIT.md",
+    "bytes": 6009,
+    "sha256": "b336c6ca81eb8793d70388a1788ab8f41a6125bc4e1ae5531a9a87a9fb2ade80"
+  },
+  {
+    "path": "delivery/REVIEW-CHANGES.diff",
+    "bytes": 95135,
+    "sha256": "5ad41cd61d4e72c677983c6871e94d08ac2f105a48383788669263d735f631f4"
+  },
+  {
+    "path": "delivery/release-checks/AtmosphereSelfTest.log",
+    "bytes": 37,
+    "sha256": "34c63a6b932d7bbefded5ec0eefdeee2718d977c0bb8d6e116ec3ea84bdbd01b"
+  },
+  {
+    "path": "delivery/release-checks/CombatRevisionSelfTest.log",
+    "bytes": 71,
+    "sha256": "70e6858ede129cf976c302906b76326a27907c0b5f776da77ad150c1395e2463"
+  },
+  {
+    "path": "delivery/release-checks/FeatureSelfTest.log",
+    "bytes": 33,
+    "sha256": "571cab32d7b23cb559c025b15ec83f80d43dc01b3a72d55a1e91e898d8717926"
+  },
+  {
+    "path": "delivery/release-checks/FinalAuditSelfTest.log",
+    "bytes": 92,
+    "sha256": "664612d7a44f8df19253e96654ac9b0e03bc9ed17b7e4fe8977139bc897263dd"
+  },
+  {
+    "path": "delivery/release-checks/HolidaySelfTest.log",
+    "bytes": 77,
+    "sha256": "51938ec00da59d1a0aeaf2e23079ff7bc89230eb66cff32a90914eb5851e0662"
+  },
+  {
+    "path": "delivery/release-checks/IdentityMathTest.log",
+    "bytes": 173,
+    "sha256": "8b2f7727fc07b7bc966c8ab87de3e882e6ff5dd54e0e58914eb51fc1abfa7890"
+  },
+  {
+    "path": "delivery/release-checks/MenuAndSkyTest.log",
+    "bytes": 167,
+    "sha256": "2ea6c8b6c181aa66017aaf1d20d376d86ff90bc4b29af5696117bf6c8c92c612"
+  },
+  {
+    "path": "delivery/release-checks/RevisionSelfTest.log",
+    "bytes": 28,
+    "sha256": "c3ae1c971dd425e98688733ede2016a55a633e118b0b4c662d97388ae2c133a6"
+  },
+  {
+    "path": "delivery/release-checks/RibbonSelfTest.log",
+    "bytes": 100,
+    "sha256": "a6a9d4efc02b4f8568587d93577a9597fa1980e2f5c16d85f0d99cc2f17afbeb"
+  },
+  {
+    "path": "delivery/release-checks/RigPreservationSelfTest.log",
+    "bytes": 127,
+    "sha256": "ef9c4d2ed352ecd858c092f0638122be15baf0415a78395c87201e85ca1c42c7"
+  },
+  {
+    "path": "delivery/release-checks/SnowRevisionSelfTest.log",
+    "bytes": 71,
+    "sha256": "148a36ab55f6c28dde527f7aef4639c7ba0f273a3a6cd0b9c234006c0abe4195"
+  },
+  {
+    "path": "delivery/release-checks/VisualUpdateSelfTest.log",
+    "bytes": 101,
+    "sha256": "388e368c265934a425b2b17b8e9a75d23e286636f5728e2f53cdc3aeaa457ddd"
+  },
+  {
+    "path": "delivery/release-checks/WinterProgressSelfTest.log",
+    "bytes": 84,
+    "sha256": "0ba09bde297fb60b549d212b861b47785cdc43bae2515fb2567ccd76f57b6ce9"
+  },
+  {
+    "path": "delivery/release-checks/compile-pure-java21.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "delivery/release-checks/java21-syntax.log",
+    "bytes": 43,
+    "sha256": "75c97d8ac190445d92307b5035d13df80d312907ecea060f3baf529da587c3b8"
+  },
+  {
+    "path": "delivery/release-checks/original-assets.log",
+    "bytes": 153,
+    "sha256": "199d864462d269f9cc9c05a02149dbfb155f53788f53e99a4f8dcd87847d3dfc"
+  },
+  {
+    "path": "delivery/release-checks/paid-license-java21-compile.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "delivery/release-checks/policy-rebuild-report.json",
+    "bytes": 1593,
+    "sha256": "b2ad811efbd14617d163e10862480f11a8c33102b3a4f600cc58f6218350a890"
+  },
+  {
+    "path": "delivery/release-checks/policy-rebuild.log",
+    "bytes": 490,
+    "sha256": "aae208694add660aaa02393c91bb7b353f056e017d6f1cfad17ac5af87d28a41"
+  },
+  {
+    "path": "delivery/release-checks/sky-webgl.json",
+    "bytes": 1404,
+    "sha256": "6dbfe0d3382bbf7a1a501c16027648d7451d05bd8c0c9aa244f9780165ed6459"
+  },
+  {
+    "path": "delivery/release-checks/summary.json",
+    "bytes": 2072,
+    "sha256": "cdc9f7049c96251693d8247877077a68054f278ffc359023e9b06147829d9dbb"
+  },
+  {
+    "path": "delivery/test-results/AssetPreservationTest.log",
+    "bytes": 153,
+    "sha256": "199d864462d269f9cc9c05a02149dbfb155f53788f53e99a4f8dcd87847d3dfc"
+  },
+  {
+    "path": "delivery/test-results/AtmosphereSelfTest.log",
+    "bytes": 37,
+    "sha256": "34c63a6b932d7bbefded5ec0eefdeee2718d977c0bb8d6e116ec3ea84bdbd01b"
+  },
+  {
+    "path": "delivery/test-results/CombatRevisionSelfTest.log",
+    "bytes": 71,
+    "sha256": "70e6858ede129cf976c302906b76326a27907c0b5f776da77ad150c1395e2463"
+  },
+  {
+    "path": "delivery/test-results/FeatureSelfTest.log",
+    "bytes": 33,
+    "sha256": "571cab32d7b23cb559c025b15ec83f80d43dc01b3a72d55a1e91e898d8717926"
+  },
+  {
+    "path": "delivery/test-results/FinalAuditSelfTest.log",
+    "bytes": 92,
+    "sha256": "664612d7a44f8df19253e96654ac9b0e03bc9ed17b7e4fe8977139bc897263dd"
+  },
+  {
+    "path": "delivery/test-results/HolidaySelfTest.log",
+    "bytes": 77,
+    "sha256": "51938ec00da59d1a0aeaf2e23079ff7bc89230eb66cff32a90914eb5851e0662"
+  },
+  {
+    "path": "delivery/test-results/RevisionSelfTest.log",
+    "bytes": 28,
+    "sha256": "c3ae1c971dd425e98688733ede2016a55a633e118b0b4c662d97388ae2c133a6"
+  },
+  {
+    "path": "delivery/test-results/RibbonSelfTest.log",
+    "bytes": 100,
+    "sha256": "a6a9d4efc02b4f8568587d93577a9597fa1980e2f5c16d85f0d99cc2f17afbeb"
+  },
+  {
+    "path": "delivery/test-results/RigPreservationSelfTest.log",
+    "bytes": 127,
+    "sha256": "ef9c4d2ed352ecd858c092f0638122be15baf0415a78395c87201e85ca1c42c7"
+  },
+  {
+    "path": "delivery/test-results/SnowRevisionSelfTest.log",
+    "bytes": 71,
+    "sha256": "148a36ab55f6c28dde527f7aef4639c7ba0f273a3a6cd0b9c234006c0abe4195"
+  },
+  {
+    "path": "delivery/test-results/VisualUpdateSelfTest.log",
+    "bytes": 101,
+    "sha256": "388e368c265934a425b2b17b8e9a75d23e286636f5728e2f53cdc3aeaa457ddd"
+  },
+  {
+    "path": "delivery/test-results/WinterProgressSelfTest.log",
+    "bytes": 84,
+    "sha256": "0ba09bde297fb60b549d212b861b47785cdc43bae2515fb2567ccd76f57b6ce9"
+  },
+  {
+    "path": "delivery/test-results/gradle-offline.log",
+    "bytes": 1554,
+    "sha256": "c50f5731d809f4f006957c1bdccd7c7e73e1881ce695c07540c0478587b2b1b4"
+  },
+  {
+    "path": "delivery/test-results/java21-syntax.log",
+    "bytes": 43,
+    "sha256": "a73f091b778681dbbcf7bfc8c0424e630949403129290cde1223269d36ff4ed1"
+  },
+  {
+    "path": "delivery/test-results/pure-compile.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "delivery/test-results/summary.json",
+    "bytes": 1611,
+    "sha256": "2633ae9e56892b3f02e56a412139bdafc407c8cbab8c2610519a4d6554255f43"
+  },
+  {
+    "path": "design-reference/README.txt",
+    "bytes": 227,
+    "sha256": "c767375fa6ea7cec22aafe67839fc84ade0ad4c2c7b93ddbd678e7219aa9aa62"
+  },
+  {
+    "path": "design-reference/admin.html",
+    "bytes": 587252,
+    "sha256": "71f1e51263e0d97b2d5dc4dcb034d504dc0aa7c42bd0959089c053a8d07cb7b7"
+  },
+  {
+    "path": "design-reference/admin.png",
+    "bytes": 311338,
+    "sha256": "7c7d752a027bd76f1b1488b0fa9ac3597d11186bc8bc894d4d48312c15092372"
+  },
+  {
+    "path": "design-reference/launcher.html",
+    "bytes": 594757,
+    "sha256": "8871aa12bb2d19ac0022c6e31b6b87cf7ff0c060105401f21d7b2ff54c3bc8b8"
+  },
+  {
+    "path": "design-reference/launcher.png",
+    "bytes": 728999,
+    "sha256": "cd8f0df29c08b29b143c7d77de1a1c1dc629d3514c3cee5f65ff0cec514a93ec"
+  },
+  {
+    "path": "packaging/Montana.iss",
+    "bytes": 12696,
+    "sha256": "554a8a245959de90b07dd20416a3670b39d1907d6237dc8da227b3fb9e6a5b62"
+  },
+  {
+    "path": "packaging/Verify-WebView.ps1",
+    "bytes": 355,
+    "sha256": "db3b75d7a8a2ae84e6cf91fa4422474d5d3027f45901e58173ff058feda54d31"
+  },
+  {
+    "path": "packaging/montana.ico",
+    "bytes": 419110,
+    "sha256": "d39798b705ef1ad681940e5f4a44dba31b5966553f911b008c279c882321bdce"
+  },
+  {
+    "path": "packaging/winter-sidebar.bmp",
+    "bytes": 154542,
+    "sha256": "e7194feb7293e59b08e1c27f3fe5fef715e109d4fb985c6e1114f4269b719be9"
+  },
+  {
+    "path": "packaging/winter-small.bmp",
+    "bytes": 9294,
+    "sha256": "835c46e019d7745e2f7112586e064278b57f4ecc8d39f4a9ebc6b37cad5d9a1a"
+  },
+  {
+    "path": "packaging/wizard-small.bmp",
+    "bytes": 9294,
+    "sha256": "e83e1674174b02a67ad124a56b03d297be716a98d025cee44e5241a2ff2b48db"
+  },
+  {
+    "path": "packaging/wizard.bmp",
+    "bytes": 154542,
+    "sha256": "134e200754dc853bcb29dd6863c4fc5c38fd7e71741f9bd82c22c08294f4f48e"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/LICENSE",
+    "bytes": 23622,
+    "sha256": "9536d88ea948603d18e232a13f5958d67807cd80828036b082bff171d2cf0703"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/NOTICE",
+    "bytes": 868,
+    "sha256": "c2de5fd9adc7ccc4e1382a0e1f38ec6e14f8ca6e28d3c20289fe80353b019aa1"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/README",
+    "bytes": 976,
+    "sha256": "1a0f6ed37315884484084f5c46e0c19570b3ecafb0aa79134395b939b4b4d74d"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/bin/gradle",
+    "bytes": 8841,
+    "sha256": "294480fb29076e476edd9b940ad60ec79930863572cf3a9a99b5721e349a4f7f"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/bin/gradle.bat",
+    "bytes": 3041,
+    "sha256": "f9fbb9a9d50ca35355280041fb327bb044fc07808f04c5fe64dd5e8f0bc8a1fa"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/init.d/readme.txt",
+    "bytes": 119,
+    "sha256": "16cf9450804c97d225bac3e2512583b628a139179fe9c6151d1a23166b66cd23"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/agents/gradle-instrumentation-agent-8.12.1.jar",
+    "bytes": 1908,
+    "sha256": "d045d706fcf16e6514becd9f2875545309d338dff1abac8eea64dcaaf68ce42d"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/annotations-24.0.1.jar",
+    "bytes": 30651,
+    "sha256": "61666dbce7e42e6c85b43c04fcfb8293a21dcb55b3c80e869270ce42c01a6b35"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/ant-1.10.15.jar",
+    "bytes": 2304360,
+    "sha256": "763acda4a69588c9ea8817a952851ff0c2fc4bffa1d081c2565dc407f29d5794"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/ant-antlr-1.10.14.jar",
+    "bytes": 12271,
+    "sha256": "d737deb5b0992f691bffe94076695a77523e1e3b5d524b465f90d93e2d8ed7a2"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/ant-junit-1.10.15.jar",
+    "bytes": 141395,
+    "sha256": "9a455eeb4bedc1d8bcd4b8099d4b1f18f1bf1bc977cd6e389a106fe0cf366711"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/ant-launcher-1.10.15.jar",
+    "bytes": 18870,
+    "sha256": "5c8551990307a032336d98ddaed549a39a689f07d4d4c6b950601bf22b3d6a1b"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/antlr4-runtime-4.7.2.jar",
+    "bytes": 337904,
+    "sha256": "4c518b87d4bdff8b44cd8cbc1af816e944b62a3fe5b80b781501cf1f4759bbc4"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/asm-9.7.jar",
+    "bytes": 125428,
+    "sha256": "adf46d5e34940bdf148ecdd26a9ee8eea94496a72034ff7141066b3eea5c4e9d"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/asm-commons-9.7.jar",
+    "bytes": 73426,
+    "sha256": "389bc247958e049fc9a0408d398c92c6d370c18035120395d4cba1d9d9304b7a"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/asm-tree-9.7.jar",
+    "bytes": 51934,
+    "sha256": "62f4b3bc436045c1acb5c3ba2d8ec556ec3369093d7f5d06c747eb04b56d52b1"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/commons-codec-1.16.1.jar",
+    "bytes": 365463,
+    "sha256": "ec87bfb55f22cbd1b21e2190eeda28b2b312ed2a431ee49fbdcc01812d04a5e4"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/commons-compress-1.26.1.jar",
+    "bytes": 1079377,
+    "sha256": "27bb5d40f37c3bb7205b4a0540247df057715e9f6cbbd97d626ab8b50318bb04"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/commons-io-2.15.1.jar",
+    "bytes": 501218,
+    "sha256": "a58af12ee1b68cfd2ebb0c27caef164f084381a00ec81a48cc275fd7ea54e154"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/commons-lang-2.6.jar",
+    "bytes": 284220,
+    "sha256": "50f11b09f877c294d56f24463f47d28f929cf5044f648661c0f0cfbae9a2f49c"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/commons-lang3-3.14.0.jar",
+    "bytes": 657952,
+    "sha256": "7b96bf3ee68949abb5bc465559ac270e0551596fa34523fddf890ec418dde13c"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/error_prone_annotations-2.29.0.jar",
+    "bytes": 18501,
+    "sha256": "b29a7ea7563878cf01438b7900fa3f81389893ede1dfb7aeac23aa3b298a0fc7"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/failureaccess-1.0.1.jar",
+    "bytes": 4617,
+    "sha256": "a171ee4c734dd2da837e4b16be9df4661afab72a41adaf31eb84dfdaf936ca26"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/fastutil-8.5.2-min.jar",
+    "bytes": 1808861,
+    "sha256": "49f5fd6fe9d6b1060ade159491b38b733620a91b19da651ff0825130f535e582"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-api-metadata-8.12.1.jar",
+    "bytes": 862,
+    "sha256": "626e8fdc3a7243cadfdd70150b31a00bc68a4e76a89d244da99a17d9af2e80e4"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-base-asm-8.12.1.jar",
+    "bytes": 14066,
+    "sha256": "d71893f99ba46a717bbd1f7876dd9b72fe6fa837a3c84dbbbe1135393b66d010"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-base-services-8.12.1.jar",
+    "bytes": 327980,
+    "sha256": "c7dfab284cdd8f90e4deba511c3f2aed7c830593d3cc1cc174ccf66bdc8824f8"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-base-services-groovy-8.12.1.jar",
+    "bytes": 29439,
+    "sha256": "3cc5cdcd11ee4860efb635b67457eeabd8547c48f78ac856f8a50b2c6a2330d4"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-build-cache-8.12.1.jar",
+    "bytes": 64246,
+    "sha256": "b5bc73e3bc22f71be666962ca93aafdb7c1886a47035c7791933711a5c1e940e"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-build-cache-base-8.12.1.jar",
+    "bytes": 7427,
+    "sha256": "69498486fe8b181fd87908ac3d2abc29283554791b41dcada3ffb731f01f00a2"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-build-cache-local-8.12.1.jar",
+    "bytes": 7468,
+    "sha256": "5a2f2483292dcc85dc35216df869c979e8997e560492d9981a97f5ad10c8113e"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-build-cache-packaging-8.12.1.jar",
+    "bytes": 23304,
+    "sha256": "9b8f3cf40112c8c24a00e14c1ca787c6c4c04d78d88364cd0b212c273174a8c1"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-build-cache-spi-8.12.1.jar",
+    "bytes": 3279,
+    "sha256": "a666d07f480882603cff08fce82b98b837d60d3446750a890b34bd645d09301e"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-build-events-8.12.1.jar",
+    "bytes": 76948,
+    "sha256": "f392586ad4039b758e805086d93138f41887de0e419e7e64b1c5ecdb80672b47"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-build-init-specs-8.12.1.jar",
+    "bytes": 5714,
+    "sha256": "f8356b7b1f0fc6bc23d06feabcc8354eb0d9f2171677a2d4e4a29aeba7d1d4a0"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-build-init-specs-api-8.12.1.jar",
+    "bytes": 3696,
+    "sha256": "c17ccac5e0124d67f579ae32a99c48996b89a3cf8e9616cbc0ed1a8e323c132a"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-build-operations-8.12.1.jar",
+    "bytes": 46736,
+    "sha256": "353f52d6a87ec6219f6829192e32274e3de7881bf6731a387659f3004d3f8be7"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-build-operations-trace-8.12.1.jar",
+    "bytes": 31705,
+    "sha256": "eeeea7d902627eaf9d06f09b163cbb7eb696446b4cb8bf6c356fb2818830ce1d"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-build-option-8.12.1.jar",
+    "bytes": 32713,
+    "sha256": "87c89c74cfd8d9f39b3b6ec28a492060a52a7559d2eb1f9705a05452bf47e96c"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-build-process-services-8.12.1.jar",
+    "bytes": 27813,
+    "sha256": "93c2bfd7ef20389a201d65db38c6b809d6c4320a42ec12d8050f509bf16aa74f"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-build-state-8.12.1.jar",
+    "bytes": 22205,
+    "sha256": "7f1a160ac9a0c209e1f4af17c4883786c0f4107212f53d7e07c14378586050bf"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-cli-8.12.1.jar",
+    "bytes": 27696,
+    "sha256": "9fb258b1f04739bc26721737c5b54278cbc57c3eca3918d73fd2562cc1e76880"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-client-services-8.12.1.jar",
+    "bytes": 101564,
+    "sha256": "1488052352fe455edfa1aeed1789a59d48aae19d8250c3be84afc46e16f6c1e2"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-concurrent-8.12.1.jar",
+    "bytes": 24782,
+    "sha256": "5cdebc1909b65e6819bda04e47ea55f6eeda23ae51897312ce80028c2990ccd9"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-configuration-problems-base-8.12.1.jar",
+    "bytes": 187567,
+    "sha256": "bdb2e9beee36c27cf65840a85941bf199c6f76cf1cb21d8b7af4b4b6bbafbb86"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-core-8.12.1.jar",
+    "bytes": 3067806,
+    "sha256": "73716658835d7dbd345b83bae966e5bec9e7f0374d062fb792a6043981be1bea"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-core-api-8.12.1.jar",
+    "bytes": 512324,
+    "sha256": "ed6bb4d802e7ec97f586d2e05e9daeb012af79e7b454bfe332e0b83d9233b866"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-daemon-main-8.12.1.jar",
+    "bytes": 1935,
+    "sha256": "96488b6c2ee78803ef2329e6bcdebd72f6c0d675ff0596437cde97a1a926db29"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-daemon-protocol-8.12.1.jar",
+    "bytes": 129520,
+    "sha256": "dc4f471710e6f250d89a80c8864b6275244aaa4bc03ffeb877f3c05c49dcf392"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-daemon-server-8.12.1.jar",
+    "bytes": 7303,
+    "sha256": "c38ee65c35d5bc4d55428ca60b04d8121d3a59f8fba7f12a9e99c8d36e501d35"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-daemon-services-8.12.1.jar",
+    "bytes": 34956,
+    "sha256": "aac834e05c6589f50e10bc537010cd65064600eabbf544e312e3be9eefd618d4"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-declarative-dsl-api-8.12.1.jar",
+    "bytes": 5447,
+    "sha256": "db3abbedaf2bed1e53d000223657a0f881def7b4a6ec7d441ec5ca7861d9c0ac"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-declarative-dsl-core-8.12.1.jar",
+    "bytes": 1392873,
+    "sha256": "ec48d888e71c3a44b647f54d22c0dc9541c0c1bea2a89a54c97b04a7944615c7"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-declarative-dsl-evaluator-8.12.1.jar",
+    "bytes": 135718,
+    "sha256": "b94dda43711741fa28cf8dbfebac1694bbc46f65fca786b4a1fe034fd68c85b6"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-declarative-dsl-internal-utils-8.12.1.jar",
+    "bytes": 23859,
+    "sha256": "0311a575a4de29beac2e5c99e0d1e60f3207cda28d66999b24f8a96ee819debc"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-declarative-dsl-provider-8.12.1.jar",
+    "bytes": 278816,
+    "sha256": "a0a8fa3eb544663a78714a7287fa525d007f848427a1b363e9246883bbcef497"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-declarative-dsl-tooling-models-8.12.1.jar",
+    "bytes": 66441,
+    "sha256": "ea4e37d6de96cf6439d7ebde205ae38c32c52cb224d1ca0817b57dd1931122cd"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-enterprise-logging-8.12.1.jar",
+    "bytes": 4750,
+    "sha256": "956a53f0c313157dc39bbb81f532bbde94b3aa58f2c47b6ed4ba7390c8b5c4d2"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-enterprise-operations-8.12.1.jar",
+    "bytes": 103270,
+    "sha256": "e6868056080c98c61049e5c3cdf0f5b7e259fd3f3cb3b6aec180fa03cd36b6bc"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-enterprise-workers-8.12.1.jar",
+    "bytes": 4815,
+    "sha256": "3f3d88583952f5b26d29b1d126027cf2abb5ecc83305cdba1ef10450cd4dbc6a"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-execution-8.12.1.jar",
+    "bytes": 403352,
+    "sha256": "b363efaf3daf4d92cb06e8ae56f09a2753a5cb81302af07f663f91f0ab34180d"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-file-collections-8.12.1.jar",
+    "bytes": 197968,
+    "sha256": "813bcfdb3288544eb0679dfb25a87615053e088408a156525ed02cb20054d63b"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-file-operations-8.12.1.jar",
+    "bytes": 170556,
+    "sha256": "3b837822e8068280000f8a9f0bb51a287320aae02de349b744ed32e9970698fd"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-file-temp-8.12.1.jar",
+    "bytes": 5460,
+    "sha256": "0f2ff11a1965d0da7184c82b500991edac07f2d05007db80b29dfc8f112e126e"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-file-watching-8.12.1.jar",
+    "bytes": 109370,
+    "sha256": "a24166ae8ec8041f2837590c3ffa2c80ab62fe6d6d402d98ab110d148be894a7"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-fileevents-0.2.6.jar",
+    "bytes": 1433876,
+    "sha256": "f9fb871c5e2b96684f4e7e24ecd02ea941f54592b1ec69aec6414883d8d639b2"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-files-8.12.1.jar",
+    "bytes": 80788,
+    "sha256": "af57e681ba7d6fa2257250c1e9b2763bed47dc1853d3e96691ceaf40e0dee8ee"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-functional-8.12.1.jar",
+    "bytes": 49440,
+    "sha256": "acddacf4bdf0f0bfab3dfeb86261cc4925408200f151ee12e4442802729a3fc7"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-gradle-cli-8.12.1.jar",
+    "bytes": 37711,
+    "sha256": "ff35e22f98b223ea40def1f4a342f19f975e7fad92f786453d19af881a4e50f4"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-gradle-cli-main-8.12.1.jar",
+    "bytes": 4001,
+    "sha256": "5ac188a98beb3a357ecfc51c8314130bb934c0023fb9549096191615c5dcfad6"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-hashing-8.12.1.jar",
+    "bytes": 24110,
+    "sha256": "92ca646df60f494fd2d23b3e66c88aad8828782ba65c61dd44de9f1a17e32194"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-input-tracking-8.12.1.jar",
+    "bytes": 22159,
+    "sha256": "7663423abb49b20ef780e4eec303df1ac6287bb5567297c1f4f97eaabb62c2f0"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-installation-beacon-8.12.1.jar",
+    "bytes": 1422,
+    "sha256": "d81a3a2c21e1e689b929635399cb7b62e70f070a6025db9a8fab4cce5e8e408c"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-instrumentation-agent-services-8.12.1.jar",
+    "bytes": 8534,
+    "sha256": "997c93058d0b6558dad963d19d32c0a00b47ffb11ce48236bd7fa900e092c5e9"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-instrumentation-reporting-8.12.1.jar",
+    "bytes": 12141,
+    "sha256": "b7a1769f3f54d3cda53211c8b9ab52879f74296906beb3144a24d1432e17da5e"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-internal-instrumentation-api-8.12.1.jar",
+    "bytes": 57524,
+    "sha256": "ede952d1e2fa076ca6f890003de17ebe4d297191576909a32e5a28fe4ead4581"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-io-8.12.1.jar",
+    "bytes": 17198,
+    "sha256": "50ae069eec737926d6f4af9bccd66f8a652443e49e0c8c11e43a1dbf0e1c42d9"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-java-api-extractor-8.12.1.jar",
+    "bytes": 33598,
+    "sha256": "34aefa008891bde6546f94ec6935372576b25ca0a5d886302b88005f4d4b6e69"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-jvm-services-8.12.1.jar",
+    "bytes": 107296,
+    "sha256": "12aeb0d91c37e1d9ba63416c9fb03f5485275afc123830967a2ce24d1b0b3942"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-kotlin-dsl-8.12.1.jar",
+    "bytes": 1590389,
+    "sha256": "6744df7ffe23ed4ed91af79ed014a4008ed08e48f39e168eeb626c59ae8c2b1b"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-kotlin-dsl-extensions-8.12.1.jar",
+    "bytes": 157251,
+    "sha256": "7038ca6291524408cbec4189ff7a6e0b3f0a524edf594bc06006c60ecc364244"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-kotlin-dsl-shared-runtime-8.12.1.jar",
+    "bytes": 111208,
+    "sha256": "18fd0f93be4b836bfaea4cac59cff5af9b0d9fec412b04a99f7f4d6c61d41fe7"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-kotlin-dsl-tooling-models-8.12.1.jar",
+    "bytes": 3893,
+    "sha256": "1a4ae109f0c50abcb616fbeca169dd93029c13c5889a2ca4b8c1a5b1c14357b6"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-launcher-8.12.1.jar",
+    "bytes": 322091,
+    "sha256": "fdc1d425a81a46144158812e003d9ad36f2bd4de7c2addee8820848d26f6463b"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-logging-8.12.1.jar",
+    "bytes": 364038,
+    "sha256": "1d7e1bf884b3114c50604da12b98561250e29add44f8e6af8d2aee793e8f0d0a"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-logging-api-8.12.1.jar",
+    "bytes": 7650,
+    "sha256": "81fa53e5812c7ba4947ba5c2a5785e0734eb7ff26b5cd8f8aa295536ab4aff58"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-messaging-8.12.1.jar",
+    "bytes": 149264,
+    "sha256": "2b71e7e863c09ae3478bbf473f547cbf827c1b41ab9d5adff07ce4b28fa7ac35"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-model-core-8.12.1.jar",
+    "bytes": 1408465,
+    "sha256": "c90c8999349fafdcdc3610acd934b82184baa9861771827baf0c5b04d3a6cb18"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-model-groovy-8.12.1.jar",
+    "bytes": 34436,
+    "sha256": "ef6b7177f7b31f7dca8ee79e03f38e128885d2500015e2cc9ecca7155752a5cb"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-native-8.12.1.jar",
+    "bytes": 69923,
+    "sha256": "0e4d1321474d26a9cfdb2a43ae804b6f1303cbc2ba8269cf6391dc428a136928"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-normalization-java-8.12.1.jar",
+    "bytes": 63871,
+    "sha256": "025799242a60f28de6e748049fed6267a54320b97909326cc412116a1f815438"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-persistent-cache-8.12.1.jar",
+    "bytes": 255467,
+    "sha256": "a5c9de250abe90b0d90e5185794170b5657bc2afe39b407e5441b127dbc0824c"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-problems-8.12.1.jar",
+    "bytes": 79072,
+    "sha256": "abde26f09e97b7b468f99a5f737baf11fdadbe3a5eb669be930b8983e14b24cc"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-problems-api-8.12.1.jar",
+    "bytes": 87154,
+    "sha256": "f36d48d57222cf928d6d11a0152cd4ffa23bee2e240e1c019587905e5a4d86ac"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-problems-rendering-8.12.1.jar",
+    "bytes": 3026,
+    "sha256": "ad5a44842151296a26ceb85d69c2a5618ee32cb7d2123ccbf90325db0ea39bdf"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-process-memory-services-8.12.1.jar",
+    "bytes": 34177,
+    "sha256": "52aa4673c150125058f1fecee0fc23b59739d4d7777f50b4641b8b4d3b05189b"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-process-services-8.12.1.jar",
+    "bytes": 7352,
+    "sha256": "023da28e4ac46613a24f9fbc98152142f5c7e777e52869d275c69b676a219d81"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-resources-8.12.1.jar",
+    "bytes": 86227,
+    "sha256": "08f69a4a570af9943d2b4d1fb697e884026d407507a84f5351ebf06ae0b9f9c1"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-runtime-api-info-8.12.1.jar",
+    "bytes": 32254,
+    "sha256": "f0aa87159153ab4a42c8dd7f9a6ba57facc8de5079e5a1f7f47459d49a365b04"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-serialization-8.12.1.jar",
+    "bytes": 103815,
+    "sha256": "9750b9c60fde9ac69b478942fe9cd079d6d85ec2082db88b41f5b328ad44d0d1"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-service-lookup-8.12.1.jar",
+    "bytes": 4711,
+    "sha256": "149a80b993b310d96721c41750b1dfd2b299f276d2bcebbb56f6c3fe62d32720"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-service-provider-8.12.1.jar",
+    "bytes": 7042,
+    "sha256": "775a14ef2a6975148fbbd27cd8c2e217a953e8a22eb80ffa63981e632c53e0d6"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-service-registry-builder-8.12.1.jar",
+    "bytes": 3315,
+    "sha256": "4222dd372c51de2a9196a88017aa2b8efaf3a7a6cc17dd414df05ab810b5989f"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-service-registry-impl-8.12.1.jar",
+    "bytes": 69224,
+    "sha256": "937ad0783bdf870339b82fe4b86804b5b4c01eb1bf3143db80e64a46600fa5dc"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-snapshots-8.12.1.jar",
+    "bytes": 193336,
+    "sha256": "270a0be8340e9dabdf98ea006a5970ba0f836e12be2bf9d2047fe2ab3812d171"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-stdlib-java-extensions-8.12.1.jar",
+    "bytes": 50168,
+    "sha256": "c2157ca0445da9a99a91db5b90f9156a1380bdf3c9281e565f339a3e552ea935"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-stdlib-kotlin-extensions-8.12.1.jar",
+    "bytes": 15406,
+    "sha256": "649546123686277df9fadfe68d6777d9a23842c1bdc5b9936d76638ccdbd6a88"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-time-8.12.1.jar",
+    "bytes": 14293,
+    "sha256": "bdba7753828005122a42471eb007da1ec07d8861f7e32a9859919e9e6615c637"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-toolchains-jvm-shared-8.12.1.jar",
+    "bytes": 26635,
+    "sha256": "9c4a3dbd876b3880234ecddbef829d6bb5605cc3740489b046edfce94b6f59db"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-tooling-api-8.12.1.jar",
+    "bytes": 498895,
+    "sha256": "c9733d457a433d970fd12665f504025037e8062408573f8add49b7a3517abd67"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-tooling-api-provider-8.12.1.jar",
+    "bytes": 7701,
+    "sha256": "c6cc47d67747887f5fbfed0635ce288dd9f0b42817d00fe33378530632657f36"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-worker-main-8.12.1.jar",
+    "bytes": 31852,
+    "sha256": "82f5541ddbcc108996c3e03762d9574e3f7eb7b08e102ca76306b3c364cec67f"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gradle-wrapper-shared-8.12.1.jar",
+    "bytes": 31179,
+    "sha256": "bd3e0f4de22967432cb92b6302ce512b973311487bd0d7faefee186c5379dfd5"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/groovy-3.0.22.jar",
+    "bytes": 8053888,
+    "sha256": "c92c92c4b9b183f9981ba7399f36592e5e3ad6f4cdac7101b5a22cc17998d13f"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/groovy-ant-3.0.22.jar",
+    "bytes": 82803,
+    "sha256": "243086aba6ad859a107f20c2f5db40861c478cc676cd31e9f1fb3eb60a0a4208"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/groovy-astbuilder-3.0.22.jar",
+    "bytes": 6179,
+    "sha256": "abc32356f26938dba6a6a2fb63db0f3ffc3afe5774c63deeb55dcbd6d8308744"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/groovy-console-3.0.22.jar",
+    "bytes": 1576626,
+    "sha256": "16160addea093246b836f47b366a68008f4d1d5d297fbf8eee2ea06776931bd1"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/groovy-datetime-3.0.22.jar",
+    "bytes": 15176,
+    "sha256": "a9b221c1abb073ca6c51685bac6038ea1b5242076f2ee895b5e7a0fe3b9574dc"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/groovy-dateutil-3.0.22.jar",
+    "bytes": 7403,
+    "sha256": "66a1dd26c497cc68a55073763f380296950b2e01e245a5434ccabdc25bb6cd8d"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/groovy-docgenerator-3.0.22.jar",
+    "bytes": 122832,
+    "sha256": "3c780ae661ceab3065e7cd0f157e97c03868ddaa97461c97ee0500075bc050f8"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/groovy-groovydoc-3.0.22.jar",
+    "bytes": 161539,
+    "sha256": "2f2eab5938fb089f669a4a79f4233db3b19bc538fefbbcd894f0a9ce22bd75d1"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/groovy-json-3.0.22.jar",
+    "bytes": 128876,
+    "sha256": "5dceb17bd9085c76563b56eb7bdec414e83f388dcb79965e942580abf2780329"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/groovy-nio-3.0.22.jar",
+    "bytes": 29427,
+    "sha256": "5f47a9a64f7ccdceae0cb4c95ad382fea56b6130a67399d811cea9dbd8ce68a3"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/groovy-sql-3.0.22.jar",
+    "bytes": 78913,
+    "sha256": "ab74306c2ed9cf0ea20953a70d394b2ad622145ef710dbdb71a010ab52a6776c"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/groovy-swing-3.0.22.jar",
+    "bytes": 428909,
+    "sha256": "33d3bc07bf380b4f3220f6255aa589bca9c405b9457f07e23b2be0ee13121d88"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/groovy-templates-3.0.22.jar",
+    "bytes": 94082,
+    "sha256": "1f71909b4bfd7bd3741c4e54d125103d4509e71ad0974692913879f45ea01873"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/groovy-test-3.0.22.jar",
+    "bytes": 118008,
+    "sha256": "7d156e091159613f477a68481de5324988bb35a08e1b93449d177e08727ed4c9"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/groovy-xml-3.0.22.jar",
+    "bytes": 291624,
+    "sha256": "b7f6d5c6dd552b24d8e66ce8cdd0403e1a3a9bbb7c4229a1afc00d8e54624862"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/gson-2.10.jar",
+    "bytes": 286235,
+    "sha256": "0cdd163ce3598a20fc04eee71b140b24f6f2a3b35f0a499dbbdd9852e83fbfaf"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/guava-32.1.2-jre.jar",
+    "bytes": 3041591,
+    "sha256": "bc65dea7cfd9e4dacf8419d8af0e741655857d27885bb35d943d7187fc3a8fce"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/hamcrest-core-1.3.jar",
+    "bytes": 45024,
+    "sha256": "66fdef91e9739348df7a096aa384a5685f4e875584cce89386a7a47251c4d8e9"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/jackson-annotations-2.16.1.jar",
+    "bytes": 78480,
+    "sha256": "a4730771e6a495dd3793a42cdb8ce6bddb96c77e15f40c98fd8d9a7ae09e7286"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/jackson-core-2.16.1.jar",
+    "bytes": 578125,
+    "sha256": "f5f8ef90609e64fec82eb908e497dc7d81b2eb983fe509b870292a193cde4dfb"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/jackson-databind-2.16.1.jar",
+    "bytes": 1637611,
+    "sha256": "baf8a8ebee8f45ef68cdd5e2dd3923b3e296c0937b96ec0b4806aa3a31bccd1d"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/jackson-datatype-jdk8-2.16.1.jar",
+    "bytes": 36119,
+    "sha256": "a9aa5c80f8dda77ad8f03500a5c021abf720acd60aae4e293a9e8c2885d6dc2b"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/jackson-datatype-jsr310-2.16.1.jar",
+    "bytes": 128295,
+    "sha256": "6281970682a8da3ddbac54bb203c9badf1c26f507f3ecaa48ef10318579bc9ad"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/jansi-1.18.jar",
+    "bytes": 287352,
+    "sha256": "109e64fc65767c7a1a3bd654709d76f107b0a3b39db32cbf11139e13a6f5229b"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/javaparser-core-3.17.0.jar",
+    "bytes": 1204022,
+    "sha256": "23f5c982e1c7771423d37d52c774e8d2e80fd7ea7305ebe448797a96f67e6fca"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/javax.inject-1.jar",
+    "bytes": 2497,
+    "sha256": "91c77044a50c481636c32d916fd89c9118a72195390452c81065080f957de7ff"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/jcl-over-slf4j-1.7.36.jar",
+    "bytes": 16555,
+    "sha256": "ab57ca8fd223772c17365d121f59e94ecbf0ae59d08c03a3cb5b81071c019195"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/jsr305-3.0.2.jar",
+    "bytes": 19936,
+    "sha256": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/jul-to-slf4j-1.7.36.jar",
+    "bytes": 4519,
+    "sha256": "9e641fb142c5f0b0623d6222c09ea87523a41bf6bed48ac79940724010b989de"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/junit-4.13.2.jar",
+    "bytes": 384581,
+    "sha256": "8e495b634469d64fb8acfa3495a065cbacc8a0fff55ce1e31007be4c16dc57d3"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/kotlin-assignment-compiler-plugin-embeddable-2.0.21.jar",
+    "bytes": 51351,
+    "sha256": "54d4814b217721788fd865398123089a2fcff75150d7b35d8e730a237e26cbd1"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/kotlin-compiler-embeddable-2.0.21.jar",
+    "bytes": 58272093,
+    "sha256": "9fa8cdd1de0dccffe154c997d423ec6b5f53cd6d9177e3a77a9b0de03fb1bc81"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/kotlin-daemon-embeddable-2.0.21.jar",
+    "bytes": 345878,
+    "sha256": "b1a0a73c5022f8dd05a638c6b76b2bd7361818a1f3860ff2644133b1dd2bdb03"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/kotlin-reflect-2.0.21.jar",
+    "bytes": 3064567,
+    "sha256": "3ad2fcad0c09ddc0922debab4444d612144b7b465b75a8bb7587e20ddfafd799"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/kotlin-sam-with-receiver-compiler-plugin-2.0.21.jar",
+    "bytes": 18712,
+    "sha256": "83c179dcbb0760e7058c4b03a7f3eb33582186a28f311e30237f94b383eb96ad"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/kotlin-script-runtime-2.0.21.jar",
+    "bytes": 43371,
+    "sha256": "9c111f8d08ade455566272d561921adc2b2cb6b7a4ccee38d9829c5e3a1ca6a3"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/kotlin-scripting-common-2.0.21.jar",
+    "bytes": 196344,
+    "sha256": "f87deb2b14d068f99cba18217d80af85481c029c731ad8704458e9add9ca20f8"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/kotlin-scripting-compiler-embeddable-2.0.21.jar",
+    "bytes": 391748,
+    "sha256": "2413c230fdd8cd47ebbeba273e4df94cf3b44cb3ec95d2cb35472c93768c9f1c"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/kotlin-scripting-compiler-impl-embeddable-2.0.21.jar",
+    "bytes": 229268,
+    "sha256": "6ed0fa5beb25466883989b5641f36809479260b7014535502fd387ce6c7ba833"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/kotlin-scripting-jvm-2.0.21.jar",
+    "bytes": 150050,
+    "sha256": "88427f0f7a4c47845fa2221d29f6e0e0d7cbe73c3edf8bca30b4d8b3a336a77c"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/kotlin-stdlib-2.0.21.jar",
+    "bytes": 1747660,
+    "sha256": "f31cc53f105a7e48c093683bbd5437561d1233920513774b470805641bedbc09"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/kotlinx-coroutines-core-jvm-1.6.4.jar",
+    "bytes": 1476653,
+    "sha256": "c24c8bb27bb320c4a93871501a7e5e0c61607638907b197aef675513d4c820be"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/kotlinx-metadata-jvm-0.5.0.jar",
+    "bytes": 1062195,
+    "sha256": "ca063a96639b08b9eaa0de4d65e899480740a6efbe28ab9a8681a2ced03055a4"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/kotlinx-serialization-core-jvm-1.6.2.jar",
+    "bytes": 419740,
+    "sha256": "8e6fc04e1a2efd2acbbc5503a1dc9d988166f99e4f1f51ef6b91c3a52077bdb1"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/kotlinx-serialization-json-jvm-1.6.2.jar",
+    "bytes": 258342,
+    "sha256": "8d2718bb042e830b12b7fb10af26d0fba43de1f1f9ffe0a6b131d4d251aac2cc"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/kryo-2.24.0.jar",
+    "bytes": 339283,
+    "sha256": "7e56b32c635058f9aa2820f88919ab702d029cbcd15285da9992e36cc0ae52f2"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/log4j-over-slf4j-1.7.36.jar",
+    "bytes": 23715,
+    "sha256": "0a7e032bf5bcdd5b2bf8bf2e5cf02c5646f2aa6fee66933b8150dbe84e651e8a"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/minlog-1.2.jar",
+    "bytes": 4965,
+    "sha256": "a678cb1aa8f5d03d901c992c75741841d98a9bc3d55dad02e84d65315c4e60f2"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/native-platform-0.22-milestone-27.jar",
+    "bytes": 124733,
+    "sha256": "33395c669c6ec63126986b01c3557328c6d2e613084dbeb034b1dcd5e39ca784"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/native-platform-freebsd-amd64-libcpp-0.22-milestone-27.jar",
+    "bytes": 19750,
+    "sha256": "68f43dd52ebc7f4ae5f9d7c3194ac455233bdd6519ac7f988cd9bba58712c7fe"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/native-platform-linux-aarch64-0.22-milestone-27.jar",
+    "bytes": 11768,
+    "sha256": "b310a4bc2fc6e9767d7f2df25f8aa38ef2bb24a864c1cb959b23d7e298a40afc"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/native-platform-linux-aarch64-ncurses5-0.22-milestone-27.jar",
+    "bytes": 8397,
+    "sha256": "09fc90a9f1b47f0c4d7ac3842297547b884f6246e04c0121c8f91c74fc6f08e9"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/native-platform-linux-aarch64-ncurses6-0.22-milestone-27.jar",
+    "bytes": 9069,
+    "sha256": "2cc3cd95e5ed3742b7f55cb1eb06dd476044155f185e737c5aab4a5c2b65eb1b"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/native-platform-linux-amd64-0.22-milestone-27.jar",
+    "bytes": 11250,
+    "sha256": "d04854546e599376e2cdf181eb205153e10d6fffc9e6584f1efe2cd8a58bad5c"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/native-platform-linux-amd64-ncurses5-0.22-milestone-27.jar",
+    "bytes": 8228,
+    "sha256": "641f9e5597be3ba9d746f16c8492b6e6e836e53b15fc56073bf47f3a413aa14a"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/native-platform-linux-amd64-ncurses6-0.22-milestone-27.jar",
+    "bytes": 7950,
+    "sha256": "03e9b60091e26049518ab3673b54802782eb950b0dbf60317545fe57ddad1606"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/native-platform-osx-aarch64-0.22-milestone-27.jar",
+    "bytes": 14261,
+    "sha256": "f787cda48c35ca51ac2233e24656a1290dc683f5712ae36c412c4bfa40277735"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/native-platform-osx-amd64-0.22-milestone-27.jar",
+    "bytes": 12868,
+    "sha256": "617c33468aa93208a37b5c5cdaffdfce0d2efa1675ae2990b38eea256c4faae4"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/native-platform-windows-amd64-0.22-milestone-27.jar",
+    "bytes": 71158,
+    "sha256": "9fcf974b3d6714199ec5359d59c836fad65f7e0de128e274263835f5d5928201"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/native-platform-windows-amd64-min-0.22-milestone-27.jar",
+    "bytes": 70272,
+    "sha256": "589bef5373c9f1ce830b3bb6a4eb8f6132490dcb55d5920adfb1c8b549599566"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/native-platform-windows-i386-0.22-milestone-27.jar",
+    "bytes": 62991,
+    "sha256": "aa905ea677c2e70cdde31f07ac50ae8ae5e437ac3ac7d257c848965032306ba8"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/native-platform-windows-i386-min-0.22-milestone-27.jar",
+    "bytes": 62076,
+    "sha256": "f6e7d04d90b97609d3fa3e5f242d5fb0f1e9fd01c2618ccabcbce0cddf25c563"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/objenesis-2.6.jar",
+    "bytes": 55684,
+    "sha256": "5e168368fbc250af3c79aa5fef0c3467a2d64e5a7bd74005f25d8399aeb0708d"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/aws-java-sdk-core-1.12.651.jar",
+    "bytes": 1035416,
+    "sha256": "98c8ab9c275e2d393b4c64e8a5fa15c7104a58e12148cafe71646a620eabd098"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/aws-java-sdk-kms-1.12.651.jar",
+    "bytes": 717067,
+    "sha256": "495b9716cd855460bd384faaf7742628d80fc27f32088ddd6c5aaa6bf574415c"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/aws-java-sdk-s3-1.12.651.jar",
+    "bytes": 1271272,
+    "sha256": "6a972956db9aa0f65f108a3277e13fd227ef993741e0d04d0a0ebf84b9d17a7e"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/aws-java-sdk-sts-1.12.651.jar",
+    "bytes": 154477,
+    "sha256": "3904b1adc048ee6d647abd4e4be00a79ee6faf2f8bbde3edd0cd61c2fce1c122"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/bcpg-jdk18on-1.78.1.jar",
+    "bytes": 476853,
+    "sha256": "1463bb2cb8737e9ae34f5bd93f48e27711365bb277f4918f44608ed89b68792d"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/bcprov-jdk18on-1.78.1.jar",
+    "bytes": 8324412,
+    "sha256": "add5915e6acfc6ab5836e1fd8a5e21c6488536a8c1f21f386eeb3bf280b702d7"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/bcutil-jdk18on-1.78.1.jar",
+    "bytes": 705135,
+    "sha256": "d9fa56f97b0f761ce3bc8d9d74c5d7137a987bf5bd3abfe1003f9bafa45a1d2f"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/bsh-2.0b6.jar",
+    "bytes": 389033,
+    "sha256": "a17955976070c0573235ee662f2794a78082758b61accffce8d3f8aedcd91047"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/dd-plist-1.27.jar",
+    "bytes": 91995,
+    "sha256": "c9e29ebaada73dcf744687c3e75157b1cdfea8c09622720373b719594aac65c1"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/eddsa-0.3.0.jar",
+    "bytes": 63292,
+    "sha256": "4dda1120db856640dbec04140ed23242215a075fe127bdefa0dcfa29fb31267d"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/google-api-client-1.34.0.jar",
+    "bytes": 299290,
+    "sha256": "40cfc42643746f8ca3c42911e17c4048dc080a2f12a79c927297b50665de7140"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/google-api-services-storage-v1-rev20220705-1.32.1.jar",
+    "bytes": 189584,
+    "sha256": "51446cf0373f19afc1b07b9dd75f254dfca917a4833dfb3bac61b2cad54c3400"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/google-http-client-1.42.2.jar",
+    "bytes": 292703,
+    "sha256": "97544ad0b0ae39b6ac14b1bcacc0f6c20c46c07ca05b9362ceb38f216c51e049"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/google-http-client-apache-v2-1.42.2.jar",
+    "bytes": 10665,
+    "sha256": "949ae5257aa1774b00f4bff1e81fe7c6b8985aba390cccd0abeb79a8d290ab75"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/google-http-client-gson-1.42.2.jar",
+    "bytes": 10580,
+    "sha256": "4fbeaf39f4fc12c10f45f1d4b8e45db6a0de4452d75da81f94926985b98f9637"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/google-oauth-client-1.34.1.jar",
+    "bytes": 81086,
+    "sha256": "193edf97aefa28b93c5892bdc598bac34fa4c396588030084f290b1440e8b98a"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-antlr-8.12.1.jar",
+    "bytes": 48722,
+    "sha256": "642cca63df8080f2fd71887ffdc30609dc600d8476cf757a46631b1376c24497"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-base-ide-plugins-8.12.1.jar",
+    "bytes": 15186,
+    "sha256": "fafa15563246f850983d82596ee8c3b969245df857ba1750bcca6f9dad2025b3"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-bean-serialization-services-8.12.1.jar",
+    "bytes": 48479,
+    "sha256": "ce26b9b4e61d3af7e338dc4ae0d587b2f4e174a91fd614aed15f3e54675ce827"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-build-cache-http-8.12.1.jar",
+    "bytes": 23946,
+    "sha256": "9db63dd242049ef1a2d96ba86a6f0f263d678e6cc604c7a3bcecd5833e055894"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-build-configuration-8.12.1.jar",
+    "bytes": 8700,
+    "sha256": "7beb1dadd8c5c50cb75e038867510e67ccc2aafc8a8b938288d945e6bf689b1d"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-build-init-8.12.1.jar",
+    "bytes": 335455,
+    "sha256": "ff651b77eb3ec860bb32120c09817fbc237693388e533f37af5e8fb2897e0d6a"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-build-profile-8.12.1.jar",
+    "bytes": 25518,
+    "sha256": "2cb86cb8db7ea2b2f1f14c15679c49e036c492d73614900a66a01de92a33bd32"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-code-quality-8.12.1.jar",
+    "bytes": 117275,
+    "sha256": "58f8f4505736d3e474fc7049d0a914a3653aef959594a33572b228b89f77f3ed"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-composite-builds-8.12.1.jar",
+    "bytes": 89426,
+    "sha256": "56fecd4212c5f76c6496557ad2a67d905ec260b33b35e105122a87fe6f8d2047"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-configuration-cache-8.12.1.jar",
+    "bytes": 1090914,
+    "sha256": "dfb27335c0e23a659d121ccabb6b22728b5e4b2116ba42d629e9e0dad106576e"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-configuration-cache-base-8.12.1.jar",
+    "bytes": 41903,
+    "sha256": "7869403acc45da67b57a363f7b3446bd61b2d9e1379114c74a57e30cc78b6033"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-core-kotlin-extensions-8.12.1.jar",
+    "bytes": 12839,
+    "sha256": "61b7575c5062ad0a366590fae876a4888ee11f24bf07ed07245e31e4793a4e55"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-core-serialization-codecs-8.12.1.jar",
+    "bytes": 716786,
+    "sha256": "62f472bba06a66a4c4e6c7267cf3cc106a2bdcb112f1547d0dd02c48ae3c2d20"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-declarative-dsl-tooling-builders-8.12.1.jar",
+    "bytes": 12759,
+    "sha256": "b26466ae831c73450d85e3db0f86616d7fbeaa2346664100f5fe8ace77a0c699"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-dependency-management-8.12.1.jar",
+    "bytes": 3196830,
+    "sha256": "f42c0e99feb9279b71d00a12db1a23343ea016f93a7a9e425ba9a3a7ca8a08ab"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-dependency-management-serialization-codecs-8.12.1.jar",
+    "bytes": 167803,
+    "sha256": "f5cc339fbb5952c33085811e00607679c523d98ba6889da98121a3053076e2de"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-diagnostics-8.12.1.jar",
+    "bytes": 347008,
+    "sha256": "7efc5d582ce66a3a764bd5a28f26bce212bc82be7dcb21682a86e7a76b023b21"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-ear-8.12.1.jar",
+    "bytes": 46122,
+    "sha256": "adeb102d037c68d7294d4ee80a85da978bf6d5e4e2d0686b307545a7fe830257"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-encryption-services-8.12.1.jar",
+    "bytes": 32012,
+    "sha256": "3d84a3623d0a2193c4d6f817970ed6e53df25766a3e1f55507b22e1172e3d37d"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-enterprise-8.12.1.jar",
+    "bytes": 77043,
+    "sha256": "b2fae45eee4511a3494780e57d8ebb993aff2121c5f4f08f2e9d7c81d034a1a4"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-flow-services-8.12.1.jar",
+    "bytes": 42302,
+    "sha256": "677bc9f08021dd6d1a31b878a6c8e528e34ef94ba0b8f922b6cec6277346bd13"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-graph-serialization-8.12.1.jar",
+    "bytes": 197086,
+    "sha256": "8b19c17b4ec2ff9465db3b1b0c8c0f580487dead3b98c0fab82c4202468e2ebb"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-guava-serialization-codecs-8.12.1.jar",
+    "bytes": 13759,
+    "sha256": "56ca4af22764d8d60441c8301cdebcd2693a47e763e4681db7cc71a4bda3dab1"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-ide-8.12.1.jar",
+    "bytes": 299392,
+    "sha256": "02b0712eec72daf19045cb7142beb8ab7dddc3837ee2832b1aa1e885c9723e83"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-ide-native-8.12.1.jar",
+    "bytes": 265166,
+    "sha256": "5bbd829bfc6954b862ab4f81542f286c7d4eb84667a7a0b606bd12990c1ddb23"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-ide-plugins-8.12.1.jar",
+    "bytes": 191856,
+    "sha256": "69914f58c7a1d403a670ef449d9fe353a293507733223f22f1df769369f15725"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-instrumentation-declarations-8.12.1.jar",
+    "bytes": 2198,
+    "sha256": "d1a3e7fe61d74be31e5bfe562188e3e42f171a356339c01226b62b3a5e3049d0"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-ivy-8.12.1.jar",
+    "bytes": 134080,
+    "sha256": "d0996c480102922404f0b3509bf7c12bb2c80f9ac51f4c67c90672cd28e79387"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-jacoco-8.12.1.jar",
+    "bytes": 89056,
+    "sha256": "bb8c7d1a7436f96ddec1f7d0895ced947283a554dbbf12524faf8a3d886afc92"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-java-compiler-plugin-8.12.1.jar",
+    "bytes": 12899,
+    "sha256": "23a61bd83ae700dd3f380179d3c9515e0f2990752f2aa09b4caa1c91a09311c1"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-java-platform-8.12.1.jar",
+    "bytes": 8603,
+    "sha256": "c591e9241f560f72a5cb32d6a2d83c7d9e4266aa0d600c33ea82c93a87a03750"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-kotlin-dsl-provider-plugins-8.12.1.jar",
+    "bytes": 246842,
+    "sha256": "d9592401f746f7f2867111ea65cf3334f6f869d68c01d096e774568a445271d9"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-kotlin-dsl-tooling-builders-8.12.1.jar",
+    "bytes": 170096,
+    "sha256": "b168fffd503412bf33d599057fa759cf6394fe5495b3dd8d94085b5e44bc6de9"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-language-groovy-8.12.1.jar",
+    "bytes": 90349,
+    "sha256": "4f0071ebb5abeda52cf0110e945dcc78dcac8f52f9c36755d54e891466d5973b"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-language-java-8.12.1.jar",
+    "bytes": 383367,
+    "sha256": "8c478ddd759594a95b9a51c0f24fa0e67b75e0b6a5d3e5e93141a52027a653e2"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-language-jvm-8.12.1.jar",
+    "bytes": 68090,
+    "sha256": "77c48a3505a6e95ac71218585a0b8cf12a19d9335c1fee9f7eb7ff9253e5a994"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-language-native-8.12.1.jar",
+    "bytes": 393286,
+    "sha256": "95ed6473808b0e4138cf8380bc2fd7e2a4396ef7c364856e129d052c8914100e"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-maven-8.12.1.jar",
+    "bytes": 162528,
+    "sha256": "969c098103e10c4a88d8562a2b0e1c5166dd0c61191aafb48f72edae7617ac01"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-platform-base-8.12.1.jar",
+    "bytes": 198614,
+    "sha256": "c1868ab2605b02ccdf68a83a09becec9fe2caa0a3674a922de4f268cd188b8a4"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-platform-jvm-8.12.1.jar",
+    "bytes": 71583,
+    "sha256": "e72b8adad7194d10f8e20cc0a99b4837dc7c53083950a46c86c448e705eba724"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-platform-native-8.12.1.jar",
+    "bytes": 581440,
+    "sha256": "1947b963efdce76e011ead6c9d5af629f08ea30817cc00bae933c28d1ed07d8b"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-plugin-development-8.12.1.jar",
+    "bytes": 128965,
+    "sha256": "de98ab3d197b675434382cb792adf493ea27f746134423e29c8cec9fd97c21f2"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-plugin-use-8.12.1.jar",
+    "bytes": 92491,
+    "sha256": "cb5cf47d1c24002b0f0baf7e4c8476a9e7dd30a1d7f8bf085c698fb3788639db"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-plugins-application-8.12.1.jar",
+    "bytes": 64417,
+    "sha256": "05be93c3d30474e385358ebd2b8088f53c9043f1b925118d55a3c833d8fd8110"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-plugins-distribution-8.12.1.jar",
+    "bytes": 10248,
+    "sha256": "651042978ece3f6ab1022117297b90704422b96a2acb4fbd99869e8a4c0f6497"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-plugins-groovy-8.12.1.jar",
+    "bytes": 23035,
+    "sha256": "9c520d8b405da19ed886f0265023439068bf9fd9712b99388a9ade39fdfb12af"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-plugins-java-8.12.1.jar",
+    "bytes": 12867,
+    "sha256": "e08a12019764e472325b74625cef88e549c37aee7dfce3fcd1bc999019fbad49"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-plugins-java-base-8.12.1.jar",
+    "bytes": 63493,
+    "sha256": "a9c741f96f0094c8f2e98c1e0b71389448ad230c98af59c9783a98b5b47faeb5"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-plugins-java-library-8.12.1.jar",
+    "bytes": 5997,
+    "sha256": "eb8088f865d51d24c7e5db7de20322f3a41ff6b997c1934e4e5ccf3b1de54b92"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-plugins-jvm-test-fixtures-8.12.1.jar",
+    "bytes": 5218,
+    "sha256": "119983f8feef25a4bd183746c2bfcb71ffc3a8d05cbb82c852b66ec7fa6cdb3b"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-plugins-jvm-test-suite-8.12.1.jar",
+    "bytes": 33975,
+    "sha256": "9bd6428ebb3ed4795c406713beade7b3b2664cc7a332a84e4eb88bb1ff503844"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-plugins-test-report-aggregation-8.12.1.jar",
+    "bytes": 7664,
+    "sha256": "e9594bc7da8a0edf479ad1f7922d51f14a9c05084f63f8c6c158d0371b36b075"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-plugins-version-catalog-8.12.1.jar",
+    "bytes": 19467,
+    "sha256": "ee93dee5b6f568439278fa90563376c76c390376507f04ea5e0dd34a36989597"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-publish-8.12.1.jar",
+    "bytes": 131659,
+    "sha256": "cf2d7da3a964bc24dcab5db3ed1c9b2065fbc2936a19b8b1df054fdfdfbf40c7"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-report-rendering-8.12.1.jar",
+    "bytes": 18272,
+    "sha256": "8988676af54f2b899d8999f1a2503f14911f45bb2f78ba4390b46c3f2b3964b8"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-reporting-8.12.1.jar",
+    "bytes": 80233,
+    "sha256": "6bfd47254954db95e0421dd8ba2d032fa71aa80449d892b61ed7da8740c561a6"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-resources-gcs-8.12.1.jar",
+    "bytes": 18950,
+    "sha256": "8c0f2fbfe5e1d8bef9d83188bbafbaeb744911e96dd64413a96829aae3f9d542"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-resources-http-8.12.1.jar",
+    "bytes": 77840,
+    "sha256": "1bd32ec5e28b50072602fcb958647f7d3cddb5319569e8da1c6d8f501931a958"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-resources-s3-8.12.1.jar",
+    "bytes": 24354,
+    "sha256": "5ff2baf02275d85eedc2ecbfe12d6b6d986cd1f89df7ced7e5f36b444d6fbbcb"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-resources-sftp-8.12.1.jar",
+    "bytes": 21379,
+    "sha256": "caa2d9472a9bacd1784c6575202ca166aac08c332f2bf6bf009c27f75e3299d7"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-scala-8.12.1.jar",
+    "bytes": 114767,
+    "sha256": "64f5b85b578bbd759d9fc8705adfeb28570c415186fa970030db9f38120105de"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-security-8.12.1.jar",
+    "bytes": 23261,
+    "sha256": "e84e1dee73dbfc595388b152327057aa3ccec06d4ff2e7a33199f6679f7bf806"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-signing-8.12.1.jar",
+    "bytes": 78067,
+    "sha256": "921e597845c5e270f960763d44d1b22c83bfeb06a94eb4f756e4da6e3c6772f1"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-stdlib-serialization-codecs-8.12.1.jar",
+    "bytes": 99357,
+    "sha256": "eb1a6e720bcf5b6a60bb093de6b756322186668c8108d2a90cc7cc3679d6ed61"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-test-kit-8.12.1.jar",
+    "bytes": 43246,
+    "sha256": "1cb58e3b99404465f8f8acac8280147099ecbb2a8255bde71b2b4823429ccda8"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-test-suites-base-8.12.1.jar",
+    "bytes": 12233,
+    "sha256": "5c43800106fc0635da2574c7b5e1afdbd120407192d9685385861b2251bb8f37"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-testing-base-8.12.1.jar",
+    "bytes": 243791,
+    "sha256": "8fede4eb5998f28e7aaf0a3b323b6e37c84345ebc4d18bda33420c7996cd83e1"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-testing-base-infrastructure-8.12.1.jar",
+    "bytes": 78773,
+    "sha256": "615a48047ba82bba5a904cf95be09919655aa94d70436101ee1df5dc14e4b802"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-testing-junit-platform-8.12.1.jar",
+    "bytes": 20081,
+    "sha256": "3b206e8af9400be3b978b2371163be20810d778b1d522b83408a617e07b30e3f"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-testing-jvm-8.12.1.jar",
+    "bytes": 120445,
+    "sha256": "25dac7a1b66600d9445252a61babf0dc95d977b55c1c85340f3c71a8567d2e59"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-testing-jvm-infrastructure-8.12.1.jar",
+    "bytes": 60593,
+    "sha256": "0470abda1e23e2841fca554384e30b246a1ce7d3ad1519edee32e8a14c852776"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-testing-native-8.12.1.jar",
+    "bytes": 110634,
+    "sha256": "e38ca7319baed05701e58dd7601c5b80ed8673ca73693ae616ba09380e36f9b2"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-toolchains-jvm-8.12.1.jar",
+    "bytes": 80164,
+    "sha256": "5a9b0a80a19b0210edbac0c705a1ef23ebd939732509ed22fee86f8eae2b6c19"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-tooling-api-builders-8.12.1.jar",
+    "bytes": 102042,
+    "sha256": "6e4fec93bee308a1a92afb689dafa380f3ce52b054d7dbbbcd5617286632e1fd"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-tooling-native-8.12.1.jar",
+    "bytes": 18738,
+    "sha256": "7e5150bfb52ab22eeeea1ba460cf59b918dab1bf0d75911db7a9e30559d1c608"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-unit-test-fixtures-8.12.1.jar",
+    "bytes": 21044,
+    "sha256": "5296ab159e0920e19632c1f6ab8317c0287c2b6fe80d9dc2f57881e28aee4759"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-version-control-8.12.1.jar",
+    "bytes": 65791,
+    "sha256": "087be2ea3f427370c5d4976a764942e420dfbe067e34fd057f0c86d898fd1d44"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-war-8.12.1.jar",
+    "bytes": 20399,
+    "sha256": "5e641f3ddfd57db55128d1c7fb3e4a226cba22959f360f938fcd023334458c59"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-workers-8.12.1.jar",
+    "bytes": 137986,
+    "sha256": "1a851a00ba8217b793830a311c4c4e35289df038c2a24ce109a74707f30d8fde"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/gradle-wrapper-main-8.12.1.jar",
+    "bytes": 42753,
+    "sha256": "8b7c2f730d675f0228f3373cffcb77f9b44e5dd9599b5e9fcdfe60d3a554027b"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/grpc-context-1.27.2.jar",
+    "bytes": 30073,
+    "sha256": "bcbf9055dff453fd6508bd7cca2a0aa2d5f059a9c94beed1f5fda1dc015607b8"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/httpclient-4.5.14.jar",
+    "bytes": 785639,
+    "sha256": "c8bc7e1c51a6d4ce72f40d2ebbabf1c4b68bfe76e732104b04381b493478e9d6"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/httpcore-4.4.14.jar",
+    "bytes": 328436,
+    "sha256": "f956209e450cb1d0c51776dfbd23e53e9dd8db9a1298ed62b70bf0944ba63b28"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/ivy-2.5.2.jar",
+    "bytes": 1405631,
+    "sha256": "98428d545ea63cd9a0aaf255caf42cb8cb64fe430dbb5e709aed536d4daeed04"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/jatl-0.2.3.jar",
+    "bytes": 29422,
+    "sha256": "93ee3810f7275244f5f6311d50c587d8fe43ab5047dfa3291aa96fe50587501c"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/jcifs-1.3.17.jar",
+    "bytes": 402249,
+    "sha256": "12603c9dfe7a3d16b2d7f1df8bf5b0168728b15be441382cb1a2b209fde0c553"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/jcommander-1.78.jar",
+    "bytes": 83782,
+    "sha256": "7891debb84b5f83e9bd57593ebece3399abbe0fd938cf306b3534c57913b9615"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/jmespath-java-1.12.651.jar",
+    "bytes": 27590,
+    "sha256": "71933b003e5af60a469a81be2203a9262a2fd17351bdf83bb22e21e8013e8b14"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/joda-time-2.12.2.jar",
+    "bytes": 636782,
+    "sha256": "8d4d807adc8e92a83913d9ccd61e634b4907c78d88f3016d06b3b3d2b4795a02"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/jsch-0.2.16.jar",
+    "bytes": 544457,
+    "sha256": "562165c28741df479de96fc492d66a7f33cd403d179df21d81734e93aa0942f1"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/jsoup-1.15.3.jar",
+    "bytes": 438018,
+    "sha256": "e20a5e78b1372f2a4e620832db4442d5077e5cbde280b24c666a3770844999bc"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/junit-platform-commons-1.8.2.jar",
+    "bytes": 100450,
+    "sha256": "d2e015fca7130e79af2f4608dc54415e4b10b592d77333decb4b1a274c185050"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/junit-platform-engine-1.8.2.jar",
+    "bytes": 185762,
+    "sha256": "0b7d000f8c3e8e5f7d6b819649936e7b9938314e87c8f983805218ea57567e59"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/junit-platform-launcher-1.8.2.jar",
+    "bytes": 159468,
+    "sha256": "822156409fd83e682e4c5199b3460054299b538a058c2c6d0f5c9b6a5bdb7594"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/maven-builder-support-3.9.5.jar",
+    "bytes": 14320,
+    "sha256": "88abb6ca39b12caefadcf0ce9f3f9bc8516cfe01fa46039228e1047ccfd018a9"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/maven-model-3.9.5.jar",
+    "bytes": 217191,
+    "sha256": "27a79004cae6d0f894489a8e48559c76ed197cf543ce07b24f25d26f4b8bf2fb"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/maven-repository-metadata-3.9.5.jar",
+    "bytes": 28440,
+    "sha256": "bbddcd62140628a967f0cf795ff8516b430867c0e82bc789912c14166295707a"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/maven-settings-3.9.5.jar",
+    "bytes": 44550,
+    "sha256": "cdf3d94994a5c0f4f7adccabdc4bc47aebdc1e705d42279d60ddaec367d43528"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/maven-settings-builder-3.9.5.jar",
+    "bytes": 42245,
+    "sha256": "cb19f199d7f629b6c265b726221b7a5a47297d1bf47f5455870b46352d07dda3"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/opencensus-api-0.31.1.jar",
+    "bytes": 355405,
+    "sha256": "f1474d47f4b6b001558ad27b952e35eda5cc7146788877fc52938c6eba24b382"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/opencensus-contrib-http-util-0.31.1.jar",
+    "bytes": 23415,
+    "sha256": "3ea995b55a4068be22989b70cc29a4d788c2d328d1d50613a7a9afd13fdd2d0a"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/opentest4j-1.3.0.jar",
+    "bytes": 14304,
+    "sha256": "48e2df636cab6563ced64dcdff8abb2355627cb236ef0bf37598682ddf742f1b"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/org.eclipse.jgit-5.13.3.202401111512-r.jar",
+    "bytes": 2849142,
+    "sha256": "dacb74c28b089bc378f8c2a1dcda5110c20f52124f5a020aef2684d70ef7f1bb"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/org.eclipse.jgit.ssh.apache-5.13.3.202401111512-r.jar",
+    "bytes": 181668,
+    "sha256": "b89de5f791712efb07cf22be871de65b22645be5296233b6cadbcc6f2cd8eb4d"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/plexus-cipher-2.0.jar",
+    "bytes": 13003,
+    "sha256": "9a7f1b5c5a9effd61eadfd8731452a2f76a8e79111fac391ef75ea801bea203a"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/plexus-interpolation-1.26.jar",
+    "bytes": 85348,
+    "sha256": "b3b5412ce17889103ea564bcdfcf9fb3dfa540344ffeac6b538a73c9d7182662"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/plexus-sec-dispatcher-2.0.jar",
+    "bytes": 23604,
+    "sha256": "873139960c4c780176dda580b003a2c4bf82188bdce5bb99234e224ef7acfceb"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/plexus-utils-3.5.1.jar",
+    "bytes": 269335,
+    "sha256": "86e0255d4c879c61b4833ed7f13124e8bb679df47debb127326e7db7dd49a07b"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/snakeyaml-2.0.jar",
+    "bytes": 334803,
+    "sha256": "880c9d896e4b74a06c549c15ca496450165d6909fa15d7e662bee8f6a66d7afa"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/sshd-common-2.12.1.jar",
+    "bytes": 920205,
+    "sha256": "582362ee345956bb625f733c419fb7fe4e2d12bc5f9a22cd9aa75f609e969f37"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/sshd-core-2.12.1.jar",
+    "bytes": 923338,
+    "sha256": "762a74e86a1c336a9866f908260902752636bc63d6465fca11b1c1fff0a36d2c"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/sshd-sftp-2.12.1.jar",
+    "bytes": 380070,
+    "sha256": "307a61a537feb16358e5c354fffdf3e1b06eb242f568d2415193038d1da6b962"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/plugins/testng-6.3.1.jar",
+    "bytes": 597777,
+    "sha256": "57ed8e83e357c3838daad81b789a2753227fee8cfb86aa31a61b765c4093d6ad"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/qdox-1.12.1.jar",
+    "bytes": 179818,
+    "sha256": "21fba22f830e9268f07cf4ab2d99e8181abbdcb0cb91ee0228eb3cb918dcdd1d"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/slf4j-api-1.7.36.jar",
+    "bytes": 41125,
+    "sha256": "d3ef575e3e4979678dc01bf1dcce51021493b4d11fb7f1be8ad982877c16a1c0"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/tomlj-1.0.0.jar",
+    "bytes": 157156,
+    "sha256": "32697c7567b2921c473678a820b13fc64700aa87bb14576eeb48d0ed5847cfd4"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/trove4j-1.0.20200330.jar",
+    "bytes": 572985,
+    "sha256": "c5fd725bffab51846bf3c77db1383c60aaaebfe1b7fe2f00d23fe1b7df0a439d"
+  },
+  {
+    "path": "project/.build-tools/gradle-8.12.1/lib/xml-apis-1.4.01.jar",
+    "bytes": 220536,
+    "sha256": "a840968176645684bb01aed376e067ab39614885f9eee44abe35a5f20ebe7fad"
+  },
+  {
+    "path": "project/BUILD-AND-START.bat",
+    "bytes": 141,
+    "sha256": "a90ea2d6538799f19673c6710235da4db830380547e975f99b269de08e130e9a"
+  },
+  {
+    "path": "project/BUILD-NEXT.ps1",
+    "bytes": 8855,
+    "sha256": "10b6fe9c777c435f6c273f885cf1ebb0dd83dcf387c5655798b57ac0434414ee"
+  },
+  {
+    "path": "project/README.txt",
+    "bytes": 8595,
+    "sha256": "1930f65a0a3c768f00d874312e43223f95733f39e0eeb9aa69a5c239cc45cd57"
+  },
+  {
+    "path": "project/compatibility/1.21.11.txt",
+    "bytes": 1233,
+    "sha256": "a7427f8822915c89cbd056b7329ac0fc5145aa17b1c8886d920c7e652775276a"
+  },
+  {
+    "path": "project/launcher/BUILD-AND-START.bat",
+    "bytes": 47,
+    "sha256": "75e68905b668c047e3d7b42f2727ad17534690866a6afbf46ef6e30f956a283f"
+  },
+  {
+    "path": "project/launcher/README.txt",
+    "bytes": 369,
+    "sha256": "05124649e7a0a58050fdc45090ac70c5f1ea9ce33b8bff124f075d27bb6f525a"
+  },
+  {
+    "path": "project/launcher/assets/montana.ico",
+    "bytes": 419110,
+    "sha256": "d39798b705ef1ad681940e5f4a44dba31b5966553f911b008c279c882321bdce"
+  },
+  {
+    "path": "project/launcher/assets/winter.jpg",
+    "bytes": 41968,
+    "sha256": "5a5060c647eab816792d107abf221d9b73acc733459cbd13684fc9dbe1325e4f"
+  },
+  {
+    "path": "project/launcher/auth-helper/Montana.Auth.csproj",
+    "bytes": 720,
+    "sha256": "881c88713362246a7a17627b5ee86a71238f6f1351a47bc572edf2e43c1be34c"
+  },
+  {
+    "path": "project/launcher/auth-helper/NuGet.Config",
+    "bytes": 217,
+    "sha256": "f545a7e2ea14ac53cdfb91217cae67b8ff14275313f6298f9a3331d205b6c948"
+  },
+  {
+    "path": "project/launcher/auth-helper/Program.cs",
+    "bytes": 10587,
+    "sha256": "8c327c810507dcb8795d97a6c72af1c8715b278362897f01d6fbadbc62b279da"
+  },
+  {
+    "path": "project/launcher/build-launcher.ps1",
+    "bytes": 12155,
+    "sha256": "1c457f6dfc1044ab34964c93375b7bd294e4e76f51c34df509b92155c4191133"
+  },
+  {
+    "path": "project/launcher/global.json",
+    "bytes": 96,
+    "sha256": "c92a4addb2f19b4c3ebc4d71dadd40746ac9394891851ee2a2fc85ba556be349"
+  },
+  {
+    "path": "project/launcher/payload/README.txt",
+    "bytes": 369,
+    "sha256": "4f098209f682f748d3d00d7424bb48260a9a4d8a7d95e534b932e20d84888564"
+  },
+  {
+    "path": "project/launcher/payload/mods/BadOptimizations-2.2.1-1.21.2-21.4.jar",
+    "bytes": 109756,
+    "sha256": "1586652b82324b5d01dcc2758e9b2efa068e6b62271aaee1bc55caf6744aa1f4"
+  },
+  {
+    "path": "project/launcher/payload/mods/ImmediatelyFast-Fabric-1.8.6+1.21.4.jar",
+    "bytes": 338560,
+    "sha256": "9b572605cd278ecda85772f8d05f24f27dbdcb624f272553df431ea07e0b73ab"
+  },
+  {
+    "path": "project/launcher/payload/mods/bettertab-2.0.0+1.21.4.jar",
+    "bytes": 44320,
+    "sha256": "3981c629d017047f280ab9e567683d2e2374a7a5772fdcd2d2642f1b8a26d35f"
+  },
+  {
+    "path": "project/launcher/payload/mods/cloth-config-17.0.144-fabric.jar",
+    "bytes": 1152857,
+    "sha256": "1fda0c4a89d4f075e51b3eb5570a4912870656d252d806ea3091d2bbc06781ea"
+  },
+  {
+    "path": "project/launcher/payload/mods/dynamic-fps-3.11.4+minecraft-1.21.2-fabric.jar",
+    "bytes": 218297,
+    "sha256": "5cc9cf0e44cf4e753520f960668c5cf87a68e38fc8a62d07a4081f3b095c998e"
+  },
+  {
+    "path": "project/launcher/payload/mods/enhancedblockentities-0.11.3+1.21.4.jar",
+    "bytes": 207442,
+    "sha256": "fdb311a6ba3280578e717d5efe4961e82f153cfe80c2ff3fd68e81cf5bc7607a"
+  },
+  {
+    "path": "project/launcher/payload/mods/entityculling-fabric-1.10.1-mc1.21.4.jar",
+    "bytes": 1576625,
+    "sha256": "0a92bd5465d165c95263e83512e696ba1caadccb3ec0064695aa3414ac6f14b0"
+  },
+  {
+    "path": "project/launcher/payload/mods/fabric-api-0.119.4+1.21.4.jar",
+    "bytes": 2149128,
+    "sha256": "d183bacb845167f09264c2f90322b7ecffe8826debda6f60e597889264bef4af"
+  },
+  {
+    "path": "project/launcher/payload/mods/fabric-carpet-1.21.4-1.4.161+v241203.jar",
+    "bytes": 1526554,
+    "sha256": "03114efd99c597a638643d8eb97b7dc485318c007750775d8a5e8c866b44ed76"
+  },
+  {
+    "path": "project/launcher/payload/mods/fastquit-3.0.0+1.21.4.jar",
+    "bytes": 59241,
+    "sha256": "bc800711a9c2fdd1614f1a88527b6514a79a5fb1fae6bafb00dd2c2188062510"
+  },
+  {
+    "path": "project/launcher/payload/mods/ferritecore-7.1.3-fabric.jar",
+    "bytes": 109879,
+    "sha256": "89350947f7a135b75541689ba85d70424f5da604b17b72661d744f1d7f302b71"
+  },
+  {
+    "path": "project/launcher/payload/mods/iris-fabric-1.8.8+mc1.21.4.jar",
+    "bytes": 2682702,
+    "sha256": "70571b23d4de17ae380515fb4c9dadd82d96f7ec1b573553858a07bb80445da9"
+  },
+  {
+    "path": "project/launcher/payload/mods/krypton-0.2.8.jar",
+    "bytes": 161045,
+    "sha256": "94f195819b24e5da64effdc9da15cdd84836cc75e8ff0fd098bab6bc2f49e3fe"
+  },
+  {
+    "path": "project/launcher/payload/mods/lithium-fabric-0.15.3+mc1.21.4.jar",
+    "bytes": 797555,
+    "sha256": "153891e8d6988fedffa5098851a725a137c3e5ca04a89a8df409feb313623eb4"
+  },
+  {
+    "path": "project/launcher/payload/mods/modernfix-fabric-5.20.3+mc1.21.4.jar",
+    "bytes": 436498,
+    "sha256": "ceb435e5287352dc355edcb5cb1c4efe7f316287e96804d217d7b011ea84fdde"
+  },
+  {
+    "path": "project/launcher/payload/mods/modmenu-13.0.4.jar",
+    "bytes": 1050885,
+    "sha256": "9774ff929f747d913458d469b1ad539bc0c61294a8f3aa58fe89b1b212cfc066"
+  },
+  {
+    "path": "project/launcher/payload/mods/moreculling-fabric-1.21.4-1.2.10.jar",
+    "bytes": 349756,
+    "sha256": "51236490094b7e018a2d29f7626f882253ba208af957b526b57c58656fb912d1"
+  },
+  {
+    "path": "project/launcher/payload/mods/sodium-extra-fabric-0.6.1+mc1.21.4.jar",
+    "bytes": 360180,
+    "sha256": "c621f2b4575edf3eea1e18134dcf6e19bb8d882e471583b891f37609241d03e4"
+  },
+  {
+    "path": "project/launcher/payload/mods/sodium-fabric-0.6.13+mc1.21.4.jar",
+    "bytes": 1306799,
+    "sha256": "92b79623fc00f0f948005a0ae416cb42a51646f2423b4036e27e867e4001a47e"
+  },
+  {
+    "path": "project/launcher/payload/mods/yet_another_config_lib_v3-3.7.1+1.21.4-fabric.jar",
+    "bytes": 1123237,
+    "sha256": "03a08e558ebb4d89abbed112eef96b9db7e200dbc4491ade2193b84011184ca0"
+  },
+  {
+    "path": "project/launcher/protection/BuildTools.java",
+    "bytes": 4169,
+    "sha256": "40968c6cc9f0384e26ae320a69bba10d34a64ee42aa1570eb0e1ad15bb350290"
+  },
+  {
+    "path": "project/launcher/protection/GuardSelfTest.java.in",
+    "bytes": 5204,
+    "sha256": "24f4f17b9cfb0254fff6b29ac984013560c67a3472db686a414a8ff4c3c79621"
+  },
+  {
+    "path": "project/launcher/protection/License.original.java.txt",
+    "bytes": 3267,
+    "sha256": "10acde581b28cc6a6ebd7976df329653d8e91f2065816d14b8e04bd5c5f30075"
+  },
+  {
+    "path": "project/launcher/protection/PolicyBox.java.in",
+    "bytes": 4650,
+    "sha256": "0b659e676d4db78ac9781de393ed4a960ca40c0d42420875c68a88261017ddf3"
+  },
+  {
+    "path": "project/launcher/protection/README.txt",
+    "bytes": 516,
+    "sha256": "709656f3bd3f624c0c0cd72c14bd8bc8f66b772646b1f1a36dc399adcb7d70c1"
+  },
+  {
+    "path": "project/launcher/protection/generated/License.java",
+    "bytes": 2725,
+    "sha256": "21580b8f757d8c5389358cc78c1faf4fb6f99e16a0177c5f64416fc3dde3c2b5"
+  },
+  {
+    "path": "project/launcher/protection/generated/Mf0bd75af0e.java",
+    "bytes": 4757,
+    "sha256": "40e469caf310c23887d111cc33b4f61ba8c972d9c99ebbbbf5320d2fad5fe954"
+  },
+  {
+    "path": "project/launcher/protection/generated/program.pbox",
+    "bytes": 365,
+    "sha256": "f866a3378dcffac55b5396787bb59d0910df2bfdeb47d504aa5ec00b834ffb1b"
+  },
+  {
+    "path": "project/launcher/protection/rebuild.py",
+    "bytes": 11048,
+    "sha256": "d811a9c07eaeb70242b27e80604e70924bd68599a624052b627eba030b1cbab7"
+  },
+  {
+    "path": "project/launcher/src/Auth.cs",
+    "bytes": 28889,
+    "sha256": "7c4254d7a58327862a069b1c24c779c3af6d348e403fa9c0dbf1de2c62464b06"
+  },
+  {
+    "path": "project/launcher/src/AuthBridge.cs",
+    "bytes": 7840,
+    "sha256": "bbac37a7625db6b5b3c845007e7c7ded6cc00cd76be4c29102c56c23329ad8fa"
+  },
+  {
+    "path": "project/launcher/src/AuthSettings.cs",
+    "bytes": 1037,
+    "sha256": "b04f9af8dab7c379654b6a1b41cdaa01f6021d3408eb764367c4c3ae961a2b3a"
+  },
+  {
+    "path": "project/launcher/src/BuildStamp.cs",
+    "bytes": 172,
+    "sha256": "37c0674c746442a40e2fc085b579537a98ab6ffa4b50340e53c528128930702e"
+  },
+  {
+    "path": "project/launcher/src/Controls.cs",
+    "bytes": 20285,
+    "sha256": "b9f35f0bcc254a0a879c06b203cde60410ee9854ebcdc6e3a46317c1850f6f5f"
+  },
+  {
+    "path": "project/launcher/src/Core.cs",
+    "bytes": 15802,
+    "sha256": "2d8d2ab5ba3a774fd96a65d0f93d9bdb424fdf18708a20606086cf1b2f5193db"
+  },
+  {
+    "path": "project/launcher/src/DeviceIdentity.cs",
+    "bytes": 3648,
+    "sha256": "c481c3259ecd5763af8d0eb8a43cf8619469a50bae04bb15cb339e21d9e99b96"
+  },
+  {
+    "path": "project/launcher/src/Engine.cs",
+    "bytes": 24002,
+    "sha256": "0a8a1fb5ce83170f716b6501a071a5ce4d7d2d8bd3c66ff324481170ca475378"
+  },
+  {
+    "path": "project/launcher/src/License.cs",
+    "bytes": 9180,
+    "sha256": "a87bd58ac11d87b9ed8e003711f543a504fda4c55273396d72bcf4a35e92c5f8"
+  },
+  {
+    "path": "project/launcher/src/MainForm.cs",
+    "bytes": 22859,
+    "sha256": "0e58fe53d2e5babcafe37c77275996b70b55a1e5404d32e700ec870e3fc8a7d8"
+  },
+  {
+    "path": "project/launcher/src/ManagedMods.cs",
+    "bytes": 7383,
+    "sha256": "658b2db5a3608802591f5bf7ca6c73aaea262679871ed7e48c90a03fea623a3a"
+  },
+  {
+    "path": "project/launcher/src/Pages.cs",
+    "bytes": 56519,
+    "sha256": "af42e5d67b1745fb62a5702cab8177c04dc384fd06fa4595e26c7e1fa8004bf4"
+  },
+  {
+    "path": "project/launcher/src/SafePaths.cs",
+    "bytes": 2327,
+    "sha256": "c8eedafc3e35c4dd643d9c0ba1e5e2250e73b653bbfed81d3119887109f6064c"
+  },
+  {
+    "path": "project/launcher/src/SelfTests.cs",
+    "bytes": 12838,
+    "sha256": "6a9d4ae8b47edc2c3c273b5bbc11f8abd698e3fb35f13d3aa1acc60c329e2738"
+  },
+  {
+    "path": "project/launcher/src/StartupPerformance.cs",
+    "bytes": 3077,
+    "sha256": "389d79891fb624798c290eb97e09b10d82f5050a7d68b6bfd4d8ce060f2e21ac"
+  },
+  {
+    "path": "project/launcher/src/StudioUI.cs",
+    "bytes": 9109,
+    "sha256": "666c3bddd593b269b9d3e53b27f448da9ed9fdc22a462e79b0566fa78996f770"
+  },
+  {
+    "path": "project/launcher/src/VersionsPage.cs",
+    "bytes": 2880,
+    "sha256": "9a9ffca6e97ded8e635ae70970e5d436654aa2edc0a2335caab0e2855aaf2285"
+  },
+  {
+    "path": "project/launcher/src/Visuals.cs",
+    "bytes": 18120,
+    "sha256": "ab7d634e2138bdb81ad49537adb044e9736520053624b26378c7df314a6faf79"
+  },
+  {
+    "path": "project/launcher/validation-report.json",
+    "bytes": 1399,
+    "sha256": "ea0b358571367a9af45362c850aa37b7d08288f31b105e2b64dbbc37837f7e18"
+  },
+  {
+    "path": "project/tests/ATMOSPHERE-VALIDATION.json",
+    "bytes": 4740,
+    "sha256": "24a486e8c063bebfe9a1e4f195c926547926a9f8717baedabc36cc1126c5b769"
+  },
+  {
+    "path": "project/tests/AtmosphereSelfTest.java",
+    "bytes": 1624,
+    "sha256": "47937b65cea86a3f300c6603f1ca1f87f7bbb7d60e7843d84d7ee21edc9913be"
+  },
+  {
+    "path": "project/tests/FeatureSelfTest.java",
+    "bytes": 2538,
+    "sha256": "694d174e9a871702616ff53040c9fb3fcfa5b76c575846953c8b2347491566da"
+  },
+  {
+    "path": "project/tests/ParseSources.java",
+    "bytes": 864,
+    "sha256": "f359349845bf1a55d3298f15702388de33032b44789d2e8a9a0426c08a04488b"
+  },
+  {
+    "path": "project/tests/TESTS-README.txt",
+    "bytes": 763,
+    "sha256": "4f0ffbcd01d2dc1ffb1ee84c858fcd2fba9501821165643ea86bd3c3097db061"
+  },
+  {
+    "path": "project/tests/atmosphere-compile.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "project/tests/atmosphere-self-tests.log",
+    "bytes": 115,
+    "sha256": "359b38e41422c0181f34c4970ff95abaec2c29798a2b4b3ea4cd3b63b9c7b111"
+  },
+  {
+    "path": "project/tests/candy-mesh.json",
+    "bytes": 20045,
+    "sha256": "776cdd91ccee6d1341abed6990a855c98dbb810721bd2304cbc812d83eaab386"
+  },
+  {
+    "path": "project/tests/check-sky-webgl2.js",
+    "bytes": 4641,
+    "sha256": "3702cb776c98e535c96114fa005fed8939cdc80360f7320bc2cf252aa51a92f4"
+  },
+  {
+    "path": "project/tests/gradle-build.log",
+    "bytes": 1520,
+    "sha256": "284fd808d2fb3a1bf1a21c1816f773f87c1a15b77cf4b42267792983ff679b04"
+  },
+  {
+    "path": "project/tests/preservation/AssetPreservationTest.py",
+    "bytes": 1855,
+    "sha256": "b9be92d24bf254faaf0c2cba180baf3e7f9eb6648f0dd25a53ee02ce871ccb68"
+  },
+  {
+    "path": "project/tests/preservation/RigPreservationSelfTest.java",
+    "bytes": 1930,
+    "sha256": "edbe250e98f56d352c6d12d8b53cc878ce167700b71f4a66931f2b9ebe3900da"
+  },
+  {
+    "path": "project/tests/release-fixes/IdentityMathTest.java",
+    "bytes": 1148,
+    "sha256": "2e7b00b340254c71a6328406470231d2dad032ef8957c22225a2dacae82fe3bb"
+  },
+  {
+    "path": "project/tests/release-fixes/MenuAndSkyTest.java",
+    "bytes": 1484,
+    "sha256": "edb5dec307f118eba758887a3185419dd16d86887d057cf4ec09928b7c281d8d"
+  },
+  {
+    "path": "project/tests/release-fixes/RUN-TESTS.ps1",
+    "bytes": 1509,
+    "sha256": "31b4d0c2afa06af476c705310447edb16379513ed5691d4a84c596e66e771980"
+  },
+  {
+    "path": "project/tests/revision-2/CHANGED-FILES.json",
+    "bytes": 3503,
+    "sha256": "dee0a15cddfbcb5f8b6a76e5ee6957348a5a6f13e3c37b028200f7d0b74c37b2"
+  },
+  {
+    "path": "project/tests/revision-2/RUN-TESTS.ps1",
+    "bytes": 3146,
+    "sha256": "84e5c7554fc01f2011129f40b0fb8e7f72833bf73d29523255ca614b84debcc4"
+  },
+  {
+    "path": "project/tests/revision-2/RevisionSelfTest.java",
+    "bytes": 2257,
+    "sha256": "2340dfc9b407b300d831b9f99a44ea0352d2ba382e463fbd1e48f934ce458b58"
+  },
+  {
+    "path": "project/tests/revision-2/VALIDATION.json",
+    "bytes": 1861,
+    "sha256": "3aca24f11d2ddaf2691df7e298e8e7ca0ff729a28a2f01fb26567e6064d7b185"
+  },
+  {
+    "path": "project/tests/revision-2/check-snow-shader.cjs",
+    "bytes": 3134,
+    "sha256": "16de960031bbd50cad10f2d747a5938c71854729565fed38ce92a008351f1521"
+  },
+  {
+    "path": "project/tests/revision-2/source-changes.diff",
+    "bytes": 93640,
+    "sha256": "214abc48d3805711581e026db42d41b858993c0af89cf099ac2ac5aea44c037e"
+  },
+  {
+    "path": "project/tests/revision-3/CHANGED-FILES.json",
+    "bytes": 1016,
+    "sha256": "19afad1e7091bafc4cf2d82c57c72fea075f497cb4412436f8233a9028726fb4"
+  },
+  {
+    "path": "project/tests/revision-3/VALIDATION.json",
+    "bytes": 3186,
+    "sha256": "c6e4366ce5e46c73cb5ce8804b2c3d6eed4543ed493279846d750c068a4dc200"
+  },
+  {
+    "path": "project/tests/revision-3/WinterProgressSelfTest.java",
+    "bytes": 1169,
+    "sha256": "d4d76657b80b877f969f8af15714334ad8c22e132397ccf49e051513a26164db"
+  },
+  {
+    "path": "project/tests/revision-3/source-changes.diff",
+    "bytes": 70082,
+    "sha256": "ae7776162b0bd75379bc011232ca5ee5441d82578c14a722f017f6c17f0ed7fe"
+  },
+  {
+    "path": "project/tests/revision-4/CHANGED-FILES.json",
+    "bytes": 2578,
+    "sha256": "c5acd914fd6e62b5bfee2c4170c2369df09d14bb55067470abdf994b2a70b222"
+  },
+  {
+    "path": "project/tests/revision-4/CombatRevisionSelfTest.java",
+    "bytes": 3303,
+    "sha256": "ae25ab5246efcb01cce49eb436623670c7a3605b52b15a00b8d1aa6d9e6a346f"
+  },
+  {
+    "path": "project/tests/revision-4/STATIC-CHECKS.json",
+    "bytes": 740,
+    "sha256": "325608048985bc693bcc88810be26c0201440e5a5de7302a71b5ddc48c82f2e2"
+  },
+  {
+    "path": "project/tests/revision-4/VALIDATION.json",
+    "bytes": 1637,
+    "sha256": "741805967cdb682a389159120b548f655f484600ebefa35149bacfad1b92be4a"
+  },
+  {
+    "path": "project/tests/revision-4/currency-meshes.json",
+    "bytes": 28149,
+    "sha256": "c8020f4292f159d6fde403de3b54ee28b33a20a97675d8e445b3ba130944525a"
+  },
+  {
+    "path": "project/tests/revision-4/currency-preview.png",
+    "bytes": 11553,
+    "sha256": "0b2f77cffcb81539326d139dcec39a5682d8b536d3952a9fe55316e6f40e07ef"
+  },
+  {
+    "path": "project/tests/revision-4/source-changes.diff",
+    "bytes": 86637,
+    "sha256": "24aa991afdd30e6587165d24b8c1a480848ce9b2341bdbcaa086f49ef4cea5bd"
+  },
+  {
+    "path": "project/tests/revision-5/CHANGED-FILES.json",
+    "bytes": 1913,
+    "sha256": "25c9d695de1a8b254ef76f164ca5dbe419af06ecaf8ca75fb97f7417ed4a7caa"
+  },
+  {
+    "path": "project/tests/revision-5/FinalAuditSelfTest.java",
+    "bytes": 5245,
+    "sha256": "567e34f059d2994d2b2db91fb175a66fb004f97e05de932883910e8b11c16917"
+  },
+  {
+    "path": "project/tests/revision-5/VALIDATION.json",
+    "bytes": 4095,
+    "sha256": "f1397ff72578cbf5d8a06ead0e40a05a932ba2fc893fd58382b506c571ed5e48"
+  },
+  {
+    "path": "project/tests/revision-5/source-changes.diff",
+    "bytes": 63015,
+    "sha256": "96ad658e98a7c62a6f7307468043e2843c1eb3d7eae8f66fa8a537fc9f9dc0f1"
+  },
+  {
+    "path": "project/tests/revision-6/HolidaySelfTest.java",
+    "bytes": 1623,
+    "sha256": "2f0cbf03b4e1d9da0b444f4e215e5d73bb75921c64e637e0f4ab3cecb6b81c53"
+  },
+  {
+    "path": "project/tests/revision-6/VALIDATION.json",
+    "bytes": 1710,
+    "sha256": "5b54551229ad82bb58361339655957a4f14272787989b4c9d85c8719c755bf05"
+  },
+  {
+    "path": "project/tests/revision-7/VALIDATION.json",
+    "bytes": 2187,
+    "sha256": "bae72959e4c7050d889cdf0e930b17afba4b40ea92fed7829355844118d55642"
+  },
+  {
+    "path": "project/tests/revision-7/VisualUpdateSelfTest.java",
+    "bytes": 1684,
+    "sha256": "148ddcfd5b85237b5107bbeb6f17fd481bd51821c1bc51de37873e10d759e06f"
+  },
+  {
+    "path": "project/tests/revision-8/RibbonSelfTest.java",
+    "bytes": 2053,
+    "sha256": "356d5137f4fe2a83bb01c7b777145f8e443dedd6512f9e06a65ee251bc74b784"
+  },
+  {
+    "path": "project/tests/revision-8/VALIDATION.json",
+    "bytes": 1377,
+    "sha256": "aee1462d910c0fb165d69f322e96b9cf2ea2e06e1ca2b473a398035bdf41a0fa"
+  },
+  {
+    "path": "project/tests/shader-tests.log",
+    "bytes": 86,
+    "sha256": "88b17c1ef97178ba1d28a7ce679d2130a61b6f35449a87fdc43779478e64ed3c"
+  },
+  {
+    "path": "project/tests/shader-validation.json",
+    "bytes": 3363,
+    "sha256": "74da0178543178fe1e3af7849d308d793cfaa3dd922b80fefa19b29e9af8b5f2"
+  },
+  {
+    "path": "project/tests/sky-mode-10.png",
+    "bytes": 106008,
+    "sha256": "2639602b45c412f409cb2d47657833d352f76156bb717f954b9533c7b7ed6be8"
+  },
+  {
+    "path": "project/tests/sky-mode-11.png",
+    "bytes": 78379,
+    "sha256": "dd8ac7010e150c9b4ef4bcd4479e40850eae00db6e562b5f316bc371f75da60f"
+  },
+  {
+    "path": "project/tests/sky-mode-8.png",
+    "bytes": 68492,
+    "sha256": "2215f0496dfcbe166146ed76aa36d34e1a889823312882334412ed63126df1e2"
+  },
+  {
+    "path": "project/tests/sky-mode-9.png",
+    "bytes": 73785,
+    "sha256": "60083e335da3e43ba0a91813f8c4c7c17211c68b525af360de9931c843da2401"
+  },
+  {
+    "path": "project/tests/snow-rc1/SnowRevisionSelfTest.java",
+    "bytes": 2667,
+    "sha256": "e63f30a27269f93eaf7b755d9c0bb0ffc2a0dc8552b3c8d5891f475c254f0699"
+  },
+  {
+    "path": "project/tests/test-output.txt",
+    "bytes": 33,
+    "sha256": "571cab32d7b23cb559c025b15ec83f80d43dc01b3a72d55a1e91e898d8717926"
+  },
+  {
+    "path": "project/tests/validation-report.json",
+    "bytes": 1399,
+    "sha256": "ea0b358571367a9af45362c850aa37b7d08288f31b105e2b64dbbc37837f7e18"
+  },
+  {
+    "path": "project/tests/wallpaper-clean/VALIDATION.json",
+    "bytes": 1588,
+    "sha256": "9dd0c1566ada2496849ecb12f19be868c6ce1bd1866bf953d4a147ee4a1b30fc"
+  },
+  {
+    "path": "project/visuals/build.gradle",
+    "bytes": 1165,
+    "sha256": "8607f56ae40f330daf2a1ad0218ff89063225ba3e5c2f04adebbff67674f622f"
+  },
+  {
+    "path": "project/visuals/gradle.properties",
+    "bytes": 161,
+    "sha256": "e3ce7d656795d43079e9997bfb53c087015e5ea3beb08afa23602612910d1e97"
+  },
+  {
+    "path": "project/visuals/settings.gradle",
+    "bytes": 165,
+    "sha256": "0ce97290cf3444f24103e08896c9a54684e264574f25d34cfc9efec42a4d5a9f"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/License.java",
+    "bytes": 3267,
+    "sha256": "10acde581b28cc6a6ebd7976df329653d8e91f2065816d14b8e04bd5c5f30075"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/Mf0bd75af0e.java",
+    "bytes": 4757,
+    "sha256": "40e469caf310c23887d111cc33b4f61ba8c972d9c99ebbbbf5320d2fad5fe954"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/Montana.java",
+    "bytes": 15448,
+    "sha256": "58dad60b155420b14ade55185d0afc69374e6871883e9426ae3d57f84d063f28"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/core/BoolSetting.java",
+    "bytes": 832,
+    "sha256": "4c80dd3f09d0c54fe1d85209dd3ab891742c1ee6c610a37ec6237e3be385d952"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/core/ButtonSetting.java",
+    "bytes": 701,
+    "sha256": "bacf31b202f619e74422308ff1d537406a695c56391e0fd698ac6243733d16e6"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/core/Category.java",
+    "bytes": 350,
+    "sha256": "96a862fc52638f0fab7a7f700c8f3823f2b47b1db9cefd5747e72b8ba83f85cc"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/core/ColorSetting.java",
+    "bytes": 3391,
+    "sha256": "8b4eaa1991f8ee60080984656e5e95419176e1eef2f6e8c389d6b659ebbd5ee7"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/core/ConfigManager.java",
+    "bytes": 14765,
+    "sha256": "e1b61e649454ae4c1ee6783877fd345f02b440f7ef0f4aee6ef2108fc62be2ef"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/core/KeySetting.java",
+    "bytes": 1209,
+    "sha256": "2439b11a888dc91c681ea2aed9325724d764a9f31a6c0e6c6e811d76279b72f5"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/core/ModeSetting.java",
+    "bytes": 1193,
+    "sha256": "9f16194d67fd1224dbd2cffc3813d056cfd4bd173a47cba958a63e7917b52713"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/core/Module.java",
+    "bytes": 4304,
+    "sha256": "6fe4f4159aa9cdba9140b9d1fd9db92441e41f5a2ea8a612eeea5473644bed47"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/core/ModuleManager.java",
+    "bytes": 1409,
+    "sha256": "61f9ccebc528d58814a3a081fdca245736adf8ecd924558fc346e0ebb147f17e"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/core/MultiSetting.java",
+    "bytes": 1363,
+    "sha256": "93a62ee2e4cdbcca90c60c8a7b8ba801969f0bb1140260db4828eded70d85b65"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/core/NumberSetting.java",
+    "bytes": 1664,
+    "sha256": "47f0fc317850d1a45d35e72ade8d4f65aab8e9ff2850f62384729569fcff2eae"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/core/Setting.java",
+    "bytes": 1256,
+    "sha256": "330012ed8b2ef42752af512c3886bf77ea530c44cf8f5ad172b4a5974e413947"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/core/TextSetting.java",
+    "bytes": 683,
+    "sha256": "723ffae2f9dc64f033bf0e692d319532bfe865a0fcb80a96bc2ac0cdc1928a28"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/cosmetics/AccessoryFeature.java",
+    "bytes": 17765,
+    "sha256": "c711fd7ebf8dda6b461af87db517a769855c04a29f036e5dd8ee63b4a16bf89a"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/cosmetics/EmoteCatalog.java",
+    "bytes": 843,
+    "sha256": "afa9de11eb8cfcbf42e9b14b506b77525949572f6942b4b64106a3173714bb33"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/cosmetics/EmoteTimeline.java",
+    "bytes": 3426,
+    "sha256": "5afc1ef585e6e788e1d5ce4efccf4fd28aa0578e60b4bf2054e6271a890a0f3b"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/cosmetics/EmoteWheelMath.java",
+    "bytes": 555,
+    "sha256": "e79286f5d6941fddd7ac1178440d0cc10e5abf4384925f5e041ecf9cab900c71"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/cosmetics/RigMath.java",
+    "bytes": 1704,
+    "sha256": "f66e9acce05027b07437d523ebb1dadadde9d548acaf7f7dba7ef2901c89b9ac"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/cosmetics/WingFeature.java",
+    "bytes": 3650,
+    "sha256": "2360f2488814c5123d51c096000fd26b7dc8ca854585bc9850baa2a1c516005b"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/fx/AtmosphereMath.java",
+    "bytes": 1273,
+    "sha256": "620fc5a4341dea47f6f01031ad2af6f92e82156964f3ee6107411dc162eb1548"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/fx/BlockZoneMesh.java",
+    "bytes": 2386,
+    "sha256": "9a53cf85006f9f8b0229bcac48e00e32f0ef3fdded55490a8b023c1d66202540"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/fx/CurrencyMesh.java",
+    "bytes": 4291,
+    "sha256": "081af9b3e532d25434e9594bc82a8fb2fd4345e7988a1846ccd4c7cbf232cf42"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/fx/CustomCircle.java",
+    "bytes": 10175,
+    "sha256": "674cd9911276d2583c0e41b844afae8b259e8f5cc5bd927d617e6de64c66def6"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/fx/Ghost.java",
+    "bytes": 6540,
+    "sha256": "e208ce460e840610711447022c63cdd34bb9a00c3c35900431631210ea63db14"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/fx/HitTintState.java",
+    "bytes": 113,
+    "sha256": "b32a4c937ce0843330c4c48a5357fab5d70b9cf6260d7995b5dcf21e6fae4184"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/fx/OrbitMath.java",
+    "bytes": 602,
+    "sha256": "2a07cd82c2d046b700533663010ce508cec80e216ac22a0576335a55e60f87f1"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/fx/Particles.java",
+    "bytes": 10572,
+    "sha256": "8162a324e209ec09d806b88ac4c2999187c1b1f492148f48fa2166347e4eae34"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/fx/Proj.java",
+    "bytes": 1390,
+    "sha256": "b0f7f37e14a730deb68fcf8b0c7fe4aa843fae81e4b04928426492badddb128b"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/fx/Puddles.java",
+    "bytes": 11205,
+    "sha256": "d61c6150c882b0b1b7c9bbed8b2fb640524eabfa05a02097b8e583d106600ba9"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/fx/RenderSafety.java",
+    "bytes": 1689,
+    "sha256": "1be8503ee50432737f3248724f097fd825f02f015e3fa98608a089f3d7947efa"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/fx/RibbonMath.java",
+    "bytes": 1434,
+    "sha256": "277939f0a8d1b036b3247983655798b5a41a1e91d483b33b470cc889e86eb3f0"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/fx/ScreenPass.java",
+    "bytes": 1581,
+    "sha256": "f3f56b608e16914d3db0facc33152f7d3631f2db7a1fdad0fce8c4de0cbd2640"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/fx/SkyMotion.java",
+    "bytes": 417,
+    "sha256": "d922aa59f1f2b5d83f0d013c92bf1ac3c6c91ea7d4e3e39f859aa371e9b9e8e0"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/fx/SnowCover.java",
+    "bytes": 23685,
+    "sha256": "761ec053c5b1f72461f337b85a6cdd2c7566c07b7339ce88a82967ac516009a4"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/fx/SnowSurface.java",
+    "bytes": 8737,
+    "sha256": "e90b922325dad4b297f298a95dca66cb82abc40ec48450150a397c2233204bf0"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/fx/SnowTransition.java",
+    "bytes": 779,
+    "sha256": "7e0d410ab825139cf3eb271a2e3de8b467881dbd912077ace32d54f5f56be3c5"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/fx/VisualWeather.java",
+    "bytes": 1337,
+    "sha256": "d2561bea7ccc052ae9352143adc3ea3b46547abf5294b2e43fd8c3a6fc8be5f5"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/fx/WinterProgress.java",
+    "bytes": 910,
+    "sha256": "175d192772ff221671383092b90ba24e88ebb913ecac5927bddfda55557bf5c3"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/fx/WinterWorld.java",
+    "bytes": 7234,
+    "sha256": "a1695fb2db1fd79cee73e09937bac710263a3e2f78368cbdb6a7e9ef43f3e7a4"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/fx/ZoneBounds.java",
+    "bytes": 947,
+    "sha256": "bfabd0079a8eb5264be214f43dda9316ec6044dffcd4d3f34d78d5fb403c435c"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/gui/ClickGui.java",
+    "bytes": 81517,
+    "sha256": "c79dcd09eb21860cb3257a65609f3ba359769cfc0876044c5be4657286273997"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/gui/CustomCircleScreen.java",
+    "bytes": 11417,
+    "sha256": "2a0dd784a6371e8f5525bdba070de0db13227ba22bc45e3aa3970f9d26ba181e"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/gui/EmoteWheelScreen.java",
+    "bytes": 4501,
+    "sha256": "251b2c325ee16c53a2a0c52c7430b0beedc9999d037c592ee5c89b598e718a16"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/gui/GravityScreen.java",
+    "bytes": 2056,
+    "sha256": "179bada3af66dd61b013d00e939298a4422e25b33b048a4ed61b5ae66499f394"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/gui/HandPositionScreen.java",
+    "bytes": 2276,
+    "sha256": "b3dd5b11b14f4a3631037fc3c58cb7745195e7fe444d6ed28836ddd391ee3191"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/gui/LockWeather.java",
+    "bytes": 3633,
+    "sha256": "fba87af6dff62405de8ca368484270e14e18388035ce8fc6f12791e156b0be4c"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/gui/MenuSnow.java",
+    "bytes": 1965,
+    "sha256": "07746aac815c3e572dad6fef425d3cacda4fb435db0ef939ccd8a35ad28d953d"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/gui/MenuState.java",
+    "bytes": 646,
+    "sha256": "d439c283de560f82556e565b81942039652f9ce21475994b6ba3badc1e90312b"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/gui/MiniScreen.java",
+    "bytes": 7816,
+    "sha256": "55b587007fa96ee75293cbbffead8f8bf1603d6c97fcbadc4e65e9509e5d10d9"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/gui/MontanaLockScreen.java",
+    "bytes": 2253,
+    "sha256": "cc1ab2495ab0c8b2714a0800942d32ec7c0798209cbd72b9fad66d2e565c1ccf"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/gui/MontanaTitleScreen.java",
+    "bytes": 7758,
+    "sha256": "8c2699227bd60c4feb361f3f3960f234fa04e0e1f026b2a5c804f88d988f9465"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/gui/SettingIcons.java",
+    "bytes": 3283,
+    "sha256": "eab22693da56dfe269d825fb71eb7420d7241a3e9dcfd97ce1d9d3fe68f21bc1"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/gui/WallpaperScreen.java",
+    "bytes": 2374,
+    "sha256": "0dbf70b801880280ff497f5b2698b1d3a60c4268cbe9b7a84d880118dc1f6a75"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/hud/Cooldowns.java",
+    "bytes": 2020,
+    "sha256": "b8f5bec9863040cd90ed89ebc141056a5e68d91895396e3c54f8e1b03304a31d"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/hud/DynamicIsland.java",
+    "bytes": 5893,
+    "sha256": "52f52a1d6c2a591b6f8fc1397a247bde611cf9759f41782f474a539757fbfd80"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/hud/HudIndicators.java",
+    "bytes": 1789,
+    "sha256": "7202aea91cf49487ed66c4dc933d2db4a02b3178ab0dd054009159db98e6dd7a"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/hud/HudModule.java",
+    "bytes": 620,
+    "sha256": "5c78891a5bc848bdeafaa1efac6637f3d142dfa7fd3e599fc2661e65c6c0f0b2"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/hud/HudStats.java",
+    "bytes": 4343,
+    "sha256": "bec2f378961325d2b74dc063751cff092e053b33e859691525171ef4916823a3"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/hud/HudStyle.java",
+    "bytes": 2651,
+    "sha256": "416722e2c3152a53519c679c7a0a214354d84edf85a4074a0a57985227afba1b"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/hud/KaraokeTiming.java",
+    "bytes": 878,
+    "sha256": "2aa4666e0a0a19e0b283dc057ea7a7af51517aa86fab5d973260848f9613824b"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/hud/LyricChunks.java",
+    "bytes": 744,
+    "sha256": "d6815c9c694952bd68ed88a6acf72d5b8b9c15d0881f7dd10e034b2d1ce5d2a3"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/hud/MediaHud.java",
+    "bytes": 33616,
+    "sha256": "b13e45d9e8425b74d13e820219f6b2e32f0052c499aa412368434f718ea2c274"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/hud/Notifications.java",
+    "bytes": 1346,
+    "sha256": "d79909dc7dde8f1605d5e21fc2cb0e9cd49a7f8bdc204bff22c7197508211472"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/hud/TargetHud.java",
+    "bytes": 4796,
+    "sha256": "31b22d80eaa49c84b4fc6b5a648fe43de7f280943598304e5f24ad122fbb2835"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/knife/KnifeModels.java",
+    "bytes": 13542,
+    "sha256": "232ed12000f07e6950d0ec0f9644fe291d281ed8b170f506b198a6c1450b94af"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/knife/KnifeMotion.java",
+    "bytes": 4729,
+    "sha256": "a58193e11d24cccfe3858fcfed02810133a6eb4592f81668ac12ccc2fcdc9979"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/knife/Mesh.java",
+    "bytes": 4420,
+    "sha256": "cdb8bc514a6c18e450d1a0fad48f51123e5df3c5ba1adb49b44e515a93bd8691"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/knife/Skin.java",
+    "bytes": 3864,
+    "sha256": "1eb48ba467b396461eff8a4eca025e3ed8f53c29cfc4056fdb818717ea2216dc"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/AbstractSoundInstanceAccessor.java",
+    "bytes": 515,
+    "sha256": "8f83c1d2958b24812b14dddd44ab91ac026247f75869488d76cf1dd75aff0aab"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/BetterTabMixin.java",
+    "bytes": 2299,
+    "sha256": "b5301e878f71f5572a665409b9fcaae0ebf135df43c3795bc63fec2c9c4624b0"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/BossBarMixin.java",
+    "bytes": 1265,
+    "sha256": "6f1e4991ca69de5971c884f4d84b0cacbb97d563affea3b343b95b364cb6c65a"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/CameraMixin.java",
+    "bytes": 916,
+    "sha256": "58759b06a3c197ccc5f3d4518763538418c82c0c5a7e8fb32640bf9c2f9c9efc"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/ChatAnimationMixin.java",
+    "bytes": 1207,
+    "sha256": "8b2af30ab6d17425f9ba1b38229b2ab50e529b38bbcb44a6102e26c16526014f"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/ChatTweaksMixin.java",
+    "bytes": 2156,
+    "sha256": "98501894434ac1386f8ea7989d7de26a3e0585eb57d3f62afae8b29f26271020"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/ClientFramebufferMixin.java",
+    "bytes": 758,
+    "sha256": "f280772c09a3087533d2a9c8fbe15e6cbdb8488c74869550311f9113d0596306"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/ClientSkyTimeMixin.java",
+    "bytes": 868,
+    "sha256": "d14a7d6c0de6499a1d70193e15b5bb3dadcd49f945b18907a3fa5273233e5bb9"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/ClientTimeOfDayMixin.java",
+    "bytes": 838,
+    "sha256": "a1527e7403881c04c32294f135350e8b2a806991ad2dce0df8c4e1f66f213799"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/EmoteModelMixin.java",
+    "bytes": 925,
+    "sha256": "60748e8912abf1a72756b05cd7a96f9b4bfc32fcf75e49815098135ae85ab818"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/EntityCullMixin.java",
+    "bytes": 825,
+    "sha256": "1d807837b8fe24830541f19c7d36a60f99e2430f1d228a2e938300785e1c12b2"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/FogMixin.java",
+    "bytes": 1322,
+    "sha256": "9645ecf584981a9154044fe14a9513cec3506487606db73d215567b17d992bef"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/GameRendererInvoker.java",
+    "bytes": 399,
+    "sha256": "bd93a2b61ae6e130f9f379e63d45f49806b4a554d8da5f43a897d443e36e359d"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/GameRendererMixin.java",
+    "bytes": 4049,
+    "sha256": "aeeac265d016e1ed07160e2e00988037e804cc88796b8e8d644bb3d2920bc607"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/HandRenderLayerMixin.java",
+    "bytes": 956,
+    "sha256": "bea053e5a22d480a837b8a6a73654a7109d09887653ef65264d0fccb3cf8ceec"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/HeldItemMixin.java",
+    "bytes": 1986,
+    "sha256": "de3443d4092fd7cce229cfde66f022877270fa4575727dec293585b043b3780e"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/HudMixin.java",
+    "bytes": 1557,
+    "sha256": "d8183cb2c73380cc4f8ac9fe1b51eaea713c352ab8157c98fda3e9a1681fa5b1"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/InventoryScreenMixin.java",
+    "bytes": 1567,
+    "sha256": "8f41bf4237c8849d40a264e086112299cd49250b1552bf4102bf128992ea9601"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/ItemEntityRendererMixin.java",
+    "bytes": 2419,
+    "sha256": "d957de9bd130c41f61eddd91068b259de0c0514ec863c14163db26785bfb217f"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/ItemScrollerMixin.java",
+    "bytes": 859,
+    "sha256": "284608cff2abcc91be258c5d2ad9d1f08f8c18b8a1232da7e5e79214c07e653c"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/ItemStateMixin.java",
+    "bytes": 501,
+    "sha256": "19ecb82bfece736eaa88e1bc983852f68895c3785ca613a1d657adb567e51025"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/KeyboardMixin.java",
+    "bytes": 568,
+    "sha256": "fcfb5f9cf7277daafdc6aefa797f011b4f63b92d1f524a32cea33c672c8467fe"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/LivingRenderMixin.java",
+    "bytes": 5264,
+    "sha256": "8e0c96e7bfa7a4d4c1fe7bd5e5e773766e892f25e6dfa5da420ea2b5c423add0"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/LivingStateMixin.java",
+    "bytes": 474,
+    "sha256": "097ecb058ffccbc2e5fe346c5baa968c95544b34b331849cf664ef24cbcdf94c"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/MouseMixin.java",
+    "bytes": 1239,
+    "sha256": "11dd5475f4f942bb25b45a22365a0e1a6c39ae0e2162a129571af38f075d9fe6"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/NetworkMixin.java",
+    "bytes": 1171,
+    "sha256": "acbe3fe1f6b670c6bd499331da0ca82c1761e65634f0133b84ae871bda108926"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/NoRenderHudMixin.java",
+    "bytes": 1048,
+    "sha256": "f6dabd789e730820edad1b5f9d56bee013399a82dff00a79f1a014123e494709"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/NoRenderOverlayMixin.java",
+    "bytes": 802,
+    "sha256": "7f7c36d27144d2f62b9982bedcf29788b91e725b93cff87ddb08055e32fe6355"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/NoRenderTotemMixin.java",
+    "bytes": 749,
+    "sha256": "39e9c773f68e4060728ac8072faca02668a7b53ff16cd464f686c6435ab500bf"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/OverlayMixin.java",
+    "bytes": 944,
+    "sha256": "341e75f4083a23deaec7caed9fce16af89a208b132ccd42bec73adcad9ab1e68"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/PlayerCapeMixin.java",
+    "bytes": 1180,
+    "sha256": "2d2dd188d0991bf3b39ff1d219a63ca0365ea213dddc05874a80e76574280753"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/ScoreboardMixin.java",
+    "bytes": 3427,
+    "sha256": "fca39649c0f8cbc338ca8b639c11990afb93fe78b6221fad1447daaa7319eac8"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/ScreenshotClipboardMixin.java",
+    "bytes": 946,
+    "sha256": "6d572c3126b1dc2e180ef74e7d8d039c892305961a23fddb9d2dd85246fc3b20"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/SoundSystemMixin.java",
+    "bytes": 640,
+    "sha256": "5ca52bfa34c7e9571bf9fc31ac2ae9ec94dca2e12d5739560e3ba1ea78a95155"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/SplashLogoMixin.java",
+    "bytes": 1181,
+    "sha256": "bb9f18f1edb3e3e539cb021b78b42cf37d14f17d17d34eb4defd96cc22de245d"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/SplashOverlayMixin.java",
+    "bytes": 730,
+    "sha256": "62590763ab94ee735bc49ed24cd97878745d6fae0c4de9ad2292f339f803366b"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/SwingDurationMixin.java",
+    "bytes": 720,
+    "sha256": "08f04fbc71f1378e5dcf8b900cb520e1951b3ecc5058d4777c3bdf6e52e25e00"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/TabAnimationMixin.java",
+    "bytes": 1484,
+    "sha256": "442e640f6f97abed8a5f1ac5579231a0cd33c7afd67dd35faba3bbc2b2edeeed"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/TickSyncMixin.java",
+    "bytes": 716,
+    "sha256": "d2f87626f2a9c71d8e9c2d3e7a7b4b10ee1aefd68cc763d94a55719c2b131060"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/TickSyncNetMixin.java",
+    "bytes": 777,
+    "sha256": "2c15a87227d3672b3a27c917263f471a1e62aba319451fc3317dbaf90eaa1008"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/WeatherMixin.java",
+    "bytes": 1545,
+    "sha256": "62ab2ba587f90ebcf03ae2c05430a64e38be8aa1721363fad9b893567f3a5e48"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/WorldRendererMixin.java",
+    "bytes": 612,
+    "sha256": "1d93023ce80623e8fe945010e51a224b539d3640b10ab1fb8032bdeedd748fd0"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/WorldVisualMixin.java",
+    "bytes": 1131,
+    "sha256": "9e00ec4c0c82062a7b90b8175379587be9d413751253c4468939e96ec44f33ca"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/winter/EntitySnowStepMixin.java",
+    "bytes": 1112,
+    "sha256": "80baf0c9ee6de07a3a71a8c59b43da4bfe48895213c35beda00b88d160f763c6"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/winter/SodiumLevelSliceMixin.java",
+    "bytes": 2810,
+    "sha256": "47acabaafd5f6aead40bc12e249dcfbee5fa1be7339642c9b8c6346f8974b046"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/mixin/winter/SodiumSectionManagerMixin.java",
+    "bytes": 1479,
+    "sha256": "bd5d4f5849cfc1e6ad122190ae10040ff4e6366df8d27311afb47113e8ae9929"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/ArchiveSounds.java",
+    "bytes": 5819,
+    "sha256": "ea77cbd67132b85e082fa2870bec057100d5374ed8a675ccd03a1588078b36ff"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/ArmorAlert.java",
+    "bytes": 1295,
+    "sha256": "ac8dbb51b4631910fdd1943b8a9c5fa7d72395b34a984d2848f4a36102042979"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/AspectRatio.java",
+    "bytes": 740,
+    "sha256": "d6810e38900a05c826adf246b329e1e3d0948e4e1592be2164189e056113e080"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/Atmosphere.java",
+    "bytes": 10162,
+    "sha256": "26a0e0628d26bdeb154465a160159a452d61c0527f8d314fe9c54b5faf1261e7"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/AutoSettings.java",
+    "bytes": 4261,
+    "sha256": "9ca06abbdefe5b0932b6eddfa84f1b758724b69c8e6c57271d604a10667f2b96"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/BetterTab.java",
+    "bytes": 1725,
+    "sha256": "4174a537e834064629905f48677e0166b548f197cd6ead3ba78bd262da282b20"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/BlockOverlay.java",
+    "bytes": 1689,
+    "sha256": "cd035ac10fcf09628959b0fe55b46c255127aebb2e66fdbf8a561d415f3ab355"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/BossBarTweaks.java",
+    "bytes": 772,
+    "sha256": "6a826ae814a3b4155579a93b70ed6328605ca9cd2bf3c289c9bfd5935c4944c6"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/ChatTweaks.java",
+    "bytes": 2099,
+    "sha256": "7a0438c41bab8fecdeaec2e59d7e167ea39b98b70ed89cdfec9fa30bed53624c"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/CombatFeedback.java",
+    "bytes": 2255,
+    "sha256": "33fecffa37d01d7ed0ef423fb333b9bc36faf68b95c9f132feb0a0726dec5c8d"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/Cosmetics.java",
+    "bytes": 3482,
+    "sha256": "5a629c0c6c502fb2a8f5979558644281b93182522176c7996a2cc362bc94f98d"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/CustomHand.java",
+    "bytes": 2076,
+    "sha256": "26ae5c19d4b3886022b013f3f4f3d60b286842278dd4ab5e0f378bf10eceedbb"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/DiscordPresence.java",
+    "bytes": 7587,
+    "sha256": "87f036a63dea019ba671c9dc783a9e0295a8cc6314c0ac0d8b4420a1b2207d9f"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/EffectNotify.java",
+    "bytes": 1278,
+    "sha256": "2de0cea1e613680eb2c5d6ca124cbbad2efd4aaa054832312950ca8fb5a40782"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/ElytraSwap.java",
+    "bytes": 2260,
+    "sha256": "2a5f5b774bcbf57dc867ae3f4591f391927c61f913e8d6ebcc3fffd228032918"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/Emotes.java",
+    "bytes": 7296,
+    "sha256": "9bb140a938c4af001fdbcb8798c30bb868475b32e478f254473a181000441a72"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/FastExp.java",
+    "bytes": 1432,
+    "sha256": "5864474faa55eb48b57f2e5b8b7c0ad5b83e09643ee45d2bf554a8fe72ade678"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/FastSwap.java",
+    "bytes": 2070,
+    "sha256": "8f6491680510d261c1dc1624739520d9abab4d863e5802a7e9229475495f902d"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/FreeLook.java",
+    "bytes": 3707,
+    "sha256": "9ce434bff029efe63adca21d77a6e0e703e66169447edf11c83d49a6bfa17875"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/HandFx.java",
+    "bytes": 4470,
+    "sha256": "89f9da55923251ec3552e17db88e552cc4c8119707b4e2087938a0015b80d7ac"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/HighFps.java",
+    "bytes": 4600,
+    "sha256": "4b47ce2c77a321372f6eefdd8f8322ada905116371586abefd80b41964f2dce9"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/HitColor.java",
+    "bytes": 2052,
+    "sha256": "d282026e308d72e3a44458269101140868f05aa09f2e97e6f43c74d3091b97cb"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/HitboxVisualizer.java",
+    "bytes": 1499,
+    "sha256": "50ac1a11b003a2a4ff7dbfe2838041ed07300645a5ca4f8a8a60966292918ea0"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/InterfaceAnimations.java",
+    "bytes": 1692,
+    "sha256": "9af2777bd8e3c00ccde2ba70990f9649b2577c1858ba3a40ebe9d65b3d2037c3"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/ItemBinds.java",
+    "bytes": 3594,
+    "sha256": "8f9675fe5d11f0490fbceb4f675954b1d20aeb9639f71511bf50d498aedfb5d7"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/ItemPhysics.java",
+    "bytes": 499,
+    "sha256": "c8cb0bf542f77d776f65dbeb7f100c4b049041e0ac2c1574a9fdf1feb96fb532"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/ItemScroller.java",
+    "bytes": 1665,
+    "sha256": "4b5858eb540ba2803934c2326175761a18434a5873964a28864f30edd35859ed"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/ItemZones.java",
+    "bytes": 6725,
+    "sha256": "10a45a86b8cad8b11497ea2565a79f979b25ca5e6ac6320a0b6734a4082131c3"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/KnifeSkinsModule.java",
+    "bytes": 13855,
+    "sha256": "b2e954ed8fe1a5bb0ef33e81cd00c9cd96d60fe3a2230ea5cdb941548ebaa03f"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/Marks.java",
+    "bytes": 5225,
+    "sha256": "a7c43fa7d8be1cc4e03ea3289da25c799f306e8caf1615408d0b0d9fd6cf1762"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/Modules.java",
+    "bytes": 15606,
+    "sha256": "6b92b06b4b33bf422d7e9667ce6843514499918215227473f590bc4a8c090d89"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/MotionBlur.java",
+    "bytes": 3446,
+    "sha256": "2a26db7403edccb6d2cd2de9c4dd42d2d0eb8fd54d78555f334446063f343de0"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/NoAnimations.java",
+    "bytes": 6165,
+    "sha256": "978d9ee23cfc3142afc02f68f83dfa61544639b3489701d68363a3aaf6d6820d"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/NoHurtCam.java",
+    "bytes": 386,
+    "sha256": "76b6e201544c65cd088102455e1c8633f270a89129dabb49e806767d3033d073"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/Optimization.java",
+    "bytes": 4036,
+    "sha256": "2af7fcb85f68cc02490095b78f36fc9075610389c6fbef8506491348922c8f02"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/PlayerGlow.java",
+    "bytes": 2390,
+    "sha256": "a8cba270ded4d0d261cc24c827f86780630461bad892b5ddecbac370178cf3df"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/Prediction.java",
+    "bytes": 13239,
+    "sha256": "c98cc0270226f255a8c4aa08a9c87b0c48a0b9bfc89b0f1db7ff1839767a249b"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/PvpSafe.java",
+    "bytes": 1715,
+    "sha256": "c9e2af99e789944af7a8637b9dc9986635f24cfc285d278ba051b9f1136957a1"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/RealisticRain.java",
+    "bytes": 16404,
+    "sha256": "460a095189a28f47e084f7bd7f87a0e5a5d56b4c73042b89624a1e7e2b899772"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/RenderTweaks.java",
+    "bytes": 867,
+    "sha256": "4eaee98be0827a5488fa66e9c52707d7b10fd8a4a10ecc8c34dacf82c92d0ce1"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/ScoreboardTweaks.java",
+    "bytes": 1229,
+    "sha256": "8a6642e502dba72ec9f29612674c5401b7a63fa2029bfa269f84f22abfa47de1"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/ScreenBokeh.java",
+    "bytes": 2792,
+    "sha256": "dea221218b3e652c74bb13501044f4479fab0c980fe10f8e045ba1db6413939c"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/ScreenshotModule.java",
+    "bytes": 1376,
+    "sha256": "c5dc609f1be475e9dbba9bdaaf3c4a0577cf6076e90d61b33b58c878f4000ce7"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/ShaderPackModule.java",
+    "bytes": 3686,
+    "sha256": "fae48f38855cfb50eedefc4504df55d29e9d1800381351e78fdee14ad23b0e43"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/Snowfall.java",
+    "bytes": 9671,
+    "sha256": "b5ddddd97984f7b82efeca1244d7bf0a0f59f0e23207a61038900810441ddce0"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/SoundEffects.java",
+    "bytes": 3863,
+    "sha256": "27155fe8552e806fa8e17d965c197d1f4c57d6e7040afb22169b411df37c3bcd"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/SpatialModules.java",
+    "bytes": 1806,
+    "sha256": "cf4d2dabd5fbe1092d200607580e664b3cf143ea3da36343107d4919c81fe6fb"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/StreamerMode.java",
+    "bytes": 1261,
+    "sha256": "6ca1f498ea72f0ffffa739b1cbf95626529377cafd70ccdd9af98e6ce104e0f9"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/StyledInventory.java",
+    "bytes": 5189,
+    "sha256": "4bac0a95eea7c59d5b0ac0c96c201939ce88418e7d9622bac866c601bbffa044"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/SwingAnimation.java",
+    "bytes": 3075,
+    "sha256": "104e067794df2b319168b0ea752f48319f144c02c5f15af09dcf2cdf470094ae"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/TargetEsp.java",
+    "bytes": 12914,
+    "sha256": "bb09ee5e9b81b6e8fd00016c4f4028c135cc21f584ca0516d30152919df07900"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/TargetOrbit.java",
+    "bytes": 2475,
+    "sha256": "5f67c7c3f3318dbad414a9a103d73c3dd1dcd6abda553c225d574f216529ded5"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/ThemeModule.java",
+    "bytes": 4024,
+    "sha256": "6ca1510087a84da108e5b192871b6b8d7a46df0b3749a1e25755d09bc2eaaf04"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/TickSync.java",
+    "bytes": 2371,
+    "sha256": "3ed422b2a41aac891c9208e00740441b671e4c26cfec1921ee4e02ff231957e1"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/ToggleSprint.java",
+    "bytes": 1748,
+    "sha256": "cbcbc86e23ec33f7e64837ff7e0d79c3480b7ad830b78e3eba311690df1485cf"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/VisualEffects.java",
+    "bytes": 53897,
+    "sha256": "bac93ff0a073c4c05371b5a7a5a247fde616fc556da753ce0d1300cb0bdbc392"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/WetFloor.java",
+    "bytes": 2597,
+    "sha256": "52b9cfaa5d49b36ebd942040ba0cca19ac01c44caf47fe2bbf7ca8baa87ab3c4"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/WorkInProgress.java",
+    "bytes": 516,
+    "sha256": "69e502413b554e4ab310b71347ac6c24806bc7320f0a4ca2c45505a0f17b7bdf"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/WorldParticles.java",
+    "bytes": 7680,
+    "sha256": "19482023693d83054e778904fb9c4056d939349524c6a2b2dcee718bfe27c65d"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/modules/Zoom.java",
+    "bytes": 1269,
+    "sha256": "0486b2a269bd4a1a22b0061af30a6133a83bbc287c0261c999be49cfda6b0f27"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/render/Anim.java",
+    "bytes": 1609,
+    "sha256": "f44c6c41c2d1c24a2a500f3b45f0dcff17ec00d5f7b0c9d85610b15fa6abb743"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/render/AnimatedWallpaper.java",
+    "bytes": 3629,
+    "sha256": "fe1484c5fb638a11498df2ee36ae0bd925805bac068e6c2ac937cfdaa872d9b5"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/render/Blur.java",
+    "bytes": 4146,
+    "sha256": "cbe18858468f7bc8824fd40ef42f60f793e5f4b1597446fbcbfce8160c3167ee"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/render/Colors.java",
+    "bytes": 2892,
+    "sha256": "aa40e601dcd029428192e67b2619aea618dc746ed4b58286f6786c484089f95b"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/render/Font.java",
+    "bytes": 18959,
+    "sha256": "f42fb74032a77296e281528df92e7b76a09f58def2df89b640423360e534af91"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/render/Icons.java",
+    "bytes": 3560,
+    "sha256": "57ed23a130a04271aad18c15aab93c3790b46c72f7f4f8ec5cd9cc72cde29e11"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/render/PixelLogo.java",
+    "bytes": 461,
+    "sha256": "75a331f0430131043beaf462b5c6956799cc8fd59b23e0b3ecca6374d8d5d959"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/render/R2D.java",
+    "bytes": 15500,
+    "sha256": "472590ac29093d03b50d583f26ae18d22c07815be6798d91a3052f8c08d99489"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/render/Shaders.java",
+    "bytes": 4289,
+    "sha256": "db9226719898b5021e88958acbaa10859ff730e35760ef994e7768a9815f8d41"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/render/VideoWallpaper.java",
+    "bytes": 6149,
+    "sha256": "3d214b19a115b966bfce875e2cb490199851f0f81ab3e4b2027abe877a8c1669"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/render/W3D.java",
+    "bytes": 31768,
+    "sha256": "0e6c28689023f563198ea4bc60ff1c89f4b4c1a0eb701065f20a3a53afccb8dc"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/util/AppearanceUpgrade.java",
+    "bytes": 841,
+    "sha256": "5b406ad271b6be9a6a6098ffaf328ee95969739feba1fcee704fffadb6414589"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/util/AtmosphereUpgrade.java",
+    "bytes": 1151,
+    "sha256": "528f209fedcd0387f748b79147ee6307db0fa023f426f65bd3d640c5de873012"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/util/Compat.java",
+    "bytes": 1113,
+    "sha256": "de6b1e9117d9cd878e572344ec728d1ee3636e602c0c9fd15ee8915dc6522e10"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/util/ConfigCodec.java",
+    "bytes": 3399,
+    "sha256": "dd86e51eac272e63782f78e50ad0139cb2769a757f05f164d1cc665ea444ff6d"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/util/DeviceIdentity.java",
+    "bytes": 3766,
+    "sha256": "a11e80ab069017949be29f03f21956b2baaaa9bc3210597f09a9cd53d2f53010"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/util/DiscordArtwork.java",
+    "bytes": 635,
+    "sha256": "1dd07e1cf78ca689cddeeb0cbee0fb1b545cbb9780352b2f72b046e39010bf88"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/util/FailureThrottle.java",
+    "bytes": 874,
+    "sha256": "5f8cfff85ac2e3a3dc154cdd566ea57389dd5e4c5c872e9afbc893997a16549b"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/util/ImageClipboard.java",
+    "bytes": 1377,
+    "sha256": "5be991649ff570977d676c3020ee92ffab364994568a5cc2075169d2748d0e28"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/util/ItemStateAccess.java",
+    "bytes": 134,
+    "sha256": "fb7c7e25597abbc82275a5417f5d7f384be28829aabe2134f566125ec6ef2877"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/util/LayoutSearch.java",
+    "bytes": 926,
+    "sha256": "d7bf0c1f7d4d6ea76078244cdec67b049b07ea50ca3c1834e0b342d7d8772fa3"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/util/LicenseClock.java",
+    "bytes": 536,
+    "sha256": "d3c6ebabf6eceb599ca447b75e1bd6aca05d8b987d4cd0e13f0ba0ea74551246"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/util/ScreenshotService.java",
+    "bytes": 3200,
+    "sha256": "ec9ffc222137db1f92bcf678d557b146ce1a5fd36b1d2ebd6605dfc984d321d1"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/util/SocialLinks.java",
+    "bytes": 458,
+    "sha256": "8d66ba930c76e4393e93d6e4c97ea892b1f1cca030ee50f6521a2ef9fac001dc"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/util/Sounds.java",
+    "bytes": 1103,
+    "sha256": "d193cd17b343d6ac132b62f7edfec934475bf49587a34d3b7296f2779792227f"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/util/TintMath.java",
+    "bytes": 475,
+    "sha256": "9668785351ab8f150f39c23880e00c1e15523d0c6b864a9d8ccc7543a827f934"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/util/Tps.java",
+    "bytes": 518,
+    "sha256": "8efff07d5e566c92eb8912742a0ccb4f86361ed6aa2e39d60d1c70f0ddc1ce4d"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/util/Tracker.java",
+    "bytes": 1567,
+    "sha256": "686669429ad161521b81d256c1ce378dc5492d9f016e2df09c7e217bc07e8eac"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/util/WallpaperFiles.java",
+    "bytes": 1333,
+    "sha256": "b5b5eb157552f340527089bebd473ca1998b74ff5697582811ffbd6f5a51e248"
+  },
+  {
+    "path": "project/visuals/src/main/resources/META-INF/montana/efdae69879e2929c3c752bf8.pbox",
+    "bytes": 365,
+    "sha256": "f866a3378dcffac55b5396787bb59d0910df2bfdeb47d504aa5ec00b834ffb1b"
+  },
+  {
+    "path": "project/visuals/src/main/resources/META-INF/montana-hwid.json",
+    "bytes": 90,
+    "sha256": "bf2bbe26cbbb503a98bdd8b56298a2e4edf8911f836cadb30e7e973eeafe0ee8"
+  },
+  {
+    "path": "project/visuals/src/main/resources/META-INF/montana-protection.json",
+    "bytes": 444,
+    "sha256": "f2d8b1605c03643e7937b15476c08470623c389c3c1ea4b0bc580f1c90a5e3bb"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/WALLPAPER_CREDITS.txt",
+    "bytes": 351,
+    "sha256": "af88d1a53e2b93df43bfa9277823416c7d5b114e8569b6397160e45df4edcea5"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/font/latin.ttf",
+    "bytes": 68028,
+    "sha256": "a22cb26e48fd79bcb01bf2fc92d36785474dce36d9c544ab0a8868c2657c4a87"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/font/ui.json",
+    "bytes": 287,
+    "sha256": "19e09e222526486e99146899361bde518d9f07f8bd2650a007e28bfac6b0f235"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/font/ui.ttf",
+    "bytes": 410820,
+    "sha256": "4659bc0c58c5028dd488ec928d41d9265db43d9b669fc14ca8b0832daca7b144"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/icon.png",
+    "bytes": 2265,
+    "sha256": "1cdffc0ed475174bc8451eabf53779305e17401fe12bebd502a334aa326ace6a"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/icons.json",
+    "bytes": 3014,
+    "sha256": "6b38a13d99fd7cfc65d730fa284beb6d06db97bd11492d6572a7155f9ed14094"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/media-session.ps1",
+    "bytes": 3221,
+    "sha256": "bd06bf221f1f9919386551891231908324f50de402ea6613caf08b0138c1a6a4"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sdf/OFL-Comfortaa.txt",
+    "bytes": 4426,
+    "sha256": "c1276722229ed1866c84a0ec9eb9db174f091c77ea3a605724ada55c476c0296"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sdf/bold.json",
+    "bytes": 15822,
+    "sha256": "0831419ebc75bd93004a12713c4267d935529e620be491db8f7a0ed76a8c0ea2"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sdf/medium.json",
+    "bytes": 15800,
+    "sha256": "67c7b1d2333421b615e7e69482bc5f7f7407bbd7bd13031eb3462269ede5c646"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sdf/rounded.json",
+    "bytes": 15639,
+    "sha256": "cd648d3300c46fac797ae7f7d8d9eab0fd4b57807f5378b747f896a823a18457"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sdf/semibold.json",
+    "bytes": 15806,
+    "sha256": "7c88641b85dcf43fc7b7fde0d68bb820e6b275c2fcc060b038eddd8fc0e16c18"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/blur.fsh",
+    "bytes": 753,
+    "sha256": "e0afbe73148d1a7ec4338fdc4f522650e3e8cfcf742e9e86ea9acafc4a1b10cb"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/blur.json",
+    "bytes": 836,
+    "sha256": "dd9645b8a78f92d1c0a5548b9aabd86ae3a1b782833d4a10d27c3bcdf7df4f1f"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/circletex.fsh",
+    "bytes": 1294,
+    "sha256": "f281a0085b193ba8ba47ad3b6d38a9903360a63f45efc5003ec4ad55e358403f"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/circletex.json",
+    "bytes": 670,
+    "sha256": "2b6e5e61cded8f75177187cf3c4311f6c90e0a2f13565deb76e86c6c343cf491"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/ghost.fsh",
+    "bytes": 752,
+    "sha256": "b122a0b93482533ffc701e3fcfd0dc7002bf967cb721eeaff2829f21378759c0"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/ghost.json",
+    "bytes": 808,
+    "sha256": "9c687a11462b5ec12422f9f946f4fc036c27daaaa240a5b0bcf1db99097238da"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/glow.fsh",
+    "bytes": 4723,
+    "sha256": "b27a1b8d2df4bcac8070f32c62e397f615d90e5e9f3ba057bb8e3144a69d0f3b"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/glow.json",
+    "bytes": 727,
+    "sha256": "fea98816be6bde36b176998dc7dbe2d18fa3434061d5279807c8fb8d2e8c60b0"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/handfx.fsh",
+    "bytes": 1326,
+    "sha256": "08f0b9b9507b3afa129f1f6f8b606d8e65043deef778cbdbce13dfb73414cce8"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/handfx.json",
+    "bytes": 507,
+    "sha256": "a8b926693027d9ea2c7280e6662408ccc82ff2a5e6238569a4480514682defb4"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/itemfx.fsh",
+    "bytes": 923,
+    "sha256": "5cc89cf9e75f7f0b3187636791915272c9729dd1003e6be71fbd4cc131757ae0"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/itemfx.json",
+    "bytes": 1210,
+    "sha256": "991079a640f5f949f633ba1269f3ee9672b70e1a755c45589c32f124fc378f8d"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/itemfx.vsh",
+    "bytes": 448,
+    "sha256": "7feba1849f5f0e946e609e887f7ccd5afc3e2a5266cb4dfc30913b1aa76433ba"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/landscape.fsh",
+    "bytes": 594,
+    "sha256": "5bc27001d616a8c9b4ae212ed4d55490ac8eec6b231665367a22a05e237c1841"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/landscape.json",
+    "bytes": 381,
+    "sha256": "91d69d34fcad18ad1ae4e604e7bb91339adfc879325d0163846310ec0e2e7b23"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/liquid.fsh",
+    "bytes": 784,
+    "sha256": "d1cd1e891c8ee01549812f7591a64830a2084751f4e7607db83d4aaad833475a"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/liquid.json",
+    "bytes": 369,
+    "sha256": "198bf23e1b16e1909451b231efc616ccde707a8e9f55e3da79691512dd63dccd"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/lyric.fsh",
+    "bytes": 4788,
+    "sha256": "c0e498931b2b465fa0c6ac3780b00f44c3c2cb9a18a9a14b2a3089ab637eaadb"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/lyric.json",
+    "bytes": 2464,
+    "sha256": "8a45dca5e7cb21c55002a6c366be8b0aa2d0242e8194dfb6518d4f99042551bb"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/lyric.vsh",
+    "bytes": 483,
+    "sha256": "fe6d8e29baffd20d26d3ace906842134eacd5c3f8887269fd11506484c13c8c5"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/lyric_glass.fsh",
+    "bytes": 2637,
+    "sha256": "4ba81351ecbd734f5adbc6cd103e036fbc0ba16d0f8a84e7b27813b0eef04c62"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/lyric_glass.json",
+    "bytes": 1674,
+    "sha256": "8ddbe68075b72c442de59a2102bacd048381e09626fa07a0ca5af5ed880def99"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/motionblur.fsh",
+    "bytes": 311,
+    "sha256": "bb7115de6aa029cf2add86c03c12b123ba02d0f15452b5087106139a1c3669a8"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/motionblur.json",
+    "bytes": 377,
+    "sha256": "be2adbb986be8f581a0f738590170ee544bfcb22620a9fbe46cffb44208d6229"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/pattern.fsh",
+    "bytes": 1539,
+    "sha256": "41b29d16f34d42f32e4bbc588e5677ad77c911a60ad7cbb7bac13e2855687801"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/pattern.json",
+    "bytes": 1186,
+    "sha256": "37c47d624166f4abbb641335dfb443ac16465e3e6f0f2267cef3643b6dd2493f"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/post.fsh",
+    "bytes": 945,
+    "sha256": "9f2053a50f89778a874d932f79b1f3bab42c97a8bbd6b61a45cc5ca38cd2c02a"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/post.json",
+    "bytes": 492,
+    "sha256": "366a01809b8fed61e916c2bb32d64d09762c4dd204901fafd58a55d1217ba19b"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/ptc.vsh",
+    "bytes": 334,
+    "sha256": "106f19c1e94de46b12748afabc1967b7ce2a5318472a1579c27db0a126cce80f"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/puddle.fsh",
+    "bytes": 8141,
+    "sha256": "14d27ba7639c67bbe363a84c87d42abc29f2f3e4b01239007f09bad5b873c7ce"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/puddle.json",
+    "bytes": 1888,
+    "sha256": "371d9d00d63e8190edad69ac0df082ff0a92d06864050292a9741d365ad17bbc"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/rect.fsh",
+    "bytes": 2645,
+    "sha256": "be68513ed0f70fa1135eab84cf502a074a9643fa47f34a21c848038cf8f8029a"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/rect.json",
+    "bytes": 1018,
+    "sha256": "cb652a7d6e68ed37aba167d691d63961d1ad99646acfa22c614d8e05fa89577f"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/sdf.fsh",
+    "bytes": 834,
+    "sha256": "0f5ac53ccbaf4ea0bd74a583841865740714a478aba40c1f4691e327f4fe86a5"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/sdf.json",
+    "bytes": 748,
+    "sha256": "9033532ee70b761eb313eeede54629e1338cacf8f9a0fd329c798054b073208e"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/sky.fsh",
+    "bytes": 8202,
+    "sha256": "0338a4d7d59fbf620600248cc215e3c14a8a78680a444d11b75cdc093fa326d3"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/sky.json",
+    "bytes": 857,
+    "sha256": "4f46f7b3446d1cf5e05d6b21800535ff1dde5e13bccdf76b9ce1cc253a348387"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/sky.vsh",
+    "bytes": 143,
+    "sha256": "8fd3bb7586f3ca1062862fd7268e5de00d5c9c0d98995be37baa5841b339742b"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/snow.fsh",
+    "bytes": 1230,
+    "sha256": "4789b05507a960bd940092c15bcfbd532d03028dcead77d16989e4419009ed92"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/snow.json",
+    "bytes": 1372,
+    "sha256": "a22f29037eb40faf727940dd8050a940d4a2e33ef363da4f6e817966b545814b"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/snow.vsh",
+    "bytes": 244,
+    "sha256": "4b8e64a715ac587d3addccfa67c81ab339681cc49a9f0b0ec3327b708cbef3ac"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/target_square.fsh",
+    "bytes": 935,
+    "sha256": "ac6318423b5cfed3cf802615e4e65b23a1594c0f0991f18ac09bf042f7f9c220"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/target_square.json",
+    "bytes": 428,
+    "sha256": "ff8886e2ad0d5903f33e3fbecce92e5944c10b223720f1f1590f79bedbdc5fe6"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/wallpaper.fsh",
+    "bytes": 841,
+    "sha256": "d23ed36f41c1bccfdbb8bd325d3dd5d9cfb38832afb03f7eb5a5ad23639ac796"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/core/wallpaper.json",
+    "bytes": 372,
+    "sha256": "d545110656c29e0b36181e73ca499e65d6996c1330667e6c69c189a69ce6c614"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/shaders/include/patterns.glsl",
+    "bytes": 7696,
+    "sha256": "6a56589a8e78866f22ea720156510975c9541ee457b01d869e212a08b03eee60"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/crit.ogg",
+    "bytes": 5398,
+    "sha256": "c4e793035c0f9dd88a5ee6895e3af71bf290f54eabe3cf34894d73ecbc465724"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/csgo_draw.ogg",
+    "bytes": 17757,
+    "sha256": "b9cc5a3893fe81bff2ed65e5d736e7b5fe8d1ccddaa70f7de85bff3075fae702"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/csgo_hit_1.ogg",
+    "bytes": 15800,
+    "sha256": "b185d309556634ae551dfa891eab4f89bc2fbe10afb89258b9aa5ac2e99af23f"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/csgo_hit_2.ogg",
+    "bytes": 15400,
+    "sha256": "ef42e9f22380390e16f380c1c3ae5775ac6aba2c4e58dd13405176f0ba54a0cf"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/csgo_swing_1.ogg",
+    "bytes": 14381,
+    "sha256": "f336e0c47a802d965c8698c17dbe3e1236762fc2e9ad3bb02944bef1537ffa8f"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/csgo_swing_2.ogg",
+    "bytes": 14606,
+    "sha256": "29b6a81832b2622efea52338b4daba4474013ab00d1900f91e1bcb6fc74ea34b"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/csgo_wall.ogg",
+    "bytes": 16933,
+    "sha256": "7af9829e28db026ae79716dc6cf54dfa2f1b6195729768ac49618c0982889b12"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/hit.ogg",
+    "bytes": 4798,
+    "sha256": "205fb49ed45470ccccb87b1a1c60d3c8d71888e4563c2f9960b2ce8fa9463a54"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/jump.ogg",
+    "bytes": 5401,
+    "sha256": "8cd64243f50b2ee536b38f3fcd5ffcf2914bf68c77b2a364326ac5b09bd4d304"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/kill.ogg",
+    "bytes": 10667,
+    "sha256": "2e56a2865498500202158dd46536a4970cc85523c76c6c61f75053caf91b27bb"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/knife_butterfly_draw.ogg",
+    "bytes": 14262,
+    "sha256": "7556bdfacb9e112856839ce5a00f7638169295a21b56e0b97ce75ec710c4ad5c"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/knife_butterfly_inspect.ogg",
+    "bytes": 16124,
+    "sha256": "a807fca47db5658ca33188624c852802f78bd14f1055b965cfab08de396bb996"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/knife_draw.ogg",
+    "bytes": 5996,
+    "sha256": "2d16de3303b5df3db38e5a1253bcb17f63b83eff73910b7927c3afd6c9532273"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/knife_hit.ogg",
+    "bytes": 5403,
+    "sha256": "8384104237989d306d3febfe4a1cae8c2a679f2a7062007c38204d01d9eac5c9"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/knife_inspect.ogg",
+    "bytes": 5514,
+    "sha256": "155877c63879c9bf2ebe3d12b1dc1e7fb4a897bea74e9759b5c2f001db4bff0b"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/knife_swing.ogg",
+    "bytes": 5615,
+    "sha256": "d518a919291b68bf1c17d6feab5c438a3b5d876afffd4c6e185559feaee42bdd"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/mark.ogg",
+    "bytes": 6605,
+    "sha256": "14dac97abd8db9a89a28fc87317e4f587667e61adfe7d50560c739298844b8f7"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/montana_knife_butterfly_draw.ogg",
+    "bytes": 9046,
+    "sha256": "5d1065d7c57ea66b3063edd6439ba94ac4bafe40e8d8ed3742ca3fad5d94eb59"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/montana_knife_butterfly_inspect.ogg",
+    "bytes": 11675,
+    "sha256": "ee2bf8b862a1eeaeeecd97a586718c31c708435b93e104714a9d39cb8d4500b6"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/montana_knife_draw.ogg",
+    "bytes": 7176,
+    "sha256": "0f6e2839edfd2f190c447b9e8e86122f109b6befb4b14ac18c5143103da17db8"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/montana_knife_impact.ogg",
+    "bytes": 5503,
+    "sha256": "b42fb7e30ca2ed297f097558edfd79193f95e55bcb9747218333b5fb0ec1ae90"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/montana_knife_inspect.ogg",
+    "bytes": 9012,
+    "sha256": "6fb25682e992e40759ac6a3cc92d285ea16367f23a98761d1903e62ba527db52"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/montana_knife_slash.ogg",
+    "bytes": 5707,
+    "sha256": "3ce579258fbdd1a409603ca70ce27789cd160bc509350795f1b4617e1d904c8c"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/notify.ogg",
+    "bytes": 4752,
+    "sha256": "e48743edfdc8fff0186a567b67aece5200713a42e39b6107b4ff93f5c747a3a2"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/ui_click.ogg",
+    "bytes": 4281,
+    "sha256": "f2cf2804572502540d9ed8a009ffaf32e155b93328b3929f5933e01d799fc765"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/ui_close.ogg",
+    "bytes": 4952,
+    "sha256": "13dca8b5abb07493bb5ecc1e6ba6fe3b650a4a7dc249dfb65f9690242923e439"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/ui_hover.ogg",
+    "bytes": 4276,
+    "sha256": "af26ac0aa86c7e91fa0ba29a2ea6ea98657c4f03a0e0412249895359de2919c9"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/ui_open.ogg",
+    "bytes": 5085,
+    "sha256": "915358523f84a0528cc323cb3feb25d1b6be02581e5accf8d37909be377bcd4e"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/ui_slider.ogg",
+    "bytes": 4313,
+    "sha256": "3668a3bde49efd878b1e98f05a9fca055d00020abf651ac9a55b1268f1e92510"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/ui_toggle_off.ogg",
+    "bytes": 4473,
+    "sha256": "91b33038244689591ff65ea721a9425609e8554408141e0b45f882f37fe954ad"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/ui_toggle_on.ogg",
+    "bytes": 4499,
+    "sha256": "3310cd9b78dec4fd9535e1f65b18128cf17c9d04b1a3b3645c7d7722f7729c76"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/damage/crit1.ogg",
+    "bytes": 19034,
+    "sha256": "75e1a63eec9959d09d353b43d5acdd7054e047b2057836705c9adf0bfc89d11f"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/damage/crit1old.ogg",
+    "bytes": 19034,
+    "sha256": "75e1a63eec9959d09d353b43d5acdd7054e047b2057836705c9adf0bfc89d11f"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/damage/crit2.ogg",
+    "bytes": 15812,
+    "sha256": "f7f1ea9fd32c92eb103b4b90332f50bb981d75658e7edf6446c83b875b990ecb"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/damage/crit2old.ogg",
+    "bytes": 15812,
+    "sha256": "f7f1ea9fd32c92eb103b4b90332f50bb981d75658e7edf6446c83b875b990ecb"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/damage/crit3.ogg",
+    "bytes": 16394,
+    "sha256": "af24f47c8e38b860b638b22fe9340df564ca363d2e3fba4acd38668933af59b7"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/damage/crit3old.ogg",
+    "bytes": 16394,
+    "sha256": "af24f47c8e38b860b638b22fe9340df564ca363d2e3fba4acd38668933af59b7"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/damage/hit1.ogg",
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/damage/hit2.ogg",
+    "bytes": 8205,
+    "sha256": "52c9b636c843ccd307d9d483273c380e9a22f8132ee53cace597dba6788fd844"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/damage/hit3.ogg",
+    "bytes": 6716,
+    "sha256": "d7147d43f3631ece941419774b3b631cb27c6a0345a4ee8b55e022559360796e"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/damage/hit4.ogg",
+    "bytes": 8205,
+    "sha256": "5d1887721c00f051a9bacb862fce909c1a8e5d36be3c0a1a3bbbe72876d3b456"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/cloth1.ogg",
+    "bytes": 5135,
+    "sha256": "be92a8140b8aab717e23a7979a646a8daabd598ccdbb08949e0cf78069289361"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/cloth2.ogg",
+    "bytes": 5061,
+    "sha256": "55800a8e76ba04e2e7bc01785d86cf6ef1c3be1687f55576894faf16bd0f14f0"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/cloth3.ogg",
+    "bytes": 5473,
+    "sha256": "ca73c6e22727e69258d97d78a8c4e4c587edb4c0dde6dd70d5c618d9fd5f05f7"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/cloth4.ogg",
+    "bytes": 5135,
+    "sha256": "be92a8140b8aab717e23a7979a646a8daabd598ccdbb08949e0cf78069289361"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/grass1.ogg",
+    "bytes": 5135,
+    "sha256": "be92a8140b8aab717e23a7979a646a8daabd598ccdbb08949e0cf78069289361"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/grass2.ogg",
+    "bytes": 5061,
+    "sha256": "55800a8e76ba04e2e7bc01785d86cf6ef1c3be1687f55576894faf16bd0f14f0"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/grass3.ogg",
+    "bytes": 5473,
+    "sha256": "ca73c6e22727e69258d97d78a8c4e4c587edb4c0dde6dd70d5c618d9fd5f05f7"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/grass4.ogg",
+    "bytes": 5135,
+    "sha256": "be92a8140b8aab717e23a7979a646a8daabd598ccdbb08949e0cf78069289361"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/gravel1.ogg",
+    "bytes": 5135,
+    "sha256": "be92a8140b8aab717e23a7979a646a8daabd598ccdbb08949e0cf78069289361"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/gravel2.ogg",
+    "bytes": 5061,
+    "sha256": "55800a8e76ba04e2e7bc01785d86cf6ef1c3be1687f55576894faf16bd0f14f0"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/gravel3.ogg",
+    "bytes": 5473,
+    "sha256": "ca73c6e22727e69258d97d78a8c4e4c587edb4c0dde6dd70d5c618d9fd5f05f7"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/gravel4.ogg",
+    "bytes": 5135,
+    "sha256": "be92a8140b8aab717e23a7979a646a8daabd598ccdbb08949e0cf78069289361"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/sand1.ogg",
+    "bytes": 5135,
+    "sha256": "be92a8140b8aab717e23a7979a646a8daabd598ccdbb08949e0cf78069289361"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/sand2.ogg",
+    "bytes": 5061,
+    "sha256": "55800a8e76ba04e2e7bc01785d86cf6ef1c3be1687f55576894faf16bd0f14f0"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/sand3.ogg",
+    "bytes": 5473,
+    "sha256": "ca73c6e22727e69258d97d78a8c4e4c587edb4c0dde6dd70d5c618d9fd5f05f7"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/sand4.ogg",
+    "bytes": 5135,
+    "sha256": "be92a8140b8aab717e23a7979a646a8daabd598ccdbb08949e0cf78069289361"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/snow1.ogg",
+    "bytes": 5135,
+    "sha256": "be92a8140b8aab717e23a7979a646a8daabd598ccdbb08949e0cf78069289361"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/snow2.ogg",
+    "bytes": 5061,
+    "sha256": "55800a8e76ba04e2e7bc01785d86cf6ef1c3be1687f55576894faf16bd0f14f0"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/snow3.ogg",
+    "bytes": 5473,
+    "sha256": "ca73c6e22727e69258d97d78a8c4e4c587edb4c0dde6dd70d5c618d9fd5f05f7"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/snow4.ogg",
+    "bytes": 5135,
+    "sha256": "be92a8140b8aab717e23a7979a646a8daabd598ccdbb08949e0cf78069289361"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/stone1.ogg",
+    "bytes": 5530,
+    "sha256": "477f0670e74eafe224ca0215afa12e976e80dae3686210af97f52737906e5abd"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/stone2.ogg",
+    "bytes": 5231,
+    "sha256": "d7bbd207704c2de8db36acc729300f815ab5467dff259b79843a2e1148225193"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/stone3.ogg",
+    "bytes": 5187,
+    "sha256": "d47547178d56fde1bc321f17c71751448e72f29477a5c861d48e286f2eea82b5"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/stone4.ogg",
+    "bytes": 5530,
+    "sha256": "477f0670e74eafe224ca0215afa12e976e80dae3686210af97f52737906e5abd"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/stone5.ogg",
+    "bytes": 7578,
+    "sha256": "e82754569efb471aa86d549fbdbed7b9ae4fd13ff32144a5e0bdacc753e5ac0f"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/wood1.ogg",
+    "bytes": 5135,
+    "sha256": "be92a8140b8aab717e23a7979a646a8daabd598ccdbb08949e0cf78069289361"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/wood2.ogg",
+    "bytes": 5061,
+    "sha256": "55800a8e76ba04e2e7bc01785d86cf6ef1c3be1687f55576894faf16bd0f14f0"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/wood3.ogg",
+    "bytes": 5473,
+    "sha256": "ca73c6e22727e69258d97d78a8c4e4c587edb4c0dde6dd70d5c618d9fd5f05f7"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/wood4.ogg",
+    "bytes": 5135,
+    "sha256": "be92a8140b8aab717e23a7979a646a8daabd598ccdbb08949e0cf78069289361"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/crit1.ogg",
+    "bytes": 19034,
+    "sha256": "75e1a63eec9959d09d353b43d5acdd7054e047b2057836705c9adf0bfc89d11f"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/crit1old.ogg",
+    "bytes": 19034,
+    "sha256": "75e1a63eec9959d09d353b43d5acdd7054e047b2057836705c9adf0bfc89d11f"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/crit2.ogg",
+    "bytes": 15812,
+    "sha256": "f7f1ea9fd32c92eb103b4b90332f50bb981d75658e7edf6446c83b875b990ecb"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/crit2old.ogg",
+    "bytes": 15812,
+    "sha256": "f7f1ea9fd32c92eb103b4b90332f50bb981d75658e7edf6446c83b875b990ecb"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/crit3.ogg",
+    "bytes": 16394,
+    "sha256": "af24f47c8e38b860b638b22fe9340df564ca363d2e3fba4acd38668933af59b7"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/crit3old.ogg",
+    "bytes": 16394,
+    "sha256": "af24f47c8e38b860b638b22fe9340df564ca363d2e3fba4acd38668933af59b7"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/knockback1.ogg",
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/knockback2.ogg",
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/knockback3.ogg",
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/knockback4.ogg",
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/strong1.ogg",
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/strong2.ogg",
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/strong3.ogg",
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/strong4.ogg",
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/strong5.ogg",
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/strong6.ogg",
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/sweep1.ogg",
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/sweep2.ogg",
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/sweep3.ogg",
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/sweep4.ogg",
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/sweep5.ogg",
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/sweep6.ogg",
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/sweep7.ogg",
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/weak1.ogg",
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/weak2.ogg",
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/weak3.ogg",
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/weak4.ogg",
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/hurt/fire_hurt1.ogg",
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/hurt/fire_hurt2.ogg",
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/hurt/fire_hurt3.ogg",
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/fire/fire.ogg",
+    "bytes": 131312,
+    "sha256": "8a37d7939d1278837252b8a94ecd7a16861883ba69f5b889d6ce65ba8f0bc7c3"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/fire/ignite.ogg",
+    "bytes": 34944,
+    "sha256": "36e898b0ff1b6066bae31c0f7a75ad182579688cff5cd8304d53e3dbe4bd017f"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/item/totem/use_totem.ogg",
+    "bytes": 39458,
+    "sha256": "93ec5a7b41ac04f0814e5d3c424a36ebab757336c1a93c0a2a8264afc59e8d97"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/liquid/splash.ogg",
+    "bytes": 62131,
+    "sha256": "f96c284db010ea3a8d5797824343928bdcb20495835bf317e41fc302e2d54841"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/liquid/water.ogg",
+    "bytes": 128958,
+    "sha256": "7061097d6ab04a243bf678f4923a0eb26c863ea759a84c91c8c24b04363aa7b8"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/mob/wither/death.ogg",
+    "bytes": 99888,
+    "sha256": "02aa4ce44e5b56f4ddc9073b2ec4f932a13bae05899eea54a673ad714a92668d"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/anvil_break.ogg",
+    "bytes": 87642,
+    "sha256": "d969d505078a030867d6e8092c8918c26d7d6190c2233781dcf5efc5028732d3"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/anvil_land.ogg",
+    "bytes": 45343,
+    "sha256": "dc8e1f50d52e52699450388089da779538a6208d496b6d1baf98aca5bc3b4f12"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/anvil_use.ogg",
+    "bytes": 25693,
+    "sha256": "f3f218c11eb23a08048c7716bb65426bb3e5e62605c8dd867735267f11ee91da"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/bow.ogg",
+    "bytes": 10409,
+    "sha256": "03d2bf911aab0f0cb82bc8cc18e6cf170222978000631327e288b6fd5d6a78c9"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/bowhit1.ogg",
+    "bytes": 9587,
+    "sha256": "2a8cf3d4c3fe42a335dead8f359363bd911560f30b4f05dc08b9c6a3132a5663"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/bowhit2.ogg",
+    "bytes": 9587,
+    "sha256": "2a8cf3d4c3fe42a335dead8f359363bd911560f30b4f05dc08b9c6a3132a5663"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/bowhit3.ogg",
+    "bytes": 9587,
+    "sha256": "2a8cf3d4c3fe42a335dead8f359363bd911560f30b4f05dc08b9c6a3132a5663"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/bowhit4.ogg",
+    "bytes": 9587,
+    "sha256": "2a8cf3d4c3fe42a335dead8f359363bd911560f30b4f05dc08b9c6a3132a5663"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/break.ogg",
+    "bytes": 10795,
+    "sha256": "098509a2809686472ce684130dde7bdd755cf4c716196966442c4ba167b48b4c"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/burp.ogg",
+    "bytes": 6422,
+    "sha256": "41c573042fbc5fb1ad70b007097c2e8d943d347474a6774f953fcba71b801676"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/chestclosed.ogg",
+    "bytes": 8743,
+    "sha256": "85df52a5a8d6a1729a4e242e663d51c28f0113171a18ca4ddaa10d504aa301db"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/chestopen.ogg",
+    "bytes": 8898,
+    "sha256": "90ef4d949767100828e1eca629364acd3e988b923f05e3475a5e8e687af5008c"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/click.ogg",
+    "bytes": 19828,
+    "sha256": "b55fb94ec071ac0aae6ed7b7d688b5b4af54bb71d776d35c240976992af018fd"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/click_old.ogg",
+    "bytes": 5649,
+    "sha256": "3ff7d17a43c0c4ecb2756611dad78b9f76b48e18234137b8812735f7bb9d671f"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/click_stereo.ogg",
+    "bytes": 19828,
+    "sha256": "b55fb94ec071ac0aae6ed7b7d688b5b4af54bb71d776d35c240976992af018fd"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/creeperfuse.ogg",
+    "bytes": 28018,
+    "sha256": "f44c301f900abd6b029ad9e5e88da03b9f6e57f4090e4ebb9c45981805ae7f5e"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/door_close.ogg",
+    "bytes": 12301,
+    "sha256": "48bbeddffb1a8a2eb019a7ff6c2d7dffca612d48e0dfc18cc06957e6d35b7f97"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/door_open.ogg",
+    "bytes": 12627,
+    "sha256": "676553911aee86a29cb95ef1457f60dc5871c4f983a7daba362a369731ffb1cf"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/drink.ogg",
+    "bytes": 13080,
+    "sha256": "ef7c00706ea22146e93a46521ccc1f52f64a8d6095e3298ad9fd2536eefcca89"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/eat1.ogg",
+    "bytes": 6809,
+    "sha256": "0ea9d258ed3467975405beb67afaa34676a75a73b3e03acea4b27c389b3a9a54"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/eat2.ogg",
+    "bytes": 6662,
+    "sha256": "5508bc4493b8651b68530d00d0ffc0ae140ea8b452042c23fac4daf0fe3b735c"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/eat3.ogg",
+    "bytes": 6202,
+    "sha256": "696bb2c0bbcf1670c8442036f9f0fb619b11d8897592113aefee9182dd1ad810"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/explode1.ogg",
+    "bytes": 18137,
+    "sha256": "9fd74cffbaae9ecc23f404ffb050fdd729f05a794115f1892db57dd0045f6357"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/explode2.ogg",
+    "bytes": 18137,
+    "sha256": "9fd74cffbaae9ecc23f404ffb050fdd729f05a794115f1892db57dd0045f6357"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/explode3.ogg",
+    "bytes": 18137,
+    "sha256": "9fd74cffbaae9ecc23f404ffb050fdd729f05a794115f1892db57dd0045f6357"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/explode4.ogg",
+    "bytes": 18137,
+    "sha256": "9fd74cffbaae9ecc23f404ffb050fdd729f05a794115f1892db57dd0045f6357"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/fizz.ogg",
+    "bytes": 17002,
+    "sha256": "32c42c9c46b99b40191ab10dca9096ff7d7fc05f69276b418a4ae244f08e319e"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/fuse.ogg",
+    "bytes": 28282,
+    "sha256": "630c1ca84ff3e2676772c587b61b584b04e7bea167675c2a1e52a106357c0ab7"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/glass1.ogg",
+    "bytes": 33078,
+    "sha256": "457ecbfd353cd33ef7e4067bbff1385332cc8f8d9718ddadd4678e807fcbc92b"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/glass2.ogg",
+    "bytes": 33078,
+    "sha256": "457ecbfd353cd33ef7e4067bbff1385332cc8f8d9718ddadd4678e807fcbc92b"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/glass3.ogg",
+    "bytes": 33078,
+    "sha256": "457ecbfd353cd33ef7e4067bbff1385332cc8f8d9718ddadd4678e807fcbc92b"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/levelup.ogg",
+    "bytes": 16851,
+    "sha256": "0db957268b7bfcb5540eb6f0d483470f63e8dd4f44fb1e0914ff5f6f58d7a2ec"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/orb.ogg",
+    "bytes": 6965,
+    "sha256": "a78d8197cdaf3745da1462ae37e4876116af91bce552850141031a2693e38572"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/pop.ogg",
+    "bytes": 5430,
+    "sha256": "5d57a99461aea725d69bfc1ca5f7cee34c7e9287532cf13a1cbfa9d7201d8be2"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/successful_hit.ogg",
+    "bytes": 9302,
+    "sha256": "bebeae4bb08e6632198b1f4b14ffdb4bb7fc7b5915295b3005a507df1e05f447"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/grass1.ogg",
+    "bytes": 19273,
+    "sha256": "4273a268fe4e08c2cc9f543e14552e11b3c039b947590a532c257b2e995ffff6"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/grass2.ogg",
+    "bytes": 19041,
+    "sha256": "6fa883f0171375410c2d259d958e440870b1660c92d51ddfc4d6763e4abcf335"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/grass3.ogg",
+    "bytes": 19333,
+    "sha256": "1dcc4fe6678829c5b45365173e8f0ce0dff45029f333c6b63c9edcdc8919bd37"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/grass4.ogg",
+    "bytes": 20038,
+    "sha256": "d315faab387b76c60edfb7e41f1f314b8ca3570ead0b66843ef04b3e437d6431"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/gravel1.ogg",
+    "bytes": 8003,
+    "sha256": "d5e8a00b5d18d3726aeee6f2184bbd898eac5e57f0490e17c6c70063514db533"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/gravel2.ogg",
+    "bytes": 9068,
+    "sha256": "dbae4b75d3eca51d5524f454b53e52b384a4a87aa4bac7a083127acd8181d422"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/gravel3.ogg",
+    "bytes": 8186,
+    "sha256": "576a6df98454792eac4a2efde86fc44e370a12f91a1d83fefaf2d53e7e1fffc4"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/gravel4.ogg",
+    "bytes": 8715,
+    "sha256": "4fcc70c8bf02da638a51615df110e5232a2055b27e4791e0e0cdbc289d2a848d"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/ladder1.ogg",
+    "bytes": 18797,
+    "sha256": "6f639dd3730bafcd2c2d283dc2acf21620467dd68213cfeca060b35654e218a9"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/ladder2.ogg",
+    "bytes": 20794,
+    "sha256": "80921683598578a37b33dc1faa863ecc63cdee2674f4aea415392297b0f8df06"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/ladder3.ogg",
+    "bytes": 21564,
+    "sha256": "754c5e92e98eaf5989826b31aaaf2ecce54d1818a5aa722b0319f790f595765a"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/ladder4.ogg",
+    "bytes": 20284,
+    "sha256": "3571b12c4e49e309005f81a89cbd2a1bc933fbe3e0f8b57030b31c7f3f9c6c08"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/ladder5.ogg",
+    "bytes": 20794,
+    "sha256": "80921683598578a37b33dc1faa863ecc63cdee2674f4aea415392297b0f8df06"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/sand1.ogg",
+    "bytes": 9166,
+    "sha256": "21eb3175a2150f68c1800527859c1b6f2ada58235836b27b2f1a034cb83f6e04"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/sand2.ogg",
+    "bytes": 9399,
+    "sha256": "5b85dcd233d17dded993c818fdfefc93dcc32623622a0917e77dfbaf7858ecc9"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/sand3.ogg",
+    "bytes": 9569,
+    "sha256": "589a9ec75e2673ffe997db923732744136fdc90344f89f95580e7d256b859d09"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/sand4.ogg",
+    "bytes": 9351,
+    "sha256": "a06f6d7bf81d9a111bf060f5fc733821a864644395a011e308db8c9175be3fd0"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/snow1.ogg",
+    "bytes": 15909,
+    "sha256": "78c0900206e62d86c00d7077f41a713944281148d0de6935a8d7b29237c5a565"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/snow2.ogg",
+    "bytes": 14240,
+    "sha256": "5977cf3cb0a5d415eba01ebe68909d2527799ad645d0a4ecdf5ca2a3186af476"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/snow3.ogg",
+    "bytes": 12918,
+    "sha256": "208e64a67ad04960afea56a6cbb5740200b93c02f7ef499c18a217865f49b5fb"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/snow4.ogg",
+    "bytes": 16442,
+    "sha256": "dff68398ac51a8939e9a4cdc3b68031cf9ccb07df41a508e3bc3089b6550bd50"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/stone1.ogg",
+    "bytes": 8010,
+    "sha256": "c277bb88f30cc84ef552d18ef6a8e343864125cd8eed84ec7092728e9d3df53f"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/stone2.ogg",
+    "bytes": 6297,
+    "sha256": "d2e1991abc5c5d765f75836c21eb33449349d3cde928c46fe610ea03647e1097"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/stone3.ogg",
+    "bytes": 7472,
+    "sha256": "1101276ae24721d2bc6b6d7b793fe4e762434c9694de007daf6f5e894630ae69"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/stone4.ogg",
+    "bytes": 7109,
+    "sha256": "9ab17d61da1562af227521297ffa43027bb767ee3eef86395261f07cd2e90e75"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/wood1.ogg",
+    "bytes": 7093,
+    "sha256": "aafe90cd4fd927564d47c5bac21068e1c76ed79daa402bb75e37b14572c54a42"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/wood2.ogg",
+    "bytes": 6746,
+    "sha256": "cb8670a3a401aa58238c38f47dcf039c2ace584eafd85033cf9edb0285137040"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/wood3.ogg",
+    "bytes": 6638,
+    "sha256": "a2c19f98e3474a66b8943998f6cc2af8e3b31ddbe2be662d99ba64ed8b812f40"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/wood4.ogg",
+    "bytes": 6954,
+    "sha256": "2e0ed665d3fea91b48f1577178e3cb3f2328f067f9a6d04ff5c1b366a04e3d50"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/sounds.json",
+    "bytes": 12463,
+    "sha256": "dbf9ae1b613f999724018c54cfcff0aff5aaa9ebd2158b0e4f3b977388ef345c"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/cosmetics/accessory_cloth.png",
+    "bytes": 5378,
+    "sha256": "713b9151a0db96a6a2d8f6f5aa1bcde39c126d0e95aee4bab02586a815537d1f"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/cosmetics/accessory_dark.png",
+    "bytes": 5272,
+    "sha256": "8e6cadfd18ba9f4935d39e8c4bb77a9879a20a6e2288e561867e5a055a7d5d53"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/cosmetics/accessory_gold.png",
+    "bytes": 5302,
+    "sha256": "332fbdc68cf762ae7057e5cab308d94662915fa33cb0e39ad2bd7f6c94a03ad3"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/cosmetics/accessory_holiday.png",
+    "bytes": 1750,
+    "sha256": "fe43254dba34f6558852e5f04b19aa264b2d36ed0a26cdcb9f54b78d4c162b51"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/cosmetics/accessory_leaf.png",
+    "bytes": 5347,
+    "sha256": "4f8ea9d381e8d5015d3bc70fc034cb4d978899ca77860789a88a295a73af0713"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/cosmetics/accessory_purple.png",
+    "bytes": 5362,
+    "sha256": "d6540472860d2129f4d6b8f9660c0d0be07c6dd835980674fbeca66559dc5298"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/cosmetics/accessory_xmas.png",
+    "bytes": 7526,
+    "sha256": "bcf726145a03dacbddc23fc93c2d693484ac4b1b05b389ff895fb340c79dd8b6"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/cosmetics/cape_dark.png",
+    "bytes": 305,
+    "sha256": "1471d336d871da59deae9755e3d4c0aae97e3669a9e64141cfe6c2527accb07f"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/cosmetics/cape_silver.png",
+    "bytes": 307,
+    "sha256": "8b4638634ee755a7ee55bd7d42d44af3e64dcee7085e7fb1e9d02656b20e1a7a"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/cosmetics/wing_north.png",
+    "bytes": 884,
+    "sha256": "3ff0b90ec876b56dafa86b961dae0f17b0bdfd4067c887685a91178c7ca80a19"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/cosmetics/wing_shadow.png",
+    "bytes": 869,
+    "sha256": "5596cfbe592293f726b66fc446a19fdb9d91eabd5602cd8048a5ee5b249e0f35"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/font/bold.png",
+    "bytes": 266192,
+    "sha256": "5609b5a7ed062625eec657cdf94588e7d9a6ed44dff92372f83cbedd8904a089"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/font/medium.png",
+    "bytes": 259884,
+    "sha256": "cf368f99cc51a89deb5bc4e22eabc7f43a34d66b573c1b62cded92f24783d70d"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/font/rounded.png",
+    "bytes": 286805,
+    "sha256": "6475a6b66d2229407cb904b1305947ab4b6a5612ce0450f7c1e4a13f6dda0714"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/font/semibold.png",
+    "bytes": 263885,
+    "sha256": "a8fa056f51240f8fffeee76bf25ba6d027af4aa32978405f77b36523dfea72cb"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/gui/splash_logo.png",
+    "bytes": 11786,
+    "sha256": "41d306f9d09dee04cddabf2486e28d892a732ed7c84138638207fe93d50acb95"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/gui/winter.png",
+    "bytes": 343249,
+    "sha256": "a893185c05044c51d0905679f40c87377c60e3131d3eeab9e95b1878605d7d09"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/icons.png",
+    "bytes": 318744,
+    "sha256": "fd76147e6e069d5d3143d1cfa5e18752793586990e9a6f03a5b4e5c24f3a6068"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/misc/lens_bokeh.png",
+    "bytes": 54972,
+    "sha256": "3547677543ed65472f1a324b4bfa9935c8f1b0f3aca8f405b73c8b803098836a"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/misc/lens_bokeh.png.mcmeta",
+    "bytes": 42,
+    "sha256": "272995a11ec2aa23d61dc158149000eb2c953a40382a0d49752fe789e1060f31"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/misc/snowflakes.png",
+    "bytes": 122959,
+    "sha256": "753c5eb18ea7b5ca949503ef79221624f33aad4d9bb2369fae9e78f35a6b5753"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/misc/snowflakes.png.mcmeta",
+    "bytes": 39,
+    "sha256": "744695a9bf2559346c3adc641195aa7472ffc02afe117f08cb67f36a7096bd85"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/misc/white.png",
+    "bytes": 78,
+    "sha256": "168b8b2e81aec05759d67532d962380f5df5006429479777dea01a0b7296e4bf"
+  },
+  {
+    "path": "project/visuals/src/main/resources/fabric.mod.json",
+    "bytes": 482,
+    "sha256": "6985cca1d047219880bf42896f49292896301135c818e90b42b9eed324a27bd7"
+  },
+  {
+    "path": "project/visuals/src/main/resources/montana-build.properties",
+    "bytes": 33,
+    "sha256": "0c8fc6a41596f1dc12dd2847f1c9e953c02dfc2942c5a1dea8f946ad8759666f"
+  },
+  {
+    "path": "project/visuals/src/main/resources/montana-winter.mixins.json",
+    "bytes": 276,
+    "sha256": "36b8ba3b44b009dd0b7961469f681a006db0203e15bf22546a2afdab8a051d40"
+  },
+  {
+    "path": "project/visuals/src/main/resources/montana.mixins.json",
+    "bytes": 1217,
+    "sha256": "32b1ecb9342c13dc7cf13443523318037563193bab3fd2c89ca8e7d12e93923e"
+  }
+]

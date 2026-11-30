@@ -1,0 +1,10 @@
+PASS production checks=606 policy_median_ns_per_call=119.28512
+PASS test-key checks=690 policy_median_ns_per_call=108.245655
+missing: PASS deny-resource checks=3
+truncated: PASS deny-resource checks=3
+oversized: PASS deny-resource checks=3
+bit-flip: PASS deny-resource checks=3
+PASS unknown opcode denied
+Replaced paid Standard JAR: test-only-licensing-fixture.jar
+SHA256: 37515f076afab3ac2b43aacab27a33f89b897373061e8b5117ea7bc9e78e2c85
+Original non-license classes/resources preserved: 3

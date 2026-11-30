@@ -1,0 +1,262 @@
+{
+  "release": "1.6.13-key-winter",
+  "mandatory_admin_key": true,
+  "hwid_binding": false,
+  "activation_server_required": false,
+  "source_only": true,
+  "excluded": "stale generated EXEs/OUT/caches; source paths and build dependencies preserved",
+  "changes": [
+    {
+      "path": "BUILD-RELEASE.ps1",
+      "sha256": "aee549fd94c08e217d327a4fa08d4e4e5b1d164dd4f8b0d9e1ef87308580fb79"
+    },
+    {
+      "path": "KEY-AND-WINTER-README.md",
+      "sha256": "7b498c740d3853d1873acfb1c6413a36d54697596655e1db05a43f66ea35a279"
+    },
+    {
+      "path": "KEY-WINTER-TEST-RESULTS.txt",
+      "sha256": "cf8ab1da5f54a1e6549cb11a328768e922e8e2f01179071865600663de37e213"
+    },
+    {
+      "path": "OFFLINE-CHANGES.json",
+      "sha256": "c692802515b97b3b2fab635a187990a51356024226dc2d7d5a645199ce6b29f2"
+    },
+    {
+      "path": "OFFLINE-KEY-TESTS.txt",
+      "sha256": "d3a57c21efe69860d7b5469789e32f87be6abc4df41da23ea275786b08aea601"
+    },
+    {
+      "path": "OFFLINE-KEYS.md",
+      "sha256": "06efaea9b3231015ed9895adcba3d370f89217e48d997133c64e6b6f9ccbcc70"
+    },
+    {
+      "path": "START-HERE.txt",
+      "sha256": "c3ebb7828ddceb8bb953c62df03e6dba8015903b19b2ca7341541694d2149818"
+    },
+    {
+      "path": "UPDATE-README.md",
+      "sha256": "b0bd7fdfd0afa1d506c128b7190baa723d665fedee3bf496a66e77fc91a58028"
+    },
+    {
+      "path": "UPDATE-SOURCE.diff",
+      "sha256": "d721f39c7946eb16aaab51ce2e076a633c0e234fdae4f5652476beb1db6cdddc"
+    },
+    {
+      "path": "UPDATE-TEST-RESULTS.txt",
+      "sha256": "da6d586147a467b8af99f519d6cb77ca747b3f7107a65abf897500b11c9aa6b5"
+    },
+    {
+      "path": "activation-service/DEPLOYMENT.md",
+      "sha256": "494f5fff65950b110f43083af25e2ab5eddacec23681d5c78e62754621b1f222"
+    },
+    {
+      "path": "activation-service/activation_server.py",
+      "sha256": "5a99e2d9c9450bd9b36a8f4f9a63a59a93bf4f6c2e7b120e3f59315f09b7d442"
+    },
+    {
+      "path": "activation-service/test_activation.py",
+      "sha256": "aa4d7366c6305c86399f5c46047ffa6ef1c752ec82575aee03b9fe37d25edd61"
+    },
+    {
+      "path": "admin-src/Admin.cs",
+      "sha256": "fe7ed93b8c86e1e1b4a9b0262c8ad150e39563c0933d566f0a96bdb552432dbd"
+    },
+    {
+      "path": "art/admin-winter.jpg",
+      "sha256": "757b5943425e37f6486eff0f3b318d34ed2d0599e954e51e7e6ab370ab254f08"
+    },
+    {
+      "path": "packaging/Montana.iss",
+      "sha256": "8cb34e55f112e7c09839114a684fc3d4ff63ff562a1582e5cb96ba18346e9fcc"
+    },
+    {
+      "path": "packaging/Verify-WebView.ps1",
+      "sha256": "9a35cfd05ef1912232b4dd1f234f9e41c633acc39d75f09b9e1f548e98c91675"
+    },
+    {
+      "path": "packaging/winter-sidebar.bmp",
+      "sha256": "cdc0da6c995aa027fd4163396cf8e39b57af2fe6b159bba8f8ec80e5b85bfa8b"
+    },
+    {
+      "path": "packaging/winter-small.bmp",
+      "sha256": "1c67d3f49bfab553609b3c2c92f66a5a056264fbaff1499bc2646047cae43198"
+    },
+    {
+      "path": "packaging/wizard-small.bmp",
+      "sha256": "1c67d3f49bfab553609b3c2c92f66a5a056264fbaff1499bc2646047cae43198"
+    },
+    {
+      "path": "packaging/wizard.bmp",
+      "sha256": "cdc0da6c995aa027fd4163396cf8e39b57af2fe6b159bba8f8ec80e5b85bfa8b"
+    },
+    {
+      "path": "project/BUILD-NEXT.ps1",
+      "sha256": "feb62f7e8080a7119c46379fde0c170bbbf58adb625df3f5b6024edd8d34c76e"
+    },
+    {
+      "path": "project/launcher/assets/winter.jpg",
+      "sha256": "757b5943425e37f6486eff0f3b318d34ed2d0599e954e51e7e6ab370ab254f08"
+    },
+    {
+      "path": "project/launcher/build-launcher.ps1",
+      "sha256": "264c06e2c9d80eeb386578e69afb2afb6c3911cc5ebc1db5ed93304c08dba5b9"
+    },
+    {
+      "path": "project/launcher/protection/BuildTools.java",
+      "sha256": "75c31c04a83de941d8e7b68bfca396313eb97968ee78f1518c5e6cd62bb5df56"
+    },
+    {
+      "path": "project/launcher/protection/GuardSelfTest.java.in",
+      "sha256": "80e9fe5daecf1944fc51528f5854be1522ab4389106304f53604a99ec79e116a"
+    },
+    {
+      "path": "project/launcher/protection/License.original.java.txt",
+      "sha256": "a683392c8fe939f1edccc60e92bb606266d8afeb3dc670db5e705605a055e1c0"
+    },
+    {
+      "path": "project/launcher/protection/generated/License.java",
+      "sha256": "a683392c8fe939f1edccc60e92bb606266d8afeb3dc670db5e705605a055e1c0"
+    },
+    {
+      "path": "project/launcher/protection/rebuild.py",
+      "sha256": "cca99e07c980607557c10594477d4a6c43f74262f5f7a9021dcbf0d17e4e68da"
+    },
+    {
+      "path": "project/launcher/src/ActivationClient.cs",
+      "sha256": "f199d3a02e6606a444969cc2b2fb6e29f8c393835463fde3a260f435e5d55288"
+    },
+    {
+      "path": "project/launcher/src/BuildStamp.cs",
+      "sha256": "5ecfb7cdae9c9c4a737331d1a49effb75d9d1d3af4a7f01e546eda27cecaa01a"
+    },
+    {
+      "path": "project/launcher/src/Core.cs",
+      "sha256": "98b5715c6ebe3946c263ea873cb4b1dc2692f793413a8bfe233d9b51d1830638"
+    },
+    {
+      "path": "project/launcher/src/DeviceIdentity.cs",
+      "sha256": "028c461169615e2db0be8888e5d3c29f6337c3a7b94eda41b8af26399a339b32"
+    },
+    {
+      "path": "project/launcher/src/License.cs",
+      "sha256": "a40628df4547b79839caa8f3434dcea83369a9b100a122a85f5d49b7b65a8c48"
+    },
+    {
+      "path": "project/launcher/src/MainForm.cs",
+      "sha256": "adb3c63b80879988e5f14d409d9349e79704b11f6533991e871b00eff58a5828"
+    },
+    {
+      "path": "project/launcher/src/Pages.cs",
+      "sha256": "52cf9ca8b503b68ab14ebc991edd65b69960a28c0226543a122af6bad0b863e9"
+    },
+    {
+      "path": "project/launcher/src/SelfTests.cs",
+      "sha256": "c565d3df8866d3a385f50d836a0d17398e41e80f6d0ad34f8b6114613a597d17"
+    },
+    {
+      "path": "project/launcher/src/StudioUI.cs",
+      "sha256": "c568fc86cfa77ba7928b97407d27ff59270f66c2258765c33fbfc8b889569bea"
+    },
+    {
+      "path": "project/tests/release-fixes/IdentityMathTest.java",
+      "sha256": "c58c634fb3d93f2c219af67726fdad308d52aeb19acac7203c58318ba5d1a1df"
+    },
+    {
+      "path": "project/tests/release-fixes/KnifeVisualsTest.java",
+      "sha256": "d90553b445c5d2fc636eb2c2c6ace256d71bfd78afe19ae3ca8a12c6c17cce4e"
+    },
+    {
+      "path": "project/tests/release-fixes/LauncherKeyGateTest.cs",
+      "sha256": "c04f8d77365e283a87bf9fb31c5f6cb8d140242e5b7cc3576f75efa530aae47c"
+    },
+    {
+      "path": "project/tests/release-fixes/OfflineKeysTest.java",
+      "sha256": "b11ed0eff5517b0112b41af55b68c65dea95f1c317ee63d57360b7cbefab7638"
+    },
+    {
+      "path": "project/tests/release-fixes/RUN-KEY-GATE-TESTS.ps1",
+      "sha256": "421a8a2c994adf75c622234694ced6cb3884a5d01e918276485e393c0bd4432a"
+    },
+    {
+      "path": "project/tests/release-fixes/RUN-TESTS.ps1",
+      "sha256": "a97427632e1b963cefd28105f7696afd8c361bee673ee641f82dc04c5aa87ac5"
+    },
+    {
+      "path": "project/tests/release-fixes/cosmetic-previews.json",
+      "sha256": "d0c41da4af00042568876bc27992f297e04b5ddca7e496313178d2fc173d9390"
+    },
+    {
+      "path": "project/tests/release-fixes/generate-cosmetic-previews.py",
+      "sha256": "dfb7d6ed4c655693b8465f66b698dd3781643005407a97ab5843545b7b13e2eb"
+    },
+    {
+      "path": "project/tests/revision-2/RUN-TESTS.ps1",
+      "sha256": "cf06d08dcbd2b7c0b050b7c8ea4b70860195490713106d28448fa6b132ebc0f8"
+    },
+    {
+      "path": "project/tests/visual-patch/RUN-TESTS.ps1",
+      "sha256": "d848911c44cc735d04f359480acca8ab10b62dec98f1a9bb0ef11bc82f504af8"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/License.java",
+      "sha256": "a683392c8fe939f1edccc60e92bb606266d8afeb3dc670db5e705605a055e1c0"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/gui/ClickGui.java",
+      "sha256": "4b678ca9c411b27b9890e36b5de31c4a3b85718c95801413f655966b78e95ad2"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/gui/SettingIcons.java",
+      "sha256": "eaa0def76a983fa0d2e506307f4546cacbf5bd68aa4c7d1d18e1652cb60497b7"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/knife/KnifeModels.java",
+      "sha256": "7ea5821a55e1c1196c0902187950b7cda88f0c00243972e74867040ec5656dab"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/knife/KnifeMotion.java",
+      "sha256": "0b1020f01c0d3a84afe36b06509a147a74d1371c075ddfc46c6ab4796250110e"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/mixin/HeldItemMixin.java",
+      "sha256": "dda0c59b0e905b6573ab4a92878a2690ce6c4073922993a6d0e8533dcdb9aa73"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/modules/KnifeSkinsModule.java",
+      "sha256": "c252ccac28f8fd0d364893258f7cc45566586d487e473bd8f1b7ce51e7d1f0fa"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/modules/ThemeModule.java",
+      "sha256": "17600b1464de062a90df626cf3929cd39df8fc4f9d1d8b282f222e3a74a9c273"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/render/AnimatedWallpaper.java",
+      "sha256": "10554851f72d5e562f4db6778aa5fcb7760ff909e0a743adea994779ccb99282"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/util/DeviceIdentity.java",
+      "sha256": "e4b6bf4a8f6361e7ca21cf278e189f1644d2e2dadf081be46442f6e905dd71ff"
+    },
+    {
+      "path": "project/visuals/src/main/resources/META-INF/montana-hwid.json",
+      "sha256": "3352cb0786666742d30cc901c56798f2494455901d069b6fb6805fba00a47ed1"
+    },
+    {
+      "path": "project/visuals/src/main/resources/assets/montana/WALLPAPER_CREDITS.txt",
+      "sha256": "002b903508abe75a0dc15347737cc84c894560468b86be63cac8527ce261d7e1"
+    },
+    {
+      "path": "project/visuals/src/main/resources/assets/montana/media-session.ps1",
+      "sha256": "bc72214f5544d3fb5031a91eb479b9d3600a8906779604d3762fcd7fdb8d5a08"
+    },
+    {
+      "path": "project/visuals/src/main/resources/assets/montana/textures/cosmetics/cosmetic_previews.png",
+      "sha256": "d1ea6e640875f372d494a6fa9fcd1a88339a2783ede391ae64b297d7a01a2564"
+    },
+    {
+      "path": "project/visuals/src/main/resources/assets/montana/textures/gui/winter.png",
+      "sha256": "99edbbc97fbfc5a075873c86cf58dbe651fbc90b44c83580f5f573e828c796d9"
+    }
+  ]
+}

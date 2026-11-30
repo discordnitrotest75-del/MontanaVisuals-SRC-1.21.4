@@ -1,0 +1,86 @@
+[
+  {
+    "path": "BUILD-RELEASE.ps1",
+    "sha256": "aee549fd94c08e217d327a4fa08d4e4e5b1d164dd4f8b0d9e1ef87308580fb79"
+  },
+  {
+    "path": "OFFLINE-KEY-TESTS.txt",
+    "sha256": "d3a57c21efe69860d7b5469789e32f87be6abc4df41da23ea275786b08aea601"
+  },
+  {
+    "path": "OFFLINE-KEYS.md",
+    "sha256": "9e4e199ab74f2622858656a0265d2e817c0df1c3bb25cc6477f2717dd47c8fdf"
+  },
+  {
+    "path": "UPDATE-README.md",
+    "sha256": "b0bd7fdfd0afa1d506c128b7190baa723d665fedee3bf496a66e77fc91a58028"
+  },
+  {
+    "path": "activation-service/DEPLOYMENT.md",
+    "sha256": "494f5fff65950b110f43083af25e2ab5eddacec23681d5c78e62754621b1f222"
+  },
+  {
+    "path": "admin-src/Admin.cs",
+    "sha256": "fe7ed93b8c86e1e1b4a9b0262c8ad150e39563c0933d566f0a96bdb552432dbd"
+  },
+  {
+    "path": "packaging/Montana.iss",
+    "sha256": "f9b1f3b46a5152a973cf16ff62ac8ce5a107fdf0396590418f68b6005c5b5e49"
+  },
+  {
+    "path": "project/BUILD-NEXT.ps1",
+    "sha256": "ad58ab3e0f55eaf0a33414642554b8972866ca09555953753a0cd1f31aa8bff1"
+  },
+  {
+    "path": "project/launcher/build-launcher.ps1",
+    "sha256": "f5613eb9b2667e5ca779a6d724c604ac8bbe225b46365ea5cc68fd4e0edce932"
+  },
+  {
+    "path": "project/launcher/protection/GuardSelfTest.java.in",
+    "sha256": "80e9fe5daecf1944fc51528f5854be1522ab4389106304f53604a99ec79e116a"
+  },
+  {
+    "path": "project/launcher/protection/License.original.java.txt",
+    "sha256": "a683392c8fe939f1edccc60e92bb606266d8afeb3dc670db5e705605a055e1c0"
+  },
+  {
+    "path": "project/launcher/protection/generated/License.java",
+    "sha256": "a683392c8fe939f1edccc60e92bb606266d8afeb3dc670db5e705605a055e1c0"
+  },
+  {
+    "path": "project/launcher/protection/rebuild.py",
+    "sha256": "cca99e07c980607557c10594477d4a6c43f74262f5f7a9021dcbf0d17e4e68da"
+  },
+  {
+    "path": "project/launcher/src/ActivationClient.cs",
+    "sha256": "f199d3a02e6606a444969cc2b2fb6e29f8c393835463fde3a260f435e5d55288"
+  },
+  {
+    "path": "project/launcher/src/Core.cs",
+    "sha256": "0c0cfe5986a30651e41f4518bcf809a2ddb0b76823b219edbd6451d71b97f1e6"
+  },
+  {
+    "path": "project/launcher/src/License.cs",
+    "sha256": "67352412e4801a7679908c9d96ada44637524d87403190749921148e6188c681"
+  },
+  {
+    "path": "project/launcher/src/MainForm.cs",
+    "sha256": "9524ed2d1e6c8fee85db728b9bdfc3ed92a720ffef85e7111e65faeec8760e65"
+  },
+  {
+    "path": "project/launcher/src/StudioUI.cs",
+    "sha256": "fcdfdbc95740be372e41348bb5f6dbb53ccaaa208d50638a78e8edfd914d2f6c"
+  },
+  {
+    "path": "project/tests/release-fixes/OfflineKeysTest.java",
+    "sha256": "b11ed0eff5517b0112b41af55b68c65dea95f1c317ee63d57360b7cbefab7638"
+  },
+  {
+    "path": "project/visuals/src/main/java/dev/montana/License.java",
+    "sha256": "a683392c8fe939f1edccc60e92bb606266d8afeb3dc670db5e705605a055e1c0"
+  },
+  {
+    "path": "project/visuals/src/main/resources/META-INF/montana-hwid.json",
+    "sha256": "3352cb0786666742d30cc901c56798f2494455901d069b6fb6805fba00a47ed1"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "kind": "selective-policy-vm",
+  "build_id": "efdae69879e2929c3c752bf8",
+  "vm_class": "dev/montana/Mf0bd75af0e.class",
+  "resource": "META-INF/montana/efdae69879e2929c3c752bf8.pbox",
+  "java_release": 21,
+  "original_rsa_public_key_sha256": "f64c412489db39c231d547654cb3e8776c5ee8766237e5486c86c1e25d13dd0e",
+  "policy_sha256": "f866a3378dcffac55b5396787bb59d0910df2bfdeb47d504aa5ec00b834ffb1b",
+  "not_a_custom_jvm": true
+}

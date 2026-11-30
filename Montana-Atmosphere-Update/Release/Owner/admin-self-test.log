@@ -1,0 +1,2 @@
+PASS: ephemeral fixture only; Standard/Media signing and verification; portable local format; tamper/tier rejection. No owner private key loaded.
+PASS: owner-store checks=9; isolated temporary fixtures only; no production owner key loaded.

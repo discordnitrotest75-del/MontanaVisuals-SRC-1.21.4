@@ -1,0 +1,698 @@
+--- previous/BUILD-RELEASE.ps1
++++ current/BUILD-RELEASE.ps1
+@@ -16,7 +16,7 @@
+     $adminSource=Join-Path $root 'admin-src\Admin.cs'
+     if([IO.File]::ReadAllText($adminSource).Contains('@@MODULUS@@')){throw 'В исходник админки не подставлен публичный ключ. Сборка остановлена.'}
+     Write-Host 'Собираю отдельную админ-панель...' -ForegroundColor Cyan
+-    $compile=@('/nologo','/target:winexe','/optimize+','/platform:anycpu',('/out:'+ $admin),('/win32icon:'+(Join-Path $root 'packaging\montana.ico')),('/resource:'+(Join-Path $root 'art\minecraft-morning.jpg')+',Montana.AdminArt.jpg'),'/r:System.dll','/r:System.Core.dll','/r:System.Security.dll','/r:System.Xml.dll','/r:System.Drawing.dll','/r:System.Windows.Forms.dll',$adminSource)
++    $compile=@('/nologo','/target:winexe','/optimize+','/platform:anycpu',('/out:'+ $admin),('/win32icon:'+(Join-Path $root 'packaging\montana.ico')),('/resource:'+(Join-Path $root 'art\admin-winter.jpg')+',Montana.AdminArt.jpg'),'/r:System.dll','/r:System.Core.dll','/r:System.Security.dll','/r:System.Xml.dll','/r:System.Drawing.dll','/r:System.Windows.Forms.dll',$adminSource)
+     & $csc @compile
+     if($LASTEXITCODE -ne 0){throw 'Админка не скомпилировалась.'}
+     $testLog=Join-Path $owner 'admin-self-test.log'
+
+--- previous/admin-src/Admin.cs
++++ current/admin-src/Admin.cs
+@@ -24,11 +24,12 @@
+    return Convert.ToBase64String(p.Modulus) == Modulus && Convert.ToBase64String(p.Exponent) == Exponent;
+   }
+   internal static string B64(byte[] b) { return Convert.ToBase64String(b).TrimEnd('=').Replace('+','-').Replace('/','_'); }
+-  internal static string Issue(RSACryptoServiceProvider rsa, DateTime until, string tier) {
++  internal static string Issue(RSACryptoServiceProvider rsa, DateTime until, string tier, string hwid) {
+    if (tier != "STANDARD" && tier != "MEDIA") throw new ArgumentException("Неизвестный тип лицензии.");
+    long end = (long)(until.ToUniversalTime() - new DateTime(1970,1,1,0,0,0,DateTimeKind.Utc)).TotalSeconds;
+    if (until.ToUniversalTime() <= DateTime.UtcNow || end <= 0 || end > 253402214400L) throw new ArgumentException("Выбери срок в будущем.");
+-   string text = "MONTANA2|" + end.ToString(System.Globalization.CultureInfo.InvariantCulture) + "|" + Guid.NewGuid().ToString("N") + "|" + tier;
++   hwid=(hwid??"").Trim().ToLowerInvariant();if(hwid.StartsWith("mhw1-",StringComparison.Ordinal))hwid=hwid.Substring(5);if(!System.Text.RegularExpressions.Regex.IsMatch(hwid,"^[0-9a-f]{64}$"))throw new ArgumentException("Нужен полный HWID игрока из окна активации: MHW1-…");
++   string text = "MONTANA3|" + end.ToString(System.Globalization.CultureInfo.InvariantCulture) + "|" + Guid.NewGuid().ToString("N") + "|" + tier + "|" + hwid;
+    byte[] payload = Encoding.UTF8.GetBytes(text), signature = rsa.SignData(payload,"SHA256");
+    if (!rsa.VerifyData(payload,"SHA256",signature)) throw new CryptographicException("Самопроверка подписи не пройдена.");
+    return B64(payload) + "." + B64(signature);
+@@ -37,15 +38,15 @@
+    try { using (var r = Provider()) {
+     if (Matches(r)) throw new Exception("Fixture unexpectedly matches production public key.");
+     foreach (string tier in new string[]{"STANDARD","MEDIA"}) {
+-     string key = Issue(r, DateTime.UtcNow.AddDays(1), tier); var parts=key.Split('.');
++     string key = Issue(r, DateTime.UtcNow.AddDays(1), tier,new string('a',64)); var parts=key.Split('.');
+      if (parts.Length!=2) throw new Exception("Token format");
+      byte[] payload=Decode(parts[0]),sig=Decode(parts[1]);
+      if (!r.VerifyData(payload,"SHA256",sig)) throw new Exception("Signature verification");
+-     if (!Encoding.UTF8.GetString(payload).EndsWith("|"+tier)) throw new Exception("Tier");
++     if (!Encoding.UTF8.GetString(payload).EndsWith("|"+tier+"|"+new string('a',64))) throw new Exception("Tier");
+      sig[0]^=1; if(r.VerifyData(payload,"SHA256",sig)) throw new Exception("Tamper accepted");
+     }
+-    bool rejected=false;try{Issue(r,DateTime.UtcNow.AddDays(-1),"STANDARD");}catch(ArgumentException){rejected=true;}if(!rejected)throw new Exception("Past expiry accepted");
+-    rejected=false;try{Issue(r,DateTime.UtcNow.AddDays(1),"INVALID");}catch(ArgumentException){rejected=true;}if(!rejected)throw new Exception("Invalid tier accepted");
++    bool rejected=false;try{Issue(r,DateTime.UtcNow.AddDays(-1),"STANDARD",new string('a',64));}catch(ArgumentException){rejected=true;}if(!rejected)throw new Exception("Past expiry accepted");
++    rejected=false;try{Issue(r,DateTime.UtcNow.AddDays(1),"INVALID",new string('a',64));}catch(ArgumentException){rejected=true;}if(!rejected)throw new Exception("Invalid tier accepted");
+    } File.WriteAllText(log,"PASS: ephemeral fixture only; Standard/Media signing and verification; tamper/expiry/tier rejection. No owner private key loaded.\r\n");return 0;
+    }catch(Exception e){File.WriteAllText(log,"FAIL: "+e.Message);return 1;}
+   }
+@@ -58,7 +59,7 @@
+    if(art!=null){float z=Math.Max((float)Width/art.Width,(float)Height/art.Height);float w=art.Width*z,h=art.Height*z;g.DrawImage(art,(Width-w)/2,(Height-h)/2,w,h);}
+    using(var b=new LinearGradientBrush(ClientRectangle,Color.FromArgb(240,13,18,26),Color.FromArgb(65,13,18,26),0f))g.FillRectangle(b,ClientRectangle);
+    using(var f=new Font("Segoe UI",12,FontStyle.Bold))using(var b=new SolidBrush(Color.FromArgb(175,204,244)))g.DrawString("MONTANA / OWNER TOOLS",f,b,28,25);
+-   using(var f=new Font("Segoe UI",27,FontStyle.Bold))using(var b=new SolidBrush(Color.White))g.DrawString("Лицензии без лишнего",f,b,25,59);
++   using(var f=new Font("Segoe UI",27,FontStyle.Bold))using(var b=new SolidBrush(Color.White))g.DrawString("Лицензии и HWID",f,b,25,59);
+    using(var f=new Font("Segoe UI",11))using(var b=new SolidBrush(Color.FromArgb(225,231,240)))g.DrawString("Офлайн-подпись ключей · приватный ключ остаётся только у тебя",f,b,28,117);
+   }
+   protected override void Dispose(bool disposing){if(disposing&&art!=null)art.Dispose();base.Dispose(disposing);}
+@@ -143,7 +144,7 @@
+  class AdminForm : Form {
+   RSACryptoServiceProvider signer;
+   readonly List<LicenseRecord> records=new List<LicenseRecord>();bool historyReady;
+-  Label keyState,summary,notice,dateHint,historyCount;TextBox token,recipient,comment,search,historyToken;ComboBox tier;
++  Label keyState,summary,notice,dateHint,historyCount;TextBox token,recipient,comment,search,historyToken,hwid;ComboBox tier;
+   DateTimePicker expiryDate,expiryTime;Button create,copy,forget,historyCopy;Panel left,right;Header header;DataGridView grid;TabControl tabs;
+   Color bg=Color.FromArgb(12,16,27),card=Color.FromArgb(22,27,35),text=Color.FromArgb(242,244,248),dim=Color.FromArgb(161,172,190),accent=Color.FromArgb(154,168,198);
+   public AdminForm(){Text="Montana Admin — выдача и история ключей";StartPosition=FormStartPosition.CenterScreen;MinimumSize=new Size(940,640);ClientSize=new Size(1100,850);BackColor=bg;ForeColor=text;Font=new Font("Segoe UI",10);AutoScaleMode=AutoScaleMode.Dpi;
+@@ -180,9 +181,10 @@
+    AddLabel(right,"3. Комментарий и готовый ключ",20,14,380,27,13,true);
+    AddLabel(right,"Заметка о выдаче (необязательно)",20,53,380,23,10,false);
+    comment=Input(right,20,84,380,72,true);comment.MaxLength=500;
+-   AddLabel(right,"Ключ сохранится в истории перед показом.",20,175,380,38,10,false);
++   AddLabel(right,"HWID игрока MHW1-… (обязательно)",20,163,380,23,10,false);
++   hwid=Input(right,20,191,380,29,false);hwid.MaxLength=69;
+    token=Input(right,20,223,380,176,true);token.ReadOnly=true;token.Font=new Font("Consolas",10);
+-   summary=AddLabel(right,"История доступна во второй вкладке.\nПолучатель не привязывает лицензию к аккаунту.",20,416,380,70,10,false);
++   summary=AddLabel(right,"История доступна во второй вкладке.\nКлюч привязан к HWID; для другого ПК нужен новый.",20,416,380,70,10,false);
+    copy=AddButton(right,"Скопировать ключ",20,534,380,40,false);copy.Enabled=false;copy.Click+=(o,e)=>CopyToken(token.Text);
+    left.Resize+=(o,e)=>Fit(left);right.Resize+=(o,e)=>Fit(right);
+    BuildHistory(historyPage);
+@@ -227,7 +229,7 @@
+   void Generate(object sender,EventArgs e){try{
+    if(!historyReady)throw new Exception("История недоступна. Новая выдача отключена для сохранности данных.");if(signer==null||!Signing.Matches(signer))throw new Exception("Сначала импортируй подходящий приватный ключ.");
+    string who=recipient.Text.Trim();if(who.Length==0){recipient.Focus();throw new Exception("Укажи получателя: ник, имя или @Discord.");}
+-   var until=Expiry();string t=tier.SelectedIndex==1?"MEDIA":"STANDARD";string issued=Signing.Issue(signer,until,t);
++   var until=Expiry();string t=tier.SelectedIndex==1?"MEDIA":"STANDARD";string issued=Signing.Issue(signer,until,t,hwid.Text);
+    var record=new LicenseRecord{Id=Guid.NewGuid().ToString("N"),Recipient=who,Comment=comment.Text.Trim(),Tier=t,Token=issued,CreatedUtc=DateTime.UtcNow,ExpiresUtc=until.ToUniversalTime()};
+    var next=new List<LicenseRecord>(records);next.Add(record);OwnerStore.SaveHistory(OwnerStore.Root,next);records.Add(record);
+    token.Text=issued;copy.Enabled=true;summary.Text="Получатель: "+who+"\n"+tier.Text+" · до "+until.ToString("dd.MM.yyyy HH:mm")+"\nСохранено в истории; подпись проверена.";RefreshHistory();
+
+--- previous/packaging/Montana.iss
++++ current/packaging/Montana.iss
+@@ -11,7 +11,7 @@
+ [Setup]
+ AppId={{5976BE5A-AC6E-4DC3-83D3-916B73790214}
+ AppName=Montana Launcher
+-AppVersion=1.6.11
++AppVersion=1.6.12
+ AppPublisher=Montana
+ DefaultDirName={localappdata}\Montana\Launcher
+ DefaultGroupName=Montana
+@@ -24,7 +24,7 @@
+ OutputBaseFilename=Montana-Setup
+ SetupIconFile={#PackagingDir}\montana.ico
+ UninstallDisplayIcon={app}\Montana-Launcher.exe
+-WizardStyle=modern
++WizardStyle=modern dark polar includetitlebar
+ WizardBackColor=$1B100C
+ WizardImageBackColor=$1B100C
+ WizardSizePercent=110
+@@ -62,6 +62,12 @@
+ procedure StyleInstallerControl(Control: TControl);
+ var I: Integer; Container: TWinControl;
+ begin
++  Control.StyleElements := Control.StyleElements - [seFont];
++  if Control is TNewButton then TNewButton(Control).Font.Color := $00FFF7EF;
++  if Control is TNewCheckListBox then begin
++    TNewCheckListBox(Control).Color := $001B100C;
++    TNewCheckListBox(Control).Font.Color := $00FFF7EF;
++  end;
+   if Control is TNewStaticText then TNewStaticText(Control).Font.Color := $00FFF7EF;
+   if Control is TLabel then TLabel(Control).Font.Color := $00FFF7EF;
+   if Control is TNewEdit then begin
+@@ -74,34 +80,55 @@
+   end;
+ end;
+ procedure ApplyInstallerTheme;
++var I: Integer;
+ begin
+   WizardForm.Color := $001B100C;
+   WizardForm.Font.Color := $00FFF7EF;
+   WizardForm.MainPanel.Color := $001B100C;
+   WizardForm.InnerPage.Color := $001B100C;
+-  WizardForm.OuterNotebook.Color := $001B100C;
+-  WizardForm.InnerNotebook.Color := $001B100C;
++  { TNewNotebook does not expose Color to Pascal Script; style its pages. }
++  for I := 0 to WizardForm.OuterNotebook.PageCount - 1 do
++    WizardForm.OuterNotebook.Pages[I].Color := $001B100C;
++  { TNewNotebook does not expose Color to Pascal Script; style its pages. }
++  for I := 0 to WizardForm.InnerNotebook.PageCount - 1 do
++    WizardForm.InnerNotebook.Pages[I].Color := $001B100C;
+   WizardForm.TasksList.Color := $001B100C;
+   WizardForm.TasksList.Font.Color := $00FFF7EF;
+   WizardForm.ComponentsList.Color := $001B100C;
+   WizardForm.ComponentsList.Font.Color := $00FFF7EF;
+   StyleInstallerControl(WizardForm);
+-  WizardForm.NextButton.Font.Color := clBtnText;
+-  WizardForm.BackButton.Font.Color := clBtnText;
+-  WizardForm.CancelButton.Font.Color := clBtnText;
++  WizardForm.NextButton.Font.Color := $00FFF7EF;
++  WizardForm.BackButton.Font.Color := $00FFF7EF;
++  WizardForm.CancelButton.Font.Color := $00FFF7EF;
+ end;
+ procedure CurPageChanged(CurPageID: Integer);
+ begin
+   ApplyInstallerTheme;
++end;
++
++function ReadDeviceCode: String;
++var OutputFile, Verifier: String; Data: AnsiString; Code: Integer;
++begin
++  Result := ''; OutputFile := ExpandConstant('{tmp}\montana-hwid-output.txt');
++  try
++    DeleteFile(OutputFile); Verifier := ExpandConstant('{tmp}\Montana-LicenseCheck.exe');
++    if not FileExists(Verifier) then ExtractTemporaryFile('Montana-LicenseCheck.exe');
++    if Exec(Verifier, '--write-hwid "' + OutputFile + '"', '', SW_HIDE, ewWaitUntilTerminated, Code) then
++      if Code = 0 then if LoadStringFromFile(OutputFile, Data) then if Length(Data) = 69 then Result := String(Data);
++  finally DeleteFile(OutputFile); end;
+ end;
+ 
+ procedure InitializeWizard;
+ begin
+   LicensePage := CreateInputQueryPage(wpWelcome, 'Активация Montana',
+     'Введи пользовательский ключ лицензии',
+-    'Ключ проверяется до установки. Действующий ключ сохранится для лаунчера. ' +
++    'Скопируй HWID владельцу и получи ключ для этого устройства. Ключ сохранится после проверки. ' +
+     'После окончания срока понадобится новая лицензия. Приватный XML владельца сюда вводить нельзя.');
+-  LicensePage.Add('Ключ Montana — вставь сюда ключ владельца:', True);
++  LicensePage.Add('Ключ Montana — для этого HWID:', True);
++  LicensePage.Add('HWID: скопируй владельцу (Ctrl+C)', False);
++  LicensePage.Edits[1].ReadOnly := True;
++  LicensePage.Values[1] := ReadDeviceCode;
++  if LicensePage.Values[1] = '' then LicensePage.Values[1] := 'HWID недоступен: проверь Windows PowerShell/CIM';
+   LicensePage.Surface.Color := $001B100C;
+   LicensePage.Edits[0].Color := $00362518;
+   LicensePage.Edits[0].Font.Color := $00FFFAF6;
+
+--- previous/project/BUILD-NEXT.ps1
++++ current/project/BUILD-NEXT.ps1
+@@ -38,6 +38,8 @@
+     $env:JAVA_HOME = $JavaHome
+     $env:PATH = (Join-Path $JavaHome 'bin') + ';' + $env:PATH
+     & (Join-Path $root 'tests\revision-2\RUN-TESTS.ps1') -JavaHome $JavaHome
++    if($LASTEXITCODE -ne 0){throw 'Regression tests failed.'}
++    & (Join-Path $root 'tests\release-fixes\RUN-TESTS.ps1') -JavaHome $JavaHome
+     $tools = Join-Path $root '.build-tools'
+     $gradle = Join-Path $tools 'gradle-8.12.1\bin\gradle.bat'
+     if (-not (Test-Path $gradle)) {
+@@ -55,15 +57,15 @@
+         Expand-Archive $archive -DestinationPath $tools -Force
+         Remove-Item $archive
+     }
+-    Write-Host 'Собираю Montana Visuals 0.10.2-snow-rc1 для Minecraft 1.21.4...' -ForegroundColor Cyan
++    Write-Host 'Собираю Montana Visuals 0.10.3-hwid-rc1 для Minecraft 1.21.4...' -ForegroundColor Cyan
+     & $gradle --no-daemon -p (Join-Path $root 'visuals') clean build '-PrequireLicense=true'
+     if ($LASTEXITCODE -ne 0) { throw 'Визуалы не собрались. Лаунчер НЕ будет собран со старым модом. Смотри BUILD-NEXT.log.' }
+-    $mod = Join-Path $root 'visuals\build\libs\montana-0.10.2-snow-rc1+1.21.4.jar'
++    $mod = Join-Path $root 'visuals\build\libs\montana-0.10.3-hwid-rc1+1.21.4.jar'
+     if (-not (Test-Path $mod)) { throw 'Не найден новый remapped JAR. Сборка остановлена.' }
+     Add-Type -AssemblyName System.IO.Compression.FileSystem
+     $zip = [IO.Compression.ZipFile]::OpenRead($mod)
+     try {
+-        foreach ($name in @('META-INF/montana-protection.json','dev/montana/util/ConfigCodec.class','dev/montana/cosmetics/EmoteCatalog.class','dev/montana/fx/SnowSurface.class','dev/montana/fx/SnowTransition.class','dev/montana/fx/VisualWeather.class','dev/montana/fx/ZoneBounds.class','dev/montana/fx/RibbonMath.class','dev/montana/util/FailureThrottle.class','dev/montana/fx/RenderSafety.class','dev/montana/modules/HitColor.class','dev/montana/fx/CurrencyMesh.class','dev/montana/fx/BlockZoneMesh.class','dev/montana/gui/SettingIcons.class','dev/montana/util/SocialLinks.class','dev/montana/cosmetics/EmoteWheelMath.class','dev/montana/modules/ScreenBokeh.class','dev/montana/fx/AtmosphereMath.class','assets/montana/textures/misc/lens_bokeh.png','dev/montana/modules/Emotes.class','dev/montana/modules/ItemZones.class','dev/montana/gui/WallpaperScreen.class','dev/montana/gui/EmoteWheelScreen.class','dev/montana/hud/LyricChunks.class','dev/montana/util/LicenseClock.class','assets/montana/textures/misc/white.png','dev/montana/util/AppearanceUpgrade.class','dev/montana/util/ImageClipboard.class','dev/montana/mixin/ScreenshotClipboardMixin.class','assets/montana/textures/gui/winter.png')) {
++        foreach ($name in @('META-INF/montana-hwid.json','dev/montana/util/DeviceIdentity.class','dev/montana/gui/MenuState.class','dev/montana/fx/SkyMotion.class','META-INF/montana-protection.json','dev/montana/util/ConfigCodec.class','dev/montana/cosmetics/EmoteCatalog.class','dev/montana/fx/SnowSurface.class','dev/montana/fx/SnowTransition.class','dev/montana/fx/VisualWeather.class','dev/montana/fx/ZoneBounds.class','dev/montana/fx/RibbonMath.class','dev/montana/util/FailureThrottle.class','dev/montana/fx/RenderSafety.class','dev/montana/modules/HitColor.class','dev/montana/fx/CurrencyMesh.class','dev/montana/fx/BlockZoneMesh.class','dev/montana/gui/SettingIcons.class','dev/montana/util/SocialLinks.class','dev/montana/cosmetics/EmoteWheelMath.class','dev/montana/modules/ScreenBokeh.class','dev/montana/fx/AtmosphereMath.class','assets/montana/textures/misc/lens_bokeh.png','dev/montana/modules/Emotes.class','dev/montana/modules/ItemZones.class','dev/montana/gui/WallpaperScreen.class','dev/montana/gui/EmoteWheelScreen.class','dev/montana/hud/LyricChunks.class','dev/montana/util/LicenseClock.class','assets/montana/textures/misc/white.png','dev/montana/util/AppearanceUpgrade.class','dev/montana/util/ImageClipboard.class','dev/montana/mixin/ScreenshotClipboardMixin.class','assets/montana/textures/gui/winter.png')) {
+             if (-not $zip.GetEntry($name)) { throw ('В новом JAR отсутствует: ' + $name) }
+         }
+         foreach ($old in @('winter_village.png','minecraft_morning.png','newyear_night.png','newyear_tree.png','wallpaper_atlas.png','landscape.png','liquid_marble.png','lock_reference.png','minecraft_dusk.png','purple_liquid.png','rose_landscape.png','sakura.png','violet_chrome.png')) {
+@@ -71,7 +73,7 @@
+         }
+         foreach ($oldVideo in @('assets/montana/wallpaper/winter.mvw','assets/montana/wallpapers/winter_evening.mvw')) { if($zip.GetEntry($oldVideo)){throw ('В JAR осталось старое видео: '+$oldVideo)} }
+     } finally { $zip.Dispose() }
+-    $payload = Join-Path $root 'launcher\payload\Montana-Visuals-Standard-0.10.2-snow-rc1+1.21.4.jar'
++    $payload = Join-Path $root 'launcher\payload\Montana-Visuals-Standard-0.10.3-hwid-rc1+1.21.4.jar'
+     Copy-Item $mod $payload -Force
+     $sum = (Get-FileHash $payload -Algorithm SHA256).Hash.ToLowerInvariant()
+     [IO.File]::WriteAllText((Join-Path $root 'launcher\protection\payload.sha256'), $sum + '  ' + [IO.Path]::GetFileName($payload) + [Environment]::NewLine)
+
+--- previous/project/launcher/build-launcher.ps1
++++ current/project/launcher/build-launcher.ps1
+@@ -11,7 +11,7 @@
+ New-Item -ItemType Directory -Force $out | Out-Null
+ Start-Transcript -Path (Join-Path $out 'build.log') -Force | Out-Null
+ try {
+-    Write-Host 'Montana Launcher 1.6.11-snow-rc1 - сборка и локальная проверка' -ForegroundColor Cyan
++    Write-Host 'Montana Launcher 1.6.12-hwid-rc1 - сборка и локальная проверка' -ForegroundColor Cyan
+     $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+     if (-not (Test-Path $csc)) { $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework\v4.0.30319\csc.exe' }
+     if (-not (Test-Path $csc)) { throw 'Нужен .NET Framework 4.8 (в Windows 10/11 обычно уже установлен).' }
+@@ -54,6 +54,8 @@
+         $pubKey = $match.Value
+         $policy = Read-Entry $zip 'montana-build.properties'
+         $guard = Read-Entry $zip 'META-INF/montana-protection.json'
++        $hwidText=Read-Entry $zip 'META-INF/montana-hwid.json'
++        if(-not $hwidText -or ($hwidText|ConvertFrom-Json).scheme -ne 'MONTANA3-HWID1' -or -not $zip.GetEntry('dev/montana/util/DeviceIdentity.class')){throw 'В payload нет HWID. Нужна полная новая сборка мода.'}
+         if (-not $guard -or ($guard | ConvertFrom-Json).kind -ne 'selective-policy-vm') { throw 'Выбран JAR без ожидаемой защиты.' }
+         $needsKey = $true
+     } finally { $zip.Dispose() }
+@@ -122,6 +124,18 @@
+     & $csc @compilerArgs
+     if ($LASTEXITCODE -ne 0) { throw 'Компилятор обнаружил ошибку. Подробности выше и в OUT\build.log.' }
+     # No Client ID file is required for the default CmlLib provider.
++    $javaCodeFile=Join-Path (Split-Path $here -Parent) 'tests\release-fixes\OUT\device-code.txt'
++    if(Test-Path -LiteralPath $javaCodeFile){
++        $csCodeFile=Join-Path $out ('device-code-'+[Guid]::NewGuid().ToString('N')+'.tmp')
++        try{
++            $hwidProcess=Start-Process -FilePath $exe -ArgumentList ('--write-hwid "'+$csCodeFile+'"') -PassThru
++            if(-not $hwidProcess.WaitForExit(15000)){try{$hwidProcess.Kill()}catch{};throw 'HWID .NET timeout.'}
++            if($hwidProcess.ExitCode -ne 0 -or -not(Test-Path -LiteralPath $csCodeFile)){throw 'Не удалось прочитать Windows/SMBIOS HWID в .NET.'}
++            $j=[IO.File]::ReadAllText($javaCodeFile).Trim();$c=[IO.File]::ReadAllText($csCodeFile).Trim()
++            if($j -notmatch '^MHW1-[0-9a-f]{64}$' -or $j -cne $c){throw 'HWID Java и .NET не совпали. Пользовательская сборка остановлена.'}
++            Write-Host 'PASS: реальные HWID Java и .NET совпали (код не выводится).'
++        }finally{Remove-Item -LiteralPath $csCodeFile -ErrorAction SilentlyContinue;Remove-Item -LiteralPath $javaCodeFile -ErrorAction SilentlyContinue}
++    }
+     Write-Host 'Запускаю изолированные тесты и отрисовку страниц...'
+     $testLog = Join-Path $out 'self-test.log'
+     $testArgs = '--self-test "' + $testLog + '"'
+
+--- previous/project/launcher/protection/BuildTools.java
++++ current/project/launcher/protection/BuildTools.java
+@@ -31,18 +31,19 @@
+         Properties p = new Properties(); p.setProperty("now", Long.toString(now));
+         String[][] cases = {
+             {"legacy", "MONTANA1|"+(now+86400)+"|"+id},
+-            {"standard", "MONTANA2|"+(now+86400)+"|"+id+"|STANDARD"},
+-            {"media", "MONTANA2|"+(now+86400)+"|"+id+"|MEDIA"},
+-            {"expired", "MONTANA2|1|"+id+"|STANDARD"},
+-            {"boundary", "MONTANA2|"+now+"|"+id+"|STANDARD"},
+-            {"bad-tier", "MONTANA2|"+(now+86400)+"|"+id+"|OWNER"},
+-            {"bad-header", "MONTANA3|"+(now+86400)+"|"+id+"|STANDARD"},
+-            {"bad-id", "MONTANA2|"+(now+86400)+"|ABC|STANDARD"},
+-            {"bad-number", "MONTANA2|abc|"+id+"|STANDARD"},
+-            {"overflow", "MONTANA2|9223372036854775808|"+id+"|STANDARD"},
+-            {"far-future", "MONTANA2|253402214401|"+id+"|STANDARD"},
+-            {"missing-field", "MONTANA2|"+(now+86400)+"|"+id},
+-            {"extra-field", "MONTANA2|"+(now+86400)+"|"+id+"|STANDARD|x"}
++            {"legacy2","MONTANA2|"+(now+86400)+"|"+id+"|STANDARD"},
++            {"standard", "MONTANA3|"+(now+86400)+"|"+id+"|STANDARD|"+"a".repeat(64)},
++            {"media", "MONTANA3|"+(now+86400)+"|"+id+"|MEDIA|"+"a".repeat(64)},
++            {"expired", "MONTANA3|1|"+id+"|STANDARD|"+"a".repeat(64)},
++            {"boundary", "MONTANA3|"+now+"|"+id+"|STANDARD|"+"a".repeat(64)},
++            {"bad-tier", "MONTANA3|"+(now+86400)+"|"+id+"|OWNER|"+"a".repeat(64)},
++            {"bad-header", "MONTANA9|"+(now+86400)+"|"+id+"|STANDARD|"+"a".repeat(64)},
++            {"bad-id", "MONTANA3|"+(now+86400)+"|ABC|STANDARD|"+"a".repeat(64)},
++            {"bad-number", "MONTANA3|abc|"+id+"|STANDARD|"+"a".repeat(64)},
++            {"overflow", "MONTANA3|9223372036854775808|"+id+"|STANDARD|"+"a".repeat(64)},
++            {"far-future", "MONTANA3|253402214401|"+id+"|STANDARD|"+"a".repeat(64)},
++            {"missing-field", "MONTANA3|"+(now+86400)+"|"+id},
++            {"extra-field", "MONTANA3|"+(now+86400)+"|"+id+"|STANDARD|"+"a".repeat(64)+"|x"}
+         };
+         Base64.Encoder enc = Base64.getUrlEncoder().withoutPadding();
+         for (String[] entry : cases) {
+@@ -50,6 +51,7 @@
+             Signature sign = Signature.getInstance("SHA256withRSA"); sign.initSign(pair.getPrivate()); sign.update(data);
+             p.setProperty(entry[0], enc.encodeToString(data)+"."+enc.encodeToString(sign.sign()));
+         }
++        for(int i=0;i<64;i++){char[] hash="a".repeat(64).toCharArray();hash[i]='b';byte[] data=("MONTANA3|"+(now+86400)+"|"+id+"|STANDARD|"+new String(hash)).getBytes(StandardCharsets.UTF_8);Signature signer=Signature.getInstance("SHA256withRSA");signer.initSign(pair.getPrivate());signer.update(data);p.setProperty("device-position-"+i,enc.encodeToString(data)+"."+enc.encodeToString(signer.sign()));}
+         String valid = p.getProperty("standard"); int dot = valid.indexOf('.');
+         byte[] sig = Base64.getUrlDecoder().decode(valid.substring(dot+1)); sig[0] ^= 1;
+         p.setProperty("bad-signature", valid.substring(0,dot+1)+enc.encodeToString(sig));
+
+--- previous/project/launcher/protection/rebuild.py
++++ current/project/launcher/protection/rebuild.py
+@@ -39,18 +39,10 @@
+  raw=struct.pack('>IB',0x4d564231,2)+encode(validate)+encode(allowed)
+  original=(HERE/'License.original.java.txt').read_text(encoding='utf-8')
+  public=re.search(r'PUBLIC_KEY="([^"]+)"',original).group(1)
+- # Force paid-build policy in the Standard artifact: editing a properties flag is not an unlock.
+- license=original.replace('private static final boolean REQUIRE_LICENSE=loadBuildPolicy();','private static final boolean REQUIRE_LICENSE=true;')
+- a=license.index(' private static boolean loadBuildPolicy()');b=license.index(' public static boolean allowed()',a)
+- license=license[:a]+license[b:]
+- license=license.replace('return !REQUIRE_LICENSE || (active && System.currentTimeMillis()/1000 < expires);',f'return {name}.p(1,active?1:0,expires,System.currentTimeMillis()/1000);')
+- old='if(!(legacy||current)||!f[2].matches("[0-9a-f]{32}"))throw new Exception("payload");\n  long end=Long.parseLong(f[1]);if(now>=end)throw new Exception("expired");return end;'
+- new=f'''if(f.length<3 || f.length>4)throw new Exception("payload");
+-  long end=Long.parseLong(f[1]);
+-  if(!{name}.p(0,legacy?1:0,current?1:0,f[2].matches("[0-9a-f]{{32}}")?1:0,end,now))throw new Exception("policy");
+-  return end;'''
+- if old not in license:raise RuntimeError('Unsupported License source; refusing an unverified transform')
+- license=license.replace(old,new)
++ # Source is the strict paid HWID verifier, not an older portable template.
++ previous=re.search(r'return (M[0-9a-f]+)\.p',original).group(1)
++ if 'DeviceIdentity.current()' not in original or 'MONTANA3' not in original:raise RuntimeError('HWID source missing')
++ license=original.replace(previous+'.p',name+'.p')
+  # Reject any input owner/changed public-key mismatch before replacing a class.
+  with zipfile.ZipFile(jar) as z:
+   if base64.b64decode(public) is None or public.encode() not in z.read('dev/montana/License.class'):raise RuntimeError('Production RSA public key mismatch')
+@@ -76,9 +68,9 @@
+   (generated/'License.java').write_text(license,encoding='utf-8')
+   (generated/(name+'.java')).write_text(vm,encoding='utf-8')
+   classes=tmp/'classes';classes.mkdir()
+-  run(javac+['-d',classes,generated/'License.java',generated/(name+'.java'),ROOT.parent/'visuals/src/main/java/dev/montana/util/LicenseClock.java'])
++  run(javac+['-d',classes,generated/'License.java',generated/(name+'.java'),ROOT.parent/'visuals/src/main/java/dev/montana/util/LicenseClock.java',ROOT.parent/'visuals/src/main/java/dev/montana/util/DeviceIdentity.java'])
+   production_classes=[f for f in classes.rglob('*.class')]
+-  assert len(production_classes)==2
++  assert len(production_classes)==4
+   for f in production_classes:assert struct.unpack('>H',f.read_bytes()[6:8])[0]==65
+   dest=classes/resource;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(blob,dest)
+   # No production private key is used. Valid-signature vectors use a separate ephemeral test identity.
+@@ -90,6 +82,9 @@
+   logs.append(run([java,'-cp',classes,'dev.montana.GuardSelfTest',fixtures,'production']))
+   testclasses=tmp/'testclasses';shutil.copytree(classes,testclasses)
+   testlicense=tmp/'testsource/License.java';testlicense.parent.mkdir();testlicense.write_text(license.replace(public,testpub))
++  # Test-only collector stub, compiled only in isolated testclasses, never distributed.
++  identity=tmp/'DeviceIdentity.java';identity.write_text('package dev.montana.util; public final class DeviceIdentity {public static String current(){return "a".repeat(64);}}')
++  run(javac+['-cp',testclasses,'-d',testclasses,identity])
+   run(javac+['-cp',testclasses,'-d',testclasses,testlicense])
+   logs.append(run([java,'-cp',testclasses,'dev.montana.GuardSelfTest',fixtures,'test-key']))
+   variants={
+@@ -118,7 +113,7 @@
+   out=tmp/'protected.jar';prior=None
+   with zipfile.ZipFile(jar) as z,zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as w:
+    if 'META-INF/montana-protection.json' in z.namelist():prior=json.loads(z.read('META-INF/montana-protection.json'))
+-   exclude={'dev/montana/License.class','META-INF/montana-protection.json'}
++   exclude={'dev/montana/License.class','dev/montana/util/DeviceIdentity.class','dev/montana/util/LicenseClock.class','META-INF/montana-protection.json'}
+    if prior:exclude.update([prior['vm_class'],prior['resource']])
+    preserved=0
+    for info in z.infolist():
+
+--- previous/project/launcher/src/BuildStamp.cs
++++ current/project/launcher/src/BuildStamp.cs
+@@ -1,4 +1,4 @@
+ using System.Reflection;
+-[assembly: AssemblyVersion("1.6.11.0")]
+-[assembly: AssemblyFileVersion("1.6.11.0")]
+-[assembly: AssemblyInformationalVersion("1.6.11-wallpaper")]
++[assembly: AssemblyVersion("1.6.12.0")]
++[assembly: AssemblyFileVersion("1.6.12.0")]
++[assembly: AssemblyInformationalVersion("1.6.12-hwid-rc1")]
+
+--- previous/project/launcher/src/Core.cs
++++ current/project/launcher/src/Core.cs
+@@ -19,7 +19,7 @@
+         public const string McVersion = "1.21.4";
+         public const string LoaderVersion = "0.16.10";
+         public const string Brand = "Montana Launcher";
+-        public const string LauncherVersion = "1.6.11-snow-rc1";
++        public const string LauncherVersion = "1.6.12-hwid-rc1";
+         public const string ModVersion = "@@MOD_VERSION@@";
+         public const string ManifestUrl = "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json";
+         public const string JavaAllUrl = "https://launchermeta.mojang.com/v1/products/java-runtime/2ec0cc96c44e5a76b9c8b7c39df7210883d12871/all.json";
+
+--- previous/project/launcher/src/License.cs
++++ current/project/launcher/src/License.cs
+@@ -108,17 +108,19 @@
+             try { ok = Verify(payload, sig); } catch (Exception ex) { r.Message = "Не удалось проверить ключ: " + ex.Message; return r; }
+             if (!ok) { r.Message = "Ключ не подходит к этой версии Montana"; return r; }
+             string[] f = Encoding.UTF8.GetString(payload).Split('|');
+-            bool legacy = f.Length == 3 && f[0] == "MONTANA1";
+-            bool current = f.Length == 4 && f[0] == "MONTANA2" && (f[3] == "STANDARD" || f[3] == "MEDIA");
+-            if (!(legacy || current) || !Regex.IsMatch(f[2], "^[0-9a-f]{32}$")) { r.Message = "Неизвестный формат ключа"; return r; }
++            bool legacy = false;
++            bool current = f.Length == 5 && f[0] == "MONTANA3" && (f[3] == "STANDARD" || f[3] == "MEDIA");
++            if (!(legacy || current) || !Regex.IsMatch(f[2], "^[0-9a-f]{32}$")) { r.Message = "Нужен новый HWID-ключ MONTANA3. Старый ключ должен перевыпустить владелец"; return r; }
++            if(!Regex.IsMatch(f[1],"^[1-9][0-9]{0,11}$")||!Regex.IsMatch(f[4],"^[0-9a-f]{64}$")){r.Message="Нужен подписанный ключ с HWID";return r;}
+             long end;
+-            if (!long.TryParse(f[1], out end)) { r.Message = "Неизвестный формат ключа"; return r; }
++            if (!long.TryParse(f[1], out end)) { r.Message = "Нужен новый HWID-ключ MONTANA3. Старый ключ должен перевыпустить владелец"; return r; }
+             if (end <= 0 || end > 253402214400L) { r.Message = "Неподдерживаемый срок действия ключа"; return r; }
+             r.Until = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddSeconds(end).ToLocalTime();
+             r.Tier = current ? (f[3] == "MEDIA" ? "Media" : "Standard") : "Standard";
+             if (LicenseTime.Now() >= end) { r.Message = "Срок ключа истёк " + r.Until.ToString("dd.MM.yyyy HH:mm"); return r; }
++            try{string local=DeviceIdentity.Current();int diff=0;for(int i=0;i<64;i++)diff|=f[4][i]^local[i];if(diff!=0){r.Message="Ключ выдан для другого HWID";return r;}}catch(Exception ex){r.Message=ex.Message;return r;}
+             r.Ok = true;
+-            r.Message = "Ключ активен до " + r.Until.ToString("dd.MM.yyyy HH:mm") + " · " + r.Tier;
++            r.Message = "HWID подтверждён · ключ до " + r.Until.ToString("dd.MM.yyyy HH:mm") + " · " + r.Tier;
+             return r;
+         }
+ 
+
+--- previous/project/launcher/src/MainForm.cs
++++ current/project/launcher/src/MainForm.cs
+@@ -16,6 +16,9 @@
+         [STAThread]
+         static void Main(string[] args)
+         {
++            if(args.Length==2&&args[0]=="--write-hwid"){
++                try{using(var stream=new FileStream(args[1],FileMode.CreateNew,FileAccess.Write,FileShare.None))using(var writer=new StreamWriter(stream,new System.Text.UTF8Encoding(false))){writer.Write(DeviceIdentity.Display());}Environment.ExitCode=0;}catch{Environment.ExitCode=3;}return;
++            }
+             // Installer invokes only this offline verifier. The license itself is never a command-line argument.
+             if(args.Length==2&&args[0]=="--validate-license"){
+                 try{var file=new FileInfo(args[1]);Environment.ExitCode=file.Exists&&file.Length<=8192&&LicenseKey.Check(File.ReadAllText(file.FullName,System.Text.Encoding.UTF8)).Ok?0:2;}
+@@ -126,7 +129,6 @@
+             Nav(sbSettings, Glyphs.Gear, "Настройки", 214, () => OpenSettings(SettingsOverlay.Game));
+             Nav(sbFolder, Glyphs.Folder, "Скриншоты", 270, () => { var folder = Path.Combine(Cfg.GameDir, "screenshots"); Directory.CreateDirectory(folder); Fnt.Open(folder); });
+             var telegram = new NavItem();Nav(telegram,Glyphs.Globe,"Telegram",326,()=>Fnt.Open("https://t.me/montanavisuals"));
+-            var activationNav = new NavItem(); Nav(activationNav, Glyphs.Key, "Активация / ключ", 382, () => OpenSettings(SettingsOverlay.Key));
+             side.Paint += PaintSide;
+             body.Dock = DockStyle.Fill; body.BackColor = Theme.Bg;
+             home.Dock = DockStyle.Fill; body.Controls.Add(home);
+
+--- previous/project/launcher/src/Pages.cs
++++ current/project/launcher/src/Pages.cs
+@@ -534,8 +534,8 @@
+     class SettingsOverlay : Overlay
+     {
+         public const int Game = 0, Key = 1, Accs = 2, Launcher = 3, Storage = 4;
+-        static readonly string[] Names = { "Игра", "Активация / ключ", "Аккаунты", "Лаунчер", "Хранилище" };
+-        static readonly int[] VisibleCats = { Game, Key, Accs, Launcher, Storage };
++        static readonly string[] Names = { "Игра", "", "Аккаунты", "Лаунчер", "Хранилище" };
++        static readonly int[] VisibleCats = { Game, Accs, Launcher, Storage };
+         static readonly string[] Icons = { Glyphs.Game, Glyphs.Key, Glyphs.User, Glyphs.Brush, Glyphs.Folder };
+         readonly Settings S;
+         int cat, hotCat = -1; bool hotX;
+@@ -628,6 +628,7 @@
+         }
+         void Show(int c)
+         {
++            if(c==Key)c=Game;
+             cat = c;
+             for (int i = 0; i < 5; i++) foreach (var ctl in groups[i]) ctl.Visible = i == c;
+             Arrange(); Invalidate();
+
+--- previous/project/launcher/src/StudioUI.cs
++++ current/project/launcher/src/StudioUI.cs
+@@ -80,11 +80,11 @@
+         readonly Settings settings;
+         readonly FxInput input = new FxInput();
+         readonly FxButton activate = new FxButton(), exit = new FxButton();
+-        string message = "Подпись и срок действия проверяются на этом устройстве.";
++        string message = "Проверяются подпись, срок действия и HWID этого устройства.";
+         bool error;
+         public ActivationForm(Settings s)
+         {
+-            settings = s; Text = "Montana / Активация"; ClientSize = new Size(680, 490);
++            settings = s; Text = "Montana / Активация"; ClientSize = new Size(680, 540);
+             FormBorderStyle = FormBorderStyle.FixedDialog; MaximizeBox = false; MinimizeBox = false;
+             StartPosition = FormStartPosition.CenterScreen; BackColor = Theme.Bg; DoubleBuffered = true;
+             try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
+@@ -95,6 +95,8 @@
+             activate.Bounds = new Rectangle(52, 366, 382, 48); activate.Click += (sender, e) => Submit();
+             exit.Text = "Закрыть"; exit.BackColor = Theme.Bg; exit.Bounds = new Rectangle(450, 366, 178, 48);
+             exit.Click += (sender, e) => { DialogResult = DialogResult.Cancel; Close(); };
++            var copyHwid=new FxButton();copyHwid.Text="СКОПИРОВАТЬ МОЙ HWID";copyHwid.BackColor=Theme.Bg;copyHwid.Bounds=new Rectangle(52,424,576,36);
++            copyHwid.Click+=async(sender,e)=>{copyHwid.Enabled=false;try{string value=await System.Threading.Tasks.Task.Run(()=>DeviceIdentity.Display());Clipboard.SetDataObject(value,true,8,50);message="HWID скопирован. Отправь его владельцу для выдачи ключа.";error=false;}catch(Exception ex){message=ex.Message;error=true;}finally{copyHwid.Enabled=true;Invalidate();}};Controls.Add(copyHwid);
+             Controls.AddRange(new Control[] { input, activate, exit });
+             var previous=LicenseKey.Check(s.Key);
+             if(!string.IsNullOrWhiteSpace(s.Key)&&!previous.Ok){message=previous.Message+". Введи новый ключ.";error=true;}
+@@ -119,7 +121,7 @@
+             Fnt.Text(g, "Твой пропуск в Montana", Fnt.H1, Theme.Text, new RectangleF(52, 112, 576, 40), Ui.Left);
+             Fnt.Text(g, "Введи ключ один раз. После проверки откроется лаунчер.\nПри следующих запусках действующий ключ подхватится автоматически.", Fnt.Body, Theme.Dim, new RectangleF(52, 166, 576, 54), null);
+             Fnt.Text(g, message, Fnt.Body, error ? Theme.Red : Theme.Dim, new RectangleF(52, 300, 576, 54), null);
+-            Fnt.Text(g, "Ключ Montana не заменяет лицензию Minecraft: Java Edition.", Fnt.Small, Theme.Dim, new RectangleF(52, 440, 576, 24), Ui.Left);
++            Fnt.Text(g, "Ключ Montana не заменяет лицензию Minecraft: Java Edition.", Fnt.Small, Theme.Dim, new RectangleF(52, 492, 576, 24), Ui.Left);
+         }
+         internal void CaptureInvalidState() { input.Box.Text = "invalid-local-test"; Submit(); }
+     }
+
+--- previous/project/tests/preservation/AssetPreservationTest.py
++++ current/project/tests/preservation/AssetPreservationTest.py
+@@ -19,6 +19,6 @@
+ installer=(root/'packaging/Montana.iss').read_text(encoding='utf-8-sig')
+ assert 'TNewStaticText(Control).Font.Color := $00FFF7EF' in installer,'Near-white installer labels missing'
+ pages=(root/'project/launcher/src/Pages.cs').read_text(encoding='utf-8-sig')
+-assert 'VisibleCats = { Game, Key, Accs, Launcher, Storage }' in pages,'Key entry hidden'
+-assert 'if (c == Key) c = Game;' not in pages,'Key settings redirected'
++assert 'VisibleCats = { Game, Accs, Launcher, Storage }' in pages,'Key section still visible'
++assert 'activationNav' not in (root/'project/launcher/src/MainForm.cs').read_text(encoding='utf-8-sig'),'Dashboard activation shortcut still visible'
+ print(f'PASS AssetPreservationTest original_assets={len(manifest)}; original scarf/wing routes; wallpaper choice preserved; additive defaults; readable activation navigation')
+
+--- previous/project/visuals/gradle.properties
++++ current/project/visuals/gradle.properties
+@@ -3,4 +3,4 @@
+ yarn_mappings=1.21.4+build.8
+ loader_version=0.16.10
+ fabric_version=0.119.4+1.21.4
+-mod_version=0.10.2-snow-rc1
++mod_version=0.10.3-hwid-rc1
+
+--- previous/project/visuals/src/main/java/dev/montana/License.java
++++ current/project/visuals/src/main/java/dev/montana/License.java
+@@ -20,10 +20,12 @@
+   PublicKey pub=KeyFactory.getInstance("RSA").generatePublic(new X509EncodedKeySpec(Base64.getDecoder().decode(PUBLIC_KEY)));
+   Signature verifier=Signature.getInstance("SHA256withRSA");verifier.initVerify(pub);verifier.update(payload);if(!verifier.verify(sig))throw new Exception("signature");
+   String[] f=new String(payload,StandardCharsets.UTF_8).split("\\|",-1);
+-  boolean legacy=f.length==3 && f[0].equals("MONTANA1");
+-  boolean current=f.length==4 && f[0].equals("MONTANA2") && (f[3].equals("STANDARD")||f[3].equals("MEDIA"));
+-  if(f.length<3 || f.length>4)throw new Exception("payload");
++  boolean legacy=false; // Portable MONTANA1/2 keys must be reissued with HWID.
++  boolean current=f.length==5 && f[0].equals("MONTANA3") && (f[3].equals("STANDARD")||f[3].equals("MEDIA"));
++  if(!current || !f[1].matches("[1-9][0-9]{0,11}") || !f[4].matches("[0-9a-f]{64}"))throw new Exception("HWID license required");
+   long end=Long.parseLong(f[1]);
++  if(end<=0||end>253402214400L||now>=end)throw new Exception("expiry");
++  String device=dev.montana.util.DeviceIdentity.current();if(device==null||!device.matches("[0-9a-f]{64}")||!MessageDigest.isEqual(f[4].getBytes(StandardCharsets.US_ASCII),device.getBytes(StandardCharsets.US_ASCII)))throw new Exception("device mismatch");
+   if(!Mf0bd75af0e.p(0,legacy?1:0,current?1:0,f[2].matches("[0-9a-f]{32}")?1:0,end,now))throw new Exception("policy");
+   return end;
+  }
+@@ -34,5 +36,5 @@
+   if(Files.size(file)>8192)throw new Exception("license size");
+   String text=Files.readString(file,StandardCharsets.UTF_8);
+   expires=validate(text,dev.montana.util.LicenseClock.now());active=true;message="Лицензия активна";
+- }catch(Exception e){message="Лицензия Montana недействительна или срок истёк";}}
++ }catch(Exception e){message="Лицензия истекла, не содержит HWID или выдана другому устройству";}}
+ }
+
+--- previous/project/visuals/src/main/java/dev/montana/gui/ClickGui.java
++++ current/project/visuals/src/main/java/dev/montana/gui/ClickGui.java
+@@ -92,7 +92,7 @@
+     private static float rememberedScroll;
+     private static int rememberedVisualTab;
+     private static int rememberedCosmeticsTab;
+-    private static final float[] rememberedCosmeticsScroll = new float[6];
++    private static final float[] rememberedCosmeticsScroll = new float[MenuState.COSMETIC_TABS];
+     private Page page = rememberedPage;
+     private Category category = rememberedCategory;
+     private String search = rememberedSearch;
+@@ -119,7 +119,7 @@
+     private long toastUntil;
+ 
+     public ClickGui() { super(Text.literal("Montana Visuals"));
+-        if(ThemeModule.I!=null&&ThemeModule.I.rememberMenu.on()){scroll=scrollTarget=rememberedScroll;visualTab=Math.max(0,Math.min(4,rememberedVisualTab));cosmeticsTab=Math.max(0,Math.min(5,rememberedCosmeticsTab));System.arraycopy(rememberedCosmeticsScroll,0,cosmeticsScroll,0,cosmeticsScroll.length);}
++        if(ThemeModule.I!=null&&ThemeModule.I.rememberMenu.on()){scroll=scrollTarget=rememberedScroll;visualTab=Math.max(0,Math.min(4,rememberedVisualTab));cosmeticsTab=MenuState.tab(rememberedCosmeticsTab,cosmeticsScroll.length);MenuState.copyScroll(rememberedCosmeticsScroll,cosmeticsScroll);}
+         else{page=Page.MODULES;category=Category.VISUALS;search="";scroll=scrollTarget=0;visualTab=0;}
+         Sounds.play("ui_open", 1);
+     }
+@@ -463,7 +463,7 @@
+         }
+     }
+ 
+-    private int cosmeticsTab; private final float[] cosmeticsScroll = new float[7];
++    private int cosmeticsTab; private final float[] cosmeticsScroll = new float[MenuState.COSMETIC_TABS];
+     private void drawCosmetics() {
+         Cosmetics cosmetics = ModuleManager.get(Cosmetics.class); if(cosmetics==null)return;
+         float left=x+18, top=y+76, gap=8, cw=(w-36-gap*4)/5, ch=150, cy=top+73;
+@@ -1277,5 +1277,5 @@
+     }
+ 
+     @Override
+-    public void removed() { rememberedPage = page; rememberedCategory = category; rememberedSearch = search; rememberedScroll = scrollTarget; rememberedVisualTab=visualTab; rememberedCosmeticsTab=cosmeticsTab;System.arraycopy(cosmeticsScroll,0,rememberedCosmeticsScroll,0,cosmeticsScroll.length); ConfigManager.saveState(); }
++    public void removed() { rememberedPage = page; rememberedCategory = category; rememberedSearch = search; rememberedScroll = scrollTarget; rememberedVisualTab=visualTab; rememberedCosmeticsTab=cosmeticsTab;MenuState.copyScroll(cosmeticsScroll,rememberedCosmeticsScroll); ConfigManager.saveState(); }
+ }
+
+--- previous/project/visuals/src/main/java/dev/montana/modules/Atmosphere.java
++++ current/project/visuals/src/main/java/dev/montana/modules/Atmosphere.java
+@@ -27,6 +27,7 @@
+  private final ColorSetting fogColor=color("Цвет тумана",ColorSetting.Mode.CUSTOM,0xffa8bed7);
+  private final NumberSetting fogStart=num("Начало тумана",0,96,1,18),fogEnd=num("Дальность тумана",12,160,1,72),fogMix=num("Насыщенность тумана",0,1,.05,.35);
+  private final BoolSetting realFog=bool("Реалистичный туман",true);
++ private long skyClock;private double skyPhase;
+  private final org.joml.Matrix4f inverseViewProjection=new org.joml.Matrix4f();
+  public Atmosphere(){super("Atmosphere","Локальное время, погода и мягкий туман",Category.VISUALS,"sunrise");I=this;button("Пресет: метель по референсу",()->reference("winter"));button("Пресет: золотая дымка",()->reference("gold"));button("Пресет: красный сумрак",()->reference("red"));button("Пресет: холодный закат",()->reference("cold"));button("Пресет: розовый туман",()->{fog.set(true);fogColor.set(0xffff6fae);fogStart.set(5.0);fogEnd.set(40.0);fogMix.set(.9);skyTint.set(true);skyColor.set(0xffff78b5);skyMix.set(.7);setEnabled(true);dev.montana.core.ConfigManager.saveState();});button("Пресет: зимний вечер",()->{skyShader.set("Облака: день");skyShaderStrength.set(.55);fog.set(true);fogColor.set(0xffaab2e4);fogStart.set(4.0);fogEnd.set(60.0);fogMix.set(.6);skyTint.set(true);skyColor.set(0xff9aa3de);skyMix.set(.45);realFog.set(true);setEnabled(true);dev.montana.core.ConfigManager.saveState();});skyShaderStrength.visibleIf(()->!skyShader.is("Выключен"));skyAnimationSpeed.visibleIf(()->!skyShader.is("Выключен"));skySaturation.visibleIf(()->!skyShader.is("Выключен"));skyHorizon.visibleIf(()->!skyShader.is("Выключен"));skyStars.visibleIf(()->skyShader.is("Галактика")||skyShader.is("Аврора")||skyShader.is("Космос")||skyShader.is("Туманность")||skyShader.is("Закат"));skyColor.visibleIf(skyTint::on);skyMix.visibleIf(skyTint::on);fogColor.visibleIf(fog::on);fogStart.visibleIf(fog::on);fogEnd.visibleIf(fog::on);fogMix.visibleIf(fog::on);}
+  public void reference(String preset){
+@@ -39,12 +40,13 @@
+   setEnabled(true);dev.montana.core.ConfigManager.saveState();
+  }
+  public void onRender3D(float td){
++  long nano=System.nanoTime();double seconds=skyClock==0?0:Math.max(0,(nano-skyClock)/1_000_000_000.0);skyClock=nano;skyPhase=dev.montana.fx.SkyMotion.advance(skyPhase,seconds,skyAnimationSpeed.f());
+   var mc=MinecraftClient.getInstance();if(skyShader.is("Выключен")||mc.world==null||mc.world.getRegistryKey()!=World.OVERWORLD||mc.gameRenderer.getCamera().getSubmersionType()!=CameraSubmersionType.NONE)return;
+   if(dev.montana.render.Shaders.program(dev.montana.render.Shaders.SKY)==null)return;
+   var inv=inverseViewProjection.set(com.mojang.blaze3d.systems.RenderSystem.getProjectionMatrix()).mul(com.mojang.blaze3d.systems.RenderSystem.getModelViewMatrix()).invert();
+   com.mojang.blaze3d.systems.RenderSystem.enableDepthTest();com.mojang.blaze3d.systems.RenderSystem.depthFunc(org.lwjgl.opengl.GL11.GL_LEQUAL);com.mojang.blaze3d.systems.RenderSystem.depthMask(false);com.mojang.blaze3d.systems.RenderSystem.disableCull();com.mojang.blaze3d.systems.RenderSystem.enableBlend();com.mojang.blaze3d.systems.RenderSystem.defaultBlendFunc();
+   try{
+-   var p=dev.montana.render.Shaders.use(dev.montana.render.Shaders.SKY);dev.montana.render.Shaders.set(p,"InvViewProj",inv);dev.montana.render.Shaders.set(p,"SkyParams",dev.montana.Montana.time(),skyShader.index()-1,skyShaderStrength.f(),skyAnimationSpeed.f());dev.montana.render.Shaders.setColor(p,"SkyTint",skyColor.get());dev.montana.render.Shaders.set(p,"SkyVisual",skySaturation.f(),skyHorizon.f(),skyStars.f(),Math.min(dev.montana.modules.Optimization.fxScale(),skyQuality.is("Высокое")?1f:skyQuality.is("Экономное")?.25f:.65f));
++   var p=dev.montana.render.Shaders.use(dev.montana.render.Shaders.SKY);dev.montana.render.Shaders.set(p,"InvViewProj",inv);dev.montana.render.Shaders.set(p,"SkyParams",(float)skyPhase,skyShader.index()-1,skyShaderStrength.f(),skyAnimationSpeed.f());dev.montana.render.Shaders.setColor(p,"SkyTint",skyColor.get());dev.montana.render.Shaders.set(p,"SkyVisual",skySaturation.f(),skyHorizon.f(),skyStars.f(),Math.min(dev.montana.modules.Optimization.fxScale(),skyQuality.is("Высокое")?1f:skyQuality.is("Экономное")?.25f:.65f));
+    var b=net.minecraft.client.render.Tessellator.getInstance().begin(net.minecraft.client.render.VertexFormat.DrawMode.QUADS,net.minecraft.client.render.VertexFormats.POSITION_TEXTURE_COLOR);
+    b.vertex(-1,-1,1).texture(0,0).color(-1);b.vertex(1,-1,1).texture(1,0).color(-1);b.vertex(1,1,1).texture(1,1).color(-1);b.vertex(-1,1,1).texture(0,1).color(-1);net.minecraft.client.render.BufferRenderer.drawWithGlobalProgram(b.end());
+   } finally {com.mojang.blaze3d.systems.RenderSystem.depthMask(true);com.mojang.blaze3d.systems.RenderSystem.enableCull();com.mojang.blaze3d.systems.RenderSystem.depthFunc(org.lwjgl.opengl.GL11.GL_LEQUAL);com.mojang.blaze3d.systems.RenderSystem.defaultBlendFunc();com.mojang.blaze3d.systems.RenderSystem.disableBlend();}
+
+--- previous/project/visuals/src/main/resources/assets/montana/shaders/core/sky.fsh
++++ current/project/visuals/src/main/resources/assets/montana/shaders/core/sky.fsh
+@@ -1,6 +1,6 @@
+ #version 150
+ uniform mat4 InvViewProj;
+-uniform vec4 SkyParams; // seconds, mode, opacity, animation speed
++uniform vec4 SkyParams; // cyclic phase radians, mode, opacity, configured speed
+ uniform vec4 SkyTint;
+ uniform vec4 SkyVisual; // saturation, horizon softness, star intensity, quality
+ in vec2 uv;
+@@ -34,12 +34,13 @@
+     vec3 q = d * 165.0, cell = floor(q), f = fract(q) - .5;
+     float seed = hash3(cell);
+     float point = smoothstep(.996, .9993, seed) * exp(-dot(f, f) * 35.0);
+-    return point * (.78 + .22 * sin(t * .35 + seed * 43.0));
++    return point * (.78 + .22 * sin(t * 19.0 + seed * 43.0));
+ }
+ 
+ float cloudCoverage(vec3 d, vec3 flow, float threshold) {
+-    float broad = skyNoise(d * 3.6 + flow);
+-    float detail = skyNoise(d * 8.2 - flow * .72);
++    vec3 curl=sin(d.yzx*3.0+flow.zxy+vec3(0.0,2.1,4.2))*.28;
++    float broad = skyNoise(d * 3.6 + flow + curl);
++    float detail = skyNoise(d * 8.2 - flow * .72 + curl * .65);
+     float field = broad * .74 + detail * .26;
+     return smoothstep(threshold, threshold + .20, field);
+ }
+@@ -48,17 +49,18 @@
+     vec4 nearP = InvViewProj * vec4(uv, -1.0, 1.0);
+     vec4 farP = InvViewProj * vec4(uv, 1.0, 1.0);
+     vec3 d = normalize(farP.xyz / farP.w - nearP.xyz / nearP.w);
+-    float t = SkyParams.x * SkyParams.w;
++    float t = SkyParams.x;
+     int mode = int(SkyParams.y + .5);
+     float horizon = pow(1.0 - clamp(abs(d.y), 0.0, 1.0), 3.0);
+-    vec3 flow = vec3(t * .004, 0.0, -t * .003);
++    vec3 flow=vec3(sin(t),.22*sin(t*2.0),cos(t))*1.35;
++    vec3 smokeWarp=sin(d.yzx*2.7+flow.zxy*1.3+vec3(0.0,2.1,4.2))*.27;
+     float star = 0.0;
+     if (mode < 5) star = stars(d, t) * clamp(SkyVisual.z, 0.0, 1.0);
+     vec3 c;
+ 
+     if (mode == 0) {
+-        float detail = skyNoise(d * 7.0 - flow * .65);
+-        float cloud = skyNoise(d * 3.4 + flow);
++        float detail = skyNoise(d * 7.0 - flow * .65 + smokeWarp * .7);
++        float cloud = skyNoise(d * 3.4 + flow + smokeWarp);
+         float band = exp(-abs(dot(d, normalize(vec3(.28,.92,.27)))) * 5.0);
+         vec3 gas = mix(vec3(.07,.12,.24), vec3(.20,.14,.28), detail);
+         c = vec3(.018,.030,.065) + band * gas * (.32 + cloud * .8);
+@@ -66,7 +68,7 @@
+     } else if (mode == 1) {
+         float auroraNoise = skyNoise(d * 4.4 + flow);
+         float upper = smoothstep(-.04,.18,d.y) * (1.0 - smoothstep(.78,1.0,d.y));
+-        float wave = sin(d.x * 8.0 + d.z * 5.0 + auroraNoise * 3.0 + t * .055);
++        float wave = sin(d.x * 8.0 + d.z * 5.0 + auroraNoise * 3.0 + t * 5.0);
+         float curtain = pow(.5 + .5 * wave, 2.8);
+         c = vec3(.015,.031,.060) + upper * curtain
+             * mix(vec3(.045,.22,.18), vec3(.15,.12,.25), auroraNoise) * (.55 + auroraNoise * .45);
+@@ -74,17 +76,17 @@
+     } else if (mode == 2) {
+         float detail = skyNoise(d * 5.0 + flow);
+         float sun = pow(max(0.0, dot(d, normalize(vec3(.7,.035,.7)))), 500.0);
+-        float warm = horizon * (.78 + .08 * sin(t * .035));
++        float warm = horizon * (.78 + .08 * sin(t * 3.0));
+         c = mix(vec3(.095,.14,.24), vec3(.49,.27,.23), warm);
+         c += vec3(.38,.22,.13) * sun + vec3(.09,.055,.045) * detail * horizon;
+         c += star * vec3(.28,.32,.42);
+     } else if (mode == 3) {
+-        float cloud = skyNoise(d * 3.0 + flow);
++        float cloud = skyNoise(d * 3.0 + flow + smokeWarp);
+         c = vec3(.012,.021,.047) + vec3(.025,.035,.065) * cloud;
+         c += star * vec3(.48,.55,.72);
+     } else if (mode == 4) {
+-        float cloud = skyNoise(d * 3.2 + flow);
+-        float detail = skyNoise(d * 7.0 - flow);
++        float cloud = skyNoise(d * 3.2 + flow + smokeWarp);
++        float detail = skyNoise(d * 7.0 - flow + smokeWarp * .7);
+         float gas = smoothstep(.30,.70,cloud * .7 + detail * .4);
+         c = vec3(.018,.026,.055) + gas * mix(vec3(.07,.11,.22),vec3(.22,.12,.22),detail);
+         c += star * vec3(.46,.50,.65);
+@@ -123,8 +125,8 @@
+     } else {
+         // New reference palettes use the world-space view ray. Lens bokeh is a separate screen pass.
+         float upper=smoothstep(-.04,.75,d.y);
+-        float broad=skyNoise(d*3.0+flow*.65);
+-        float folds=skyNoise(d*7.2-flow*.30);
++        float broad=skyNoise(d*3.0+flow*.65+smokeWarp);
++        float folds=skyNoise(d*7.2-flow*.30+smokeWarp*.65);
+         float cover=smoothstep(.30,.73,broad*.80+folds*.20);
+         float lowHaze=exp(-abs(d.y-.025)*7.0);
+         float light=clamp(dot(d,normalize(vec3(-.62,.08,.78)))*.5+.5,0.0,1.0);

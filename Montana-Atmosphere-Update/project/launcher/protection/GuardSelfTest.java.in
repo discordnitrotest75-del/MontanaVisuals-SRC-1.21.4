@@ -1,0 +1,81 @@
+package dev.montana;
+
+import java.nio.file.*;
+import java.util.*;
+import java.io.*;
+
+/** Standalone JDK tests, no Fabric or account data. Not distributed inside the mod. */
+public final class GuardSelfTest {
+    static int checks;
+    static volatile long sink;
+    static void check(boolean ok, String message) {
+        if (!ok) throw new AssertionError(message);
+        checks++;
+    }
+    static boolean rejected(String text, long now) {
+        try { License.validate(text, now); return false; } catch (Exception expected) { return true; }
+    }
+    public static void main(String[] args) throws Exception {
+        Properties vectors = new Properties();
+        try (InputStream in = Files.newInputStream(Path.of(args[0], "vectors.properties"))) { vectors.load(in); }
+        long now = Long.parseLong(vectors.getProperty("now"));
+        if (args[1].equals("deny-resource")) {
+            check(!__NAME__.p(0,1,0,1,now+600,now), "Corrupt/missing policy must deny valid schema");
+            check(!__NAME__.p(1,1,now+600,now), "Corrupt/missing policy must deny active license");
+            check(rejected(vectors.getProperty("standard"),now), "Broken policy must reject signed test license");
+            System.out.println("PASS deny-resource checks="+checks); return;
+        }
+        long[] ends = {Long.MIN_VALUE,-1,0,1,now-1,now,now+1,253402214400L,253402214401L,Long.MAX_VALUE};
+        long[] clocks = {-1,0,1,now,now+1,Long.MAX_VALUE};
+        for (int legacy=0;legacy<2;legacy++) for(int current=0;current<2;current++) for(int uuid=0;uuid<2;uuid++) {
+            for(long end:ends) for(long clock:clocks) {
+                boolean expected=(legacy!=0 || current!=0) && uuid!=0 && end>0 && end<=253402214400L && clock>=0 && clock<end;
+                check(__NAME__.p(0,legacy,current,uuid,end,clock)==expected,"Policy differential matrix");
+            }
+        }
+        for(int active=0;active<2;active++) for(long end:ends) for(long clock:clocks)
+            check(__NAME__.p(1,active,end,clock)==(active!=0 && clock>=0 && clock<end),"Runtime expiry matrix");
+        check(!__NAME__.p(-1,1),"Negative entry denied"); check(!__NAME__.p(2,1),"Unknown entry denied");
+        check(!__NAME__.p(0,1),"Missing argument denied");
+        String valid=vectors.getProperty("standard");
+        if (args[1].equals("production")) {
+            for(String name:new String[]{"legacy","standard","media"})
+                check(rejected(vectors.getProperty(name),now),"Production public key rejects ephemeral test license");
+        } else {
+            for(String name:new String[]{"legacy","legacy2","standard","media","expired","boundary"})
+                check(License.validate(vectors.getProperty(name),now)==253402214400L,"Signed valid test vector: "+name);
+
+            for(String name:new String[]{"bad-tier","bad-header","bad-id","bad-number","overflow","far-future","missing-field","extra-field","bad-signature"})
+                check(rejected(vectors.getProperty(name),now),"Invalid signed test vector: "+name);
+            check(!rejected(valid,-1),"Receipt does not depend on client clock");
+            check(rejected("",now),"Empty input rejected");
+            check(rejected("!invalid!",now),"Malformed input rejected");
+            check(rejected("a".repeat(4097),now),"Oversized input rejected");
+            Path game=Files.createTempDirectory("montana-guard-test-");
+            try {
+                Files.createDirectories(game.resolve("montana"));
+                Files.writeString(game.resolve("montana/installation.id"),"a".repeat(64));
+                Files.writeString(game.resolve("montana/license.key"),valid);
+                License.load(game);check(License.allowed(),"Valid persisted test key activates");
+                Files.writeString(game.resolve("montana/license.key"),vectors.getProperty("bad-signature"));
+                License.load(game);check(!License.allowed(),"Bad signature clears previous active state");
+                Files.writeString(game.resolve("montana/license.key"),vectors.getProperty("expired"));
+                License.load(game);check(License.allowed(),"Historical date is not runtime expiry");
+                Files.delete(game.resolve("montana/license.key"));
+                License.load(game);check(!License.allowed(),"Missing key denies access");
+            } finally {
+                Files.deleteIfExists(game.resolve("montana/installation.id")); Files.deleteIfExists(game.resolve("montana/license.key")); Files.deleteIfExists(game.resolve("montana")); Files.deleteIfExists(game);
+            }
+        }
+        // A lightweight standalone policy microbenchmark; NOT Minecraft startup or FPS.
+        for(int i=0;i<100000;i++) if(__NAME__.p(1,i&1,now+600,now+(i&1))) sink++;
+        long[] timings=new long[5];
+        for(int t=0;t<timings.length;t++) {
+            long start=System.nanoTime(),n=0;
+            for(int i=0;i<200000;i++) if(__NAME__.p(1,i&1,now+600,now+(i&1))) n++;
+            timings[t]=System.nanoTime()-start; sink=n;
+        }
+        Arrays.sort(timings);
+        System.out.println("PASS "+args[1]+" checks="+checks+" policy_median_ns_per_call="+(timings[2]/200000.0));
+    }
+}

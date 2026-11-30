@@ -1,0 +1,2382 @@
+{
+  "BUILD-ADMIN.bat": {
+    "bytes": 163,
+    "sha256": "9cb00e7502f97d89343dbe1657a105e492d929535d6a44d82a135072e980a22f"
+  },
+  "BUILD-RELEASE.bat": {
+    "bytes": 152,
+    "sha256": "02252853b1e19903cb5133a1b777252d6c1c771a522bc3d85e13d8d4871c3267"
+  },
+  "BUILD-RELEASE.ps1": {
+    "bytes": 10634,
+    "sha256": "e3ebdd936ba1cfc0f5bc8200654de6eaba5e8a993549839af5499725daa14434"
+  },
+  "BUILD-VISUALS-ONLY.bat": {
+    "bytes": 145,
+    "sha256": "1ef5e3b09882060c5e20a15fb18dba43a4241d8994b16d27a2a17b742084ab42"
+  },
+  "README-ATMOSPHERE.txt": {
+    "bytes": 7662,
+    "sha256": "cc534dfad1ba511912601108c9db63bb4ca9a279884550af76be8355c2060924"
+  },
+  "README-DELIVERY-PREVIOUS.txt": {
+    "bytes": 8202,
+    "sha256": "d43b493076352eb6faac1bcb3198e772c3a53a6b7039b0ea95d7f59395f278e4"
+  },
+  "README.txt": {
+    "bytes": 19428,
+    "sha256": "ef8ad7baff12b3dc3a2da2561b4d9c980e04534fade83fce273b2ea9ffd65d57"
+  },
+  "SOURCE-MANIFEST.json": {
+    "bytes": 111379,
+    "sha256": "106080b0422099c9a42b5fe414ac2bdb8d229559a4035b08c191c5e77abfe6e0"
+  },
+  "VALIDATION.json": {
+    "bytes": 1637,
+    "sha256": "741805967cdb682a389159120b548f655f484600ebefa35149bacfad1b92be4a"
+  },
+  "REVISION.txt": {
+    "bytes": 147,
+    "sha256": "04b35bbf0b9ca94ef9e403b570e2e160afb159c0ad43969b5f8e07a879c36d58"
+  },
+  "OWNER-AND-AI-HANDOFF.txt": {
+    "bytes": 2910,
+    "sha256": "5b380bd2ccf75f400cbd336a1562fff4ba28cf96711df8c390e046613577082c"
+  },
+  "CHANGELOG-REVISION-2.txt": {
+    "bytes": 11521,
+    "sha256": "d9cd70e1c500a1298136335bd96c8d32f7752c26660fe5f484145271087a15c1"
+  },
+  "VALIDATION-PREVIOUS.json": {
+    "bytes": 4740,
+    "sha256": "24a486e8c063bebfe9a1e4f195c926547926a9f8717baedabc36cc1126c5b769"
+  },
+  "SOURCE-MANIFEST-REVISION-2.json": {
+    "bytes": 114944,
+    "sha256": "cad8b6a64cc9a8681017a6ec7ea9878f9c942f1af610506610ba3c99284e1cd9"
+  },
+  "CHANGELOG-REVISION-3.txt": {
+    "bytes": 9137,
+    "sha256": "6ba3378c9cf512d7c9182b550114de22a37097976b8b806a46da0190cdf67bc2"
+  },
+  "SOURCE-MANIFEST-REVISION-3.json": {
+    "bytes": 116184,
+    "sha256": "64250913527cb5b3b39ca1ae4f5e9add7e3b658984d513b8d37e6d5607620af8"
+  },
+  "CHANGELOG-REVISION-4.txt": {
+    "bytes": 9399,
+    "sha256": "96781493f134245beac40d25be8e9328944654929b4fc4c1ed665d0a6dcfbf59"
+  },
+  "Discord-Assets/READ-ME.txt": {
+    "bytes": 2080,
+    "sha256": "667f19b22fa55331544614de6e127b4e9f932bead5eeffe44814f483e5ed5048"
+  },
+  "Discord-Assets/montana_logo.png": {
+    "bytes": 1278996,
+    "sha256": "171931af066768a4862b5661ed239ac54711ccd04afc9cc7cae3d5aefc4c9812"
+  },
+  "Discord-Assets/FIX-ICON.txt": {
+    "bytes": 2087,
+    "sha256": "c80cec6ac5e53396f649d725f2cd142a77b1ff10d988baefde0cb31f868fc2cd"
+  },
+  "Release/STATUS.txt": {
+    "bytes": 207,
+    "sha256": "0eeb05483f90075997182b5e505960c6ff45fa9347b9388106a18b036d000f86"
+  },
+  "admin-src/Admin.cs": {
+    "bytes": 35521,
+    "sha256": "aae6138ba19d6ea2bfd20709d7d5315099496f429414d4f1c99ca0444c1f160c"
+  },
+  "admin-src/PUBLIC-KEY-SHA256.txt": {
+    "bytes": 65,
+    "sha256": "331bc86eb1b85b539c97bcc811ea682879f707954d067008dd33786e3ede6765"
+  },
+  "art/minecraft-morning.jpg": {
+    "bytes": 438211,
+    "sha256": "23b51f3498d7c26a94293f5fc44045050f61907e399ee4f548e33711f46a4be2"
+  },
+  "art/soft-sounds-preview.wav": {
+    "bytes": 179090,
+    "sha256": "b1f08a4c61db66465b04e728fd5aef3134718597828a8991e23e198936f2fc9c"
+  },
+  "art/sound-audit.json": {
+    "bytes": 3201,
+    "sha256": "c449f6a9df58ba1c1fc3a6e881c1e8c30ac7e3e6c35c87474b982b0440989b61"
+  },
+  "design-reference/README.txt": {
+    "bytes": 227,
+    "sha256": "c767375fa6ea7cec22aafe67839fc84ade0ad4c2c7b93ddbd678e7219aa9aa62"
+  },
+  "design-reference/admin.html": {
+    "bytes": 587252,
+    "sha256": "71f1e51263e0d97b2d5dc4dcb034d504dc0aa7c42bd0959089c053a8d07cb7b7"
+  },
+  "design-reference/admin.png": {
+    "bytes": 311338,
+    "sha256": "7c7d752a027bd76f1b1488b0fa9ac3597d11186bc8bc894d4d48312c15092372"
+  },
+  "design-reference/launcher.html": {
+    "bytes": 594757,
+    "sha256": "8871aa12bb2d19ac0022c6e31b6b87cf7ff0c060105401f21d7b2ff54c3bc8b8"
+  },
+  "design-reference/launcher.png": {
+    "bytes": 728999,
+    "sha256": "cd8f0df29c08b29b143c7d77de1a1c1dc629d3514c3cee5f65ff0cec514a93ec"
+  },
+  "packaging/Montana.iss": {
+    "bytes": 9165,
+    "sha256": "0e87598953e4c494991b6c419bb6c68f951996b778dfda15733bc92c19ceeb9a"
+  },
+  "packaging/Verify-WebView.ps1": {
+    "bytes": 355,
+    "sha256": "db3b75d7a8a2ae84e6cf91fa4422474d5d3027f45901e58173ff058feda54d31"
+  },
+  "packaging/montana.ico": {
+    "bytes": 419110,
+    "sha256": "d39798b705ef1ad681940e5f4a44dba31b5966553f911b008c279c882321bdce"
+  },
+  "packaging/wizard-small.bmp": {
+    "bytes": 9294,
+    "sha256": "e83e1674174b02a67ad124a56b03d297be716a98d025cee44e5241a2ff2b48db"
+  },
+  "packaging/wizard.bmp": {
+    "bytes": 154542,
+    "sha256": "134e200754dc853bcb29dd6863c4fc5c38fd7e71741f9bd82c22c08294f4f48e"
+  },
+  "project/BUILD-AND-START.bat": {
+    "bytes": 141,
+    "sha256": "a90ea2d6538799f19673c6710235da4db830380547e975f99b269de08e130e9a"
+  },
+  "project/BUILD-NEXT.ps1": {
+    "bytes": 7569,
+    "sha256": "9f9fa1f25a31c9f449a12e883574eed9bf182dac01c849741b0688a959b78d99"
+  },
+  "project/README.txt": {
+    "bytes": 8595,
+    "sha256": "1930f65a0a3c768f00d874312e43223f95733f39e0eeb9aa69a5c239cc45cd57"
+  },
+  "project/compatibility/1.21.11.txt": {
+    "bytes": 1233,
+    "sha256": "a7427f8822915c89cbd056b7329ac0fc5145aa17b1c8886d920c7e652775276a"
+  },
+  "project/launcher/BUILD-AND-START.bat": {
+    "bytes": 47,
+    "sha256": "75e68905b668c047e3d7b42f2727ad17534690866a6afbf46ef6e30f956a283f"
+  },
+  "project/launcher/README.txt": {
+    "bytes": 369,
+    "sha256": "05124649e7a0a58050fdc45090ac70c5f1ea9ce33b8bff124f075d27bb6f525a"
+  },
+  "project/launcher/build-launcher.ps1": {
+    "bytes": 10697,
+    "sha256": "e19e7ab2886b4289271e2688515ed9ef34a51d3f54b08772806ae07c46f2f1b9"
+  },
+  "project/launcher/global.json": {
+    "bytes": 96,
+    "sha256": "c92a4addb2f19b4c3ebc4d71dadd40746ac9394891851ee2a2fc85ba556be349"
+  },
+  "project/launcher/validation-report.json": {
+    "bytes": 1399,
+    "sha256": "ea0b358571367a9af45362c850aa37b7d08288f31b105e2b64dbbc37837f7e18"
+  },
+  "project/tests/ATMOSPHERE-VALIDATION.json": {
+    "bytes": 4740,
+    "sha256": "24a486e8c063bebfe9a1e4f195c926547926a9f8717baedabc36cc1126c5b769"
+  },
+  "project/tests/AtmosphereSelfTest.java": {
+    "bytes": 1624,
+    "sha256": "47937b65cea86a3f300c6603f1ca1f87f7bbb7d60e7843d84d7ee21edc9913be"
+  },
+  "project/tests/FeatureSelfTest.java": {
+    "bytes": 2538,
+    "sha256": "694d174e9a871702616ff53040c9fb3fcfa5b76c575846953c8b2347491566da"
+  },
+  "project/tests/ParseSources.java": {
+    "bytes": 864,
+    "sha256": "f359349845bf1a55d3298f15702388de33032b44789d2e8a9a0426c08a04488b"
+  },
+  "project/tests/TESTS-README.txt": {
+    "bytes": 763,
+    "sha256": "4f0ffbcd01d2dc1ffb1ee84c858fcd2fba9501821165643ea86bd3c3097db061"
+  },
+  "project/tests/atmosphere-compile.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "project/tests/atmosphere-self-tests.log": {
+    "bytes": 115,
+    "sha256": "359b38e41422c0181f34c4970ff95abaec2c29798a2b4b3ea4cd3b63b9c7b111"
+  },
+  "project/tests/candy-mesh.json": {
+    "bytes": 20045,
+    "sha256": "776cdd91ccee6d1341abed6990a855c98dbb810721bd2304cbc812d83eaab386"
+  },
+  "project/tests/check-sky-webgl2.js": {
+    "bytes": 4641,
+    "sha256": "3702cb776c98e535c96114fa005fed8939cdc80360f7320bc2cf252aa51a92f4"
+  },
+  "project/tests/gradle-build.log": {
+    "bytes": 1520,
+    "sha256": "284fd808d2fb3a1bf1a21c1816f773f87c1a15b77cf4b42267792983ff679b04"
+  },
+  "project/tests/shader-tests.log": {
+    "bytes": 86,
+    "sha256": "88b17c1ef97178ba1d28a7ce679d2130a61b6f35449a87fdc43779478e64ed3c"
+  },
+  "project/tests/shader-validation.json": {
+    "bytes": 3363,
+    "sha256": "74da0178543178fe1e3af7849d308d793cfaa3dd922b80fefa19b29e9af8b5f2"
+  },
+  "project/tests/sky-mode-10.png": {
+    "bytes": 106008,
+    "sha256": "2639602b45c412f409cb2d47657833d352f76156bb717f954b9533c7b7ed6be8"
+  },
+  "project/tests/sky-mode-11.png": {
+    "bytes": 78379,
+    "sha256": "dd8ac7010e150c9b4ef4bcd4479e40850eae00db6e562b5f316bc371f75da60f"
+  },
+  "project/tests/sky-mode-8.png": {
+    "bytes": 68492,
+    "sha256": "2215f0496dfcbe166146ed76aa36d34e1a889823312882334412ed63126df1e2"
+  },
+  "project/tests/sky-mode-9.png": {
+    "bytes": 73785,
+    "sha256": "60083e335da3e43ba0a91813f8c4c7c17211c68b525af360de9931c843da2401"
+  },
+  "project/tests/test-output.txt": {
+    "bytes": 33,
+    "sha256": "571cab32d7b23cb559c025b15ec83f80d43dc01b3a72d55a1e91e898d8717926"
+  },
+  "project/tests/validation-report.json": {
+    "bytes": 1399,
+    "sha256": "ea0b358571367a9af45362c850aa37b7d08288f31b105e2b64dbbc37837f7e18"
+  },
+  "project/visuals/build.gradle": {
+    "bytes": 1165,
+    "sha256": "8607f56ae40f330daf2a1ad0218ff89063225ba3e5c2f04adebbff67674f622f"
+  },
+  "project/visuals/gradle.properties": {
+    "bytes": 157,
+    "sha256": "9ad731495522769dce011793fc5ad3ca8efe2a5975a07a45628ceabc40c68930"
+  },
+  "project/visuals/settings.gradle": {
+    "bytes": 165,
+    "sha256": "0ce97290cf3444f24103e08896c9a54684e264574f25d34cfc9efec42a4d5a9f"
+  },
+  "project/visuals/src/main/resources/fabric.mod.json": {
+    "bytes": 482,
+    "sha256": "6985cca1d047219880bf42896f49292896301135c818e90b42b9eed324a27bd7"
+  },
+  "project/visuals/src/main/resources/montana-build.properties": {
+    "bytes": 33,
+    "sha256": "0c8fc6a41596f1dc12dd2847f1c9e953c02dfc2942c5a1dea8f946ad8759666f"
+  },
+  "project/visuals/src/main/resources/montana-winter.mixins.json": {
+    "bytes": 276,
+    "sha256": "36b8ba3b44b009dd0b7961469f681a006db0203e15bf22546a2afdab8a051d40"
+  },
+  "project/visuals/src/main/resources/montana.mixins.json": {
+    "bytes": 1217,
+    "sha256": "32b1ecb9342c13dc7cf13443523318037563193bab3fd2c89ca8e7d12e93923e"
+  },
+  "project/visuals/src/main/resources/META-INF/montana-protection.json": {
+    "bytes": 444,
+    "sha256": "f2d8b1605c03643e7937b15476c08470623c389c3c1ea4b0bc580f1c90a5e3bb"
+  },
+  "project/visuals/src/main/resources/assets/montana/WALLPAPER-SOURCE.txt": {
+    "bytes": 1032,
+    "sha256": "48fdcdc83573afa173e1da64ee1a42bcb45dc01ab2cc8e38202a39f34b41e54a"
+  },
+  "project/visuals/src/main/resources/assets/montana/WALLPAPER_CREDITS.txt": {
+    "bytes": 704,
+    "sha256": "9fa7d7c7d2d6e6837c8fe84fa7a5269cceef55ef0799a7c19654f1ab2b1b1596"
+  },
+  "project/visuals/src/main/resources/assets/montana/icon.png": {
+    "bytes": 2265,
+    "sha256": "1cdffc0ed475174bc8451eabf53779305e17401fe12bebd502a334aa326ace6a"
+  },
+  "project/visuals/src/main/resources/assets/montana/icons.json": {
+    "bytes": 3014,
+    "sha256": "6b38a13d99fd7cfc65d730fa284beb6d06db97bd11492d6572a7155f9ed14094"
+  },
+  "project/visuals/src/main/resources/assets/montana/media-session.ps1": {
+    "bytes": 3221,
+    "sha256": "bd06bf221f1f9919386551891231908324f50de402ea6613caf08b0138c1a6a4"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds.json": {
+    "bytes": 12463,
+    "sha256": "dbf9ae1b613f999724018c54cfcff0aff5aaa9ebd2158b0e4f3b977388ef345c"
+  },
+  "project/visuals/src/main/resources/assets/montana/font/latin.ttf": {
+    "bytes": 68028,
+    "sha256": "a22cb26e48fd79bcb01bf2fc92d36785474dce36d9c544ab0a8868c2657c4a87"
+  },
+  "project/visuals/src/main/resources/assets/montana/font/ui.json": {
+    "bytes": 287,
+    "sha256": "19e09e222526486e99146899361bde518d9f07f8bd2650a007e28bfac6b0f235"
+  },
+  "project/visuals/src/main/resources/assets/montana/font/ui.ttf": {
+    "bytes": 410820,
+    "sha256": "4659bc0c58c5028dd488ec928d41d9265db43d9b669fc14ca8b0832daca7b144"
+  },
+  "project/visuals/src/main/resources/assets/montana/sdf/OFL-Comfortaa.txt": {
+    "bytes": 4426,
+    "sha256": "c1276722229ed1866c84a0ec9eb9db174f091c77ea3a605724ada55c476c0296"
+  },
+  "project/visuals/src/main/resources/assets/montana/sdf/bold.json": {
+    "bytes": 15822,
+    "sha256": "0831419ebc75bd93004a12713c4267d935529e620be491db8f7a0ed76a8c0ea2"
+  },
+  "project/visuals/src/main/resources/assets/montana/sdf/medium.json": {
+    "bytes": 15800,
+    "sha256": "67c7b1d2333421b615e7e69482bc5f7f7407bbd7bd13031eb3462269ede5c646"
+  },
+  "project/visuals/src/main/resources/assets/montana/sdf/rounded.json": {
+    "bytes": 15639,
+    "sha256": "cd648d3300c46fac797ae7f7d8d9eab0fd4b57807f5378b747f896a823a18457"
+  },
+  "project/visuals/src/main/resources/assets/montana/sdf/semibold.json": {
+    "bytes": 15806,
+    "sha256": "7c88641b85dcf43fc7b7fde0d68bb820e6b275c2fcc060b038eddd8fc0e16c18"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/crit.ogg": {
+    "bytes": 5398,
+    "sha256": "c4e793035c0f9dd88a5ee6895e3af71bf290f54eabe3cf34894d73ecbc465724"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/csgo_draw.ogg": {
+    "bytes": 17757,
+    "sha256": "b9cc5a3893fe81bff2ed65e5d736e7b5fe8d1ccddaa70f7de85bff3075fae702"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/csgo_hit_1.ogg": {
+    "bytes": 15800,
+    "sha256": "b185d309556634ae551dfa891eab4f89bc2fbe10afb89258b9aa5ac2e99af23f"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/csgo_hit_2.ogg": {
+    "bytes": 15400,
+    "sha256": "ef42e9f22380390e16f380c1c3ae5775ac6aba2c4e58dd13405176f0ba54a0cf"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/csgo_swing_1.ogg": {
+    "bytes": 14381,
+    "sha256": "f336e0c47a802d965c8698c17dbe3e1236762fc2e9ad3bb02944bef1537ffa8f"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/csgo_swing_2.ogg": {
+    "bytes": 14606,
+    "sha256": "29b6a81832b2622efea52338b4daba4474013ab00d1900f91e1bcb6fc74ea34b"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/csgo_wall.ogg": {
+    "bytes": 16933,
+    "sha256": "7af9829e28db026ae79716dc6cf54dfa2f1b6195729768ac49618c0982889b12"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/hit.ogg": {
+    "bytes": 4798,
+    "sha256": "205fb49ed45470ccccb87b1a1c60d3c8d71888e4563c2f9960b2ce8fa9463a54"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/jump.ogg": {
+    "bytes": 5401,
+    "sha256": "8cd64243f50b2ee536b38f3fcd5ffcf2914bf68c77b2a364326ac5b09bd4d304"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/kill.ogg": {
+    "bytes": 10667,
+    "sha256": "2e56a2865498500202158dd46536a4970cc85523c76c6c61f75053caf91b27bb"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/knife_butterfly_draw.ogg": {
+    "bytes": 14262,
+    "sha256": "7556bdfacb9e112856839ce5a00f7638169295a21b56e0b97ce75ec710c4ad5c"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/knife_butterfly_inspect.ogg": {
+    "bytes": 16124,
+    "sha256": "a807fca47db5658ca33188624c852802f78bd14f1055b965cfab08de396bb996"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/knife_draw.ogg": {
+    "bytes": 5996,
+    "sha256": "2d16de3303b5df3db38e5a1253bcb17f63b83eff73910b7927c3afd6c9532273"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/knife_hit.ogg": {
+    "bytes": 5403,
+    "sha256": "8384104237989d306d3febfe4a1cae8c2a679f2a7062007c38204d01d9eac5c9"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/knife_inspect.ogg": {
+    "bytes": 5514,
+    "sha256": "155877c63879c9bf2ebe3d12b1dc1e7fb4a897bea74e9759b5c2f001db4bff0b"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/knife_swing.ogg": {
+    "bytes": 5615,
+    "sha256": "d518a919291b68bf1c17d6feab5c438a3b5d876afffd4c6e185559feaee42bdd"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/mark.ogg": {
+    "bytes": 6605,
+    "sha256": "14dac97abd8db9a89a28fc87317e4f587667e61adfe7d50560c739298844b8f7"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/montana_knife_butterfly_draw.ogg": {
+    "bytes": 9046,
+    "sha256": "5d1065d7c57ea66b3063edd6439ba94ac4bafe40e8d8ed3742ca3fad5d94eb59"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/montana_knife_butterfly_inspect.ogg": {
+    "bytes": 11675,
+    "sha256": "ee2bf8b862a1eeaeeecd97a586718c31c708435b93e104714a9d39cb8d4500b6"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/montana_knife_draw.ogg": {
+    "bytes": 7176,
+    "sha256": "0f6e2839edfd2f190c447b9e8e86122f109b6befb4b14ac18c5143103da17db8"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/montana_knife_impact.ogg": {
+    "bytes": 5503,
+    "sha256": "b42fb7e30ca2ed297f097558edfd79193f95e55bcb9747218333b5fb0ec1ae90"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/montana_knife_inspect.ogg": {
+    "bytes": 9012,
+    "sha256": "6fb25682e992e40759ac6a3cc92d285ea16367f23a98761d1903e62ba527db52"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/montana_knife_slash.ogg": {
+    "bytes": 5707,
+    "sha256": "3ce579258fbdd1a409603ca70ce27789cd160bc509350795f1b4617e1d904c8c"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/notify.ogg": {
+    "bytes": 4752,
+    "sha256": "e48743edfdc8fff0186a567b67aece5200713a42e39b6107b4ff93f5c747a3a2"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/ui_click.ogg": {
+    "bytes": 4281,
+    "sha256": "f2cf2804572502540d9ed8a009ffaf32e155b93328b3929f5933e01d799fc765"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/ui_close.ogg": {
+    "bytes": 4952,
+    "sha256": "13dca8b5abb07493bb5ecc1e6ba6fe3b650a4a7dc249dfb65f9690242923e439"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/ui_hover.ogg": {
+    "bytes": 4276,
+    "sha256": "af26ac0aa86c7e91fa0ba29a2ea6ea98657c4f03a0e0412249895359de2919c9"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/ui_open.ogg": {
+    "bytes": 5085,
+    "sha256": "915358523f84a0528cc323cb3feb25d1b6be02581e5accf8d37909be377bcd4e"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/ui_slider.ogg": {
+    "bytes": 4313,
+    "sha256": "3668a3bde49efd878b1e98f05a9fca055d00020abf651ac9a55b1268f1e92510"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/ui_toggle_off.ogg": {
+    "bytes": 4473,
+    "sha256": "91b33038244689591ff65ea721a9425609e8554408141e0b45f882f37fe954ad"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/ui_toggle_on.ogg": {
+    "bytes": 4499,
+    "sha256": "3310cd9b78dec4fd9535e1f65b18128cf17c9d04b1a3b3645c7d7722f7729c76"
+  },
+  "project/visuals/src/main/resources/assets/montana/textures/icons.png": {
+    "bytes": 318744,
+    "sha256": "fd76147e6e069d5d3143d1cfa5e18752793586990e9a6f03a5b4e5c24f3a6068"
+  },
+  "project/visuals/src/main/resources/assets/montana/wallpaper/winter.mvw": {
+    "bytes": 16965557,
+    "sha256": "5d8d3ac870d09a61ca1c88a00b90e75a2815b893728f5265bf6cdf7985987a82"
+  },
+  "project/visuals/src/main/resources/assets/montana/wallpapers/winter_evening.mvw": {
+    "bytes": 16965557,
+    "sha256": "5d8d3ac870d09a61ca1c88a00b90e75a2815b893728f5265bf6cdf7985987a82"
+  },
+  "project/visuals/src/main/resources/assets/montana/textures/cosmetics/accessory_cloth.png": {
+    "bytes": 5378,
+    "sha256": "713b9151a0db96a6a2d8f6f5aa1bcde39c126d0e95aee4bab02586a815537d1f"
+  },
+  "project/visuals/src/main/resources/assets/montana/textures/cosmetics/accessory_dark.png": {
+    "bytes": 5272,
+    "sha256": "8e6cadfd18ba9f4935d39e8c4bb77a9879a20a6e2288e561867e5a055a7d5d53"
+  },
+  "project/visuals/src/main/resources/assets/montana/textures/cosmetics/accessory_gold.png": {
+    "bytes": 5302,
+    "sha256": "332fbdc68cf762ae7057e5cab308d94662915fa33cb0e39ad2bd7f6c94a03ad3"
+  },
+  "project/visuals/src/main/resources/assets/montana/textures/cosmetics/accessory_holiday.png": {
+    "bytes": 1750,
+    "sha256": "fe43254dba34f6558852e5f04b19aa264b2d36ed0a26cdcb9f54b78d4c162b51"
+  },
+  "project/visuals/src/main/resources/assets/montana/textures/cosmetics/accessory_leaf.png": {
+    "bytes": 5347,
+    "sha256": "4f8ea9d381e8d5015d3bc70fc034cb4d978899ca77860789a88a295a73af0713"
+  },
+  "project/visuals/src/main/resources/assets/montana/textures/cosmetics/accessory_purple.png": {
+    "bytes": 5362,
+    "sha256": "d6540472860d2129f4d6b8f9660c0d0be07c6dd835980674fbeca66559dc5298"
+  },
+  "project/visuals/src/main/resources/assets/montana/textures/cosmetics/accessory_xmas.png": {
+    "bytes": 7526,
+    "sha256": "bcf726145a03dacbddc23fc93c2d693484ac4b1b05b389ff895fb340c79dd8b6"
+  },
+  "project/visuals/src/main/resources/assets/montana/textures/cosmetics/cape_dark.png": {
+    "bytes": 305,
+    "sha256": "1471d336d871da59deae9755e3d4c0aae97e3669a9e64141cfe6c2527accb07f"
+  },
+  "project/visuals/src/main/resources/assets/montana/textures/cosmetics/cape_silver.png": {
+    "bytes": 307,
+    "sha256": "8b4638634ee755a7ee55bd7d42d44af3e64dcee7085e7fb1e9d02656b20e1a7a"
+  },
+  "project/visuals/src/main/resources/assets/montana/textures/cosmetics/wing_north.png": {
+    "bytes": 884,
+    "sha256": "3ff0b90ec876b56dafa86b961dae0f17b0bdfd4067c887685a91178c7ca80a19"
+  },
+  "project/visuals/src/main/resources/assets/montana/textures/cosmetics/wing_shadow.png": {
+    "bytes": 869,
+    "sha256": "5596cfbe592293f726b66fc446a19fdb9d91eabd5602cd8048a5ee5b249e0f35"
+  },
+  "project/visuals/src/main/resources/assets/montana/textures/font/bold.png": {
+    "bytes": 266192,
+    "sha256": "5609b5a7ed062625eec657cdf94588e7d9a6ed44dff92372f83cbedd8904a089"
+  },
+  "project/visuals/src/main/resources/assets/montana/textures/font/medium.png": {
+    "bytes": 259884,
+    "sha256": "cf368f99cc51a89deb5bc4e22eabc7f43a34d66b573c1b62cded92f24783d70d"
+  },
+  "project/visuals/src/main/resources/assets/montana/textures/font/rounded.png": {
+    "bytes": 286805,
+    "sha256": "6475a6b66d2229407cb904b1305947ab4b6a5612ce0450f7c1e4a13f6dda0714"
+  },
+  "project/visuals/src/main/resources/assets/montana/textures/font/semibold.png": {
+    "bytes": 263885,
+    "sha256": "a8fa056f51240f8fffeee76bf25ba6d027af4aa32978405f77b36523dfea72cb"
+  },
+  "project/visuals/src/main/resources/assets/montana/textures/gui/landscape.png": {
+    "bytes": 2135392,
+    "sha256": "922c99021e8d9055e668c804e2082a8b7895348247c75c90a863922d72cbc063"
+  },
+  "project/visuals/src/main/resources/assets/montana/textures/gui/liquid_marble.png": {
+    "bytes": 2464630,
+    "sha256": "6d86b05371f4e5e0b633e6081a9bdeb5472042fe8b19feaaed8c08ee96ceeef7"
+  },
+  "project/visuals/src/main/resources/assets/montana/textures/gui/lock_reference.png": {
+    "bytes": 967485,
+    "sha256": "09ba8fa7ca8b02934288d9b9e5fc513c8d135f970466dd5a563646eeb4819e3d"
+  },
+  "project/visuals/src/main/resources/assets/montana/textures/gui/minecraft_dusk.png": {
+    "bytes": 1550042,
+    "sha256": "8e5a67ccade863519d29ebed9b51501d3e2e61343217093b44cc31a51821fce7"
+  },
+  "project/visuals/src/main/resources/assets/montana/textures/gui/minecraft_morning.png": {
+    "bytes": 1875224,
+    "sha256": "0f5569ad991e1100a56c5091c94f82570cf2115218f397fac4c062b7022a94f3"
+  },
+  "project/visuals/src/main/resources/assets/montana/textures/gui/newyear_night.png": {
+    "bytes": 2287648,
+    "sha256": "f93bf4934e34f11743a27e473a815ce3c5533079e21eccb4c54fb5fb22f00265"
+  },
+  "project/visuals/src/main/resources/assets/montana/textures/gui/newyear_tree.png": {
+    "bytes": 2446308,
+    "sha256": "e517d102bc7d5c4bde8545a4a6e63ee4d41ee39a455cf3adaecfb43bf22c2ad2"
+  },
+  "project/visuals/src/main/resources/assets/montana/textures/gui/purple_liquid.png": {
+    "bytes": 2464630,
+    "sha256": "6d86b05371f4e5e0b633e6081a9bdeb5472042fe8b19feaaed8c08ee96ceeef7"
+  },
+  "project/visuals/src/main/resources/assets/montana/textures/gui/rose_landscape.png": {
+    "bytes": 1821199,
+    "sha256": "dbadb2aca64b0b6d25051dfa9cab3294a21291b90c814aa0ea35bb87079369da"
+  },
+  "project/visuals/src/main/resources/assets/montana/textures/gui/sakura.png": {
+    "bytes": 1029188,
+    "sha256": "b45726c8907216f42630e79e8c27dd992331a8062fc8ee1280350fc95e81478f"
+  },
+  "project/visuals/src/main/resources/assets/montana/textures/gui/splash_logo.png": {
+    "bytes": 11786,
+    "sha256": "41d306f9d09dee04cddabf2486e28d892a732ed7c84138638207fe93d50acb95"
+  },
+  "project/visuals/src/main/resources/assets/montana/textures/gui/violet_chrome.png": {
+    "bytes": 2269854,
+    "sha256": "51336c4d55466184e3a075d4481036f389001739c67b6a43927d12c0c7e408b9"
+  },
+  "project/visuals/src/main/resources/assets/montana/textures/gui/wallpaper_atlas.png": {
+    "bytes": 5146241,
+    "sha256": "a7aed7a0026bf93138d1f7bd11fe8b6cecf3d82250d5dcaae07198eb22fb2d71"
+  },
+  "project/visuals/src/main/resources/assets/montana/textures/gui/winter.png": {
+    "bytes": 4720768,
+    "sha256": "e0f9778f51dbd0269eaa7b3ccc04db742ad43311172aa8061e66fa179337cb90"
+  },
+  "project/visuals/src/main/resources/assets/montana/textures/misc/lens_bokeh.png": {
+    "bytes": 54972,
+    "sha256": "3547677543ed65472f1a324b4bfa9935c8f1b0f3aca8f405b73c8b803098836a"
+  },
+  "project/visuals/src/main/resources/assets/montana/textures/misc/lens_bokeh.png.mcmeta": {
+    "bytes": 42,
+    "sha256": "272995a11ec2aa23d61dc158149000eb2c953a40382a0d49752fe789e1060f31"
+  },
+  "project/visuals/src/main/resources/assets/montana/textures/misc/snowflakes.png": {
+    "bytes": 122959,
+    "sha256": "753c5eb18ea7b5ca949503ef79221624f33aad4d9bb2369fae9e78f35a6b5753"
+  },
+  "project/visuals/src/main/resources/assets/montana/textures/misc/snowflakes.png.mcmeta": {
+    "bytes": 39,
+    "sha256": "744695a9bf2559346c3adc641195aa7472ffc02afe117f08cb67f36a7096bd85"
+  },
+  "project/visuals/src/main/resources/assets/montana/textures/misc/white.png": {
+    "bytes": 78,
+    "sha256": "168b8b2e81aec05759d67532d962380f5df5006429479777dea01a0b7296e4bf"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/damage/crit1.ogg": {
+    "bytes": 19034,
+    "sha256": "75e1a63eec9959d09d353b43d5acdd7054e047b2057836705c9adf0bfc89d11f"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/damage/crit1old.ogg": {
+    "bytes": 19034,
+    "sha256": "75e1a63eec9959d09d353b43d5acdd7054e047b2057836705c9adf0bfc89d11f"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/damage/crit2.ogg": {
+    "bytes": 15812,
+    "sha256": "f7f1ea9fd32c92eb103b4b90332f50bb981d75658e7edf6446c83b875b990ecb"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/damage/crit2old.ogg": {
+    "bytes": 15812,
+    "sha256": "f7f1ea9fd32c92eb103b4b90332f50bb981d75658e7edf6446c83b875b990ecb"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/damage/crit3.ogg": {
+    "bytes": 16394,
+    "sha256": "af24f47c8e38b860b638b22fe9340df564ca363d2e3fba4acd38668933af59b7"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/damage/crit3old.ogg": {
+    "bytes": 16394,
+    "sha256": "af24f47c8e38b860b638b22fe9340df564ca363d2e3fba4acd38668933af59b7"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/damage/hit1.ogg": {
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/damage/hit2.ogg": {
+    "bytes": 8205,
+    "sha256": "52c9b636c843ccd307d9d483273c380e9a22f8132ee53cace597dba6788fd844"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/damage/hit3.ogg": {
+    "bytes": 6716,
+    "sha256": "d7147d43f3631ece941419774b3b631cb27c6a0345a4ee8b55e022559360796e"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/damage/hit4.ogg": {
+    "bytes": 8205,
+    "sha256": "5d1887721c00f051a9bacb862fce909c1a8e5d36be3c0a1a3bbbe72876d3b456"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/cloth1.ogg": {
+    "bytes": 5135,
+    "sha256": "be92a8140b8aab717e23a7979a646a8daabd598ccdbb08949e0cf78069289361"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/cloth2.ogg": {
+    "bytes": 5061,
+    "sha256": "55800a8e76ba04e2e7bc01785d86cf6ef1c3be1687f55576894faf16bd0f14f0"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/cloth3.ogg": {
+    "bytes": 5473,
+    "sha256": "ca73c6e22727e69258d97d78a8c4e4c587edb4c0dde6dd70d5c618d9fd5f05f7"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/cloth4.ogg": {
+    "bytes": 5135,
+    "sha256": "be92a8140b8aab717e23a7979a646a8daabd598ccdbb08949e0cf78069289361"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/grass1.ogg": {
+    "bytes": 5135,
+    "sha256": "be92a8140b8aab717e23a7979a646a8daabd598ccdbb08949e0cf78069289361"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/grass2.ogg": {
+    "bytes": 5061,
+    "sha256": "55800a8e76ba04e2e7bc01785d86cf6ef1c3be1687f55576894faf16bd0f14f0"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/grass3.ogg": {
+    "bytes": 5473,
+    "sha256": "ca73c6e22727e69258d97d78a8c4e4c587edb4c0dde6dd70d5c618d9fd5f05f7"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/grass4.ogg": {
+    "bytes": 5135,
+    "sha256": "be92a8140b8aab717e23a7979a646a8daabd598ccdbb08949e0cf78069289361"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/gravel1.ogg": {
+    "bytes": 5135,
+    "sha256": "be92a8140b8aab717e23a7979a646a8daabd598ccdbb08949e0cf78069289361"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/gravel2.ogg": {
+    "bytes": 5061,
+    "sha256": "55800a8e76ba04e2e7bc01785d86cf6ef1c3be1687f55576894faf16bd0f14f0"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/gravel3.ogg": {
+    "bytes": 5473,
+    "sha256": "ca73c6e22727e69258d97d78a8c4e4c587edb4c0dde6dd70d5c618d9fd5f05f7"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/gravel4.ogg": {
+    "bytes": 5135,
+    "sha256": "be92a8140b8aab717e23a7979a646a8daabd598ccdbb08949e0cf78069289361"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/sand1.ogg": {
+    "bytes": 5135,
+    "sha256": "be92a8140b8aab717e23a7979a646a8daabd598ccdbb08949e0cf78069289361"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/sand2.ogg": {
+    "bytes": 5061,
+    "sha256": "55800a8e76ba04e2e7bc01785d86cf6ef1c3be1687f55576894faf16bd0f14f0"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/sand3.ogg": {
+    "bytes": 5473,
+    "sha256": "ca73c6e22727e69258d97d78a8c4e4c587edb4c0dde6dd70d5c618d9fd5f05f7"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/sand4.ogg": {
+    "bytes": 5135,
+    "sha256": "be92a8140b8aab717e23a7979a646a8daabd598ccdbb08949e0cf78069289361"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/snow1.ogg": {
+    "bytes": 5135,
+    "sha256": "be92a8140b8aab717e23a7979a646a8daabd598ccdbb08949e0cf78069289361"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/snow2.ogg": {
+    "bytes": 5061,
+    "sha256": "55800a8e76ba04e2e7bc01785d86cf6ef1c3be1687f55576894faf16bd0f14f0"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/snow3.ogg": {
+    "bytes": 5473,
+    "sha256": "ca73c6e22727e69258d97d78a8c4e4c587edb4c0dde6dd70d5c618d9fd5f05f7"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/snow4.ogg": {
+    "bytes": 5135,
+    "sha256": "be92a8140b8aab717e23a7979a646a8daabd598ccdbb08949e0cf78069289361"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/stone1.ogg": {
+    "bytes": 5530,
+    "sha256": "477f0670e74eafe224ca0215afa12e976e80dae3686210af97f52737906e5abd"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/stone2.ogg": {
+    "bytes": 5231,
+    "sha256": "d7bbd207704c2de8db36acc729300f815ab5467dff259b79843a2e1148225193"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/stone3.ogg": {
+    "bytes": 5187,
+    "sha256": "d47547178d56fde1bc321f17c71751448e72f29477a5c861d48e286f2eea82b5"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/stone4.ogg": {
+    "bytes": 5530,
+    "sha256": "477f0670e74eafe224ca0215afa12e976e80dae3686210af97f52737906e5abd"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/stone5.ogg": {
+    "bytes": 7578,
+    "sha256": "e82754569efb471aa86d549fbdbed7b9ae4fd13ff32144a5e0bdacc753e5ac0f"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/wood1.ogg": {
+    "bytes": 5135,
+    "sha256": "be92a8140b8aab717e23a7979a646a8daabd598ccdbb08949e0cf78069289361"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/wood2.ogg": {
+    "bytes": 5061,
+    "sha256": "55800a8e76ba04e2e7bc01785d86cf6ef1c3be1687f55576894faf16bd0f14f0"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/wood3.ogg": {
+    "bytes": 5473,
+    "sha256": "ca73c6e22727e69258d97d78a8c4e4c587edb4c0dde6dd70d5c618d9fd5f05f7"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/dig/wood4.ogg": {
+    "bytes": 5135,
+    "sha256": "be92a8140b8aab717e23a7979a646a8daabd598ccdbb08949e0cf78069289361"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/fire/fire.ogg": {
+    "bytes": 131312,
+    "sha256": "8a37d7939d1278837252b8a94ecd7a16861883ba69f5b889d6ce65ba8f0bc7c3"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/fire/ignite.ogg": {
+    "bytes": 34944,
+    "sha256": "36e898b0ff1b6066bae31c0f7a75ad182579688cff5cd8304d53e3dbe4bd017f"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/liquid/splash.ogg": {
+    "bytes": 62131,
+    "sha256": "f96c284db010ea3a8d5797824343928bdcb20495835bf317e41fc302e2d54841"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/liquid/water.ogg": {
+    "bytes": 128958,
+    "sha256": "7061097d6ab04a243bf678f4923a0eb26c863ea759a84c91c8c24b04363aa7b8"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/anvil_break.ogg": {
+    "bytes": 87642,
+    "sha256": "d969d505078a030867d6e8092c8918c26d7d6190c2233781dcf5efc5028732d3"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/anvil_land.ogg": {
+    "bytes": 45343,
+    "sha256": "dc8e1f50d52e52699450388089da779538a6208d496b6d1baf98aca5bc3b4f12"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/anvil_use.ogg": {
+    "bytes": 25693,
+    "sha256": "f3f218c11eb23a08048c7716bb65426bb3e5e62605c8dd867735267f11ee91da"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/bow.ogg": {
+    "bytes": 10409,
+    "sha256": "03d2bf911aab0f0cb82bc8cc18e6cf170222978000631327e288b6fd5d6a78c9"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/bowhit1.ogg": {
+    "bytes": 9587,
+    "sha256": "2a8cf3d4c3fe42a335dead8f359363bd911560f30b4f05dc08b9c6a3132a5663"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/bowhit2.ogg": {
+    "bytes": 9587,
+    "sha256": "2a8cf3d4c3fe42a335dead8f359363bd911560f30b4f05dc08b9c6a3132a5663"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/bowhit3.ogg": {
+    "bytes": 9587,
+    "sha256": "2a8cf3d4c3fe42a335dead8f359363bd911560f30b4f05dc08b9c6a3132a5663"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/bowhit4.ogg": {
+    "bytes": 9587,
+    "sha256": "2a8cf3d4c3fe42a335dead8f359363bd911560f30b4f05dc08b9c6a3132a5663"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/break.ogg": {
+    "bytes": 10795,
+    "sha256": "098509a2809686472ce684130dde7bdd755cf4c716196966442c4ba167b48b4c"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/burp.ogg": {
+    "bytes": 6422,
+    "sha256": "41c573042fbc5fb1ad70b007097c2e8d943d347474a6774f953fcba71b801676"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/chestclosed.ogg": {
+    "bytes": 8743,
+    "sha256": "85df52a5a8d6a1729a4e242e663d51c28f0113171a18ca4ddaa10d504aa301db"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/chestopen.ogg": {
+    "bytes": 8898,
+    "sha256": "90ef4d949767100828e1eca629364acd3e988b923f05e3475a5e8e687af5008c"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/click.ogg": {
+    "bytes": 19828,
+    "sha256": "b55fb94ec071ac0aae6ed7b7d688b5b4af54bb71d776d35c240976992af018fd"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/click_old.ogg": {
+    "bytes": 5649,
+    "sha256": "3ff7d17a43c0c4ecb2756611dad78b9f76b48e18234137b8812735f7bb9d671f"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/click_stereo.ogg": {
+    "bytes": 19828,
+    "sha256": "b55fb94ec071ac0aae6ed7b7d688b5b4af54bb71d776d35c240976992af018fd"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/creeperfuse.ogg": {
+    "bytes": 28018,
+    "sha256": "f44c301f900abd6b029ad9e5e88da03b9f6e57f4090e4ebb9c45981805ae7f5e"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/door_close.ogg": {
+    "bytes": 12301,
+    "sha256": "48bbeddffb1a8a2eb019a7ff6c2d7dffca612d48e0dfc18cc06957e6d35b7f97"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/door_open.ogg": {
+    "bytes": 12627,
+    "sha256": "676553911aee86a29cb95ef1457f60dc5871c4f983a7daba362a369731ffb1cf"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/drink.ogg": {
+    "bytes": 13080,
+    "sha256": "ef7c00706ea22146e93a46521ccc1f52f64a8d6095e3298ad9fd2536eefcca89"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/eat1.ogg": {
+    "bytes": 6809,
+    "sha256": "0ea9d258ed3467975405beb67afaa34676a75a73b3e03acea4b27c389b3a9a54"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/eat2.ogg": {
+    "bytes": 6662,
+    "sha256": "5508bc4493b8651b68530d00d0ffc0ae140ea8b452042c23fac4daf0fe3b735c"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/eat3.ogg": {
+    "bytes": 6202,
+    "sha256": "696bb2c0bbcf1670c8442036f9f0fb619b11d8897592113aefee9182dd1ad810"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/explode1.ogg": {
+    "bytes": 18137,
+    "sha256": "9fd74cffbaae9ecc23f404ffb050fdd729f05a794115f1892db57dd0045f6357"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/explode2.ogg": {
+    "bytes": 18137,
+    "sha256": "9fd74cffbaae9ecc23f404ffb050fdd729f05a794115f1892db57dd0045f6357"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/explode3.ogg": {
+    "bytes": 18137,
+    "sha256": "9fd74cffbaae9ecc23f404ffb050fdd729f05a794115f1892db57dd0045f6357"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/explode4.ogg": {
+    "bytes": 18137,
+    "sha256": "9fd74cffbaae9ecc23f404ffb050fdd729f05a794115f1892db57dd0045f6357"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/fizz.ogg": {
+    "bytes": 17002,
+    "sha256": "32c42c9c46b99b40191ab10dca9096ff7d7fc05f69276b418a4ae244f08e319e"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/fuse.ogg": {
+    "bytes": 28282,
+    "sha256": "630c1ca84ff3e2676772c587b61b584b04e7bea167675c2a1e52a106357c0ab7"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/glass1.ogg": {
+    "bytes": 33078,
+    "sha256": "457ecbfd353cd33ef7e4067bbff1385332cc8f8d9718ddadd4678e807fcbc92b"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/glass2.ogg": {
+    "bytes": 33078,
+    "sha256": "457ecbfd353cd33ef7e4067bbff1385332cc8f8d9718ddadd4678e807fcbc92b"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/glass3.ogg": {
+    "bytes": 33078,
+    "sha256": "457ecbfd353cd33ef7e4067bbff1385332cc8f8d9718ddadd4678e807fcbc92b"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/levelup.ogg": {
+    "bytes": 16851,
+    "sha256": "0db957268b7bfcb5540eb6f0d483470f63e8dd4f44fb1e0914ff5f6f58d7a2ec"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/orb.ogg": {
+    "bytes": 6965,
+    "sha256": "a78d8197cdaf3745da1462ae37e4876116af91bce552850141031a2693e38572"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/pop.ogg": {
+    "bytes": 5430,
+    "sha256": "5d57a99461aea725d69bfc1ca5f7cee34c7e9287532cf13a1cbfa9d7201d8be2"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/random/successful_hit.ogg": {
+    "bytes": 9302,
+    "sha256": "bebeae4bb08e6632198b1f4b14ffdb4bb7fc7b5915295b3005a507df1e05f447"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/grass1.ogg": {
+    "bytes": 19273,
+    "sha256": "4273a268fe4e08c2cc9f543e14552e11b3c039b947590a532c257b2e995ffff6"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/grass2.ogg": {
+    "bytes": 19041,
+    "sha256": "6fa883f0171375410c2d259d958e440870b1660c92d51ddfc4d6763e4abcf335"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/grass3.ogg": {
+    "bytes": 19333,
+    "sha256": "1dcc4fe6678829c5b45365173e8f0ce0dff45029f333c6b63c9edcdc8919bd37"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/grass4.ogg": {
+    "bytes": 20038,
+    "sha256": "d315faab387b76c60edfb7e41f1f314b8ca3570ead0b66843ef04b3e437d6431"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/gravel1.ogg": {
+    "bytes": 8003,
+    "sha256": "d5e8a00b5d18d3726aeee6f2184bbd898eac5e57f0490e17c6c70063514db533"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/gravel2.ogg": {
+    "bytes": 9068,
+    "sha256": "dbae4b75d3eca51d5524f454b53e52b384a4a87aa4bac7a083127acd8181d422"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/gravel3.ogg": {
+    "bytes": 8186,
+    "sha256": "576a6df98454792eac4a2efde86fc44e370a12f91a1d83fefaf2d53e7e1fffc4"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/gravel4.ogg": {
+    "bytes": 8715,
+    "sha256": "4fcc70c8bf02da638a51615df110e5232a2055b27e4791e0e0cdbc289d2a848d"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/ladder1.ogg": {
+    "bytes": 18797,
+    "sha256": "6f639dd3730bafcd2c2d283dc2acf21620467dd68213cfeca060b35654e218a9"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/ladder2.ogg": {
+    "bytes": 20794,
+    "sha256": "80921683598578a37b33dc1faa863ecc63cdee2674f4aea415392297b0f8df06"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/ladder3.ogg": {
+    "bytes": 21564,
+    "sha256": "754c5e92e98eaf5989826b31aaaf2ecce54d1818a5aa722b0319f790f595765a"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/ladder4.ogg": {
+    "bytes": 20284,
+    "sha256": "3571b12c4e49e309005f81a89cbd2a1bc933fbe3e0f8b57030b31c7f3f9c6c08"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/ladder5.ogg": {
+    "bytes": 20794,
+    "sha256": "80921683598578a37b33dc1faa863ecc63cdee2674f4aea415392297b0f8df06"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/sand1.ogg": {
+    "bytes": 9166,
+    "sha256": "21eb3175a2150f68c1800527859c1b6f2ada58235836b27b2f1a034cb83f6e04"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/sand2.ogg": {
+    "bytes": 9399,
+    "sha256": "5b85dcd233d17dded993c818fdfefc93dcc32623622a0917e77dfbaf7858ecc9"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/sand3.ogg": {
+    "bytes": 9569,
+    "sha256": "589a9ec75e2673ffe997db923732744136fdc90344f89f95580e7d256b859d09"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/sand4.ogg": {
+    "bytes": 9351,
+    "sha256": "a06f6d7bf81d9a111bf060f5fc733821a864644395a011e308db8c9175be3fd0"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/snow1.ogg": {
+    "bytes": 15909,
+    "sha256": "78c0900206e62d86c00d7077f41a713944281148d0de6935a8d7b29237c5a565"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/snow2.ogg": {
+    "bytes": 14240,
+    "sha256": "5977cf3cb0a5d415eba01ebe68909d2527799ad645d0a4ecdf5ca2a3186af476"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/snow3.ogg": {
+    "bytes": 12918,
+    "sha256": "208e64a67ad04960afea56a6cbb5740200b93c02f7ef499c18a217865f49b5fb"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/snow4.ogg": {
+    "bytes": 16442,
+    "sha256": "dff68398ac51a8939e9a4cdc3b68031cf9ccb07df41a508e3bc3089b6550bd50"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/stone1.ogg": {
+    "bytes": 8010,
+    "sha256": "c277bb88f30cc84ef552d18ef6a8e343864125cd8eed84ec7092728e9d3df53f"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/stone2.ogg": {
+    "bytes": 6297,
+    "sha256": "d2e1991abc5c5d765f75836c21eb33449349d3cde928c46fe610ea03647e1097"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/stone3.ogg": {
+    "bytes": 7472,
+    "sha256": "1101276ae24721d2bc6b6d7b793fe4e762434c9694de007daf6f5e894630ae69"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/stone4.ogg": {
+    "bytes": 7109,
+    "sha256": "9ab17d61da1562af227521297ffa43027bb767ee3eef86395261f07cd2e90e75"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/wood1.ogg": {
+    "bytes": 7093,
+    "sha256": "aafe90cd4fd927564d47c5bac21068e1c76ed79daa402bb75e37b14572c54a42"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/wood2.ogg": {
+    "bytes": 6746,
+    "sha256": "cb8670a3a401aa58238c38f47dcf039c2ace584eafd85033cf9edb0285137040"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/wood3.ogg": {
+    "bytes": 6638,
+    "sha256": "a2c19f98e3474a66b8943998f6cc2af8e3b31ddbe2be662d99ba64ed8b812f40"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/step/wood4.ogg": {
+    "bytes": 6954,
+    "sha256": "2e0ed665d3fea91b48f1577178e3cb3f2328f067f9a6d04ff5c1b366a04e3d50"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/mob/wither/death.ogg": {
+    "bytes": 99888,
+    "sha256": "02aa4ce44e5b56f4ddc9073b2ec4f932a13bae05899eea54a673ad714a92668d"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/item/totem/use_totem.ogg": {
+    "bytes": 39458,
+    "sha256": "93ec5a7b41ac04f0814e5d3c424a36ebab757336c1a93c0a2a8264afc59e8d97"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/crit1.ogg": {
+    "bytes": 19034,
+    "sha256": "75e1a63eec9959d09d353b43d5acdd7054e047b2057836705c9adf0bfc89d11f"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/crit1old.ogg": {
+    "bytes": 19034,
+    "sha256": "75e1a63eec9959d09d353b43d5acdd7054e047b2057836705c9adf0bfc89d11f"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/crit2.ogg": {
+    "bytes": 15812,
+    "sha256": "f7f1ea9fd32c92eb103b4b90332f50bb981d75658e7edf6446c83b875b990ecb"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/crit2old.ogg": {
+    "bytes": 15812,
+    "sha256": "f7f1ea9fd32c92eb103b4b90332f50bb981d75658e7edf6446c83b875b990ecb"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/crit3.ogg": {
+    "bytes": 16394,
+    "sha256": "af24f47c8e38b860b638b22fe9340df564ca363d2e3fba4acd38668933af59b7"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/crit3old.ogg": {
+    "bytes": 16394,
+    "sha256": "af24f47c8e38b860b638b22fe9340df564ca363d2e3fba4acd38668933af59b7"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/knockback1.ogg": {
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/knockback2.ogg": {
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/knockback3.ogg": {
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/knockback4.ogg": {
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/strong1.ogg": {
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/strong2.ogg": {
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/strong3.ogg": {
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/strong4.ogg": {
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/strong5.ogg": {
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/strong6.ogg": {
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/sweep1.ogg": {
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/sweep2.ogg": {
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/sweep3.ogg": {
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/sweep4.ogg": {
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/sweep5.ogg": {
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/sweep6.ogg": {
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/sweep7.ogg": {
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/weak1.ogg": {
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/weak2.ogg": {
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/weak3.ogg": {
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/attack/weak4.ogg": {
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/hurt/fire_hurt1.ogg": {
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/hurt/fire_hurt2.ogg": {
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  "project/visuals/src/main/resources/assets/montana/sounds/userpack/entity/player/hurt/fire_hurt3.ogg": {
+    "bytes": 10797,
+    "sha256": "3c18b283e84936e26081caf13ad26e7e108e04d043521b631bb21d219d2dd70d"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/blur.fsh": {
+    "bytes": 753,
+    "sha256": "e0afbe73148d1a7ec4338fdc4f522650e3e8cfcf742e9e86ea9acafc4a1b10cb"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/blur.json": {
+    "bytes": 836,
+    "sha256": "dd9645b8a78f92d1c0a5548b9aabd86ae3a1b782833d4a10d27c3bcdf7df4f1f"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/circletex.fsh": {
+    "bytes": 1294,
+    "sha256": "f281a0085b193ba8ba47ad3b6d38a9903360a63f45efc5003ec4ad55e358403f"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/circletex.json": {
+    "bytes": 670,
+    "sha256": "2b6e5e61cded8f75177187cf3c4311f6c90e0a2f13565deb76e86c6c343cf491"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/ghost.fsh": {
+    "bytes": 752,
+    "sha256": "b122a0b93482533ffc701e3fcfd0dc7002bf967cb721eeaff2829f21378759c0"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/ghost.json": {
+    "bytes": 808,
+    "sha256": "9c687a11462b5ec12422f9f946f4fc036c27daaaa240a5b0bcf1db99097238da"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/glow.fsh": {
+    "bytes": 4723,
+    "sha256": "b27a1b8d2df4bcac8070f32c62e397f615d90e5e9f3ba057bb8e3144a69d0f3b"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/glow.json": {
+    "bytes": 727,
+    "sha256": "fea98816be6bde36b176998dc7dbe2d18fa3434061d5279807c8fb8d2e8c60b0"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/handfx.fsh": {
+    "bytes": 1326,
+    "sha256": "08f0b9b9507b3afa129f1f6f8b606d8e65043deef778cbdbce13dfb73414cce8"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/handfx.json": {
+    "bytes": 507,
+    "sha256": "a8b926693027d9ea2c7280e6662408ccc82ff2a5e6238569a4480514682defb4"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/itemfx.fsh": {
+    "bytes": 923,
+    "sha256": "5cc89cf9e75f7f0b3187636791915272c9729dd1003e6be71fbd4cc131757ae0"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/itemfx.json": {
+    "bytes": 1210,
+    "sha256": "991079a640f5f949f633ba1269f3ee9672b70e1a755c45589c32f124fc378f8d"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/itemfx.vsh": {
+    "bytes": 448,
+    "sha256": "7feba1849f5f0e946e609e887f7ccd5afc3e2a5266cb4dfc30913b1aa76433ba"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/landscape.fsh": {
+    "bytes": 766,
+    "sha256": "ddd3c85aa243eb6a90d9c7785bf9078281a224af9b6baa93ae126bc56a21a8b8"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/landscape.json": {
+    "bytes": 381,
+    "sha256": "91d69d34fcad18ad1ae4e604e7bb91339adfc879325d0163846310ec0e2e7b23"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/liquid.fsh": {
+    "bytes": 784,
+    "sha256": "d1cd1e891c8ee01549812f7591a64830a2084751f4e7607db83d4aaad833475a"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/liquid.json": {
+    "bytes": 369,
+    "sha256": "198bf23e1b16e1909451b231efc616ccde707a8e9f55e3da79691512dd63dccd"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/lyric.fsh": {
+    "bytes": 4788,
+    "sha256": "c0e498931b2b465fa0c6ac3780b00f44c3c2cb9a18a9a14b2a3089ab637eaadb"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/lyric.json": {
+    "bytes": 2464,
+    "sha256": "8a45dca5e7cb21c55002a6c366be8b0aa2d0242e8194dfb6518d4f99042551bb"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/lyric.vsh": {
+    "bytes": 483,
+    "sha256": "fe6d8e29baffd20d26d3ace906842134eacd5c3f8887269fd11506484c13c8c5"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/lyric_glass.fsh": {
+    "bytes": 2637,
+    "sha256": "4ba81351ecbd734f5adbc6cd103e036fbc0ba16d0f8a84e7b27813b0eef04c62"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/lyric_glass.json": {
+    "bytes": 1674,
+    "sha256": "8ddbe68075b72c442de59a2102bacd048381e09626fa07a0ca5af5ed880def99"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/motionblur.fsh": {
+    "bytes": 311,
+    "sha256": "bb7115de6aa029cf2add86c03c12b123ba02d0f15452b5087106139a1c3669a8"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/motionblur.json": {
+    "bytes": 377,
+    "sha256": "be2adbb986be8f581a0f738590170ee544bfcb22620a9fbe46cffb44208d6229"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/pattern.fsh": {
+    "bytes": 1539,
+    "sha256": "41b29d16f34d42f32e4bbc588e5677ad77c911a60ad7cbb7bac13e2855687801"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/pattern.json": {
+    "bytes": 1186,
+    "sha256": "37c47d624166f4abbb641335dfb443ac16465e3e6f0f2267cef3643b6dd2493f"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/post.fsh": {
+    "bytes": 945,
+    "sha256": "9f2053a50f89778a874d932f79b1f3bab42c97a8bbd6b61a45cc5ca38cd2c02a"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/post.json": {
+    "bytes": 492,
+    "sha256": "366a01809b8fed61e916c2bb32d64d09762c4dd204901fafd58a55d1217ba19b"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/ptc.vsh": {
+    "bytes": 334,
+    "sha256": "106f19c1e94de46b12748afabc1967b7ce2a5318472a1579c27db0a126cce80f"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/puddle.fsh": {
+    "bytes": 8700,
+    "sha256": "ac45a2237c154ede8936c85fb11efa90bb989a8914c86f2cf45c4acddcdc85d1"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/puddle.json": {
+    "bytes": 1888,
+    "sha256": "371d9d00d63e8190edad69ac0df082ff0a92d06864050292a9741d365ad17bbc"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/rect.fsh": {
+    "bytes": 2645,
+    "sha256": "be68513ed0f70fa1135eab84cf502a074a9643fa47f34a21c848038cf8f8029a"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/rect.json": {
+    "bytes": 1018,
+    "sha256": "cb652a7d6e68ed37aba167d691d63961d1ad99646acfa22c614d8e05fa89577f"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/sdf.fsh": {
+    "bytes": 834,
+    "sha256": "0f5ac53ccbaf4ea0bd74a583841865740714a478aba40c1f4691e327f4fe86a5"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/sdf.json": {
+    "bytes": 748,
+    "sha256": "9033532ee70b761eb313eeede54629e1338cacf8f9a0fd329c798054b073208e"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/sky.fsh": {
+    "bytes": 7951,
+    "sha256": "77dcde63e0c11d9462cee1db927e23f319e48dabaa341533afaa7201e9bb0633"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/sky.json": {
+    "bytes": 857,
+    "sha256": "4f46f7b3446d1cf5e05d6b21800535ff1dde5e13bccdf76b9ce1cc253a348387"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/sky.vsh": {
+    "bytes": 143,
+    "sha256": "8fd3bb7586f3ca1062862fd7268e5de00d5c9c0d98995be37baa5841b339742b"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/target_square.fsh": {
+    "bytes": 935,
+    "sha256": "ac6318423b5cfed3cf802615e4e65b23a1594c0f0991f18ac09bf042f7f9c220"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/target_square.json": {
+    "bytes": 428,
+    "sha256": "ff8886e2ad0d5903f33e3fbecce92e5944c10b223720f1f1590f79bedbdc5fe6"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/wallpaper.fsh": {
+    "bytes": 841,
+    "sha256": "d23ed36f41c1bccfdbb8bd325d3dd5d9cfb38832afb03f7eb5a5ad23639ac796"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/wallpaper.json": {
+    "bytes": 372,
+    "sha256": "d545110656c29e0b36181e73ca499e65d6996c1330667e6c69c189a69ce6c614"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/snow.vsh": {
+    "bytes": 244,
+    "sha256": "4b8e64a715ac587d3addccfa67c81ab339681cc49a9f0b0ec3327b708cbef3ac"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/snow.fsh": {
+    "bytes": 1230,
+    "sha256": "4789b05507a960bd940092c15bcfbd532d03028dcead77d16989e4419009ed92"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/core/snow.json": {
+    "bytes": 1372,
+    "sha256": "a22f29037eb40faf727940dd8050a940d4a2e33ef363da4f6e817966b545814b"
+  },
+  "project/visuals/src/main/resources/assets/montana/shaders/include/patterns.glsl": {
+    "bytes": 7696,
+    "sha256": "6a56589a8e78866f22ea720156510975c9541ee457b01d869e212a08b03eee60"
+  },
+  "project/visuals/src/main/resources/META-INF/montana/efdae69879e2929c3c752bf8.pbox": {
+    "bytes": 365,
+    "sha256": "f866a3378dcffac55b5396787bb59d0910df2bfdeb47d504aa5ec00b834ffb1b"
+  },
+  "project/visuals/src/main/java/dev/montana/License.java": {
+    "bytes": 2815,
+    "sha256": "48b10f7cb7f687110d5656c581499f4f88c4fefcfbc0fd0259403a126fa384fd"
+  },
+  "project/visuals/src/main/java/dev/montana/Mf0bd75af0e.java": {
+    "bytes": 4757,
+    "sha256": "40e469caf310c23887d111cc33b4f61ba8c972d9c99ebbbbf5320d2fad5fe954"
+  },
+  "project/visuals/src/main/java/dev/montana/Montana.java": {
+    "bytes": 14473,
+    "sha256": "661386ac1b6c1b355a6e2e804aea695cc3152a7d498e64134946579639d5292a"
+  },
+  "project/visuals/src/main/java/dev/montana/core/BoolSetting.java": {
+    "bytes": 832,
+    "sha256": "4c80dd3f09d0c54fe1d85209dd3ab891742c1ee6c610a37ec6237e3be385d952"
+  },
+  "project/visuals/src/main/java/dev/montana/core/ButtonSetting.java": {
+    "bytes": 701,
+    "sha256": "bacf31b202f619e74422308ff1d537406a695c56391e0fd698ac6243733d16e6"
+  },
+  "project/visuals/src/main/java/dev/montana/core/Category.java": {
+    "bytes": 350,
+    "sha256": "96a862fc52638f0fab7a7f700c8f3823f2b47b1db9cefd5747e72b8ba83f85cc"
+  },
+  "project/visuals/src/main/java/dev/montana/core/ColorSetting.java": {
+    "bytes": 3001,
+    "sha256": "a11a5251413bc83d18275e06e6ae3f8c410e6911c0151ded3f0b82204a8b0a45"
+  },
+  "project/visuals/src/main/java/dev/montana/core/ConfigManager.java": {
+    "bytes": 15366,
+    "sha256": "54f93fdb5181d0bbb382f5db9fff8d948fbfebe918b06fb2bde7acd5e9e75776"
+  },
+  "project/visuals/src/main/java/dev/montana/core/KeySetting.java": {
+    "bytes": 1209,
+    "sha256": "2439b11a888dc91c681ea2aed9325724d764a9f31a6c0e6c6e811d76279b72f5"
+  },
+  "project/visuals/src/main/java/dev/montana/core/ModeSetting.java": {
+    "bytes": 1193,
+    "sha256": "9f16194d67fd1224dbd2cffc3813d056cfd4bd173a47cba958a63e7917b52713"
+  },
+  "project/visuals/src/main/java/dev/montana/core/Module.java": {
+    "bytes": 4304,
+    "sha256": "6fe4f4159aa9cdba9140b9d1fd9db92441e41f5a2ea8a612eeea5473644bed47"
+  },
+  "project/visuals/src/main/java/dev/montana/core/ModuleManager.java": {
+    "bytes": 1409,
+    "sha256": "61f9ccebc528d58814a3a081fdca245736adf8ecd924558fc346e0ebb147f17e"
+  },
+  "project/visuals/src/main/java/dev/montana/core/MultiSetting.java": {
+    "bytes": 1363,
+    "sha256": "93a62ee2e4cdbcca90c60c8a7b8ba801969f0bb1140260db4828eded70d85b65"
+  },
+  "project/visuals/src/main/java/dev/montana/core/NumberSetting.java": {
+    "bytes": 1664,
+    "sha256": "47f0fc317850d1a45d35e72ade8d4f65aab8e9ff2850f62384729569fcff2eae"
+  },
+  "project/visuals/src/main/java/dev/montana/core/Setting.java": {
+    "bytes": 1256,
+    "sha256": "330012ed8b2ef42752af512c3886bf77ea530c44cf8f5ad172b4a5974e413947"
+  },
+  "project/visuals/src/main/java/dev/montana/core/TextSetting.java": {
+    "bytes": 683,
+    "sha256": "723ffae2f9dc64f033bf0e692d319532bfe865a0fcb80a96bc2ac0cdc1928a28"
+  },
+  "project/visuals/src/main/java/dev/montana/cosmetics/AccessoryFeature.java": {
+    "bytes": 12760,
+    "sha256": "1dd6924d199253462bef3bfb59351bd50aadc777b42846eec1fe5712ec0d03ac"
+  },
+  "project/visuals/src/main/java/dev/montana/cosmetics/EmoteTimeline.java": {
+    "bytes": 1805,
+    "sha256": "f0b67a05bdfb8fb2d1522c7abaf79e204f746f653195ace44fb8e9564559e964"
+  },
+  "project/visuals/src/main/java/dev/montana/cosmetics/WingFeature.java": {
+    "bytes": 2973,
+    "sha256": "1761482b25998f15e3a5661feb176dcae13d5a3b8230979d0b7d45670f8d3818"
+  },
+  "project/visuals/src/main/java/dev/montana/cosmetics/EmoteWheelMath.java": {
+    "bytes": 555,
+    "sha256": "e79286f5d6941fddd7ac1178440d0cc10e5abf4384925f5e041ecf9cab900c71"
+  },
+  "project/visuals/src/main/java/dev/montana/fx/AtmosphereMath.java": {
+    "bytes": 1273,
+    "sha256": "620fc5a4341dea47f6f01031ad2af6f92e82156964f3ee6107411dc162eb1548"
+  },
+  "project/visuals/src/main/java/dev/montana/fx/CustomCircle.java": {
+    "bytes": 10175,
+    "sha256": "674cd9911276d2583c0e41b844afae8b259e8f5cc5bd927d617e6de64c66def6"
+  },
+  "project/visuals/src/main/java/dev/montana/fx/Ghost.java": {
+    "bytes": 6540,
+    "sha256": "e208ce460e840610711447022c63cdd34bb9a00c3c35900431631210ea63db14"
+  },
+  "project/visuals/src/main/java/dev/montana/fx/HitTintState.java": {
+    "bytes": 113,
+    "sha256": "b32a4c937ce0843330c4c48a5357fab5d70b9cf6260d7995b5dcf21e6fae4184"
+  },
+  "project/visuals/src/main/java/dev/montana/fx/Particles.java": {
+    "bytes": 7563,
+    "sha256": "81471e59511869716243d00623c8b32771caf22b37caf0427e6e69ac759e6a71"
+  },
+  "project/visuals/src/main/java/dev/montana/fx/Proj.java": {
+    "bytes": 1390,
+    "sha256": "b0f7f37e14a730deb68fcf8b0c7fe4aa843fae81e4b04928426492badddb128b"
+  },
+  "project/visuals/src/main/java/dev/montana/fx/Puddles.java": {
+    "bytes": 11121,
+    "sha256": "db6425441391c3423dd759d6e4fb713bce116b0529786378c9650204857c4c18"
+  },
+  "project/visuals/src/main/java/dev/montana/fx/ScreenPass.java": {
+    "bytes": 1581,
+    "sha256": "f3f56b608e16914d3db0facc33152f7d3631f2db7a1fdad0fce8c4de0cbd2640"
+  },
+  "project/visuals/src/main/java/dev/montana/fx/SnowCover.java": {
+    "bytes": 23685,
+    "sha256": "761ec053c5b1f72461f337b85a6cdd2c7566c07b7339ce88a82967ac516009a4"
+  },
+  "project/visuals/src/main/java/dev/montana/fx/WinterWorld.java": {
+    "bytes": 9059,
+    "sha256": "b363f1df27962146ae029b527508274b0144d559d3ca45d50970a102c2ed73c7"
+  },
+  "project/visuals/src/main/java/dev/montana/fx/WinterProgress.java": {
+    "bytes": 910,
+    "sha256": "175d192772ff221671383092b90ba24e88ebb913ecac5927bddfda55557bf5c3"
+  },
+  "project/visuals/src/main/java/dev/montana/fx/CurrencyMesh.java": {
+    "bytes": 3542,
+    "sha256": "bcda1b75528885ee5a8d30dc95e0be42b2578b2232f72d4545882a17a344c89e"
+  },
+  "project/visuals/src/main/java/dev/montana/fx/BlockZoneMesh.java": {
+    "bytes": 2386,
+    "sha256": "9a53cf85006f9f8b0229bcac48e00e32f0ef3fdded55490a8b023c1d66202540"
+  },
+  "project/visuals/src/main/java/dev/montana/gui/ClickGui.java": {
+    "bytes": 80270,
+    "sha256": "df9026f9eaf706a402ff5cc78721714498a81ab06bbae92efc041b4bd57365dc"
+  },
+  "project/visuals/src/main/java/dev/montana/gui/CustomCircleScreen.java": {
+    "bytes": 11417,
+    "sha256": "2a0dd784a6371e8f5525bdba070de0db13227ba22bc45e3aa3970f9d26ba181e"
+  },
+  "project/visuals/src/main/java/dev/montana/gui/GravityScreen.java": {
+    "bytes": 2056,
+    "sha256": "179bada3af66dd61b013d00e939298a4422e25b33b048a4ed61b5ae66499f394"
+  },
+  "project/visuals/src/main/java/dev/montana/gui/HandPositionScreen.java": {
+    "bytes": 2276,
+    "sha256": "b3dd5b11b14f4a3631037fc3c58cb7745195e7fe444d6ed28836ddd391ee3191"
+  },
+  "project/visuals/src/main/java/dev/montana/gui/LockWeather.java": {
+    "bytes": 3633,
+    "sha256": "fba87af6dff62405de8ca368484270e14e18388035ce8fc6f12791e156b0be4c"
+  },
+  "project/visuals/src/main/java/dev/montana/gui/MenuSnow.java": {
+    "bytes": 1965,
+    "sha256": "07746aac815c3e572dad6fef425d3cacda4fb435db0ef939ccd8a35ad28d953d"
+  },
+  "project/visuals/src/main/java/dev/montana/gui/MiniScreen.java": {
+    "bytes": 7816,
+    "sha256": "55b587007fa96ee75293cbbffead8f8bf1603d6c97fcbadc4e65e9509e5d10d9"
+  },
+  "project/visuals/src/main/java/dev/montana/gui/MontanaLockScreen.java": {
+    "bytes": 2253,
+    "sha256": "cc1ab2495ab0c8b2714a0800942d32ec7c0798209cbd72b9fad66d2e565c1ccf"
+  },
+  "project/visuals/src/main/java/dev/montana/gui/MontanaTitleScreen.java": {
+    "bytes": 7758,
+    "sha256": "8c2699227bd60c4feb361f3f3960f234fa04e0e1f026b2a5c804f88d988f9465"
+  },
+  "project/visuals/src/main/java/dev/montana/gui/WallpaperScreen.java": {
+    "bytes": 1441,
+    "sha256": "b0265fd4ef713a348d01fb06a49b375c996211bb79aa8bbb204cd6502d87a775"
+  },
+  "project/visuals/src/main/java/dev/montana/gui/EmoteWheelScreen.java": {
+    "bytes": 3819,
+    "sha256": "b487965d5611107d3ae9296429185d6f1e8d595909b23483ab033b4bf806eca5"
+  },
+  "project/visuals/src/main/java/dev/montana/gui/SettingIcons.java": {
+    "bytes": 3283,
+    "sha256": "eab22693da56dfe269d825fb71eb7420d7241a3e9dcfd97ce1d9d3fe68f21bc1"
+  },
+  "project/visuals/src/main/java/dev/montana/hud/Cooldowns.java": {
+    "bytes": 2020,
+    "sha256": "b8f5bec9863040cd90ed89ebc141056a5e68d91895396e3c54f8e1b03304a31d"
+  },
+  "project/visuals/src/main/java/dev/montana/hud/DynamicIsland.java": {
+    "bytes": 5893,
+    "sha256": "b923fdeb9f9f862b773bdb000f4ca9887c56b3b79625d71adbf2c850d17d8730"
+  },
+  "project/visuals/src/main/java/dev/montana/hud/HudIndicators.java": {
+    "bytes": 1789,
+    "sha256": "7202aea91cf49487ed66c4dc933d2db4a02b3178ab0dd054009159db98e6dd7a"
+  },
+  "project/visuals/src/main/java/dev/montana/hud/HudModule.java": {
+    "bytes": 606,
+    "sha256": "a6cfac6dc7ad7d21bb5c638a8bd194f7f9cd576d028a2dcc6228902c9b213a99"
+  },
+  "project/visuals/src/main/java/dev/montana/hud/HudStats.java": {
+    "bytes": 4343,
+    "sha256": "bec2f378961325d2b74dc063751cff092e053b33e859691525171ef4916823a3"
+  },
+  "project/visuals/src/main/java/dev/montana/hud/HudStyle.java": {
+    "bytes": 2651,
+    "sha256": "416722e2c3152a53519c679c7a0a214354d84edf85a4074a0a57985227afba1b"
+  },
+  "project/visuals/src/main/java/dev/montana/hud/KaraokeTiming.java": {
+    "bytes": 878,
+    "sha256": "2aa4666e0a0a19e0b283dc057ea7a7af51517aa86fab5d973260848f9613824b"
+  },
+  "project/visuals/src/main/java/dev/montana/hud/MediaHud.java": {
+    "bytes": 33616,
+    "sha256": "b13e45d9e8425b74d13e820219f6b2e32f0052c499aa412368434f718ea2c274"
+  },
+  "project/visuals/src/main/java/dev/montana/hud/Notifications.java": {
+    "bytes": 1286,
+    "sha256": "3bd4395419c2593e71770358aeb7f128f67b693bc2abce8cfcc3b1aa1a2d659e"
+  },
+  "project/visuals/src/main/java/dev/montana/hud/TargetHud.java": {
+    "bytes": 4796,
+    "sha256": "31b22d80eaa49c84b4fc6b5a648fe43de7f280943598304e5f24ad122fbb2835"
+  },
+  "project/visuals/src/main/java/dev/montana/hud/LyricChunks.java": {
+    "bytes": 744,
+    "sha256": "d6815c9c694952bd68ed88a6acf72d5b8b9c15d0881f7dd10e034b2d1ce5d2a3"
+  },
+  "project/visuals/src/main/java/dev/montana/knife/KnifeModels.java": {
+    "bytes": 11339,
+    "sha256": "d3d0191c4ad5b9bbac3161d4d668c0b271c5bee35616efa3d444d391840896e1"
+  },
+  "project/visuals/src/main/java/dev/montana/knife/KnifeMotion.java": {
+    "bytes": 4641,
+    "sha256": "2a5465a771801cd0a86fa44b29943ae03c102dd57fd8309626e69118573d3d30"
+  },
+  "project/visuals/src/main/java/dev/montana/knife/Mesh.java": {
+    "bytes": 4420,
+    "sha256": "cdb8bc514a6c18e450d1a0fad48f51123e5df3c5ba1adb49b44e515a93bd8691"
+  },
+  "project/visuals/src/main/java/dev/montana/knife/Skin.java": {
+    "bytes": 3531,
+    "sha256": "d470dff1686df0a2d939a10cf89703ad820546e4ccf51aaa76cb890249473415"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/AbstractSoundInstanceAccessor.java": {
+    "bytes": 515,
+    "sha256": "8f83c1d2958b24812b14dddd44ab91ac026247f75869488d76cf1dd75aff0aab"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/BetterTabMixin.java": {
+    "bytes": 2026,
+    "sha256": "9a8bad676946d6eee770a163b26551e1ad7282d38d5f23ac56a27c39a093e233"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/BossBarMixin.java": {
+    "bytes": 1265,
+    "sha256": "6f1e4991ca69de5971c884f4d84b0cacbb97d563affea3b343b95b364cb6c65a"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/CameraMixin.java": {
+    "bytes": 916,
+    "sha256": "58759b06a3c197ccc5f3d4518763538418c82c0c5a7e8fb32640bf9c2f9c9efc"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/ChatAnimationMixin.java": {
+    "bytes": 1207,
+    "sha256": "8b2af30ab6d17425f9ba1b38229b2ab50e529b38bbcb44a6102e26c16526014f"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/ChatTweaksMixin.java": {
+    "bytes": 2156,
+    "sha256": "98501894434ac1386f8ea7989d7de26a3e0585eb57d3f62afae8b29f26271020"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/ClientFramebufferMixin.java": {
+    "bytes": 758,
+    "sha256": "f280772c09a3087533d2a9c8fbe15e6cbdb8488c74869550311f9113d0596306"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/ClientSkyTimeMixin.java": {
+    "bytes": 868,
+    "sha256": "d14a7d6c0de6499a1d70193e15b5bb3dadcd49f945b18907a3fa5273233e5bb9"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/ClientTimeOfDayMixin.java": {
+    "bytes": 838,
+    "sha256": "a1527e7403881c04c32294f135350e8b2a806991ad2dce0df8c4e1f66f213799"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/EmoteModelMixin.java": {
+    "bytes": 676,
+    "sha256": "93121027a92d0c47fbf193a4bbeb50c2f317b4ed7aeca9fb8990e282802ed006"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/EntityCullMixin.java": {
+    "bytes": 825,
+    "sha256": "1d807837b8fe24830541f19c7d36a60f99e2430f1d228a2e938300785e1c12b2"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/FogMixin.java": {
+    "bytes": 1322,
+    "sha256": "9645ecf584981a9154044fe14a9513cec3506487606db73d215567b17d992bef"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/GameRendererInvoker.java": {
+    "bytes": 399,
+    "sha256": "bd93a2b61ae6e130f9f379e63d45f49806b4a554d8da5f43a897d443e36e359d"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/GameRendererMixin.java": {
+    "bytes": 4049,
+    "sha256": "aeeac265d016e1ed07160e2e00988037e804cc88796b8e8d644bb3d2920bc607"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/HandRenderLayerMixin.java": {
+    "bytes": 956,
+    "sha256": "bea053e5a22d480a837b8a6a73654a7109d09887653ef65264d0fccb3cf8ceec"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/HeldItemMixin.java": {
+    "bytes": 1986,
+    "sha256": "de3443d4092fd7cce229cfde66f022877270fa4575727dec293585b043b3780e"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/HudMixin.java": {
+    "bytes": 1557,
+    "sha256": "d8183cb2c73380cc4f8ac9fe1b51eaea713c352ab8157c98fda3e9a1681fa5b1"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/InventoryScreenMixin.java": {
+    "bytes": 1567,
+    "sha256": "8f41bf4237c8849d40a264e086112299cd49250b1552bf4102bf128992ea9601"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/ItemEntityRendererMixin.java": {
+    "bytes": 2419,
+    "sha256": "d957de9bd130c41f61eddd91068b259de0c0514ec863c14163db26785bfb217f"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/ItemScrollerMixin.java": {
+    "bytes": 859,
+    "sha256": "284608cff2abcc91be258c5d2ad9d1f08f8c18b8a1232da7e5e79214c07e653c"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/ItemStateMixin.java": {
+    "bytes": 501,
+    "sha256": "19ecb82bfece736eaa88e1bc983852f68895c3785ca613a1d657adb567e51025"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/KeyboardMixin.java": {
+    "bytes": 568,
+    "sha256": "fcfb5f9cf7277daafdc6aefa797f011b4f63b92d1f524a32cea33c672c8467fe"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/LivingRenderMixin.java": {
+    "bytes": 6578,
+    "sha256": "3dd05504ef5ac5fad2c15df22a517fe66034e4b302f457d53780f22409e5655d"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/LivingStateMixin.java": {
+    "bytes": 474,
+    "sha256": "097ecb058ffccbc2e5fe346c5baa968c95544b34b331849cf664ef24cbcdf94c"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/MouseMixin.java": {
+    "bytes": 1239,
+    "sha256": "11dd5475f4f942bb25b45a22365a0e1a6c39ae0e2162a129571af38f075d9fe6"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/NetworkMixin.java": {
+    "bytes": 1171,
+    "sha256": "acbe3fe1f6b670c6bd499331da0ca82c1761e65634f0133b84ae871bda108926"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/NoRenderHudMixin.java": {
+    "bytes": 1048,
+    "sha256": "f6dabd789e730820edad1b5f9d56bee013399a82dff00a79f1a014123e494709"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/NoRenderOverlayMixin.java": {
+    "bytes": 802,
+    "sha256": "7f7c36d27144d2f62b9982bedcf29788b91e725b93cff87ddb08055e32fe6355"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/NoRenderTotemMixin.java": {
+    "bytes": 749,
+    "sha256": "39e9c773f68e4060728ac8072faca02668a7b53ff16cd464f686c6435ab500bf"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/OverlayMixin.java": {
+    "bytes": 944,
+    "sha256": "341e75f4083a23deaec7caed9fce16af89a208b132ccd42bec73adcad9ab1e68"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/PlayerCapeMixin.java": {
+    "bytes": 1142,
+    "sha256": "03a2ce639730b340da64d85265b6498333311c8f852dc3e72c5f2fa8979d1779"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/ScoreboardMixin.java": {
+    "bytes": 3427,
+    "sha256": "fca39649c0f8cbc338ca8b639c11990afb93fe78b6221fad1447daaa7319eac8"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/ScreenshotClipboardMixin.java": {
+    "bytes": 946,
+    "sha256": "6d572c3126b1dc2e180ef74e7d8d039c892305961a23fddb9d2dd85246fc3b20"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/SoundSystemMixin.java": {
+    "bytes": 640,
+    "sha256": "5ca52bfa34c7e9571bf9fc31ac2ae9ec94dca2e12d5739560e3ba1ea78a95155"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/SplashLogoMixin.java": {
+    "bytes": 1181,
+    "sha256": "bb9f18f1edb3e3e539cb021b78b42cf37d14f17d17d34eb4defd96cc22de245d"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/SplashOverlayMixin.java": {
+    "bytes": 730,
+    "sha256": "62590763ab94ee735bc49ed24cd97878745d6fae0c4de9ad2292f339f803366b"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/SwingDurationMixin.java": {
+    "bytes": 720,
+    "sha256": "08f04fbc71f1378e5dcf8b900cb520e1951b3ecc5058d4777c3bdf6e52e25e00"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/TabAnimationMixin.java": {
+    "bytes": 1484,
+    "sha256": "442e640f6f97abed8a5f1ac5579231a0cd33c7afd67dd35faba3bbc2b2edeeed"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/TickSyncMixin.java": {
+    "bytes": 716,
+    "sha256": "d2f87626f2a9c71d8e9c2d3e7a7b4b10ee1aefd68cc763d94a55719c2b131060"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/TickSyncNetMixin.java": {
+    "bytes": 777,
+    "sha256": "2c15a87227d3672b3a27c917263f471a1e62aba319451fc3317dbaf90eaa1008"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/WeatherMixin.java": {
+    "bytes": 1456,
+    "sha256": "015768284fc4ee2101b46c4d8d8f497273a15c8f2e4bdab1c4224b6a623fc198"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/WorldRendererMixin.java": {
+    "bytes": 612,
+    "sha256": "1d93023ce80623e8fe945010e51a224b539d3640b10ab1fb8032bdeedd748fd0"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/WorldVisualMixin.java": {
+    "bytes": 1012,
+    "sha256": "12dcaf9cd2db6582f294c4ef9339f0356008d5c89e487cd787a26ab1eb539f4d"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/ArchiveSounds.java": {
+    "bytes": 5819,
+    "sha256": "ea77cbd67132b85e082fa2870bec057100d5374ed8a675ccd03a1588078b36ff"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/ArmorAlert.java": {
+    "bytes": 1295,
+    "sha256": "ac8dbb51b4631910fdd1943b8a9c5fa7d72395b34a984d2848f4a36102042979"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/AspectRatio.java": {
+    "bytes": 740,
+    "sha256": "d6810e38900a05c826adf246b329e1e3d0948e4e1592be2164189e056113e080"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/Atmosphere.java": {
+    "bytes": 9925,
+    "sha256": "d6e0e92481807d004514be5030eea1d24cbdcda843ba6df67019c353034ed489"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/AutoSettings.java": {
+    "bytes": 4261,
+    "sha256": "9ca06abbdefe5b0932b6eddfa84f1b758724b69c8e6c57271d604a10667f2b96"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/BetterTab.java": {
+    "bytes": 1725,
+    "sha256": "4174a537e834064629905f48677e0166b548f197cd6ead3ba78bd262da282b20"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/BlockOverlay.java": {
+    "bytes": 1689,
+    "sha256": "cd035ac10fcf09628959b0fe55b46c255127aebb2e66fdbf8a561d415f3ab355"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/BossBarTweaks.java": {
+    "bytes": 772,
+    "sha256": "6a826ae814a3b4155579a93b70ed6328605ca9cd2bf3c289c9bfd5935c4944c6"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/ChatTweaks.java": {
+    "bytes": 2099,
+    "sha256": "7a0438c41bab8fecdeaec2e59d7e167ea39b98b70ed89cdfec9fa30bed53624c"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/CombatFeedback.java": {
+    "bytes": 2255,
+    "sha256": "33fecffa37d01d7ed0ef423fb333b9bc36faf68b95c9f132feb0a0726dec5c8d"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/Cosmetics.java": {
+    "bytes": 2527,
+    "sha256": "be8199964245bb839c44d34907cea48d6a47e523444766247996e67f8f1c0220"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/CustomHand.java": {
+    "bytes": 2076,
+    "sha256": "26ae5c19d4b3886022b013f3f4f3d60b286842278dd4ab5e0f378bf10eceedbb"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/DiscordPresence.java": {
+    "bytes": 7587,
+    "sha256": "87f036a63dea019ba671c9dc783a9e0295a8cc6314c0ac0d8b4420a1b2207d9f"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/EffectNotify.java": {
+    "bytes": 1278,
+    "sha256": "2de0cea1e613680eb2c5d6ca124cbbad2efd4aaa054832312950ca8fb5a40782"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/ElytraSwap.java": {
+    "bytes": 2260,
+    "sha256": "2a5f5b774bcbf57dc867ae3f4591f391927c61f913e8d6ebcc3fffd228032918"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/Emotes.java": {
+    "bytes": 5022,
+    "sha256": "0f3d136c26a39906878c0ddac67f7bf6162af3429e52ed5a1a100a9f13fbf59b"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/FastExp.java": {
+    "bytes": 1432,
+    "sha256": "5864474faa55eb48b57f2e5b8b7c0ad5b83e09643ee45d2bf554a8fe72ade678"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/FastSwap.java": {
+    "bytes": 1824,
+    "sha256": "dd3b7b7a884a684607a3e181aa4cc478c3aaed9050207024585087afd6042fae"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/FreeLook.java": {
+    "bytes": 3707,
+    "sha256": "9ce434bff029efe63adca21d77a6e0e703e66169447edf11c83d49a6bfa17875"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/HandFx.java": {
+    "bytes": 4470,
+    "sha256": "89f9da55923251ec3552e17db88e552cc4c8119707b4e2087938a0015b80d7ac"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/HighFps.java": {
+    "bytes": 4600,
+    "sha256": "4b47ce2c77a321372f6eefdd8f8322ada905116371586abefd80b41964f2dce9"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/HitboxVisualizer.java": {
+    "bytes": 1499,
+    "sha256": "50ac1a11b003a2a4ff7dbfe2838041ed07300645a5ca4f8a8a60966292918ea0"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/InterfaceAnimations.java": {
+    "bytes": 1692,
+    "sha256": "9af2777bd8e3c00ccde2ba70990f9649b2577c1858ba3a40ebe9d65b3d2037c3"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/ItemBinds.java": {
+    "bytes": 3594,
+    "sha256": "8f9675fe5d11f0490fbceb4f675954b1d20aeb9639f71511bf50d498aedfb5d7"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/ItemPhysics.java": {
+    "bytes": 499,
+    "sha256": "c8cb0bf542f77d776f65dbeb7f100c4b049041e0ac2c1574a9fdf1feb96fb532"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/ItemScroller.java": {
+    "bytes": 1665,
+    "sha256": "4b5858eb540ba2803934c2326175761a18434a5873964a28864f30edd35859ed"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/KnifeSkinsModule.java": {
+    "bytes": 13282,
+    "sha256": "2e9829ca9ee1b19f22cba3323c9e75ede7fb33c56b83c822a0cb1df629a4e0e7"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/Marks.java": {
+    "bytes": 5225,
+    "sha256": "a7c43fa7d8be1cc4e03ea3289da25c799f306e8caf1615408d0b0d9fd6cf1762"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/Modules.java": {
+    "bytes": 15519,
+    "sha256": "dafe596ad6b56885a1d8d6ea99c1e2ccbef5c14d00c90c420745f965bfae5c35"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/MotionBlur.java": {
+    "bytes": 3446,
+    "sha256": "2a26db7403edccb6d2cd2de9c4dd42d2d0eb8fd54d78555f334446063f343de0"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/NoAnimations.java": {
+    "bytes": 6165,
+    "sha256": "978d9ee23cfc3142afc02f68f83dfa61544639b3489701d68363a3aaf6d6820d"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/NoHurtCam.java": {
+    "bytes": 386,
+    "sha256": "76b6e201544c65cd088102455e1c8633f270a89129dabb49e806767d3033d073"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/Optimization.java": {
+    "bytes": 4036,
+    "sha256": "2af7fcb85f68cc02490095b78f36fc9075610389c6fbef8506491348922c8f02"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/PlayerGlow.java": {
+    "bytes": 2390,
+    "sha256": "a8cba270ded4d0d261cc24c827f86780630461bad892b5ddecbac370178cf3df"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/Prediction.java": {
+    "bytes": 13239,
+    "sha256": "c98cc0270226f255a8c4aa08a9c87b0c48a0b9bfc89b0f1db7ff1839767a249b"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/PvpSafe.java": {
+    "bytes": 1715,
+    "sha256": "c9e2af99e789944af7a8637b9dc9986635f24cfc285d278ba051b9f1136957a1"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/RealisticRain.java": {
+    "bytes": 16216,
+    "sha256": "583330e4d46c5b24d2b2501646b53bcf182141c138f168653fb736b0092dbe5a"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/RenderTweaks.java": {
+    "bytes": 867,
+    "sha256": "4eaee98be0827a5488fa66e9c52707d7b10fd8a4a10ecc8c34dacf82c92d0ce1"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/ScoreboardTweaks.java": {
+    "bytes": 1229,
+    "sha256": "8a6642e502dba72ec9f29612674c5401b7a63fa2029bfa269f84f22abfa47de1"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/ScreenBokeh.java": {
+    "bytes": 2792,
+    "sha256": "dea221218b3e652c74bb13501044f4479fab0c980fe10f8e045ba1db6413939c"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/ScreenshotModule.java": {
+    "bytes": 1376,
+    "sha256": "c5dc609f1be475e9dbba9bdaaf3c4a0577cf6076e90d61b33b58c878f4000ce7"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/ShaderPackModule.java": {
+    "bytes": 3686,
+    "sha256": "fae48f38855cfb50eedefc4504df55d29e9d1800381351e78fdee14ad23b0e43"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/Snowfall.java": {
+    "bytes": 10047,
+    "sha256": "a46b07bdc93af3bfdc6cccb52c225c574f7b3edd7165cd5bb75df75fbf5b3a29"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/SoundEffects.java": {
+    "bytes": 3863,
+    "sha256": "27155fe8552e806fa8e17d965c197d1f4c57d6e7040afb22169b411df37c3bcd"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/SpatialModules.java": {
+    "bytes": 1806,
+    "sha256": "cf4d2dabd5fbe1092d200607580e664b3cf143ea3da36343107d4919c81fe6fb"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/StreamerMode.java": {
+    "bytes": 1261,
+    "sha256": "6ca1f498ea72f0ffffa739b1cbf95626529377cafd70ccdd9af98e6ce104e0f9"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/StyledInventory.java": {
+    "bytes": 3883,
+    "sha256": "6ed038b900c44ebe0af8d09060c321964a19fe0ad82bed14f4fa537c1d6e0045"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/SwingAnimation.java": {
+    "bytes": 3075,
+    "sha256": "104e067794df2b319168b0ea752f48319f144c02c5f15af09dcf2cdf470094ae"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/TargetEsp.java": {
+    "bytes": 12914,
+    "sha256": "bb09ee5e9b81b6e8fd00016c4f4028c135cc21f584ca0516d30152919df07900"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/ThemeModule.java": {
+    "bytes": 4123,
+    "sha256": "594bd2c11f066e2a53ca1cf42f437f550371689d9a89fede8a34af6e9593b974"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/TickSync.java": {
+    "bytes": 2371,
+    "sha256": "3ed422b2a41aac891c9208e00740441b671e4c26cfec1921ee4e02ff231957e1"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/ToggleSprint.java": {
+    "bytes": 1748,
+    "sha256": "cbcbc86e23ec33f7e64837ff7e0d79c3480b7ad830b78e3eba311690df1485cf"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/VisualEffects.java": {
+    "bytes": 53660,
+    "sha256": "b681ebad27b2dd8ab482da083645be91c0e1caf0795409ecd8c71fc01c9a82f4"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/WorkInProgress.java": {
+    "bytes": 516,
+    "sha256": "69e502413b554e4ab310b71347ac6c24806bc7320f0a4ca2c45505a0f17b7bdf"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/WorldParticles.java": {
+    "bytes": 7680,
+    "sha256": "19482023693d83054e778904fb9c4056d939349524c6a2b2dcee718bfe27c65d"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/Zoom.java": {
+    "bytes": 1269,
+    "sha256": "0486b2a269bd4a1a22b0061af30a6133a83bbc287c0261c999be49cfda6b0f27"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/ItemZones.java": {
+    "bytes": 6873,
+    "sha256": "8613ce08c7c8311479fd75e37ca851d194557870423d397f4415b1bbd919b9cb"
+  },
+  "project/visuals/src/main/java/dev/montana/modules/HitColor.java": {
+    "bytes": 2052,
+    "sha256": "d282026e308d72e3a44458269101140868f05aa09f2e97e6f43c74d3091b97cb"
+  },
+  "project/visuals/src/main/java/dev/montana/render/Anim.java": {
+    "bytes": 1678,
+    "sha256": "fe94c6479042e17efa583cbee7b5323e27560dad3f370d1a623c490ee7b3bc0f"
+  },
+  "project/visuals/src/main/java/dev/montana/render/AnimatedWallpaper.java": {
+    "bytes": 4344,
+    "sha256": "971739c28fc866db359d33725f81a96ca65b76326218585829623e11a9b27f55"
+  },
+  "project/visuals/src/main/java/dev/montana/render/Blur.java": {
+    "bytes": 4146,
+    "sha256": "cbe18858468f7bc8824fd40ef42f60f793e5f4b1597446fbcbfce8160c3167ee"
+  },
+  "project/visuals/src/main/java/dev/montana/render/Colors.java": {
+    "bytes": 2892,
+    "sha256": "aa40e601dcd029428192e67b2619aea618dc746ed4b58286f6786c484089f95b"
+  },
+  "project/visuals/src/main/java/dev/montana/render/Font.java": {
+    "bytes": 14764,
+    "sha256": "288cf0692621d828d047010166a25920f617c64f28a641c7bd50a0a27ce4e6c0"
+  },
+  "project/visuals/src/main/java/dev/montana/render/Icons.java": {
+    "bytes": 3560,
+    "sha256": "57ed23a130a04271aad18c15aab93c3790b46c72f7f4f8ec5cd9cc72cde29e11"
+  },
+  "project/visuals/src/main/java/dev/montana/render/PixelLogo.java": {
+    "bytes": 461,
+    "sha256": "75a331f0430131043beaf462b5c6956799cc8fd59b23e0b3ecca6374d8d5d959"
+  },
+  "project/visuals/src/main/java/dev/montana/render/R2D.java": {
+    "bytes": 15500,
+    "sha256": "472590ac29093d03b50d583f26ae18d22c07815be6798d91a3052f8c08d99489"
+  },
+  "project/visuals/src/main/java/dev/montana/render/Shaders.java": {
+    "bytes": 4289,
+    "sha256": "db9226719898b5021e88958acbaa10859ff730e35760ef994e7768a9815f8d41"
+  },
+  "project/visuals/src/main/java/dev/montana/render/VideoWallpaper.java": {
+    "bytes": 6149,
+    "sha256": "3d214b19a115b966bfce875e2cb490199851f0f81ab3e4b2027abe877a8c1669"
+  },
+  "project/visuals/src/main/java/dev/montana/render/W3D.java": {
+    "bytes": 30607,
+    "sha256": "8cf7bdeb779370d7d7579513ee8d13045d552c28bc6532f2b6e950d218ff8864"
+  },
+  "project/visuals/src/main/java/dev/montana/util/AppearanceUpgrade.java": {
+    "bytes": 841,
+    "sha256": "5b406ad271b6be9a6a6098ffaf328ee95969739feba1fcee704fffadb6414589"
+  },
+  "project/visuals/src/main/java/dev/montana/util/AtmosphereUpgrade.java": {
+    "bytes": 1151,
+    "sha256": "528f209fedcd0387f748b79147ee6307db0fa023f426f65bd3d640c5de873012"
+  },
+  "project/visuals/src/main/java/dev/montana/util/Compat.java": {
+    "bytes": 1113,
+    "sha256": "de6b1e9117d9cd878e572344ec728d1ee3636e602c0c9fd15ee8915dc6522e10"
+  },
+  "project/visuals/src/main/java/dev/montana/util/DiscordArtwork.java": {
+    "bytes": 635,
+    "sha256": "1dd07e1cf78ca689cddeeb0cbee0fb1b545cbb9780352b2f72b046e39010bf88"
+  },
+  "project/visuals/src/main/java/dev/montana/util/ImageClipboard.java": {
+    "bytes": 1377,
+    "sha256": "5be991649ff570977d676c3020ee92ffab364994568a5cc2075169d2748d0e28"
+  },
+  "project/visuals/src/main/java/dev/montana/util/ItemStateAccess.java": {
+    "bytes": 134,
+    "sha256": "fb7c7e25597abbc82275a5417f5d7f384be28829aabe2134f566125ec6ef2877"
+  },
+  "project/visuals/src/main/java/dev/montana/util/LayoutSearch.java": {
+    "bytes": 926,
+    "sha256": "d7bf0c1f7d4d6ea76078244cdec67b049b07ea50ca3c1834e0b342d7d8772fa3"
+  },
+  "project/visuals/src/main/java/dev/montana/util/ScreenshotService.java": {
+    "bytes": 3200,
+    "sha256": "ec9ffc222137db1f92bcf678d557b146ce1a5fd36b1d2ebd6605dfc984d321d1"
+  },
+  "project/visuals/src/main/java/dev/montana/util/Sounds.java": {
+    "bytes": 1103,
+    "sha256": "d193cd17b343d6ac132b62f7edfec934475bf49587a34d3b7296f2779792227f"
+  },
+  "project/visuals/src/main/java/dev/montana/util/Tps.java": {
+    "bytes": 518,
+    "sha256": "8efff07d5e566c92eb8912742a0ccb4f86361ed6aa2e39d60d1c70f0ddc1ce4d"
+  },
+  "project/visuals/src/main/java/dev/montana/util/Tracker.java": {
+    "bytes": 1567,
+    "sha256": "686669429ad161521b81d256c1ce378dc5492d9f016e2df09c7e217bc07e8eac"
+  },
+  "project/visuals/src/main/java/dev/montana/util/LicenseClock.java": {
+    "bytes": 536,
+    "sha256": "d3c6ebabf6eceb599ca447b75e1bd6aca05d8b987d4cd0e13f0ba0ea74551246"
+  },
+  "project/visuals/src/main/java/dev/montana/util/SocialLinks.java": {
+    "bytes": 458,
+    "sha256": "8d66ba930c76e4393e93d6e4c97ea892b1f1cca030ee50f6521a2ef9fac001dc"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/winter/EntitySnowStepMixin.java": {
+    "bytes": 1112,
+    "sha256": "80baf0c9ee6de07a3a71a8c59b43da4bfe48895213c35beda00b88d160f763c6"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/winter/SodiumLevelSliceMixin.java": {
+    "bytes": 2810,
+    "sha256": "47acabaafd5f6aead40bc12e249dcfbee5fa1be7339642c9b8c6346f8974b046"
+  },
+  "project/visuals/src/main/java/dev/montana/mixin/winter/SodiumSectionManagerMixin.java": {
+    "bytes": 1479,
+    "sha256": "bd5d4f5849cfc1e6ad122190ae10040ff4e6366df8d27311afb47113e8ae9929"
+  },
+  "project/tests/revision-2/RevisionSelfTest.java": {
+    "bytes": 2257,
+    "sha256": "2340dfc9b407b300d831b9f99a44ea0352d2ba382e463fbd1e48f934ce458b58"
+  },
+  "project/tests/revision-2/check-snow-shader.cjs": {
+    "bytes": 3134,
+    "sha256": "16de960031bbd50cad10f2d747a5938c71854729565fed38ce92a008351f1521"
+  },
+  "project/tests/revision-2/RUN-TESTS.ps1": {
+    "bytes": 2345,
+    "sha256": "94b650427fe7fdd50606c554f970057a020e4f3277cc563b2b10ec8abf6aa01c"
+  },
+  "project/tests/revision-2/VALIDATION.json": {
+    "bytes": 1861,
+    "sha256": "3aca24f11d2ddaf2691df7e298e8e7ca0ff729a28a2f01fb26567e6064d7b185"
+  },
+  "project/tests/revision-2/CHANGED-FILES.json": {
+    "bytes": 3503,
+    "sha256": "dee0a15cddfbcb5f8b6a76e5ee6957348a5a6f13e3c37b028200f7d0b74c37b2"
+  },
+  "project/tests/revision-2/source-changes.diff": {
+    "bytes": 93640,
+    "sha256": "214abc48d3805711581e026db42d41b858993c0af89cf099ac2ac5aea44c037e"
+  },
+  "project/tests/revision-3/WinterProgressSelfTest.java": {
+    "bytes": 1169,
+    "sha256": "d4d76657b80b877f969f8af15714334ad8c22e132397ccf49e051513a26164db"
+  },
+  "project/tests/revision-3/VALIDATION.json": {
+    "bytes": 3186,
+    "sha256": "c6e4366ce5e46c73cb5ce8804b2c3d6eed4543ed493279846d750c068a4dc200"
+  },
+  "project/tests/revision-3/CHANGED-FILES.json": {
+    "bytes": 1016,
+    "sha256": "19afad1e7091bafc4cf2d82c57c72fea075f497cb4412436f8233a9028726fb4"
+  },
+  "project/tests/revision-3/source-changes.diff": {
+    "bytes": 70082,
+    "sha256": "ae7776162b0bd75379bc011232ca5ee5441d82578c14a722f017f6c17f0ed7fe"
+  },
+  "project/tests/revision-4/CombatRevisionSelfTest.java": {
+    "bytes": 3303,
+    "sha256": "91354f2aeec283ba7c647a8d2be42f63e7199d207018fbb7255a9fcba69b8a1f"
+  },
+  "project/tests/revision-4/currency-preview.png": {
+    "bytes": 11553,
+    "sha256": "0b2f77cffcb81539326d139dcec39a5682d8b536d3952a9fe55316e6f40e07ef"
+  },
+  "project/tests/revision-4/STATIC-CHECKS.json": {
+    "bytes": 740,
+    "sha256": "325608048985bc693bcc88810be26c0201440e5a5de7302a71b5ddc48c82f2e2"
+  },
+  "project/tests/revision-4/currency-meshes.json": {
+    "bytes": 28149,
+    "sha256": "c8020f4292f159d6fde403de3b54ee28b33a20a97675d8e445b3ba130944525a"
+  },
+  "project/tests/revision-4/VALIDATION.json": {
+    "bytes": 1637,
+    "sha256": "741805967cdb682a389159120b548f655f484600ebefa35149bacfad1b92be4a"
+  },
+  "project/tests/revision-4/source-changes.diff": {
+    "bytes": 86637,
+    "sha256": "24aa991afdd30e6587165d24b8c1a480848ce9b2341bdbcaa086f49ef4cea5bd"
+  },
+  "project/tests/revision-4/CHANGED-FILES.json": {
+    "bytes": 2578,
+    "sha256": "c5acd914fd6e62b5bfee2c4170c2369df09d14bb55067470abdf994b2a70b222"
+  },
+  "project/launcher/assets/landscape.jpg": {
+    "bytes": 438211,
+    "sha256": "23b51f3498d7c26a94293f5fc44045050f61907e399ee4f548e33711f46a4be2"
+  },
+  "project/launcher/assets/montana.ico": {
+    "bytes": 419110,
+    "sha256": "d39798b705ef1ad681940e5f4a44dba31b5966553f911b008c279c882321bdce"
+  },
+  "project/launcher/assets/winter.jpg": {
+    "bytes": 438211,
+    "sha256": "23b51f3498d7c26a94293f5fc44045050f61907e399ee4f548e33711f46a4be2"
+  },
+  "project/launcher/auth-helper/Montana.Auth.csproj": {
+    "bytes": 720,
+    "sha256": "881c88713362246a7a17627b5ee86a71238f6f1351a47bc572edf2e43c1be34c"
+  },
+  "project/launcher/auth-helper/NuGet.Config": {
+    "bytes": 217,
+    "sha256": "f545a7e2ea14ac53cdfb91217cae67b8ff14275313f6298f9a3331d205b6c948"
+  },
+  "project/launcher/auth-helper/Program.cs": {
+    "bytes": 10587,
+    "sha256": "8c327c810507dcb8795d97a6c72af1c8715b278362897f01d6fbadbc62b279da"
+  },
+  "project/launcher/payload/README.txt": {
+    "bytes": 369,
+    "sha256": "4f098209f682f748d3d00d7424bb48260a9a4d8a7d95e534b932e20d84888564"
+  },
+  "project/launcher/protection/BuildTools.java": {
+    "bytes": 3519,
+    "sha256": "588c0b0c333b043e2677c76b3c8ef954a267d3406e9c8b3ce718f7754f0655a9"
+  },
+  "project/launcher/protection/GuardSelfTest.java.in": {
+    "bytes": 5002,
+    "sha256": "257dbeee986a18b04c5806382de89fa6aa6ee1eed48827375031297709b9a1ff"
+  },
+  "project/launcher/protection/License.original.java.txt": {
+    "bytes": 2997,
+    "sha256": "6d6cc793ef3f5782979e9d10b694b0707e6bfb8af7c22bcd52aba93421bf5207"
+  },
+  "project/launcher/protection/PolicyBox.java.in": {
+    "bytes": 4650,
+    "sha256": "0b659e676d4db78ac9781de393ed4a960ca40c0d42420875c68a88261017ddf3"
+  },
+  "project/launcher/protection/README.txt": {
+    "bytes": 516,
+    "sha256": "709656f3bd3f624c0c0cd72c14bd8bc8f66b772646b1f1a36dc399adcb7d70c1"
+  },
+  "project/launcher/protection/rebuild.py": {
+    "bytes": 11392,
+    "sha256": "d0d0487842db285f17291778dc41aa5af676c19fab6be75ab16fd18fe54ca50d"
+  },
+  "project/launcher/src/Auth.cs": {
+    "bytes": 28889,
+    "sha256": "7c4254d7a58327862a069b1c24c779c3af6d348e403fa9c0dbf1de2c62464b06"
+  },
+  "project/launcher/src/AuthBridge.cs": {
+    "bytes": 7840,
+    "sha256": "bbac37a7625db6b5b3c845007e7c7ded6cc00cd76be4c29102c56c23329ad8fa"
+  },
+  "project/launcher/src/AuthSettings.cs": {
+    "bytes": 1037,
+    "sha256": "b04f9af8dab7c379654b6a1b41cdaa01f6021d3408eb764367c4c3ae961a2b3a"
+  },
+  "project/launcher/src/Controls.cs": {
+    "bytes": 20268,
+    "sha256": "7ada99fa7d2774b7f7fef19e55682e2c3e171d2532f624886fb318020cde6228"
+  },
+  "project/launcher/src/Core.cs": {
+    "bytes": 13171,
+    "sha256": "8b7b871b40e1ad4ee11ae535b0cf0bcae4ad01a0ab05db05492dac3a694ad6e2"
+  },
+  "project/launcher/src/Engine.cs": {
+    "bytes": 22922,
+    "sha256": "4f7d25da3fcc393682cf5490fbf8947cc1470c4c925dce37152f34f11987ade4"
+  },
+  "project/launcher/src/License.cs": {
+    "bytes": 8344,
+    "sha256": "38c2bc66c7faabad2116328bdda0f5874fb8eb8f96f10cf2f805d1f40f23dc55"
+  },
+  "project/launcher/src/MainForm.cs": {
+    "bytes": 22445,
+    "sha256": "210df58cc0b220ec62585d6bbbbff8d858a70b5a3940664beb59b9e19bb1a9df"
+  },
+  "project/launcher/src/ManagedMods.cs": {
+    "bytes": 7383,
+    "sha256": "658b2db5a3608802591f5bf7ca6c73aaea262679871ed7e48c90a03fea623a3a"
+  },
+  "project/launcher/src/Pages.cs": {
+    "bytes": 54428,
+    "sha256": "f08479a14ea2bf19306ec22a9d86d00abeb4110065a5113b22e53127bae6d8e6"
+  },
+  "project/launcher/src/SelfTests.cs": {
+    "bytes": 10323,
+    "sha256": "f914923c86e0dd685f1ef0e6f7b71c620e7b11c8e3bff403f13b1f6f923b2be0"
+  },
+  "project/launcher/src/StartupPerformance.cs": {
+    "bytes": 3077,
+    "sha256": "389d79891fb624798c290eb97e09b10d82f5050a7d68b6bfd4d8ce060f2e21ac"
+  },
+  "project/launcher/src/StudioUI.cs": {
+    "bytes": 8502,
+    "sha256": "940ac1999c0d428bf4cab94c05844044e3d8006ce8c846345c852912447a55c1"
+  },
+  "project/launcher/src/VersionsPage.cs": {
+    "bytes": 2878,
+    "sha256": "02507e39a85c57f1cb45d9ae50a52bbeff99447f28c482147180cad8ce24a2f8"
+  },
+  "project/launcher/src/Visuals.cs": {
+    "bytes": 17275,
+    "sha256": "67e413b01b671f6cf7879a43163203103f61e63b0e8836fbd7acb7c46f671564"
+  },
+  "project/launcher/protection/generated/License.java": {
+    "bytes": 2725,
+    "sha256": "21580b8f757d8c5389358cc78c1faf4fb6f99e16a0177c5f64416fc3dde3c2b5"
+  },
+  "project/launcher/protection/generated/Mf0bd75af0e.java": {
+    "bytes": 4757,
+    "sha256": "40e469caf310c23887d111cc33b4f61ba8c972d9c99ebbbbf5320d2fad5fe954"
+  },
+  "project/launcher/protection/generated/program.pbox": {
+    "bytes": 365,
+    "sha256": "f866a3378dcffac55b5396787bb59d0910df2bfdeb47d504aa5ec00b834ffb1b"
+  },
+  "project/launcher/payload/mods/BadOptimizations-2.2.1-1.21.2-21.4.jar": {
+    "bytes": 109756,
+    "sha256": "1586652b82324b5d01dcc2758e9b2efa068e6b62271aaee1bc55caf6744aa1f4"
+  },
+  "project/launcher/payload/mods/ImmediatelyFast-Fabric-1.8.6+1.21.4.jar": {
+    "bytes": 338560,
+    "sha256": "9b572605cd278ecda85772f8d05f24f27dbdcb624f272553df431ea07e0b73ab"
+  },
+  "project/launcher/payload/mods/bettertab-2.0.0+1.21.4.jar": {
+    "bytes": 44320,
+    "sha256": "3981c629d017047f280ab9e567683d2e2374a7a5772fdcd2d2642f1b8a26d35f"
+  },
+  "project/launcher/payload/mods/cloth-config-17.0.144-fabric.jar": {
+    "bytes": 1152857,
+    "sha256": "1fda0c4a89d4f075e51b3eb5570a4912870656d252d806ea3091d2bbc06781ea"
+  },
+  "project/launcher/payload/mods/dynamic-fps-3.11.4+minecraft-1.21.2-fabric.jar": {
+    "bytes": 218297,
+    "sha256": "5cc9cf0e44cf4e753520f960668c5cf87a68e38fc8a62d07a4081f3b095c998e"
+  },
+  "project/launcher/payload/mods/enhancedblockentities-0.11.3+1.21.4.jar": {
+    "bytes": 207442,
+    "sha256": "fdb311a6ba3280578e717d5efe4961e82f153cfe80c2ff3fd68e81cf5bc7607a"
+  },
+  "project/launcher/payload/mods/entityculling-fabric-1.10.1-mc1.21.4.jar": {
+    "bytes": 1576625,
+    "sha256": "0a92bd5465d165c95263e83512e696ba1caadccb3ec0064695aa3414ac6f14b0"
+  },
+  "project/launcher/payload/mods/fabric-api-0.119.4+1.21.4.jar": {
+    "bytes": 2149128,
+    "sha256": "d183bacb845167f09264c2f90322b7ecffe8826debda6f60e597889264bef4af"
+  },
+  "project/launcher/payload/mods/fabric-carpet-1.21.4-1.4.161+v241203.jar": {
+    "bytes": 1526554,
+    "sha256": "03114efd99c597a638643d8eb97b7dc485318c007750775d8a5e8c866b44ed76"
+  },
+  "project/launcher/payload/mods/fastquit-3.0.0+1.21.4.jar": {
+    "bytes": 59241,
+    "sha256": "bc800711a9c2fdd1614f1a88527b6514a79a5fb1fae6bafb00dd2c2188062510"
+  },
+  "project/launcher/payload/mods/ferritecore-7.1.3-fabric.jar": {
+    "bytes": 109879,
+    "sha256": "89350947f7a135b75541689ba85d70424f5da604b17b72661d744f1d7f302b71"
+  },
+  "project/launcher/payload/mods/iris-fabric-1.8.8+mc1.21.4.jar": {
+    "bytes": 2682702,
+    "sha256": "70571b23d4de17ae380515fb4c9dadd82d96f7ec1b573553858a07bb80445da9"
+  },
+  "project/launcher/payload/mods/krypton-0.2.8.jar": {
+    "bytes": 161045,
+    "sha256": "94f195819b24e5da64effdc9da15cdd84836cc75e8ff0fd098bab6bc2f49e3fe"
+  },
+  "project/launcher/payload/mods/lithium-fabric-0.15.3+mc1.21.4.jar": {
+    "bytes": 797555,
+    "sha256": "153891e8d6988fedffa5098851a725a137c3e5ca04a89a8df409feb313623eb4"
+  },
+  "project/launcher/payload/mods/modernfix-fabric-5.20.3+mc1.21.4.jar": {
+    "bytes": 436498,
+    "sha256": "ceb435e5287352dc355edcb5cb1c4efe7f316287e96804d217d7b011ea84fdde"
+  },
+  "project/launcher/payload/mods/modmenu-13.0.4.jar": {
+    "bytes": 1050885,
+    "sha256": "9774ff929f747d913458d469b1ad539bc0c61294a8f3aa58fe89b1b212cfc066"
+  },
+  "project/launcher/payload/mods/moreculling-fabric-1.21.4-1.2.10.jar": {
+    "bytes": 349756,
+    "sha256": "51236490094b7e018a2d29f7626f882253ba208af957b526b57c58656fb912d1"
+  },
+  "project/launcher/payload/mods/sodium-extra-fabric-0.6.1+mc1.21.4.jar": {
+    "bytes": 360180,
+    "sha256": "c621f2b4575edf3eea1e18134dcf6e19bb8d882e471583b891f37609241d03e4"
+  },
+  "project/launcher/payload/mods/sodium-fabric-0.6.13+mc1.21.4.jar": {
+    "bytes": 1306799,
+    "sha256": "92b79623fc00f0f948005a0ae416cb42a51646f2423b4036e27e867e4001a47e"
+  },
+  "project/launcher/payload/mods/yet_another_config_lib_v3-3.7.1+1.21.4-fabric.jar": {
+    "bytes": 1123237,
+    "sha256": "03a08e558ebb4d89abbed112eef96b9db7e200dbc4491ade2193b84011184ca0"
+  }
+}

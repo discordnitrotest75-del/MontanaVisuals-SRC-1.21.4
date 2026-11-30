@@ -1,0 +1,36 @@
+{
+  "build": {
+    "format": 1,
+    "kind": "selective-policy-vm",
+    "build_id": "fe24d225f49c906bc837fea5",
+    "vm_class": "dev/montana/M1dd5d7251c.class",
+    "resource": "META-INF/montana/fe24d225f49c906bc837fea5.pbox",
+    "java_release": 21,
+    "original_rsa_public_key_sha256": "f64c412489db39c231d547654cb3e8776c5ee8766237e5486c86c1e25d13dd0e",
+    "policy_sha256": "4bf5a2fef507595dbf52797ab71db54ef11d3a8396f8b7acfc95773442d850cf",
+    "not_a_custom_jvm": true
+  },
+  "java_compilation": "passed --release 21",
+  "execution_runtime": "See java-version.txt",
+  "input_sha256": "3887e18baf92aff936554309b21db7f8ef211a5c6f83cf9b6aa62910e0330321",
+  "output_sha256": "37515f076afab3ac2b43aacab27a33f89b897373061e8b5117ea7bc9e78e2c85",
+  "preserved_original_entries": 3,
+  "tests": [
+    "PASS production checks=606 policy_median_ns_per_call=119.28512",
+    "PASS test-key checks=690 policy_median_ns_per_call=108.245655",
+    "missing: PASS deny-resource checks=3",
+    "truncated: PASS deny-resource checks=3",
+    "oversized: PASS deny-resource checks=3",
+    "bit-flip: PASS deny-resource checks=3",
+    "PASS unknown opcode denied"
+  ],
+  "limitations": [
+    "Not a JVM fork or Argentoz implementation",
+    "AES key is recoverable from shipped code; not a trust anchor",
+    "Local code/clock can be patched by a sufficiently capable analyst",
+    "Full Fabric/Mixin game integration not executed",
+    "Windows launcher C# compilation not executed",
+    "No game startup/FPS benchmark or comparative crack-resistance claim"
+  ],
+  "private_production_signing_key_used": false
+}

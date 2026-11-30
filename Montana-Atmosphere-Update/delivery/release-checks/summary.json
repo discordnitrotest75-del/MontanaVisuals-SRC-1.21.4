@@ -1,0 +1,90 @@
+{
+  "checked_at": "2026-11-12T16:32:31.279756+00:00",
+  "pure_suites": 13,
+  "java_syntax_sources": 206,
+  "original_assets_preserved": 30,
+  "collector_same_bytes_in_java_and_csharp": true,
+  "collector_sha256": "5e12990df18bc48990bcac300d895625e83a5b8f6f78871d11571cd1dba64356",
+  "results": [
+    {
+      "log": "compile-pure-java21.log",
+      "exit_code": 0
+    },
+    {
+      "log": "FeatureSelfTest.log",
+      "exit_code": 0
+    },
+    {
+      "log": "AtmosphereSelfTest.log",
+      "exit_code": 0
+    },
+    {
+      "log": "RevisionSelfTest.log",
+      "exit_code": 0
+    },
+    {
+      "log": "WinterProgressSelfTest.log",
+      "exit_code": 0
+    },
+    {
+      "log": "CombatRevisionSelfTest.log",
+      "exit_code": 0
+    },
+    {
+      "log": "FinalAuditSelfTest.log",
+      "exit_code": 0
+    },
+    {
+      "log": "HolidaySelfTest.log",
+      "exit_code": 0
+    },
+    {
+      "log": "VisualUpdateSelfTest.log",
+      "exit_code": 0
+    },
+    {
+      "log": "RibbonSelfTest.log",
+      "exit_code": 0
+    },
+    {
+      "log": "SnowRevisionSelfTest.log",
+      "exit_code": 0
+    },
+    {
+      "log": "RigPreservationSelfTest.log",
+      "exit_code": 0
+    },
+    {
+      "log": "IdentityMathTest.log",
+      "exit_code": 0
+    },
+    {
+      "log": "MenuAndSkyTest.log",
+      "exit_code": 0
+    },
+    {
+      "log": "java21-syntax.log",
+      "exit_code": 0
+    },
+    {
+      "log": "original-assets.log",
+      "exit_code": 0
+    },
+    {
+      "log": "paid-license-java21-compile.log",
+      "exit_code": 0
+    },
+    {
+      "log": "policy-rebuild.log",
+      "exit_code": 0
+    }
+  ],
+  "not_executed": [
+    "Windows hardware collection on this Linux host",
+    "C# compilation/execution",
+    "Inno Setup 7 compilation/execution",
+    "Minecraft/Fabric/Iris runtime",
+    "two-physical-device activation test"
+  ],
+  "note": "Policy rebuild uses an isolated test-only fixture JAR and mocked test hardware, never a distributable mod. No production private key used; actual production collector is compiled, not replaced in distributed source."
+}

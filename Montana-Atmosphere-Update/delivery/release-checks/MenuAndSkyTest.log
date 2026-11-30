@@ -1,0 +1,1 @@
+PASS MenuAndSkyTest checks=217435; 6/7-tab migration both directions, seventh tab, invalid scrolls, continuous/frozen/resumed sky phase. Not a Minecraft runtime test.

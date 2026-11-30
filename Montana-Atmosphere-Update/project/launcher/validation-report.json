@@ -1,0 +1,22 @@
+{
+  "folder": "Montana-Delivery",
+  "target_minecraft": "1.21.4 only; 1.21.11 NOT ported",
+  "new_wallpaper": "Original generated voxel illustration, cropped 1536x864, visually inspected",
+  "audio": "12 new OGG files decoded; peaks/RMS measured; not auditioned inside Minecraft",
+  "unit_tests": "PASS dependency-free checks=8424",
+  "unit_test_runtime": "Java25 on Linux; javac --release21",
+  "admin_public_key_sha256": "f64c412489db39c231d547654cb3e8776c5ee8766237e5486c86c1e25d13dd0e",
+  "private_key_handling": "No private keys extracted, packaged, read or generated for production. Admin imports matching owner XML locally.",
+  "windows_admin_compilation": "NOT EXECUTED",
+  "windows_admin_selftest": "NOT EXECUTED HERE; build script requires pass before packaging",
+  "full_minecraft_gradle_build": "NOT EXECUTED",
+  "installer_compilation_and_install_update_uninstall": "NOT EXECUTED",
+  "native_windows_ui": "NOT EXECUTED",
+  "distribution_binaries_in_this_archive": "NONE; this archive is a Windows release-build project",
+  "build_environment_blockers": [
+    "No dotnet, csc, mono, wine, MinGW or Inno compiler in sandbox",
+    "curl api.nuget.org: Could not resolve host",
+    "Only local JDK25; original Gradle toolchain targets JDK21"
+  ],
+  "unsigned_release": "No publisher code-signing certificate supplied. Windows warnings are possible; no promise of error-free installation."
+}

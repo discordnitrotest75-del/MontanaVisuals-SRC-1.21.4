@@ -1,0 +1,8 @@
+{
+  "scheme": "MONTANA2-LOCAL1",
+  "requires_hwid": false,
+  "requires_installation_id": false,
+  "requires_activation_server": false,
+  "runtime_expiry": false,
+  "rsa_signature_required": true
+}

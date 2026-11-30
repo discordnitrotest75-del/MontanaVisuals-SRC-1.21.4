@@ -1,0 +1,1017 @@
+--- original/packaging/Montana.iss
++++ corrected/packaging/Montana.iss
+@@ -11,7 +11,7 @@
+ [Setup]
+ AppId={{5976BE5A-AC6E-4DC3-83D3-916B73790214}
+ AppName=Montana Launcher
+-AppVersion=1.6.10
++AppVersion=1.6.11
+ AppPublisher=Montana
+ DefaultDirName={localappdata}\Montana\Launcher
+ DefaultGroupName=Montana
+@@ -25,6 +25,8 @@
+ SetupIconFile={#PackagingDir}\montana.ico
+ UninstallDisplayIcon={app}\Montana-Launcher.exe
+ WizardStyle=modern
++WizardBackColor=$1B100C
++WizardImageBackColor=$1B100C
+ WizardSizePercent=110
+ WizardResizable=yes
+ DisableWelcomePage=no
+@@ -55,6 +57,43 @@
+ [Code]
+ var LicensePage: TInputQueryWizardPage;
+     AcceptedKey: String;
++    ExistingKey: AnsiString;
++
++procedure StyleInstallerControl(Control: TControl);
++var I: Integer; Container: TWinControl;
++begin
++  if Control is TNewStaticText then TNewStaticText(Control).Font.Color := $00FFF7EF;
++  if Control is TLabel then TLabel(Control).Font.Color := $00FFF7EF;
++  if Control is TNewEdit then begin
++    TNewEdit(Control).Color := $00362518;
++    TNewEdit(Control).Font.Color := $00FFFAF6;
++  end;
++  if Control is TWinControl then begin
++    Container := TWinControl(Control);
++    for I := 0 to Container.ControlCount - 1 do StyleInstallerControl(Container.Controls[I]);
++  end;
++end;
++procedure ApplyInstallerTheme;
++begin
++  WizardForm.Color := $001B100C;
++  WizardForm.Font.Color := $00FFF7EF;
++  WizardForm.MainPanel.Color := $001B100C;
++  WizardForm.InnerPage.Color := $001B100C;
++  WizardForm.OuterNotebook.Color := $001B100C;
++  WizardForm.InnerNotebook.Color := $001B100C;
++  WizardForm.TasksList.Color := $001B100C;
++  WizardForm.TasksList.Font.Color := $00FFF7EF;
++  WizardForm.ComponentsList.Color := $001B100C;
++  WizardForm.ComponentsList.Font.Color := $00FFF7EF;
++  StyleInstallerControl(WizardForm);
++  WizardForm.NextButton.Font.Color := clBtnText;
++  WizardForm.BackButton.Font.Color := clBtnText;
++  WizardForm.CancelButton.Font.Color := clBtnText;
++end;
++procedure CurPageChanged(CurPageID: Integer);
++begin
++  ApplyInstallerTheme;
++end;
+ 
+ procedure InitializeWizard;
+ begin
+@@ -62,8 +101,14 @@
+     'Введи пользовательский ключ лицензии',
+     'Ключ проверяется до установки. Действующий ключ сохранится для лаунчера. ' +
+     'После окончания срока понадобится новая лицензия. Приватный XML владельца сюда вводить нельзя.');
+-  LicensePage.Add('Ключ Montana:', True);
++  LicensePage.Add('Ключ Montana — вставь сюда ключ владельца:', True);
++  LicensePage.Surface.Color := $001B100C;
++  LicensePage.Edits[0].Color := $00362518;
++  LicensePage.Edits[0].Font.Color := $00FFFAF6;
+   LicensePage.Edits[0].MaxLength := 8192;
++  if LoadStringFromFile(ExpandConstant('{userappdata}\.montana\game\montana\license.key'), ExistingKey) then
++    if Length(ExistingKey) <= 8192 then LicensePage.Values[0] := String(ExistingKey);
++  ApplyInstallerTheme;
+ end;
+ 
+ function ValidateLicense(Token: String): Boolean;
+@@ -81,6 +126,12 @@
+   finally
+     DeleteFile(RequestFile);
+   end;
++end;
++
++function ShouldSkipPage(PageID: Integer): Boolean;
++begin
++  { Keep activation discoverable; an existing valid key is prefilled. }
++  Result := False;
+ end;
+ 
+ function NextButtonClick(CurPageID: Integer): Boolean;
+--- original/project/BUILD-NEXT.ps1
++++ corrected/project/BUILD-NEXT.ps1
+@@ -55,10 +55,10 @@
+         Expand-Archive $archive -DestinationPath $tools -Force
+         Remove-Item $archive
+     }
+-    Write-Host 'Собираю Montana Visuals 0.10.1 для Minecraft 1.21.4...' -ForegroundColor Cyan
++    Write-Host 'Собираю Montana Visuals 0.10.2-snow-rc1 для Minecraft 1.21.4...' -ForegroundColor Cyan
+     & $gradle --no-daemon -p (Join-Path $root 'visuals') clean build '-PrequireLicense=true'
+     if ($LASTEXITCODE -ne 0) { throw 'Визуалы не собрались. Лаунчер НЕ будет собран со старым модом. Смотри BUILD-NEXT.log.' }
+-    $mod = Join-Path $root 'visuals\build\libs\montana-0.10.1-beta+1.21.4.jar'
++    $mod = Join-Path $root 'visuals\build\libs\montana-0.10.2-snow-rc1+1.21.4.jar'
+     if (-not (Test-Path $mod)) { throw 'Не найден новый remapped JAR. Сборка остановлена.' }
+     Add-Type -AssemblyName System.IO.Compression.FileSystem
+     $zip = [IO.Compression.ZipFile]::OpenRead($mod)
+@@ -71,7 +71,7 @@
+         }
+         foreach ($oldVideo in @('assets/montana/wallpaper/winter.mvw','assets/montana/wallpapers/winter_evening.mvw')) { if($zip.GetEntry($oldVideo)){throw ('В JAR осталось старое видео: '+$oldVideo)} }
+     } finally { $zip.Dispose() }
+-    $payload = Join-Path $root 'launcher\payload\Montana-Visuals-Standard-0.10.1-beta+1.21.4.jar'
++    $payload = Join-Path $root 'launcher\payload\Montana-Visuals-Standard-0.10.2-snow-rc1+1.21.4.jar'
+     Copy-Item $mod $payload -Force
+     $sum = (Get-FileHash $payload -Algorithm SHA256).Hash.ToLowerInvariant()
+     [IO.File]::WriteAllText((Join-Path $root 'launcher\protection\payload.sha256'), $sum + '  ' + [IO.Path]::GetFileName($payload) + [Environment]::NewLine)
+--- original/project/launcher/build-launcher.ps1
++++ corrected/project/launcher/build-launcher.ps1
+@@ -11,7 +11,7 @@
+ New-Item -ItemType Directory -Force $out | Out-Null
+ Start-Transcript -Path (Join-Path $out 'build.log') -Force | Out-Null
+ try {
+-    Write-Host 'Montana Launcher 1.6.10-wallpaper - сборка и локальная проверка' -ForegroundColor Cyan
++    Write-Host 'Montana Launcher 1.6.11-snow-rc1 - сборка и локальная проверка' -ForegroundColor Cyan
+     $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+     if (-not (Test-Path $csc)) { $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework\v4.0.30319\csc.exe' }
+     if (-not (Test-Path $csc)) { throw 'Нужен .NET Framework 4.8 (в Windows 10/11 обычно уже установлен).' }
+--- original/project/launcher/src/BuildStamp.cs
++++ corrected/project/launcher/src/BuildStamp.cs
+@@ -1,4 +1,4 @@
+ using System.Reflection;
+-[assembly: AssemblyVersion("1.6.10.0")]
+-[assembly: AssemblyFileVersion("1.6.10.0")]
+-[assembly: AssemblyInformationalVersion("1.6.10-wallpaper")]
++[assembly: AssemblyVersion("1.6.11.0")]
++[assembly: AssemblyFileVersion("1.6.11.0")]
++[assembly: AssemblyInformationalVersion("1.6.11-wallpaper")]
+--- original/project/launcher/src/Controls.cs
++++ corrected/project/launcher/src/Controls.cs
+@@ -18,8 +18,8 @@
+         public static readonly Color Line = Color.FromArgb(44, 53, 67);
+         public static readonly Color Text = Color.FromArgb(242, 244, 248);
+         public static readonly Color Dim = Color.FromArgb(161, 172, 190);
+-        public static readonly Color A1 = Color.FromArgb(154, 168, 198);   // Montana HUD: синий
+-        public static readonly Color A2 = Color.FromArgb(208, 219, 239);   // Montana HUD: бирюзовый
++        public static readonly Color A1 = Color.FromArgb(143, 207, 255);   // Montana HUD: синий
++        public static readonly Color A2 = Color.FromArgb(215, 239, 255);   // Montana HUD: бирюзовый
+         public static readonly Color Red = Color.FromArgb(240, 82, 92);
+         public static readonly Color Green = Color.FromArgb(52, 211, 120);
+         public static string IconFont = "Segoe MDL2 Assets";
+--- original/project/launcher/src/Core.cs
++++ corrected/project/launcher/src/Core.cs
+@@ -19,7 +19,7 @@
+         public const string McVersion = "1.21.4";
+         public const string LoaderVersion = "0.16.10";
+         public const string Brand = "Montana Launcher";
+-        public const string LauncherVersion = "1.6.10-wallpaper";
++        public const string LauncherVersion = "1.6.11-snow-rc1";
+         public const string ModVersion = "@@MOD_VERSION@@";
+         public const string ManifestUrl = "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json";
+         public const string JavaAllUrl = "https://launchermeta.mojang.com/v1/products/java-runtime/2ec0cc96c44e5a76b9c8b7c39df7210883d12871/all.json";
+--- original/project/launcher/src/License.cs
++++ corrected/project/launcher/src/License.cs
+@@ -130,9 +130,12 @@
+             string k=checkedKey.Clean;
+             if (File.Exists(FilePath) && new FileInfo(FilePath).Length<=8192 && File.ReadAllText(FilePath, Encoding.UTF8).Trim() == k) return;
+             Directory.CreateDirectory(Path.GetDirectoryName(FilePath));
+-            string tmp = FilePath + ".tmp";
+-            File.WriteAllText(tmp, k, new UTF8Encoding(false));
++            string tmp = FilePath + "." + Guid.NewGuid().ToString("N") + ".tmp";
++            try { using(var stream=new FileStream(tmp,FileMode.CreateNew,FileAccess.Write,FileShare.None)) {
++                byte[] bytes=new UTF8Encoding(false).GetBytes(k);stream.Write(bytes,0,bytes.Length);stream.Flush(true);
++            }
+             if (File.Exists(FilePath)) File.Replace(tmp, FilePath, null); else File.Move(tmp, FilePath);
++            } finally { if(File.Exists(tmp))File.Delete(tmp); }
+         }
+ 
+         // Ищет уже выданный ключ (от установщика / старого .minecraft), чтобы не вводить заново.
+--- original/project/launcher/src/MainForm.cs
++++ corrected/project/launcher/src/MainForm.cs
+@@ -126,6 +126,7 @@
+             Nav(sbSettings, Glyphs.Gear, "Настройки", 214, () => OpenSettings(SettingsOverlay.Game));
+             Nav(sbFolder, Glyphs.Folder, "Скриншоты", 270, () => { var folder = Path.Combine(Cfg.GameDir, "screenshots"); Directory.CreateDirectory(folder); Fnt.Open(folder); });
+             var telegram = new NavItem();Nav(telegram,Glyphs.Globe,"Telegram",326,()=>Fnt.Open("https://t.me/montanavisuals"));
++            var activationNav = new NavItem(); Nav(activationNav, Glyphs.Key, "Активация / ключ", 382, () => OpenSettings(SettingsOverlay.Key));
+             side.Paint += PaintSide;
+             body.Dock = DockStyle.Fill; body.BackColor = Theme.Bg;
+             home.Dock = DockStyle.Fill; body.Controls.Add(home);
+--- original/project/launcher/src/Pages.cs
++++ corrected/project/launcher/src/Pages.cs
+@@ -534,8 +534,8 @@
+     class SettingsOverlay : Overlay
+     {
+         public const int Game = 0, Key = 1, Accs = 2, Launcher = 3, Storage = 4;
+-        static readonly string[] Names = { "Игра", "", "Аккаунты", "Лаунчер", "Хранилище" };
+-        static readonly int[] VisibleCats = { Game, Accs, Launcher, Storage };
++        static readonly string[] Names = { "Игра", "Активация / ключ", "Аккаунты", "Лаунчер", "Хранилище" };
++        static readonly int[] VisibleCats = { Game, Key, Accs, Launcher, Storage };
+         static readonly string[] Icons = { Glyphs.Game, Glyphs.Key, Glyphs.User, Glyphs.Brush, Glyphs.Folder };
+         readonly Settings S;
+         int cat, hotCat = -1; bool hotX;
+@@ -628,7 +628,6 @@
+         }
+         void Show(int c)
+         {
+-            if (c == Key) c = Game;
+             cat = c;
+             for (int i = 0; i < 5; i++) foreach (var ctl in groups[i]) ctl.Visible = i == c;
+             Arrange(); Invalidate();
+--- original/project/launcher/src/Visuals.cs
++++ corrected/project/launcher/src/Visuals.cs
+@@ -208,9 +208,9 @@
+             {
+                 var saved = g.Save(); g.SetClip(path); Scene.Draw(g, (float)clock.Elapsed.TotalSeconds, Animated);
+                 Fnt.Text(g, "JAVA EDITION", Fnt.Body, Theme.A2, new RectangleF(32, 26, Width - 64, 20), Ui.Left);
+-                Fnt.Text(g, "MINECRAFT", wordmark, Color.White, new RectangleF(28, 60, Width - 56, 64), null);
+-
+-                Fnt.Text(g, "Montana Visuals", Fnt.H2, Color.FromArgb(220, 231, 244), new RectangleF(32, 124, Width - 64, 30), Ui.Left);
++                Fnt.Text(g, "MONTANA", wordmark, Color.White, new RectangleF(28, 60, Width - 56, 64), null);
++
++                Fnt.Text(g, "VISUALS / SNOW EDITION", Fnt.H2, Color.FromArgb(220, 231, 244), new RectangleF(32, 124, Width - 64, 30), Ui.Left);
+                 Fnt.Text(g, Sub, Fnt.Body, Color.FromArgb(215, 224, 237), new RectangleF(30, Height - 122, Width - 60, 22), Ui.Left);
+                 var button = ButtonRect;
+                 using (var bp = Ui.Round(button, 9))
+--- original/project/visuals/gradle.properties
++++ corrected/project/visuals/gradle.properties
+@@ -3,4 +3,4 @@
+ yarn_mappings=1.21.4+build.8
+ loader_version=0.16.10
+ fabric_version=0.119.4+1.21.4
+-mod_version=0.10.1-beta
++mod_version=0.10.2-snow-rc1
+--- original/project/visuals/src/main/java/dev/montana/Montana.java
++++ corrected/project/visuals/src/main/java/dev/montana/Montana.java
+@@ -41,7 +41,7 @@
+ import java.util.List;
+ 
+ public class Montana implements ClientModInitializer {
+-    public static final String VERSION = "0.10.1-beta";
++    public static final String VERSION = "0.10.2-snow-rc1";
+     public static final Logger LOG = LoggerFactory.getLogger("Montana");
+     public static KeyBinding guiKey;
+     private static final long START = System.nanoTime();
+@@ -119,7 +119,10 @@
+ 
+         HudRenderCallback.EVENT.register((ctx, tc) -> renderHud(ctx, tc.getTickDelta(false)));
+ 
+-        ClientLifecycleEvents.CLIENT_STOPPING.register(mc -> { if (License.allowed()) ConfigManager.saveState(); });
++        ClientLifecycleEvents.CLIENT_STOPPING.register(mc -> { if (License.allowed()) ConfigManager.saveState();
++            if(dev.montana.modules.WetFloor.I!=null)dev.montana.modules.WetFloor.I.release();
++            if(dev.montana.modules.RealisticRain.I!=null)dev.montana.modules.RealisticRain.I.releaseSurfaces();
++        });
+         // автосохранение
+         Thread t = new Thread(() -> {
+             while (true) {
+--- original/project/visuals/src/main/java/dev/montana/core/ConfigManager.java
++++ corrected/project/visuals/src/main/java/dev/montana/core/ConfigManager.java
+@@ -75,11 +75,7 @@
+             if(root.has("menuWallpaper"))theme.wallpaper.load(root.get("menuWallpaper"));
+             else if(mods.has("Theme")){var legacy=mods.getAsJsonObject("Theme");if(legacy.has("settings")){var settings=legacy.getAsJsonObject("settings");if(settings.has("Фон меню"))theme.wallpaper.load(settings.get("Фон меню"));}}
+             if(root.has("menuWallpaperMotion"))theme.wallpaperMotion.load(root.get("menuWallpaperMotion"));
+-            boolean currentWallpaper=false;
+-            try{currentWallpaper=root.has("menuWallpaperRevision")&&root.get("menuWallpaperRevision").getAsInt()>=3;}catch(Exception ignored){}
+-            // One-time migration: never select an old custom/removed background silently.
+-            // The image file itself is preserved; a new explicit custom choice is remembered.
+-            if(!currentWallpaper){theme.wallpaper.set("Зимний вечер");theme.wallpaperMotion.set(false);}
++            // Preserve the user-selected wallpaper and motion preference; no forced theme migration.
+         }
+         for (Module m : ModuleManager.all()) {
+             if (!mods.has(m.name)) continue;
+--- original/project/visuals/src/main/java/dev/montana/cosmetics/AccessoryFeature.java
++++ corrected/project/visuals/src/main/java/dev/montana/cosmetics/AccessoryFeature.java
+@@ -12,6 +12,7 @@
+ 
+ /** Independent local slots, attached to the animated head and body of the player. */
+ public final class AccessoryFeature extends FeatureRenderer<PlayerEntityRenderState,PlayerEntityModel> {
++ private final ModelPart coat,coatTrim,scarfTail;
+  private final ModelPart cap,crown,wreath,hat,glasses,backpack,crystal,catEars,bunnyEars,miniPack,horns,beanie,goggles,techPack,santaHat,giftPack,reindeer,treePack,garland,reindeerNose,treeStar,scarf,headphones,wizard,creeperPack,creeperFace,beePack,beeStripes,beeWings;
+  private final ModelPart snowCrown,elfHat,elfTrim,snowmanTop,snowmanTopFace,snowmanPack,snowmanFace,sleighPack,bellPack,bellClappers;
+  private final ModelPart[] bulbs=new ModelPart[10];
+@@ -57,7 +58,21 @@
+   root.addChild("sleighPack",ModelPartBuilder.create().uv(0,0).cuboid(-3.2f,5,2.5f,6.4f,1.4f,4.4f).cuboid(-3.8f,3,2.5f,.7f,2.2f,4.4f).cuboid(3.1f,3,2.5f,.7f,2.2f,4.4f).cuboid(-3.8f,7.2f,2.1f,.9f,.8f,5.6f).cuboid(2.9f,7.2f,2.1f,.9f,.8f,5.6f).cuboid(-3.8f,6.1f,7.2f,.9f,1.5f,.9f).cuboid(2.9f,6.1f,7.2f,.9f,1.5f,.9f).cuboid(-2,1.8f,3.2f,4,3.3f,3.2f),ModelTransform.NONE);
+   root.addChild("bellPack",ModelPartBuilder.create().uv(0,0).cuboid(-3.8f,3,2.5f,3.4f,3.5f,3.4f).cuboid(.4f,3,2.5f,3.4f,3.5f,3.4f).cuboid(-4.2f,6,2.1f,4.2f,.8f,4.2f).cuboid(0,6,2.1f,4.2f,.8f,4.2f).cuboid(-2.9f,1.8f,3.4f,1.8f,1.3f,1.8f).cuboid(1.1f,1.8f,3.4f,1.8f,1.3f,1.8f),ModelTransform.NONE);
+   root.addChild("bellClappers",ModelPartBuilder.create().uv(0,0).cuboid(-2.7f,6.6f,3.5f,1.3f,1.1f,1.3f).cuboid(1.4f,6.6f,3.5f,1.3f,1.1f,1.3f),ModelTransform.NONE);
+-  ModelPart model=TexturedModelData.of(d,64,64).createModel();snowCrown=model.getChild("snowCrown");elfHat=model.getChild("elfHat");elfTrim=model.getChild("elfTrim");snowmanTop=model.getChild("snowmanTop");snowmanTopFace=model.getChild("snowmanTopFace");snowmanPack=model.getChild("snowmanPack");snowmanFace=model.getChild("snowmanFace");sleighPack=model.getChild("sleighPack");bellPack=model.getChild("bellPack");bellClappers=model.getChild("bellClappers");headphones=model.getChild("headphones");wizard=model.getChild("wizard");creeperPack=model.getChild("creeperPack");creeperFace=model.getChild("creeperFace");beePack=model.getChild("beePack");beeStripes=model.getChild("beeStripes");beeWings=model.getChild("beeWings");cap=model.getChild("cap");crown=model.getChild("crown");wreath=model.getChild("wreath");hat=model.getChild("hat");glasses=model.getChild("glasses");backpack=model.getChild("backpack");crystal=model.getChild("crystal");catEars=model.getChild("catEars");bunnyEars=model.getChild("bunnyEars");miniPack=model.getChild("miniPack");horns=model.getChild("horns");beanie=model.getChild("beanie");goggles=model.getChild("goggles");techPack=model.getChild("techPack");santaHat=model.getChild("santaHat");giftPack=model.getChild("giftPack");reindeer=model.getChild("reindeer");treePack=model.getChild("treePack");garland=model.getChild("garland");reindeerNose=model.getChild("reindeerNose");treeStar=model.getChild("treeStar");scarf=model.getChild("scarf");for(int i=0;i<bulbs.length;i++)bulbs[i]=model.getChild("bulb"+i);
++  root.addChild("coat",ModelPartBuilder.create().uv(0,0)
++   .cuboid(-4.6f,.1f,-2.65f,9.2f,10.4f,.55f)
++   .cuboid(-4.6f,.1f,2.1f,9.2f,11.5f,.55f)
++   .cuboid(-4.6f,.1f,-2.1f,.55f,11.5f,4.2f)
++   .cuboid(4.05f,.1f,-2.1f,.55f,11.5f,4.2f)
++   .cuboid(-3.7f,7.4f,-3,2.5f,2.1f,.4f)
++   .cuboid(1.2f,7.4f,-3,2.5f,2.1f,.4f),ModelTransform.NONE);
++  root.addChild("coatTrim",ModelPartBuilder.create().uv(0,0)
++   .cuboid(-4.7f,-.75f,-2.75f,9.4f,1.4f,.65f)
++   .cuboid(-4.7f,-.75f,2.1f,9.4f,1.4f,.65f)
++   .cuboid(-4.7f,-.75f,-2.1f,.65f,1.4f,4.2f)
++   .cuboid(4.05f,-.75f,-2.1f,.65f,1.4f,4.2f)
++   .cuboid(-.12f,.8f,-2.8f,.24f,9.5f,.15f),ModelTransform.NONE);
++  root.addChild("scarfTail",ModelPartBuilder.create().uv(0,0).cuboid(1.4f,1,-3.05f,1.8f,6.5f,.5f),ModelTransform.NONE);
++  ModelPart model=TexturedModelData.of(d,64,64).createModel();coat=model.getChild("coat");coatTrim=model.getChild("coatTrim");scarfTail=model.getChild("scarfTail");snowCrown=model.getChild("snowCrown");elfHat=model.getChild("elfHat");elfTrim=model.getChild("elfTrim");snowmanTop=model.getChild("snowmanTop");snowmanTopFace=model.getChild("snowmanTopFace");snowmanPack=model.getChild("snowmanPack");snowmanFace=model.getChild("snowmanFace");sleighPack=model.getChild("sleighPack");bellPack=model.getChild("bellPack");bellClappers=model.getChild("bellClappers");headphones=model.getChild("headphones");wizard=model.getChild("wizard");creeperPack=model.getChild("creeperPack");creeperFace=model.getChild("creeperFace");beePack=model.getChild("beePack");beeStripes=model.getChild("beeStripes");beeWings=model.getChild("beeWings");cap=model.getChild("cap");crown=model.getChild("crown");wreath=model.getChild("wreath");hat=model.getChild("hat");glasses=model.getChild("glasses");backpack=model.getChild("backpack");crystal=model.getChild("crystal");catEars=model.getChild("catEars");bunnyEars=model.getChild("bunnyEars");miniPack=model.getChild("miniPack");horns=model.getChild("horns");beanie=model.getChild("beanie");goggles=model.getChild("goggles");techPack=model.getChild("techPack");santaHat=model.getChild("santaHat");giftPack=model.getChild("giftPack");reindeer=model.getChild("reindeer");treePack=model.getChild("treePack");garland=model.getChild("garland");reindeerNose=model.getChild("reindeerNose");treeStar=model.getChild("treeStar");scarf=model.getChild("scarf");for(int i=0;i<bulbs.length;i++)bulbs[i]=model.getChild("bulb"+i);
+  }
+  private void draw(ModelPart part,Identifier tex,MatrixStack m,VertexConsumerProvider v,int light){part.render(m,v.getBuffer(RenderLayer.getEntityCutoutNoCull(tex)),light,OverlayTexture.DEFAULT_UV);}
+  private void tint(ModelPart part,MatrixStack m,VertexConsumerProvider v,int light,int color){part.render(m,v.getBuffer(RenderLayer.getEntityCutoutNoCull(WHITE)),light,OverlayTexture.DEFAULT_UV,color);}
+@@ -66,6 +81,10 @@
+  private static int shade(int c,float k){int r=(int)(((c>>16)&255)*k),g=(int)(((c>>8)&255)*k),bl=(int)((c&255)*k);return 0xff000000|(r<<16)|(g<<8)|bl;}
+  @Override public void render(MatrixStack m,VertexConsumerProvider v,int light,PlayerEntityRenderState state,float yaw,float pitch){var mc=MinecraftClient.getInstance();var c=ModuleManager.get(Cosmetics.class);if(mc.player==null||state.id!=mc.player.getId()||state.invisible||state.spectator||c==null||!c.isEnabled())return;
+   m.push();try{getContextModel().head.rotate(m);switch(c.head()){case "Снежная корона"->tint(snowCrown,m,v,light,0xffd5f5ff);case "Колпак эльфа"->{tint(elfHat,m,v,light,0xff368968);tint(elfTrim,m,v,light,0xffffe9cb);}case "Снеговик на голове"->{tint(snowmanTop,m,v,light,0xfff2fbff);tint(snowmanTopFace,m,v,light,0xff28384a);}case "Наушники"->draw(headphones,DARK,m,v,light);case "Шляпа мага"->draw(wizard,PURPLE,m,v,light);case "Кепка"->draw(cap,CLOTH,m,v,light);case "Корона"->draw(crown,GOLD,m,v,light);case "Венок"->draw(wreath,LEAF,m,v,light);case "Шляпа"->draw(hat,DARK,m,v,light);case "Кошачьи ушки"->draw(catEars,DARK,m,v,light);case "Кроличьи ушки"->draw(bunnyEars,PURPLE,m,v,light);case "Рожки"->draw(horns,DARK,m,v,light);case "Рожки оленя"->{draw(reindeer,XMAS,m,v,light);glow(reindeerNose,m,v,0xffff3b3b);}case "Шапка"->draw(beanie,CLOTH,m,v,light);case "Шапка Санты"->draw(santaHat,XMAS,m,v,light);}if(c.glasses().equals("Защитные"))draw(goggles,GOLD,m,v,light);else if(!c.glasses().equals("Нет"))draw(glasses,c.glasses().equals("Тёмные")?DARK:PURPLE,m,v,light);}finally{m.pop();}
+-  m.push();try{getContextModel().body.rotate(m);switch(c.backpack()){case "Снеговик-рюкзак"->{tint(snowmanPack,m,v,light,0xffedf8ff);tint(snowmanFace,m,v,light,0xff28384a);}case "Праздничные сани"->tint(sleighPack,m,v,light,0xffbb5862);case "Колокольчики"->{tint(bellPack,m,v,light,0xffffd785);tint(bellClappers,m,v,light,0xff775024);}case "Крипер-рюкзак"->{tint(creeperPack,m,v,light,0xff65b94a);tint(creeperFace,m,v,light,0xff142517);}case "Пчела"->{tint(beePack,m,v,light,0xffffce45);tint(beeStripes,m,v,light,0xff352b21);tint(beeWings,m,v,light,0xffdcf7ff);}case "Классический"->draw(backpack,CLOTH,m,v,light);case "Кристалл"->draw(crystal,PURPLE,m,v,light);case "Мини-рюкзак"->draw(miniPack,CLOTH,m,v,light);case "Техно"->draw(techPack,DARK,m,v,light);case "Подарок"->draw(giftPack,XMAS,m,v,light);case "Мини-ёлка"->{draw(treePack,XMAS,m,v,light);glow(treeStar,m,v,0xffffe27a);}case "Гирлянда"->{draw(garland,XMAS,m,v,light);drawBulbs(m,v);}case "Шарф"->draw(scarf,XMAS,m,v,light);}}finally{m.pop();}
++  m.push();try{getContextModel().body.rotate(m);
++   if(!c.coat().equals("Нет")){int base=c.coat().equals("Дождевик: Лёд")?0xff81b7d0:c.coat().equals("Парка: Север")?0xff34485f:0xff202b38;
++    tint(coat,m,v,light,base);tint(coatTrim,m,v,light,c.coat().equals("Парка: Север")?0xffe4e7df:0xffb5d9ef);
++   }
++   switch(c.backpack()){case "Снеговик-рюкзак"->{tint(snowmanPack,m,v,light,0xffedf8ff);tint(snowmanFace,m,v,light,0xff28384a);}case "Праздничные сани"->tint(sleighPack,m,v,light,0xffbb5862);case "Колокольчики"->{tint(bellPack,m,v,light,0xffffd785);tint(bellClappers,m,v,light,0xff775024);}case "Крипер-рюкзак"->{tint(creeperPack,m,v,light,0xff65b94a);tint(creeperFace,m,v,light,0xff142517);}case "Пчела"->{tint(beePack,m,v,light,0xffffce45);tint(beeStripes,m,v,light,0xff352b21);tint(beeWings,m,v,light,0xffdcf7ff);}case "Классический"->draw(backpack,CLOTH,m,v,light);case "Кристалл"->draw(crystal,PURPLE,m,v,light);case "Мини-рюкзак"->draw(miniPack,CLOTH,m,v,light);case "Техно"->draw(techPack,DARK,m,v,light);case "Подарок"->draw(giftPack,XMAS,m,v,light);case "Мини-ёлка"->{draw(treePack,XMAS,m,v,light);glow(treeStar,m,v,0xffffe27a);}case "Гирлянда"->{draw(garland,XMAS,m,v,light);drawBulbs(m,v);}case "Шарф"->draw(scarf,XMAS,m,v,light);case "Шарф: Север"->{tint(scarf,m,v,light,0xff92bddc);m.push();try{m.translate(.13f,.06f,-.18f);m.multiply(new org.joml.Quaternionf().rotateX((float)Math.sin(state.age*.065f)*.08f));m.translate(-.13f,-.06f,.18f);tint(scarfTail,m,v,light,0xffbfdced);}finally{m.pop();}}}}finally{m.pop();}
+  }
+ }
+--- original/project/visuals/src/main/java/dev/montana/cosmetics/WingFeature.java
++++ corrected/project/visuals/src/main/java/dev/montana/cosmetics/WingFeature.java
+@@ -17,7 +17,7 @@
+ 
+ /** Original pixel-model wings, attached to the vanilla body (including crouching). */
+ public final class WingFeature extends FeatureRenderer<PlayerEntityRenderState,PlayerEntityModel> {
+- private final ModelPart left,right;
++ private final ModelPart left,right,detailLeft,detailRight;
+  private static final Identifier NORTH=Identifier.of("montana","textures/cosmetics/wing_north.png");
+  private static final Identifier SHADOW=Identifier.of("montana","textures/cosmetics/wing_shadow.png");
+  public WingFeature(FeatureRendererContext<PlayerEntityRenderState,PlayerEntityModel> context){
+@@ -33,6 +33,14 @@
+    root.addChild(side==1?"left":"right",b,ModelTransform.pivot(0,0,0));
+   }
+   ModelPart model=TexturedModelData.of(data,64,64).createModel();left=model.getChild("left");right=model.getChild("right");
++  ModelData extra=new ModelData();
++  for(int side:new int[]{-1,1}){
++   ModelPartBuilder b=ModelPartBuilder.create();cube(b,side,1,1,2.7f,10.5f,1.2f,1,0,26);
++   for(int i=0;i<7;i++){float x=1.5f+i*1.75f,y=2+i*.38f,length=7.5f+(float)Math.sin(i/6f*Math.PI)*4;
++    cube(b,side,x,y,3,1.9f,length,1,0,12);cube(b,side,x+.3f,y+length-.2f,3,.95f,1.9f,.8f,0,12);
++   }extra.getRoot().addChild(side==1?"left":"right",b,ModelTransform.NONE);
++  }
++  ModelPart detail=TexturedModelData.of(extra,64,64).createModel();detailLeft=detail.getChild("left");detailRight=detail.getChild("right");
+  }
+  private static void cube(ModelPartBuilder b,int side,float x,float y,float z,float w,float h,float d,int u,int v){
+   b.uv(u,v).cuboid(side==1?x:-x-w,y,z,w,h,d);
+@@ -41,9 +49,10 @@
+   var mc=MinecraftClient.getInstance();Cosmetics c=ModuleManager.get(Cosmetics.class);
+   if(mc.player==null||state.id!=mc.player.getId()||state.invisible||state.spectator||c==null||!c.isEnabled()||!c.wings()||state.equippedChestStack.isOf(Items.ELYTRA))return;
+   float motion=(float)Math.sin(state.age*.09f)*.09f+Math.min(.16f,Math.abs(state.limbAmplitudeMultiplier)*.12f);
+-  left.yaw=-.16f-motion;right.yaw=.16f+motion;left.roll=-.035f;right.roll=.035f;
+-  m.push();getContextModel().body.rotate(m);
++  ModelPart l=c.detailedWings()?detailLeft:left,r=c.detailedWings()?detailRight:right;
++  l.yaw=-.16f-motion;r.yaw=.16f+motion;l.roll=-.035f;r.roll=.035f;
++  m.push();try{getContextModel().body.rotate(m);
+   var vc=vertices.getBuffer(RenderLayer.getEntityCutoutNoCull(c.shadowWings()?SHADOW:NORTH));
+-  left.render(m,vc,light,OverlayTexture.DEFAULT_UV);right.render(m,vc,light,OverlayTexture.DEFAULT_UV);m.pop();
++  l.render(m,vc,light,OverlayTexture.DEFAULT_UV);r.render(m,vc,light,OverlayTexture.DEFAULT_UV);}finally{m.pop();}
+  }
+ }
+--- original/project/visuals/src/main/java/dev/montana/fx/Puddles.java
++++ corrected/project/visuals/src/main/java/dev/montana/fx/Puddles.java
+@@ -31,17 +31,17 @@
+   float wet=1f,a00=1f,a10=1f,a11=1f,a01=1f;
+   Tile(int x,int z,double y,int light){this.x=x;this.z=z;this.y=y;this.light=light;}
+  }
+- private static final ArrayList<Tile> tiles=new ArrayList<>();
+- private static final ArrayList<Tile> waterTiles=new ArrayList<>();
+- private static SimpleFramebuffer copy;
+- private static ClientWorld cachedWorld;
+- private static int lastX=Integer.MIN_VALUE,lastZ,lastRadius,refresh;
+- private static float wetness;
+- private Puddles() {}
++ private final ArrayList<Tile> tiles=new ArrayList<>();
++ private final ArrayList<Tile> waterTiles=new ArrayList<>();
++ private SimpleFramebuffer copy;
++ private ClientWorld cachedWorld;
++ private int lastX=Integer.MIN_VALUE,lastZ,lastRadius,refresh;
++ private float wetness;
++ public Puddles() {}
+  private static final Tile NONE=new Tile(0,0,0,0);
+  private static long cell(int x,int z){return ((long)x<<32)^(z&0xffffffffL);}
+  /** Rain blows a little way under roofs: covered floor next to wet ground fades smoothly from wet to dry, and every tile gets soft corner alphas (no hard cut at roof edges or at the radius). */
+- private static void smoothEdges(ClientWorld world){
++ private void smoothEdges(ClientWorld world){
+   if(tiles.isEmpty())return;
+   HashMap<Long,Tile> map=new HashMap<>(tiles.size()*2+16);
+   for(Tile t:tiles)map.put(cell(t.x,t.z),t);
+@@ -92,15 +92,18 @@
+   }
+   return null;
+  }
+- public static void clear(){tiles.clear();waterTiles.clear();cachedWorld=null;lastX=Integer.MIN_VALUE;refresh=0;wetness=0;}
+- public static void tick(ClientWorld world, int radius, boolean always, boolean waterReflections) {
++ public void close(){clear();if(copy!=null){copy.delete();copy=null;}}
++ public void clear(){tiles.clear();waterTiles.clear();cachedWorld=null;lastX=Integer.MIN_VALUE;refresh=0;wetness=0;}
++ public void tick(ClientWorld world, int radius, boolean always, boolean waterReflections) {
++  radius=Math.max(4,Math.min(24,radius));
+   var mc=MinecraftClient.getInstance(); if(world==null||mc.player==null){clear();return;}
+   if(cachedWorld!=world){clear();cachedWorld=world;}
+   float target=always?1f:world.getRainGradient(1f);
+   if(always)wetness=1f; else wetness += (target-wetness)*(target>wetness?0.04f:0.002f);
+   if(wetness<.002f&&!always&&!waterReflections)return;
+   int px=mc.player.getBlockX(),pz=mc.player.getBlockZ();
+-  if(++refresh<20&&px==lastX&&pz==lastZ&&radius==lastRadius)return;
++  int interval=(px==lastX&&pz==lastZ&&radius==lastRadius)?20:5;
++  if(++refresh<interval)return;
+   refresh=0;lastX=px;lastZ=pz;lastRadius=radius;tiles.clear();waterTiles.clear();
+   int py=mc.player.getBlockY();
+   for(int x=px-radius;x<=px+radius;x++)for(int z=pz-radius;z<=pz+radius;z++){
+@@ -133,13 +136,13 @@
+    }
+   }
+  }
+- private static void vertex(BufferBuilder b,float x,float y,float z,float u,float v,int rgb,float alpha){
++ private void vertex(BufferBuilder b,float x,float y,float z,float u,float v,int rgb,float alpha){
+   int a=Math.max(0,Math.min(255,Math.round(wetness*alpha*255)));b.vertex(x,y,z).texture(u,v).color((a<<24)|rgb);
+  }
+  private static void waterVertex(BufferBuilder b,float x,float y,float z,float u,float v,int rgb){
+   b.vertex(x,y,z).texture(u,v).color(0xff000000|rgb);
+  }
+- public static void render(float coverage,float opacity,float reflection,float ripple,float rings,int radius,boolean quality,int color,float wetFloorStrength,float rippleSize,float puddleSize,boolean allowSsr){
++ public void render(float coverage,float opacity,float reflection,float ripple,float rings,int radius,boolean quality,int color,float wetFloorStrength,float rippleSize,float puddleSize,boolean allowSsr){
+   boolean drawGround=!tiles.isEmpty()&&wetness>=.002f,drawWater=!waterTiles.isEmpty();
+   if((!drawGround&&!drawWater)||Shaders.program(Shaders.PUDDLE)==null)return;
+   var mc=MinecraftClient.getInstance();Framebuffer main=mc.getFramebuffer();int w=main.textureWidth,h=main.textureHeight;
+@@ -178,6 +181,6 @@
+     }
+     BufferRenderer.drawWithGlobalProgram(wb.end());
+    }
+-  } finally {main.beginWrite(false);RenderSystem.depthMask(true);RenderSystem.enableCull();RenderSystem.defaultBlendFunc();}
++  } finally {main.beginWrite(false);RenderSystem.setShaderTexture(0,0);RenderSystem.setShaderTexture(1,0);dev.montana.render.W3D.restoreState();}
+  }
+ }
+--- original/project/visuals/src/main/java/dev/montana/gui/ClickGui.java
++++ corrected/project/visuals/src/main/java/dev/montana/gui/ClickGui.java
+@@ -25,7 +25,7 @@
+  */
+ public final class ClickGui extends Screen {
+     // ------------------------------------------------------------------ palette
+-    static final int TEXT = 0xfff2f2f2, TEXT2 = 0xffb0b0b0, MUTED = 0xff777777, LINE = 0x1effffff;
++    static final int TEXT = 0xffeff7ff, TEXT2 = 0xffb4c7dc, MUTED = 0xff8ca4bd, LINE = 0x1effffff;
+     static boolean blockStyle() { return ThemeModule.I != null && ThemeModule.I.preset.is("Minecraft"); }
+     static float corner(float radius) { return blockStyle() ? Math.min(2f, radius) : radius; }
+     static int bg() { return ThemeModule.I.panelTint(); }
+@@ -106,6 +106,7 @@
+     private Module selected;
+     private float popX = Float.NaN, popY, popScroll, popScrollTarget, popAnim, popContentH;
+     private Setting<?> expanded;
++    private final Map<ModeSetting,Integer> choicePages=new HashMap<>();
+     private final Map<Setting<?>, Float> expandAnim = new HashMap<>();
+     private KeySetting listening;
+     private String configName = ConfigManager.current == null ? "default" : ConfigManager.current;
+@@ -462,15 +463,15 @@
+         }
+     }
+ 
+-    private int cosmeticsTab; private final float[] cosmeticsScroll = new float[6];
++    private int cosmeticsTab; private final float[] cosmeticsScroll = new float[7];
+     private void drawCosmetics() {
+         Cosmetics cosmetics = ModuleManager.get(Cosmetics.class); if(cosmetics==null)return;
+         float left=x+18, top=y+76, gap=8, cw=(w-36-gap*4)/5, ch=150, cy=top+73;
+         Font.BOLD.drawMid("Косметика",left,top+4,16,TEXT);
+         Font.MEDIUM.drawMid(cosmeticsTab==5?"Локальные танцы в F5 · H начать / остановить":cosmeticsTab==4?"Визуальное оружие от первого лица · скины и анимации в настройках":englishDescriptions()?"Local only, visible in third person (F5)":"Видно только тебе от третьего лица (F5)",left,top+26,11.5f,TEXT2);
+-        String[] tabs={"Плащи","Голова","Очки","Рюкзаки","Оружие","Танцы"};
++        String[] tabs={"Плащи","Голова","Очки","Рюкзаки","Оружие","Танцы","Одежда"};
+         float tx=left;for(int j=0;j<tabs.length;j++){final int tab=j;float tw=Font.MEDIUM.width(tabs[j],11)+16;R2D.rect(tx,top+42,tw,22,corner(7),cosmeticsTab==j?(blockStyle()?0xff3b5032:Colors.withAlpha(Colors.accent(),80)):field());Font.MEDIUM.drawMid(tabs[j],tx+8,top+53,11,TEXT);onClick(tx,top+42,tw,22,()->{cosmeticsTab=tab;click();});tx+=tw+5;}
+-        String[] choices=switch(cosmeticsTab){case 1->new String[]{"Нет","Кепка","Корона","Венок","Шляпа","Кошачьи ушки","Кроличьи ушки","Рожки","Шапка","Шапка Санты","Рожки оленя","Наушники","Шляпа мага","Снежная корона","Колпак эльфа","Снеговик на голове"};case 2->new String[]{"Нет","Тёмные","Фиолетовые","Защитные"};case 3->new String[]{"Нет","Классический","Кристалл","Мини-рюкзак","Техно","Подарок","Мини-ёлка","Гирлянда","Шарф","Крипер-рюкзак","Пчела","Снеговик-рюкзак","Праздничные сани","Колокольчики"};case 4->new String[]{"Нет","Керамбит","Бабочка","Штык M9","Охотничий","Стилет","Леденец","Ледяной меч","Молот подарков","Посох снежинки"};case 5->dev.montana.cosmetics.EmoteCatalog.choices();default->new String[]{"Нет","Серебряный","Тёмный","Крылья: Север","Крылья: Тень"};};
++        String[] choices=switch(cosmeticsTab){case 1->new String[]{"Нет","Кепка","Корона","Венок","Шляпа","Кошачьи ушки","Кроличьи ушки","Рожки","Шапка","Шапка Санты","Рожки оленя","Наушники","Шляпа мага","Снежная корона","Колпак эльфа","Снеговик на голове"};case 2->new String[]{"Нет","Тёмные","Фиолетовые","Защитные"};case 3->new String[]{"Нет","Классический","Кристалл","Мини-рюкзак","Техно","Подарок","Мини-ёлка","Гирлянда","Шарф","Шарф: Север","Крипер-рюкзак","Пчела","Снеговик-рюкзак","Праздничные сани","Колокольчики"};case 4->new String[]{"Нет","Керамбит","Бабочка","Штык M9","Охотничий","Стилет","Леденец","Ледяной меч","Молот подарков","Посох снежинки"};case 5->dev.montana.cosmetics.EmoteCatalog.choices();case 6->new String[]{"Нет","Дождевик: Лёд","Дождевик: Графит","Парка: Север"};default->new String[]{"Нет","Серебряный","Тёмный","Крылья: Север","Крылья: Тень","Крылья: Север +","Крылья: Тень +"};};
+         float areaBottom=y+h-47, areaHeight=Math.max(24,areaBottom-cy);
+         int cols=4;cw=(w-36-gap*(cols-1))/cols;ch=92;
+         int rows=(choices.length+cols-1)/cols;float maxScroll=Math.max(0,rows*(ch+gap)-gap-areaHeight);
+@@ -744,6 +745,14 @@
+             onClick(rx, ry, rw, 34, () -> { b.toggle(); Sounds.play(b.on() ? Sounds.TOGGLE_ON : Sounds.TOGGLE_OFF, 1); });
+             return 34;
+         }
++        if (s instanceof NumberSetting slot && selected instanceof dev.montana.modules.FastSwap && (s.name.equals("Слот A")||s.name.equals("Слот B"))) {
++            rowBg(rx,ry,rw,65,hv);label(s,rx,ry+15);float bw=(rw-24-8*3)/9;
++            for(int i=0;i<9;i++){final int value=i+1;float xx=rx+12+i*(bw+3);boolean on=slot.i()==value;
++             R2D.rect(xx,ry+29,bw,26,5,on?Colors.withAlpha(Colors.accent(),75):field());
++             Font.SEMIBOLD.drawMidCentered(""+value,xx+bw/2,ry+42,11,on?TEXT:TEXT2);
++             onClick(xx,ry+29,bw,26,()->{slot.set((double)value);click();});
++            }return 65;
++        }
+         if (s instanceof NumberSetting n) {
+             rowBg(rx, ry, rw, 46, hover(rx, ry, rw, 46));
+             label(s, rx, ry + 15);
+@@ -761,39 +770,30 @@
+         }
+         if (s == ThemeModule.I.preset) return drawThemePicker(rx, ry, rw);
+         if (s instanceof ModeSetting md) {
+-            float e = expandOf(s);
+-            float listH = md.modes.length * 26 + 8;
+-            float total = 34 + listH * Anim.easeOutCubic(e);
+-            rowBg(rx, ry, rw, total, hv || e > 0);
+-            label(s, rx, ry + 17);
+-            String v = md.get();
+-            boolean itemIcon=!SettingIcons.item(v).isEmpty();
+-            float vw = Math.min(170, Font.MEDIUM.width(v, 12) + (itemIcon?50:30));
+-            R2D.rect(rx + rw - vw - 8, ry + 6, vw, 22, 6, field());
+-            if(itemIcon)SettingIcons.choice(v,rx+rw-vw+8,ry+17,TEXT);
+-            Font.MEDIUM.drawMid(Font.MEDIUM.trim(v, 12, vw - (itemIcon?46:26)), rx + rw - vw + (itemIcon?22:2), ry + 17, 12, TEXT);
+-            R2D.push();
+-            R2D.rotateAt(180 * Anim.easeOutCubic(e), rx + rw - 20, ry + 17);
+-            Icons.draw("chevron-down", rx + rw - 20, ry + 17, 12, TEXT2);
+-            R2D.pop();
+-            onClick(rx, ry, rw, 34, () -> { expanded = expanded == s ? null : s; click(); });
+-            if (e > 0.01f) {
+-                clip(rx, ry + 34, rw, total - 34);
+-                for (int i = 0; i < md.modes.length; i++) {
+-                    float oy = ry + 36 + i * 26;
+-                    boolean on = md.index() == i, oh = hover(rx + 6, oy, rw - 12, 24);
+-                    if (on) R2D.rect(rx + 6, oy, rw - 12, 24, 6, Colors.withAlpha(Colors.accent(), 46));
+-                    else if (oh) R2D.rect(rx + 6, oy, rw - 12, 24, 6, 0x10ffffff);
+-                    SettingIcons.choice(md.modes[i],rx+24,oy+12,on?TEXT:TEXT2);
+-                    Font.MEDIUM.drawMid(Font.MEDIUM.trim(md.modes[i],12,rw-76), rx + 40, oy + 12, 12, on ? TEXT : TEXT2);
+-                    if (on) Icons.draw("check", rx + rw - 22, oy + 12, 12, Colors.accent());
+-                    final int idx = i;
+-                    if (expanded == s) onClick(rx + 6, oy, rw - 12, 24, () -> { md.setIndex(idx); click(); });
+-                }
+-                unclip();
+-            }
+-            return total;
+-        }
++            float e=expandOf(s);int pages=(md.modes.length+5)/6;
++            int page=Math.min(pages-1,choicePages.getOrDefault(md,md.index()/6));
++            int start=page*6,amount=Math.min(6,md.modes.length-start),rows=(amount+1)/2;
++            float listH=rows*32+8+(pages>1?28:0),total=34+listH*Anim.easeOutCubic(e);
++            rowBg(rx,ry,rw,total,hv||e>0);label(s,rx,ry+17);
++            String current=Font.MEDIUM.trim(md.get(),11,Math.min(132,rw*.43f));
++            Font.MEDIUM.drawMidRight(current,rx+rw-30,ry+17,11,Colors.accent2());
++            Icons.draw("chevron-down",rx+rw-16,ry+17,12,TEXT2);
++            onClick(rx,ry,rw,34,()->{if(expanded!=s)choicePages.put(md,md.index()/6);expanded=expanded==s?null:s;click();});
++            if(e>.01f){clip(rx,ry+34,rw,total-34);float cellW=(rw-20)/2;
++             for(int j=0;j<amount;j++){final int idx=start+j;float xx=rx+6+(j%2)*(cellW+8),yy=ry+38+(j/2)*32;boolean on=md.index()==idx;
++              R2D.rect(xx,yy,cellW,27,6,on?Colors.withAlpha(Colors.accent(),50):field());
++              if(on)R2D.outline(xx,yy,cellW,27,6,1,Colors.withAlpha(Colors.accent(),130));
++              Font.MEDIUM.drawMidCentered(Font.MEDIUM.trim(md.modes[idx],11,cellW-12),xx+cellW/2,yy+13.5f,11,on?TEXT:TEXT2);
++              if(expanded==s&&e>.98f)onClick(xx,yy,cellW,27,()->{md.setIndex(idx);click();});
++             }
++             if(pages>1){float yy=ry+rows*32+40;final int pg=page;
++              Font.MEDIUM.drawMidCentered((page+1)+" / "+pages,rx+rw/2,yy+10,10,TEXT2);
++              Icons.draw("chevron-left",rx+22,yy+10,12,TEXT);Icons.draw("chevron-right",rx+rw-22,yy+10,12,TEXT);
++              if(expanded==s&&e>.98f){onClick(rx+6,yy,rw*.3f,22,()->choicePages.put(md,Math.max(0,pg-1)));onClick(rx+rw*.7f,yy,rw*.3f-6,22,()->choicePages.put(md,Math.min(pages-1,pg+1)));}
++             }unclip();
++            }return total;
++        }
++
+         if (s instanceof MultiSetting ms) {
+             float e = expandOf(s);
+             float listH = ms.options.length * 26 + 8;
+@@ -1102,7 +1102,7 @@
+         if (list.isEmpty()) Font.MEDIUM.drawMidCentered("Пока нет сохранённых конфигов", cx + cw / 2, top + rowH / 2, 12, MUTED);
+         float fy = Math.min(y + h - 12 - 30, top + listH + 12);
+         button("Открыть папку", cx, fy, 132, 30, false, () -> { try { java.nio.file.Files.createDirectories(ConfigManager.dir()); net.minecraft.util.Util.getOperatingSystem().open(ConfigManager.dir().toFile()); } catch (Exception e) { toast("Не удалось открыть папку"); } });
+-        button("Вставить код друга", cx + 140, fy, 170, 30, true, () -> { String got = ConfigManager.installCode(client.keyboard.getClipboard()); if (got != null) { configName = got; toast("Конфиг «" + got + "» установлен и включён"); } else toast("Скопируй код конфига (MV2-...) и нажми ещё раз"); });
++        button("Вставить код друга", cx + 140, fy, 170, 30, true, () -> { String got = ConfigManager.installCode(client.keyboard.getClipboard()); if (got != null) { configName = got; toast("Конфиг «" + got + "» установлен и включён"); } else toast("Нужен переносимый MV2-код; короткие коды требуют сервиса"); });
+         if (cw > 500) button("Поделиться текущим", cx + 318, fy, 180, 30, false, () -> { String code = ConfigManager.shareCurrentCode(); if (code != null) { client.keyboard.setClipboard(code); toast("Код скопирован (" + code.length() + " симв.) — отправь другу"); } else toast("Не удалось создать код"); });
+     }
+ 
+--- original/project/visuals/src/main/java/dev/montana/gui/WallpaperScreen.java
++++ corrected/project/visuals/src/main/java/dev/montana/gui/WallpaperScreen.java
+@@ -5,17 +5,25 @@
+ import net.minecraft.client.gui.screen.Screen;
+ /** Wallpaper controls exist only in the title menu, not the in-world module menu. */
+ public final class WallpaperScreen extends MiniScreen {
++ private boolean importing;private String message="PNG · до 16 МБ · до 4096×4096";
+  public WallpaperScreen(Screen parent){super("Обои меню",parent);}
+  @Override protected float uiScale(){return client==null?1f:Math.min(1f,client.getWindow().getScaledHeight()/420f);}
+  @Override protected void draw(float sw,float sh){
+-  float w=Math.min(480,sw-24),h=Math.min(360,sh-24),x=(sw-w)/2,y=(sh-h)/2;
++  float w=Math.min(480,sw-24),h=Math.min(380,sh-24),x=(sw-w)/2,y=(sh-h)/2;
+   window(x,y,w,h,"Обои Minecraft",this::close);var t=ThemeModule.I;if(t==null)return;
+   float row=y+56;
+   for(String name:t.wallpaper.modes){final String choice=name;
+    button((t.wallpaper.is(name)?"✓  ":"")+name,x+18,row,w-36,30,t.wallpaper.is(name),()->{t.wallpaper.set(choice);ConfigManager.saveState();});row+=38;
+   }
+   check(t.wallpaperMotion,"Движение обоев",x+18,row,w-36);row+=28;
+-  button("Папка для своего wallpaper.png",x+18,row,w-36,28,false,()->{
++  button(importing?"Выбор файла…":"Выбрать PNG из буфера пути",x+18,row,w-36,30,true,()->{
++   if(importing)return;
++   // Clipboard path avoids fragile native dialog/desktop dependencies in a running game.
++   String value=client.keyboard.getClipboard().trim();if(value.startsWith("\"")&&value.endsWith("\"")&&value.length()>1)value=value.substring(1,value.length()-1);
++   try{var source=java.nio.file.Path.of(value);dev.montana.util.WallpaperFiles.install(source,dev.montana.Montana.dir().resolve("wallpaper.png"));t.wallpaper.set("Свои PNG");ConfigManager.saveState();message="Обои установлены";}catch(Exception ex){message="Скопируй путь к PNG (не саму картинку)";}
++  });row+=38;
++  Font.MEDIUM.drawMid(Font.MEDIUM.trim(message,10,w-36),x+18,row+6,10,0xffb4c7dc);row+=24;
++  button("Открыть папку обоев",x+18,row,w-36,28,false,()->{
+    try{var dir=dev.montana.Montana.dir();java.nio.file.Files.createDirectories(dir);net.minecraft.util.Util.getOperatingSystem().open(dir.toFile());}catch(Exception ex){dev.montana.Montana.LOG.warn("Wallpaper folder",ex);}
+   });
+  }
+--- original/project/visuals/src/main/java/dev/montana/hud/DynamicIsland.java
++++ corrected/project/visuals/src/main/java/dev/montana/hud/DynamicIsland.java
+@@ -19,7 +19,7 @@
+  final NumberSetting corner, musicSpeed;
+  public DynamicIsland(){super("Dynamic Island","Компактная панель Montana и уведомления", "activity",.40f,.025f);I=this;w=210;h=30;
+   group("Оформление");brand=mode("Надпись Montana","Обычная","Обычная","Пульсация","Печать","Скрыть");customPanel=bool("Свой фон островка",false);panelColor=color("Цвет фона",ColorSetting.Mode.CUSTOM,0xdf111e31);borderColor=color("Цвет рамки",ColorSetting.Mode.CUSTOM,0x8090c9ee);corner=num("Скругление",0,29,1,15);panelColor.visibleIf(customPanel::on);borderColor.visibleIf(customPanel::on);
+-  group("Музыка");titleColor=color("Цвет названия",ColorSetting.Mode.CUSTOM,0xfff3eaff);detailColor=color("Цвет исполнителя и времени",ColorSetting.Mode.CUSTOM,0xffbbaecb);musicColor=color("Цвет музыки",ColorSetting.Mode.CUSTOM,0xffc7a6ff);spectrum=bool("Анимация полосок",true);progress=bool("Полоса прогресса",true);time=bool("Время трека",true);musicSpeed=num("Скорость полосок",0.2,3,0.1,1);musicSpeed.visibleIf(spectrum::on);
++  group("Музыка");titleColor=color("Цвет названия",ColorSetting.Mode.CUSTOM,0xffeff8ff);detailColor=color("Цвет исполнителя и времени",ColorSetting.Mode.CUSTOM,0xffa9c3da);musicColor=color("Цвет музыки",ColorSetting.Mode.CUSTOM,0xff8fcfff);spectrum=bool("Анимация полосок",true);progress=bool("Полоса прогресса",true);time=bool("Время трека",true);musicSpeed=num("Скорость полосок",0.2,3,0.1,1);musicSpeed.visibleIf(spectrum::on);
+  }
+  private void panel(float height){float r=Math.min(corner.f(),height/2);if(!customPanel.on()){HudStyle.panel(0,0,w,height,r);return;}R2D.shadow(0,2,w,height,r,6,0x46000000);R2D.rect(0,0,w,height,r,panelColor.get());R2D.outline(0,0,w,height,r,1,borderColor.get());}
+  public boolean showsNotifications(){return isEnabled()&&notifications.on()&&!showingMusic();}
+--- original/project/visuals/src/main/java/dev/montana/hud/Notifications.java
++++ corrected/project/visuals/src/main/java/dev/montana/hud/Notifications.java
+@@ -5,7 +5,7 @@
+ public final class Notifications {
+  private record Note(String text,long start,long until){} private static final Deque<Note> NOTES=new ArrayDeque<>();
+  public static void add(String text){long now=System.currentTimeMillis();NOTES.addFirst(new Note(text,now,now+3500));while(NOTES.size()>4)NOTES.removeLast();}
+- public static void moduleToggled(Module m){add(m.name+(m.isEnabled()?" включён":" выключен"));}
++ public static void moduleToggled(Module m){if(m.name.equals("Zoom")||m.name.equals("Free Look"))return;add(m.name+(m.isEnabled()?" включён":" выключен"));}
+  public static String currentText(){long now=System.currentTimeMillis();NOTES.removeIf(n->n.until<now);return NOTES.isEmpty()?null:NOTES.peekFirst().text;}
+  public static void render(){if(DynamicIsland.I!=null&&DynamicIsland.I.showsNotifications())return;long now=System.currentTimeMillis();NOTES.removeIf(n->n.until<now);float y=35;for(Note n:NOTES){
+   float enter=Anim.easeOutCubic((now-n.start)*Anim.speedMul/250f),exit=Anim.easeOutCubic((n.until-now)*Anim.speedMul/300f),a=enter*exit;
+--- original/project/visuals/src/main/java/dev/montana/knife/KnifeMotion.java
++++ corrected/project/visuals/src/main/java/dev/montana/knife/KnifeMotion.java
+@@ -29,19 +29,19 @@
+   return 2*a*b/(a+b);
+  }
+  private static float[] interpolate(float[][] k,float t){
+-  t=Math.max(0,Math.min(1,t));int i=0;while(i<k.length-2&&t>k[i+1][0])i++;
++  t=Float.isFinite(t)?Math.max(0,Math.min(1,t)):0;int i=0;while(i<k.length-2&&t>k[i+1][0])i++;
+   float[] a=k[i],b=k[i+1],r=new float[8];float d=b[0]-a[0],q=(t-a[0])/d,q2=q*q,q3=q2*q;
+   for(int j=0;j<8;j++){int c=j+1;r[j]=(2*q3-3*q2+1)*a[c]+(q3-2*q2+q)*d*tangent(k,i,c)+(-2*q3+3*q2)*b[c]+(q3-q2)*d*tangent(k,i+1,c);}
+   return r;
+  }
+  private static float mix(float a,float b,float t){return a+(b-a)*t;}
+  private static float angle(float a,float b,float t){float delta=(float)Math.atan2(Math.sin(b-a),Math.cos(b-a));return a+delta*t;}
+- public static Pose blend(Pose a,Pose b,float t){t=Math.max(0,Math.min(1,t));t=t*t*(3-2*t);return new Pose(mix(a.x,b.x,t),mix(a.y,b.y,t),mix(a.z,b.z,t),angle(a.rx,b.rx,t),angle(a.ry,b.ry,t),angle(a.rz,b.rz,t),angle(a.left,b.left,t),angle(a.right,b.right,t));}
++ public static Pose blend(Pose a,Pose b,float t){t=Float.isFinite(t)?Math.max(0,Math.min(1,t)):0;t=t*t*(3-2*t);return new Pose(mix(a.x,b.x,t),mix(a.y,b.y,t),mix(a.z,b.z,t),angle(a.rx,b.rx,t),angle(a.ry,b.ry,t),angle(a.rz,b.rz,t),angle(a.left,b.left,t),angle(a.right,b.right,t));}
+  private static Pose pose(float[] a){return new Pose(a[0],a[1],a[2],a[3],a[4],a[5],a[6],a[7]);}
+  public static Pose draw(int type,float p){return pose(interpolate(DRAW[Math.max(0,Math.min(4,type))],p));}
+  public static Pose inspect(int type,float p){return pose(interpolate(INSPECT[Math.max(0,Math.min(4,type))],p));}
+  public static Pose attack(int type,float p,boolean alternate){
+-  float[] a=interpolate(alternate?STAB:SLASH,p);float arc=(float)Math.sin(Math.PI*Math.max(0,Math.min(1,p)));
++  p=Float.isFinite(p)?Math.max(0,Math.min(1,p)):0;float[] a=interpolate(alternate?STAB:SLASH,p);float arc=(float)Math.sin(Math.PI*Math.max(0,Math.min(1,p)));
+   switch(type){
+    case 0 -> {a[5]*=-1.15f;a[4]*=.8f;a[3]-=.12f*arc;} // reverse grip
+    case 1 -> {a[4]*=1.25f;a[5]*=1.2f;a[6]=.16f*arc;a[7]=-.10f*arc;} // small handle follow-through
+--- original/project/visuals/src/main/java/dev/montana/mixin/BetterTabMixin.java
++++ corrected/project/visuals/src/main/java/dev/montana/mixin/BetterTabMixin.java
+@@ -26,7 +26,13 @@
+  private long montana$maxPlayers(long v){return BetterTab.on()?BetterTab.I.maxPlayers.i():v;}
+  @Inject(method="getPlayerName",at=@At("RETURN"),cancellable=true,require=0)
+  private void montana$self(PlayerListEntry entry,CallbackInfoReturnable<Text> cir){
+-  if(!BetterTab.on()||!BetterTab.I.highlightSelf.on())return;var p=MinecraftClient.getInstance().player;
+-  if(p!=null&&entry.getProfile().getId().equals(p.getUuid())){int c=BetterTab.I.selfColor.get()&0xffffff;cir.setReturnValue(cir.getReturnValue().copy().styled(s->s.withColor(c).withBold(true)));}
++  var p=MinecraftClient.getInstance().player;
++  if(p==null||!entry.getProfile().getId().equals(p.getUuid()))return;
++  Text name=cir.getReturnValue();
++  if(BetterTab.on()&&BetterTab.I.highlightSelf.on()){int c=BetterTab.I.selfColor.get()&0xffffff;name=name.copy().styled(style->style.withColor(c).withBold(true));}
++  var cosmetics=dev.montana.core.ModuleManager.get(dev.montana.modules.Cosmetics.class);
++  if(cosmetics!=null&&cosmetics.badge())name=Text.empty().append(Text.literal("ᴍ ").styled(style->style.withColor(0x8fcfff))).append(name);
++  cir.setReturnValue(name);
++
+  }
+ }
+--- original/project/visuals/src/main/java/dev/montana/mixin/EmoteModelMixin.java
++++ corrected/project/visuals/src/main/java/dev/montana/mixin/EmoteModelMixin.java
+@@ -7,6 +7,9 @@
+ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+ @Mixin(PlayerEntityModel.class)
+ public abstract class EmoteModelMixin {
++ @Inject(method="setAngles(Lnet/minecraft/client/render/entity/state/PlayerEntityRenderState;)V",at=@At("HEAD"))
++ private void montana$restore(PlayerEntityRenderState state,CallbackInfo ci){Emotes.beforeSetAngles((PlayerEntityModel)(Object)this);}
++
+  @Inject(method="setAngles(Lnet/minecraft/client/render/entity/state/PlayerEntityRenderState;)V",at=@At("TAIL"))
+  private void montana$emote(PlayerEntityRenderState state,CallbackInfo ci){Emotes.apply((PlayerEntityModel)(Object)this,state);}
+ }
+--- original/project/visuals/src/main/java/dev/montana/mixin/LivingRenderMixin.java
++++ corrected/project/visuals/src/main/java/dev/montana/mixin/LivingRenderMixin.java
+@@ -19,10 +19,11 @@
+ @Mixin(LivingEntityRenderer.class)
+ public abstract class LivingRenderMixin {
+  @Unique private int montana$tint=0;
+- @Unique private static final net.minecraft.util.Identifier MONTANA_WHITE=net.minecraft.util.Identifier.of("montana","textures/misc/white.png");
+  @Redirect(method="render(Lnet/minecraft/client/render/entity/state/LivingEntityRenderState;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;I)V",at=@At(value="INVOKE",target="Lnet/minecraft/client/render/VertexConsumerProvider;getBuffer(Lnet/minecraft/client/render/RenderLayer;)Lnet/minecraft/client/render/VertexConsumer;"))
+  private VertexConsumer montana$flatBody(VertexConsumerProvider provider,net.minecraft.client.render.RenderLayer layer){
+-  if(montana$tint!=0&&!Ghost.rendering&&VisualEffects.hitFlat()&&VisualEffects.hitTintBody())return net.minecraft.client.render.VertexConsumers.union(provider.getBuffer(layer),new MontanaFlatConsumer(provider.getBuffer(net.minecraft.client.render.RenderLayer.getEntityTranslucent(MONTANA_WHITE)),montana$tint));
++  // Preserve the original texture/layer and its buffer lifetime. Flat overlays previously
++  // requested another layer before the base model finished, invalidating its consumer.
++
+   return provider.getBuffer(layer);
+  }
+ 
+@@ -31,7 +32,7 @@
+  @Inject(method="render(Lnet/minecraft/client/render/entity/state/LivingEntityRenderState;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;I)V",at=@At("HEAD"))
+  private void montana$begin(LivingEntityRenderState state,MatrixStack matrices,VertexConsumerProvider consumers,int light,CallbackInfo ci){montana$tint=Ghost.rendering?0:((HitTintState)state).montana$getTint();}
+  @ModifyArg(method="render(Lnet/minecraft/client/render/entity/state/LivingEntityRenderState;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;I)V",at=@At(value="INVOKE",target="Lnet/minecraft/client/render/entity/model/EntityModel;render(Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumer;III)V"),index=4)
+- private int montana$color(int original){return montana$tint==0||!VisualEffects.hitTintBody()||VisualEffects.hitFlat()?original:ColorHelper.mix(original,montana$tint);}
++ private int montana$color(int original){return montana$tint==0||!VisualEffects.hitTintBody()?original:dev.montana.util.TintMath.blend(original,montana$tint);}
+  @Redirect(method="render(Lnet/minecraft/client/render/entity/state/LivingEntityRenderState;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;I)V",at=@At(value="INVOKE",target="Lnet/minecraft/client/render/entity/feature/FeatureRenderer;render(Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;ILnet/minecraft/client/render/entity/state/EntityRenderState;FF)V"))
+  private void montana$features(FeatureRenderer feature,MatrixStack matrices,VertexConsumerProvider consumers,int light,EntityRenderState state,float yaw,float pitch){
+   if(Ghost.rendering)return;
+@@ -41,26 +42,16 @@
+    VertexConsumerProvider wrapped=layer -> {
+     String name=layer.toString().toLowerCase(java.util.Locale.ROOT);
+     if(name.contains("glint")||name.contains("trim"))return consumers.getBuffer(layer);
+-    return VisualEffects.hitFlat()?net.minecraft.client.render.VertexConsumers.union(consumers.getBuffer(layer),new MontanaFlatConsumer(consumers.getBuffer(net.minecraft.client.render.RenderLayer.getEntityTranslucent(MONTANA_WHITE)),tint)):new MontanaTintConsumer(consumers.getBuffer(layer),tint);
++    return new MontanaTintConsumer(consumers.getBuffer(layer),tint);
+    };
+    feature.render(matrices,wrapped,light,state,yaw,pitch);
+   } else feature.render(matrices,consumers,light,state,yaw,pitch);
+- }
+- @Unique private static final class MontanaFlatConsumer implements VertexConsumer {
+-  private final VertexConsumer base;private final int tint;
+-  MontanaFlatConsumer(VertexConsumer base,int tint){this.base=base;this.tint=tint;}
+-  public VertexConsumer vertex(float x,float y,float z){base.vertex(x,y,z);return this;}
+-  public VertexConsumer color(int r,int g,int b,int a){base.color(ColorHelper.getRed(tint),ColorHelper.getGreen(tint),ColorHelper.getBlue(tint),ColorHelper.getAlpha(tint));return this;}
+-  public VertexConsumer texture(float u,float v){base.texture(.5f,.5f);return this;}
+-  public VertexConsumer overlay(int u,int v){base.overlay(u,v);return this;}
+-  public VertexConsumer light(int u,int v){base.light(u,v);return this;}
+-  public VertexConsumer normal(float x,float y,float z){base.normal(x,y,z);return this;}
+  }
+  @Unique private static final class MontanaTintConsumer implements VertexConsumer {
+   private final VertexConsumer base;private final int tint;
+   MontanaTintConsumer(VertexConsumer base,int tint){this.base=base;this.tint=tint;}
+   public VertexConsumer vertex(float x,float y,float z){base.vertex(x,y,z);return this;}
+-  public VertexConsumer color(int r,int g,int b,int a){base.color(r*ColorHelper.getRed(tint)/255,g*ColorHelper.getGreen(tint)/255,b*ColorHelper.getBlue(tint)/255,a);return this;}
++  public VertexConsumer color(int r,int g,int b,int a){base.color(r*ColorHelper.getRed(tint)/255,g*ColorHelper.getGreen(tint)/255,b*ColorHelper.getBlue(tint)/255,a*ColorHelper.getAlpha(tint)/255);return this;}
+   public VertexConsumer texture(float u,float v){base.texture(u,v);return this;}
+   public VertexConsumer overlay(int u,int v){base.overlay(u,v);return this;}
+   public VertexConsumer light(int u,int v){base.light(u,v);return this;}
+--- original/project/visuals/src/main/java/dev/montana/mixin/PlayerCapeMixin.java
++++ corrected/project/visuals/src/main/java/dev/montana/mixin/PlayerCapeMixin.java
+@@ -19,6 +19,6 @@
+   if((Object)this!=mc.player)return;
+   Cosmetics c=ModuleManager.get(Cosmetics.class);if(c==null||!c.isEnabled())return;
+   SkinTextures s=cir.getReturnValue();if(s==null)return;
+-  cir.setReturnValue(new SkinTextures(s.texture(),s.textureUrl(),c.capeTexture(),s.elytraTexture(),s.model(),s.secure()));
++  cir.setReturnValue(new SkinTextures(s.texture(),s.textureUrl(),c.capeTexture()==null?s.capeTexture():c.capeTexture(),s.elytraTexture(),s.model(),s.secure()));
+  }
+ }
+--- original/project/visuals/src/main/java/dev/montana/modules/Cosmetics.java
++++ corrected/project/visuals/src/main/java/dev/montana/modules/Cosmetics.java
+@@ -6,17 +6,24 @@
+ 
+ /** Original local cape textures and pixel-model wings. */
+ public final class Cosmetics extends Module {
+- private final ModeSetting style=mode("Вариант косметики","Серебряный","Серебряный","Тёмный","Крылья: Север","Крылья: Тень","Нет");
++ private final BoolSetting userBadge=bool("Значок M в Tab (локально)",true);
++ private final BoolSetting featherDetail=bool("Крылья: дополнительная детализация",false);
++ private final ModeSetting coat=mode("Верхняя одежда","Нет","Нет","Дождевик: Лёд","Дождевик: Графит","Парка: Север");
++ public boolean badge(){return isEnabled()&&userBadge.on();}
++ public boolean detailedWings(){return isEnabled()&&(featherDetail.on()||style.get().endsWith(" +"));}
++ public String coat(){return isEnabled()?coat.get():"Нет";}
++
++ private final ModeSetting style=mode("Вариант косметики","Серебряный","Серебряный","Тёмный","Крылья: Север","Крылья: Тень","Крылья: Север +","Крылья: Тень +","Нет");
+  private final ModeSetting head=mode("Головной убор","Нет","Нет","Кепка","Корона","Венок","Шляпа","Кошачьи ушки","Кроличьи ушки","Рожки","Шапка","Шапка Санты","Рожки оленя","Наушники","Шляпа мага","Снежная корона","Колпак эльфа","Снеговик на голове");
+  private final ModeSetting glasses=mode("Очки","Нет","Нет","Тёмные","Фиолетовые","Защитные");
+- private final ModeSetting backpack=mode("Рюкзак","Нет","Нет","Классический","Кристалл","Мини-рюкзак","Техно","Подарок","Мини-ёлка","Гирлянда","Шарф","Крипер-рюкзак","Пчела","Снеговик-рюкзак","Праздничные сани","Колокольчики");
+- public String selectedSlot(int slot){return switch(slot){case 1->head();case 2->glasses();case 3->backpack();default->selectedStyle();};}
++ private final ModeSetting backpack=mode("Рюкзак","Нет","Нет","Классический","Кристалл","Мини-рюкзак","Техно","Подарок","Мини-ёлка","Гирлянда","Шарф","Шарф: Север","Крипер-рюкзак","Пчела","Снеговик-рюкзак","Праздничные сани","Колокольчики");
++ public String selectedSlot(int slot){return switch(slot){case 1->head();case 2->glasses();case 3->backpack();case 6->coat();default->selectedStyle();};}
+  public String head(){return isEnabled()?head.get():"Нет";} public String glasses(){return isEnabled()?glasses.get():"Нет";} public String backpack(){return isEnabled()?backpack.get():"Нет";}
+- public void chooseSlot(int slot,String value){switch(slot){case 1->head.set(value);case 2->glasses.set(value);case 3->backpack.set(value);}if(!value.equals("Нет"))setEnabled(true);}
++ public void chooseSlot(int slot,String value){switch(slot){case 1->head.set(value);case 2->glasses.set(value);case 3->backpack.set(value);case 6->coat.set(value);}if(!value.equals("Нет"))setEnabled(true);}
+  public Cosmetics(){super("Cosmetics","Локальные плащи и крылья в стиле Minecraft",Category.COSMETICS,"sparkles");}
+  public String selectedStyle(){return isEnabled()?style.get():"Нет";}
+- public void choose(String value){if(value.equals("Нет")){style.set("Нет");return;}for(String v:new String[]{"Серебряный","Тёмный","Крылья: Север","Крылья: Тень"})if(v.equals(value)){style.set(value);setEnabled(true);return;}}
+- public boolean wings(){return style.is("Крылья: Север")||style.is("Крылья: Тень");}
+- public boolean shadowWings(){return style.is("Крылья: Тень");}
++ public void choose(String value){if(value.equals("Нет")){style.set("Нет");return;}for(String v:new String[]{"Серебряный","Тёмный","Крылья: Север","Крылья: Тень","Крылья: Север +","Крылья: Тень +"})if(v.equals(value)){style.set(value);setEnabled(true);return;}}
++ public boolean wings(){return style.get().startsWith("Крылья:");}
++ public boolean shadowWings(){return style.get().startsWith("Крылья: Тень");}
+  public Identifier capeTexture(){return (wings()||style.is("Нет"))?null:Identifier.of("montana",style.is("Тёмный")?"textures/cosmetics/cape_dark.png":"textures/cosmetics/cape_silver.png");}
+ }
+--- original/project/visuals/src/main/java/dev/montana/modules/Emotes.java
++++ corrected/project/visuals/src/main/java/dev/montana/modules/Emotes.java
+@@ -19,6 +19,15 @@
+  private final KeySetting wheelKey=key("Колесо эмоций",GLFW.GLFW_KEY_B);
+  private final KeySetting playKey=key("Начать / остановить",GLFW.GLFW_KEY_H);
+  private final float[] pose=new float[18];
++ private final float[] oldBody=new float[9],newBody=new float[9],bodyDelta=new float[9],scratch=new float[9],attached=new float[6];
++ private final java.util.WeakHashMap<PlayerEntityModel,net.minecraft.client.model.ModelTransform[]> previousPose=new java.util.WeakHashMap<>();
++ public static void beforeSetAngles(PlayerEntityModel model){var e=I;if(e==null)return;var pose=e.previousPose.remove(model);if(pose==null)return;
++  ModelPart[] parts={model.body,model.head,model.leftArm,model.rightArm,model.leftLeg,model.rightLeg};
++  for(int i=0;i<parts.length;i++)parts[i].setTransform(pose[i]);
++ }
++ private void capture(PlayerEntityModel m){previousPose.put(m,new net.minecraft.client.model.ModelTransform[]{m.body.getTransform(),m.head.getTransform(),m.leftArm.getTransform(),m.rightArm.getTransform(),m.leftLeg.getTransform(),m.rightLeg.getTransform()});}
++ private void attach(ModelPart part,float hx,float hy,float hz){dev.montana.cosmetics.RigMath.follow(bodyDelta,part.pivotX-hx,part.pivotY-hy,part.pivotZ-hz,part.pitch,part.yaw,part.roll,scratch,attached);part.pivotX=hx+attached[0];part.pivotY=hy+attached[1];part.pivotZ=hz+attached[2];part.pitch=attached[3];part.yaw=attached[4];part.roll=attached[5];}
++
+  private long started;private Perspective previous;private boolean movedCamera;
+  public Emotes(){super("Emotes","Локальные танцы в F5 · H начать/остановить · можно ходить и бегать",Category.COSMETICS,"sparkles");I=this;button("Начать танец",()->{setEnabled(true);MinecraftClient.getInstance().setScreen(null);start();});button("Остановить",this::stop);}
+  public boolean isWheelKey(int key){return key==wheelKey.get();}
+@@ -37,7 +46,16 @@
+   // setAngles already prepared the correct classic/slim pivots, scales and walking pose.
+   // Never reset those transforms: doing so detached layers and discarded locomotion.
+   var velocity=mc.player.getVelocity();boolean moving=velocity.x*velocity.x+velocity.z*velocity.z>.0009;
+-  add(model.body,p,0,moving?.5f:1);add(model.head,p,3,1);
++  e.capture(model);
++  dev.montana.cosmetics.RigMath.rotation(model.body.pitch,model.body.yaw,model.body.roll,e.oldBody);
++  // Bend about the hip line, not the neck. Vanilla arms/head are siblings, not body children.
++  float hx=model.body.pivotX+e.oldBody[1]*12,hy=model.body.pivotY+e.oldBody[4]*12,hz=model.body.pivotZ+e.oldBody[7]*12;
++  add(model.body,p,0,moving?.5f:1);
++  dev.montana.cosmetics.RigMath.rotation(model.body.pitch,model.body.yaw,model.body.roll,e.newBody);
++  dev.montana.cosmetics.RigMath.delta(e.newBody,e.oldBody,e.bodyDelta);
++  model.body.pivotX=hx-e.newBody[1]*12;model.body.pivotY=hy-e.newBody[4]*12;model.body.pivotZ=hz-e.newBody[7]*12;
++  e.attach(model.head,hx,hy,hz);e.attach(model.leftArm,hx,hy,hz);e.attach(model.rightArm,hx,hy,hz);
++  add(model.head,p,3,1);
+   add(model.leftArm,p,6,1);add(model.rightArm,p,9,1);
+   // Keep vanilla walking/running/jump legs; only add full footwork while stationary.
+   add(model.leftLeg,p,12,moving?.12f:1);add(model.rightLeg,p,15,moving?.12f:1);
+--- original/project/visuals/src/main/java/dev/montana/modules/FastSwap.java
++++ corrected/project/visuals/src/main/java/dev/montana/modules/FastSwap.java
+@@ -15,7 +15,7 @@
+  private final KeySetting bind=key("Клавиша свапа",KeySetting.NONE);
+  private final ModeSetting mode=mode("Режим","Текущий слот ↔ вторая рука","Текущий слот ↔ вторая рука","Слот A ↔ вторая рука","Слот A ↔ слот B");
+  private final NumberSetting a=num("Слот A",1,9,1,1),b=num("Слот B",1,9,1,2);
+- public FastSwap(){super("Fast Swap","Свап двух предметов по бинду без инвентаря",Category.UTILITIES,"route");a.visibleIf(()->mode.index()>0);b.visibleIf(()->mode.index()==2);}
++ public FastSwap(){super("Fast Swap","Один клик — один свап. Выбери режим, укажи слоты панели 1–9 и назначь клавишу",Category.UTILITIES,"route");a.visibleIf(()->mode.index()>0);b.visibleIf(()->mode.index()==2);button("Пресет: предмет в руке ↔ оффхэнд",()->mode.setIndex(0));button("Пресет: слот 1 ↔ слот 2",()->{mode.setIndex(2);a.set(1d);b.set(2d);});}
+  @Override public boolean onKey(int key,int action){return action==GLFW.GLFW_PRESS&&key==bind.get()&&swap();}
+  @Override public boolean onMouse(int button,int action){return action==GLFW.GLFW_PRESS&&-100-button==bind.get()&&swap();}
+  private boolean swap(){
+--- original/project/visuals/src/main/java/dev/montana/modules/ItemZones.java
++++ corrected/project/visuals/src/main/java/dev/montana/modules/ItemZones.java
+@@ -19,6 +19,7 @@
+  private final NumberSetting trapSize=num("Ширина трапки",3,11,1,5),trapHeight=num("Высота трапки",2,8,1,4),platformSize=num("Ширина пласта",3,11,1,5),dustRadius=num("Радиус пыли",1,20,1,10),reach=num("Дальность пласта",2,8,.5,4);
+  private final NumberSetting dustHeight=num("Высота границы пыли",1,8,1,3);
+  private final TextSetting trap=text("Название трапки","трап"),platform=text("Название пласта","пласт"),dust=text("Название пыли","явная");
++ private final NumberSetting offsetX=num("Смещение зоны X",-6,6,1,0),offsetY=num("Смещение зоны Y",-6,6,1,0),offsetZ=num("Смещение зоны Z",-6,6,1,0);
+  private final double[] cachedBounds=new double[6];private boolean haveBounds;private int bx,by,bz,bw,bh,bd,ba;
+  public ItemZones(){super("Item Zones","FunTime: заливка и контур зон; размеры и ориентация настраиваются под скин",Category.VISUALS,"box");fillColor.visibleIf(fill::on);fillOpacity.visibleIf(fill::on);edgeColor.visibleIf(edges::on);edgeOpacity.visibleIf(edges::on);lineWidth.visibleIf(edges::on);}
+  private int selected(){var p=MinecraftClient.getInstance().player;if(p==null)return -1;if(!kind.is("Автоматически"))return kind.index()-1;
+@@ -42,6 +43,7 @@
+     if(block!=null){var pos=block.getBlockPos().offset(block.getSide());x=pos.getX()+.5;y=pos.getY()+.5;z=pos.getZ()+.5;}
+     else{var direction=mc.player.getRotationVec(td);x=Math.floor(p.x+direction.x*2)+.5;y=Math.floor(p.y)+1.5;z=Math.floor(p.z+direction.z*2)+.5;}
+    }
++   x+=offsetX.i();y+=offsetY.i();z+=offsetZ.i();
+    int ix=(int)Math.floor(x),iy=(int)Math.floor(y),iz=(int)Math.floor(z);
+    if(!haveBounds||ix!=bx||iy!=by||iz!=bz||width!=bw||height!=bh||depth!=bd||a!=ba){bx=ix;by=iy;bz=iz;bw=width;bh=height;bd=depth;ba=a;haveBounds=true;double[] value=dev.montana.fx.ZoneBounds.box(x,y,z,width,height,depth,a);System.arraycopy(value,0,cachedBounds,0,6);}
+    double[] v=cachedBounds;double y0=v[1]+.012,y1=v[4]+.012;
+--- original/project/visuals/src/main/java/dev/montana/modules/KnifeSkinsModule.java
++++ corrected/project/visuals/src/main/java/dev/montana/modules/KnifeSkinsModule.java
+@@ -120,14 +120,14 @@
+     public void onTick() {
+         MinecraftClient mc = MinecraftClient.getInstance();
+         boolean d = mc.currentScreen == null && inspectKey.get() >= 0 && GLFW.glfwGetKey(mc.getWindow().getHandle(), inspectKey.get()) == GLFW.GLFW_PRESS;
+-        if (d && !wasDown && holdsKnife(mc)) {inspectStart = System.nanoTime();drawStart=0;playKnife("csgo_swing",1f);}
++        if (d && !wasDown && holdsKnife(mc)) {inspectStart = System.nanoTime();drawStart=0;playKnife(model.index()==1?"montana_knife_butterfly_inspect":"montana_knife_inspect",1f);}
+         wasDown = d;
+     }
+ 
+     private boolean holdsKnife(MinecraftClient mc){if(mc.player==null)return false;ItemStack item=mc.player.getMainHandStack();return !item.isEmpty()&&(!replace.is("Мечи")||item.isIn(ItemTags.SWORDS));}
+     private void playKnife(String name,float pitch){
+         if(!knifeSounds.on()||knifeVolume.f()<=0)return;
+-        try {String own=switch(name){case "csgo_draw"->"knife_draw";case "csgo_swing"->"knife_swing";case "csgo_hit","csgo_wall"->"knife_hit";default->name;};var event=net.minecraft.sound.SoundEvent.of(Identifier.of("montana",own));MinecraftClient.getInstance().getSoundManager().play(net.minecraft.client.sound.PositionedSoundInstance.master(event,pitch,knifeVolume.f()));}
++        try {String own=switch(name){case "csgo_draw"->model.index()==1?"montana_knife_butterfly_draw":"montana_knife_draw";case "csgo_swing"->"montana_knife_slash";case "csgo_hit","csgo_wall"->"montana_knife_impact";default->name;};var event=net.minecraft.sound.SoundEvent.of(Identifier.of("montana",own));MinecraftClient.getInstance().getSoundManager().play(net.minecraft.client.sound.PositionedSoundInstance.master(event,pitch,knifeVolume.f()));}
+         catch(Exception e){dev.montana.Montana.LOG.warn("Knife sound failed",e);}
+     }
+     // Record contact only; sound is emitted once when the corresponding swing starts.
+@@ -138,7 +138,7 @@
+     public static boolean render(Hand hand, ItemStack item, float swingProgress, float equip, MatrixStack m, VertexConsumerProvider vcp, int light) {
+         KnifeSkinsModule k = I;
+         if (k == null || !k.isEnabled() || hand != Hand.MAIN_HAND) return false;
+-        if(item.isEmpty()||(k.replace.is("Мечи")&&!item.isIn(ItemTags.SWORDS))){k.lastHeld="";k.lastPose=null;k.animationState=-1;return false;}
++        if(item.isEmpty()||(k.replace.is("Мечи")&&!item.isIn(ItemTags.SWORDS))){k.lastHeld="";k.lastPose=null;k.transitionFrom=null;k.animationState=-1;k.lastSwing=0;k.inspectStart=0;k.drawStart=0;k.pendingImpact=null;return false;}
+         var player=MinecraftClient.getInstance().player;int slot=player==null?-1:player.getInventory().selectedSlot;
+         int heldModel=k.model.index(),heldSkin=k.skinIndex(heldModel);
+         if(k.lastHeld.isEmpty()||slot!=k.cachedSlot||item.getItem()!=k.cachedItem||heldModel!=k.cachedModel||heldSkin!=k.cachedSkin){k.lastHeld="held";k.cachedSlot=slot;k.cachedItem=item.getItem();k.cachedModel=heldModel;k.cachedSkin=heldSkin;k.lastPose=null;k.animationState=-1;k.drawStart=System.nanoTime();k.inspectStart=0;k.lastSwing=0;k.playKnife("csgo_draw",1f);}
+@@ -173,12 +173,12 @@
+         return true;
+     }
+     private static void drawHandle(Mesh mesh,int side,float angle,MatrixStack m,VertexConsumerProvider vcp,int light){
+-        m.push();m.translate(-.012f,0,side*.03f);m.multiply(new Quaternionf().rotateX(side*angle));m.translate(.012f,0,-side*.03f);drawMesh(mesh,m,vcp,light);m.pop();
++        m.push();try{m.translate(-.012f,0,side*.03f);m.multiply(new Quaternionf().rotateZ(side*angle));m.translate(.012f,0,-side*.03f);drawMesh(mesh,m,vcp,light);}finally{m.pop();}
+     }
+     private static void drawMesh(Mesh mesh,MatrixStack m,VertexConsumerProvider vcp,int light) {
+-        VertexConsumer vc=vcp.getBuffer(RenderLayer.getEntityTranslucent(WHITE)); MatrixStack.Entry en=m.peek();
++        VertexConsumer vc=vcp.getBuffer(RenderLayer.getEntityCutoutNoCull(WHITE)); MatrixStack.Entry en=m.peek();
+         for(int q=0;q<mesh.n;q++) {float nx=mesh.nor[q*3],ny=mesh.nor[q*3+1],nz=mesh.nor[q*3+2];
+-            for(int v=0;v<4;v++){int c=mesh.col[q*4+v];vc.vertex(en,mesh.pos[q*12+v*3],mesh.pos[q*12+v*3+1],mesh.pos[q*12+v*3+2]).color(c>>16&255,c>>8&255,c&255,255).texture(0f,0f).overlay(OverlayTexture.DEFAULT_UV).light(light).normal(en,nx,ny,nz);}
++            for(int v=0;v<4;v++){int c=mesh.col[q*4+v];vc.vertex(en,mesh.pos[q*12+v*3],mesh.pos[q*12+v*3+1],mesh.pos[q*12+v*3+2]).color(c>>16&255,c>>8&255,c&255,255).texture(.5f,.5f).overlay(OverlayTexture.DEFAULT_UV).light(light).normal(en,nx,ny,nz);}
+         }
+     }
+ }
+--- original/project/visuals/src/main/java/dev/montana/modules/Modules.java
++++ corrected/project/visuals/src/main/java/dev/montana/modules/Modules.java
+@@ -63,6 +63,8 @@
+   ModuleManager.register(new ItemPhysics());
+   ModuleManager.register(new WorldParticles());
+   ModuleManager.register(new RealisticRain());
++  ModuleManager.register(new WetFloor());
++  ModuleManager.register(new TargetOrbit());
+   ModuleManager.register(new Snowfall());
+   ModuleManager.register(new Marks());
+   ModuleManager.register(new PvpSafe()); PvpSafe.register();
+--- original/project/visuals/src/main/java/dev/montana/modules/RealisticRain.java
++++ corrected/project/visuals/src/main/java/dev/montana/modules/RealisticRain.java
+@@ -26,6 +26,7 @@
+ /** Клиентский дождь: падение и отдельные живущие в мире следы на открытой поверхности. */
+ public final class RealisticRain extends Module {
+  public static RealisticRain I;
++ private final Puddles surfaces=new Puddles();
+  private final BoolSetting hideSquareSplash=bool("Скрыть квадратные брызги Minecraft",true);
+  private final BoolSetting replace=bool("Экспериментальные капли вместо дождя",true),water=bool("Круги только на воде",false),ground=bool("Капли на земле",true),glow=bool("Блики на воде",true);
+  private final ColorSetting rainColor=color("Цвет дождя",ColorSetting.Mode.CUSTOM,0xffb9cfe0),waterColor=color("Цвет бликов",ColorSetting.Mode.CUSTOM,0xff8fb8e8);
+@@ -37,7 +38,7 @@
+  private final ModeSetting puddleStyle=mode("Стиль луж","Отражения (SSR)","Отражения (SSR)","Простые");
+  private final ModeSetting puddleWeather=mode("Лужи появляются","Во время дождя","Во время дождя","Всегда");
+  private final NumberSetting reflection=num("Сила отражений",0,2,.1,1.2), puddleRipples=num("Рябь луж",0,2,.1,.75), ringLight=num("Яркость колец",0,2,.1,.55), puddleRadius=num("Радиус луж",6,24,1,16);
+- private final BoolSetting puddleQuality=bool("Качество отражений",true),wetFloor=bool("Мокрый пол",true),waterReflections=bool("Мягкие отражения в воде",true);
++ private final BoolSetting puddleQuality=bool("Качество отражений",true),wetFloor=bool("Мокрый пол",false),waterReflections=bool("Мягкие отражения в воде",true);
+  private final NumberSetting wetFloorStrength=num("Сила мокрого пола",0,1,.05,.9), puddleRingSize=num("Размер колец луж",.5,3,.1,1.6);
+  private static final int MAX_DROPS=300, MAX_RIPPLES=180, MAX_PUDDLES=24;
+  private static final class Puddle {
+@@ -51,14 +52,15 @@
+  private static final class Drop {double x,y,z,surface,velocity;boolean water;}
+  private static final class Ripple {double x,y,z;boolean water;float age,life,scale,phase;int baseX,baseZ,waterMask;}
+  public RealisticRain(){super("Realistic Rain & Ripples","Мокрые поверхности, вода с мягкими отражениями и рябью",Category.VISUALS,"cloud-rain");I=this;waterColor.visibleIf(()->water.on()||puddles.on()||waterReflections.on());rippleSize.visibleIf(water::on);glowStrength.visibleIf(glow::on);puddleColor.visibleIf(()->puddles.on()||wetFloor.on());wetFloorStrength.visibleIf(wetFloor::on);puddleRingSize.visibleIf(puddles::on);puddleSize.visibleIf(puddles::on);}
++ public void releaseSurfaces(){surfaces.close();}
+  public void onEnable(){clear();}public void onDisable(){clear();}
+- private void clear(){Puddles.clear();drops.clear();ripples.clear();pools.clear();world=null;accumulator=0;hideVanillaCached=false;}
++ private void clear(){surfaces.clear();drops.clear();ripples.clear();pools.clear();world=null;accumulator=0;hideVanillaCached=false;}
+  /** Не подавляем чужой шейдерпак и осадки в снежных биомах. */
+  public boolean hideVanilla(){return isEnabled()&&hideVanillaCached;}
+  public boolean hideSquareSplashes(){return isEnabled()&&hideSquareSplash.on();}
+  private boolean computeHideVanilla(){var mc=MinecraftClient.getInstance();if(!isEnabled()||!replace.on()||Compat.shaderPackActive()||mc.world==null||mc.player==null||mc.world.getRegistryKey()!=World.OVERWORLD||mc.world.getRainGradient(1)<.05)return false;BlockPos p=mc.player.getBlockPos();return mc.world.getBiome(p).value().getPrecipitation(p,mc.world.getSeaLevel())==Biome.Precipitation.RAIN;}
+  public void onTick(){var mc=MinecraftClient.getInstance();if(mc.player==null||mc.world==null){clear();return;}if(world!=mc.world){clear();world=mc.world;}if(mc.isPaused())return;hideVanillaCached=computeHideVanilla();
+-  if(puddles.on()||wetFloor.on()||waterReflections.on())Puddles.tick(world,(int)puddleRadius.d(),puddleWeather.is("Всегда"),waterReflections.on());
++  if(!WetFloor.active()&&(puddles.on()||wetFloor.on()||waterReflections.on()))surfaces.tick(world,(int)puddleRadius.d(),puddleWeather.is("Всегда"),waterReflections.on());
+   var player=mc.player;var r=ThreadLocalRandom.current();
+   for(int i=drops.size()-1;i>=0;i--){Drop d=drops.get(i);d.y-=d.velocity*.05;if(d.y<=d.surface){if((d.water&&water.on())||(!d.water&&(ground.on()||puddles.on()))){Ripple q=new Ripple();q.x=d.x;q.y=d.surface+.015;q.z=d.z;q.water=d.water;q.life=rippleLife.f()*(.75f+r.nextFloat()*.5f);q.scale=.7f+r.nextFloat()*.6f;q.phase=r.nextFloat();if(q.water)cacheWater(q);if(ripples.size()<MAX_RIPPLES)ripples.add(q);
+    // Ground puddles are rendered as a continuous surface, not polygon fragments.
+@@ -119,7 +121,7 @@
+  private void cacheWater(Ripple q){q.baseX=(int)Math.floor(q.x);q.baseZ=(int)Math.floor(q.z);int by=(int)Math.floor(q.y-.06);for(int dx=-2;dx<=2;dx++)for(int dz=-2;dz<=2;dz++){BlockPos p=new BlockPos(q.baseX+dx,by,q.baseZ+dz);if(!world.isChunkLoaded(p))continue;var f=world.getFluidState(p);if(f.isIn(FluidTags.WATER)&&Math.abs(p.getY()+f.getHeight(world,p)-(q.y-.015))<.12)q.waterMask|=1<<((dx+2)*5+dz+2);}}
+  private boolean waterAt(Ripple q,double x,double z){int dx=(int)Math.floor(x)-q.baseX,dz=(int)Math.floor(z)-q.baseZ;return dx>=-2&&dx<=2&&dz>=-2&&dz<=2&&(q.waterMask&(1<<((dx+2)*5+dz+2)))!=0;}
+  public void onRender3D(float td){if(world==null)return;float partial=Math.max(0,Math.min(1,td));int rain=rainColor.get();for(Drop d:drops){if(!hideVanillaCached)break; double y=Math.max(d.surface,d.y+d.velocity*.05*(1-partial));float near=(float)Math.min(1,Math.max(0,(y-d.surface)/.8));int c=Colors.mulAlpha(rain,opacity.f()*near);double tx=-wind.d()*length.d(),tz=-wind.d()*length.d()*.3,L=length.d();float vis=opacity.f()*near;W3D.line(d.x,y,d.z,d.x+tx,y+L,d.z+tz,thickness.f()*.55f,Colors.mulAlpha(c,.55f),Colors.mulAlpha(c,0f));W3D.line(d.x,y,d.z,d.x+tx*.22,y+L*.22,d.z+tz*.22,thickness.f()*.85f,Colors.mulAlpha(0xfff2f8ff,vis*.85f),Colors.mulAlpha(0xfff2f8ff,vis*.15f));}
+-  if(puddles.on()||wetFloor.on()||waterReflections.on())Puddles.render(puddles.on()?puddleAmount.f()/100f:0,puddleOpacity.f(),reflection.f(),puddles.on()?puddleRipples.f():0,ringLight.f(),(int)puddleRadius.d(),puddleQuality.on()&&!Optimization.lowQuality(),puddleColor.get(),wetFloor.on()?wetFloorStrength.f():0,puddleRingSize.f(),puddleSize.f(),puddleStyle.is("Отражения (SSR)"));
++  if(!WetFloor.active()&&(puddles.on()||wetFloor.on()||waterReflections.on()))surfaces.render(puddles.on()?puddleAmount.f()/100f:0,puddleOpacity.f(),reflection.f(),puddles.on()?puddleRipples.f():0,ringLight.f(),(int)puddleRadius.d(),puddleQuality.on()&&!Optimization.lowQuality(),puddleColor.get(),wetFloor.on()?wetFloorStrength.f():0,puddleRingSize.f(),puddleSize.f(),puddleStyle.is("Отражения (SSR)"));
+   // Broad irregular wet patches with subdued animated highlights.
+   for(Puddle q:pools)renderPool(q);
+   for(Ripple q:ripples){float t=Math.max(0,Math.min(1,(q.age+partial*.05f)/q.life));float fade=(float)(Math.sin(Math.PI*t)*Math.pow(1-t,.45));if(q.water){double rad=(.03+t*rippleSize.d())*q.scale;int col=Colors.mulAlpha(waterColor.get(q.phase),fade*(.20f+glowStrength.f()*.5f));for(int ring=0;ring<(Optimization.lowQuality()?1:3);ring++){double rr=rad-ring*.085;if(rr<.03)continue;int c=Colors.mulAlpha(col,1f-ring*.22f);int segs=Optimization.lowQuality()?16:24;for(int i=0;i<segs;i++){double a=(i+.5)*Math.PI*2/segs;if(waterAt(q,q.x+Math.cos(a)*rr,q.z+Math.sin(a)*rr))W3D.ringH(q.x,q.y,q.z,rr,.012f,segs,0,c,c,(double)i/segs,(double)(i+1)/segs);}}if(glow.on())W3D.disc(q.x,q.y+.002,q.z,Math.min(.20,rad*.35),Colors.mulAlpha(col,.3f*glowStrength.f()));}else{int c=Colors.mulAlpha(rain,fade*opacity.f()*.55f);
+--- original/project/visuals/src/main/java/dev/montana/modules/ThemeModule.java
++++ corrected/project/visuals/src/main/java/dev/montana/modules/ThemeModule.java
+@@ -22,8 +22,8 @@
+  public final NumberSetting volume=num("Громкость",0,1,0.05,0.2), scale=num("Масштаб HUD",0.5,2,0.05,1),menuScale=num("Масштаб меню",.7,1.6,.05,1),speed=num("Скорость анимаций",0.2,3,0.1,1);
+  public ThemeModule(){super("Theme","Цвета, стекло, размеры и анимации интерфейса",Category.UTILITIES,"palette");I=this;settings.remove(wallpaper);settings.remove(wallpaperMotion);settings.remove(primary);settings.remove(secondary);button("Применить оформление Montana",this::applyMontanaLook);button("Все эффекты: белый цвет",()->{for(var module:dev.montana.core.ModuleManager.all())if(module!=this)for(var setting:module.settings)if(setting instanceof dev.montana.core.ColorSetting c)c.set(0xffffffff);dev.montana.core.ConfigManager.saveState();});setEnabledSilent(true);}
+  public void applyMontanaLook(){wallpaper.set("Зимний вечер");preset.set("Midnight");wallpaperMotion.set(false);hudSnow.set(false);menuSnow.set(false);hoverSounds.set(false);volume.set(Math.min(.2,volume.get()));}
+- public int accent(){return preset.is("Новогодняя")?0xff5a6a:preset.is("Midnight")?0x9aa8c6:0x80b9dd;}
+- public int accent2(){return preset.is("Новогодняя")?0xffd38a:preset.is("Midnight")?0xd0dbef:0xc9e5f7;}
++ public int accent(){return preset.is("Новогодняя")?0xff5a6a:preset.is("Midnight")?0x8fcfff:0x80b9dd;}
++ public int accent2(){return preset.is("Новогодняя")?0xffd38a:preset.is("Midnight")?0xd7efff:0xc9e5f7;}
+  public float hudScale(){return scale.f();}
+  public boolean needsHudBlur(){return glass.on()&&blur.on()&&!(Optimization.lowQuality()&&net.minecraft.client.MinecraftClient.getInstance().currentScreen==null);}
+  public int panelTint(){return Colors.withAlphaF(preset.is("Новогодняя")?0x16233a:preset.is("Midnight")?0x0c101b:0x181d26,panelOpacity.f());}
+--- original/project/visuals/src/main/java/dev/montana/render/W3D.java
++++ corrected/project/visuals/src/main/java/dev/montana/render/W3D.java
+@@ -380,16 +380,26 @@
+ 
+     /** Кристалл-октаэдр (заливка с гранями разной яркости + светящееся ядро). */
+     public static void crystal(double x, double y, double z, float s, double rot, int color) {
+-        double ca = Math.cos(rot) * s * 0.5, sa = Math.sin(rot) * s * 0.5;
+-        double[][] v = {{ca, 0, sa}, {-sa, 0, ca}, {-ca, 0, -sa}, {sa, 0, -ca}, {0, s * 1.4, 0}, {0, -s * 1.4, 0}};
+-        int[][] f = {{4, 0, 1}, {4, 1, 2}, {4, 2, 3}, {4, 3, 0}, {5, 1, 0}, {5, 2, 1}, {5, 3, 2}, {5, 0, 3}};
+-        for (int i = 0; i < 8; i++) {
+-            float k = (i % 2 == 0 ? 1f : 0.62f) * (i < 4 ? 1f : 0.75f);
+-            int base = Colors.brighten(Colors.mulAlpha(color, 0.75f), k), apex = Colors.mulAlpha(Colors.lerp(color, 0xFFFFFFFF, 0.45f * k), 0.9f);
+-            tri(x + v[f[i][0]][0], y + v[f[i][0]][1], z + v[f[i][0]][2], x + v[f[i][1]][0], y + v[f[i][1]][1], z + v[f[i][1]][2],
+-                    x + v[f[i][2]][0], y + v[f[i][2]][1], z + v[f[i][2]][2], apex, base, base);
+-        }
+-        sprite(x, y, z, s * 2.2f, Colors.mulAlpha(color, 0.35f));
++        if(!Float.isFinite(s)||s<=0||!Double.isFinite(rot))return;
++        // No nested arrays or topology allocations in the per-frame crystal path.
++        int old=blend;boolean wasSolid=solid;blend=ALPHA;solid=false;
++        try {
++            for(int i=0;i<4;i++){
++                double a=rot+i*Math.PI*.5,b=a+Math.PI*.5;
++                double ax=x+Math.cos(a)*s*.55,az=z+Math.sin(a)*s*.55;
++                double bx=x+Math.cos(b)*s*.55,bz=z+Math.sin(b)*s*.55;
++                float light=.57f+.32f*(float)(.5+.5*Math.cos(a-.8));
++                int base=Colors.brighten(Colors.mulAlpha(color,.56f),light);
++                int top=Colors.mulAlpha(Colors.lerp(color,0xffffffff,.24f),.82f);
++                tri(x,y+s*1.65,z,ax,y,az,bx,y,bz,top,base,base);
++                tri(x,y-s*1.2,z,bx,y,bz,ax,y,az,Colors.mulAlpha(base,.65f),base,base);
++                int edge=Colors.mulAlpha(color,.55f);
++                line(x,y+s*1.65,z,ax,y,az,s*.018f,top,edge);
++                line(ax,y,az,x,y-s*1.2,z,s*.012f,edge,Colors.mulAlpha(edge,.2f));
++            }
++            blend=ADD;sprite(x,y,z,s*1.55f,Colors.mulAlpha(color,.16f));
++        }finally{blend=old;solid=wasSolid;}
++
+     }
+ 
+     /** Сфера-точки: полупрозрачная оболочка из светящихся точек. */
+--- original/project/visuals/src/main/resources/assets/montana/shaders/core/puddle.fsh
++++ corrected/project/visuals/src/main/resources/assets/montana/shaders/core/puddle.fsh
+@@ -80,15 +80,7 @@
+         }
+         return acc;
+     }
+-    if (!highQuality) return center;
+-    // A small cross blur softens reflections without the eight extra reads
+-    // of the old kernel, which was costly over the whole wet ground pass.
+-    vec2 stepUv = 2.0 / vec2(textureSize(Sampler0, 0));
+-    vec3 around = texture(Sampler0, clamp(uv + vec2(stepUv.x, 0.0), vec2(0.001), vec2(0.999))).rgb;
+-    around += texture(Sampler0, clamp(uv - vec2(stepUv.x, 0.0), vec2(0.001), vec2(0.999))).rgb;
+-    around += texture(Sampler0, clamp(uv + vec2(0.0, stepUv.y), vec2(0.001), vec2(0.999))).rgb;
+-    around += texture(Sampler0, clamp(uv - vec2(0.0, stepUv.y), vec2(0.001), vec2(0.999))).rgb;
+-    return center * 0.52 + around * 0.12;
++    return center;
+ }
+ 
+ void main() {
+@@ -114,8 +106,8 @@
+     float t = PuddleParams.x;
+     bool hq = PuddleParams2.w > 0.5;
+     bool ssr = PuddleParams2.w >= 0.0;
+-    vec3 big = ripples(wp / max(PuddleParams3.x, 0.5), t, 2.2, 1.35, hq ? 4 : 3, 1.0);
+-    vec3 small = hq ? ripples(wp / max(PuddleParams3.x, 0.5) + 31.7, t * 1.3, 0.7, 0.32, 2, 1.6) : vec3(0.0);
++    vec3 big = PuddleParams.w > 0.001 ? ripples(wp / max(PuddleParams3.x, 0.5), t, 2.2, 1.35, hq ? 4 : 3, 1.0) : vec3(0.0);
++    vec3 small = hq && PuddleParams.w > 0.001 ? ripples(wp / max(PuddleParams3.x, 0.5) + 31.7, t * 1.3, 0.7, 0.32, 2, 1.6) : vec3(0.0);
+     float rs = PuddleParams.w * wet * mask * (waterSurface ? 0.28 : 1.0);
+     vec2 slope = (big.xy * 0.06 + small.xy * 0.035) * rs;
+     float ringLight = (big.z + small.z * 0.55) * rs;
+@@ -150,6 +142,7 @@
+             for (int k = 0; k < 3; k++) {
+                 vec3 m = (a + b) * 0.5;
+                 bool ok2; vec2 u2 = toUv(m, ok2);
++                if (!ok2) break;
+                 if (linZ(texture(Sampler1, u2).r) - m.z > 0.0) b = m; else a = m;
+             }
+             bool ok3; vec2 hu = toUv(b, ok3);

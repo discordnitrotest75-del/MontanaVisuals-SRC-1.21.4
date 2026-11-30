@@ -1,0 +1,2 @@
+Montana Visuals 0.10.1-beta / FINAL source revision 5 / 2026-11-10
+Launcher/installer 1.6.4 — Inno compatibility fix + render/performance/security audit

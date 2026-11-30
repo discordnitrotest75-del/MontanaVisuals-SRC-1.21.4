@@ -1,0 +1,122 @@
+[
+  {
+    "path": "art/minecraft-morning.jpg",
+    "sha256": "23b51f3498d7c26a94293f5fc44045050f61907e399ee4f548e33711f46a4be2"
+  },
+  {
+    "path": "art/soft-sounds-preview.wav",
+    "sha256": "b1f08a4c61db66465b04e728fd5aef3134718597828a8991e23e198936f2fc9c"
+  },
+  {
+    "path": "art/sound-audit.json",
+    "sha256": "c449f6a9df58ba1c1fc3a6e881c1e8c30ac7e3e6c35c87474b982b0440989b61"
+  },
+  {
+    "path": "packaging/wizard-small.bmp",
+    "sha256": "e83e1674174b02a67ad124a56b03d297be716a98d025cee44e5241a2ff2b48db"
+  },
+  {
+    "path": "packaging/wizard.bmp",
+    "sha256": "134e200754dc853bcb29dd6863c4fc5c38fd7e71741f9bd82c22c08294f4f48e"
+  },
+  {
+    "path": "project/launcher/assets/montana.ico",
+    "sha256": "d39798b705ef1ad681940e5f4a44dba31b5966553f911b008c279c882321bdce"
+  },
+  {
+    "path": "project/launcher/assets/winter.jpg",
+    "sha256": "5a5060c647eab816792d107abf221d9b73acc733459cbd13684fc9dbe1325e4f"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/cosmetics/accessory_cloth.png",
+    "sha256": "713b9151a0db96a6a2d8f6f5aa1bcde39c126d0e95aee4bab02586a815537d1f"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/cosmetics/accessory_dark.png",
+    "sha256": "8e6cadfd18ba9f4935d39e8c4bb77a9879a20a6e2288e561867e5a055a7d5d53"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/cosmetics/accessory_gold.png",
+    "sha256": "332fbdc68cf762ae7057e5cab308d94662915fa33cb0e39ad2bd7f6c94a03ad3"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/cosmetics/accessory_holiday.png",
+    "sha256": "fe43254dba34f6558852e5f04b19aa264b2d36ed0a26cdcb9f54b78d4c162b51"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/cosmetics/accessory_leaf.png",
+    "sha256": "4f8ea9d381e8d5015d3bc70fc034cb4d978899ca77860789a88a295a73af0713"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/cosmetics/accessory_purple.png",
+    "sha256": "d6540472860d2129f4d6b8f9660c0d0be07c6dd835980674fbeca66559dc5298"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/cosmetics/accessory_xmas.png",
+    "sha256": "bcf726145a03dacbddc23fc93c2d693484ac4b1b05b389ff895fb340c79dd8b6"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/cosmetics/cape_dark.png",
+    "sha256": "1471d336d871da59deae9755e3d4c0aae97e3669a9e64141cfe6c2527accb07f"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/cosmetics/cape_silver.png",
+    "sha256": "8b4638634ee755a7ee55bd7d42d44af3e64dcee7085e7fb1e9d02656b20e1a7a"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/cosmetics/wing_north.png",
+    "sha256": "3ff0b90ec876b56dafa86b961dae0f17b0bdfd4067c887685a91178c7ca80a19"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/cosmetics/wing_shadow.png",
+    "sha256": "5596cfbe592293f726b66fc446a19fdb9d91eabd5602cd8048a5ee5b249e0f35"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/font/bold.png",
+    "sha256": "5609b5a7ed062625eec657cdf94588e7d9a6ed44dff92372f83cbedd8904a089"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/font/medium.png",
+    "sha256": "cf368f99cc51a89deb5bc4e22eabc7f43a34d66b573c1b62cded92f24783d70d"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/font/rounded.png",
+    "sha256": "6475a6b66d2229407cb904b1305947ab4b6a5612ce0450f7c1e4a13f6dda0714"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/font/semibold.png",
+    "sha256": "a8fa056f51240f8fffeee76bf25ba6d027af4aa32978405f77b36523dfea72cb"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/gui/splash_logo.png",
+    "sha256": "41d306f9d09dee04cddabf2486e28d892a732ed7c84138638207fe93d50acb95"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/gui/winter.png",
+    "sha256": "a893185c05044c51d0905679f40c87377c60e3131d3eeab9e95b1878605d7d09"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/icons.png",
+    "sha256": "fd76147e6e069d5d3143d1cfa5e18752793586990e9a6f03a5b4e5c24f3a6068"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/misc/lens_bokeh.png",
+    "sha256": "3547677543ed65472f1a324b4bfa9935c8f1b0f3aca8f405b73c8b803098836a"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/misc/lens_bokeh.png.mcmeta",
+    "sha256": "272995a11ec2aa23d61dc158149000eb2c953a40382a0d49752fe789e1060f31"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/misc/snowflakes.png",
+    "sha256": "753c5eb18ea7b5ca949503ef79221624f33aad4d9bb2369fae9e78f35a6b5753"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/misc/snowflakes.png.mcmeta",
+    "sha256": "744695a9bf2559346c3adc641195aa7472ffc02afe117f08cb67f36a7096bd85"
+  },
+  {
+    "path": "project/visuals/src/main/resources/assets/montana/textures/misc/white.png",
+    "sha256": "168b8b2e81aec05759d67532d962380f5df5006429479777dea01a0b7296e4bf"
+  }
+]

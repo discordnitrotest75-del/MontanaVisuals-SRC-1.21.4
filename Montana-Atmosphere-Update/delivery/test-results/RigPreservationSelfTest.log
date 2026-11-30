@@ -1,0 +1,1 @@
+PASS RigPreservationSelfTest checks=170000; hips/neck/shoulder frames, finite poses, no texture modifications (pure math only)

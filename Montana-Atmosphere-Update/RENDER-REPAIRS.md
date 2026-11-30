@@ -1,0 +1,32 @@
+# Montana 0.10.4-renderfix-rc1 — rendering repair candidate
+
+This document supersedes older dance/wet-floor descriptions. It is a source patch, NOT a tested Windows/game binary or a perfect release certification.
+
+## Wet Floor
+- Always mode no longer silently excludes snow/desert/non-rain biomes. New `Поверхности под крышей` control (default ON) permits a bounded search for actual local collision tops around foot level instead of mistakenly treating the roof heightmap as the floor. Rain-only mode still requires exposed rainy surfaces; enabling Wet Floor does not require enabling Realistic Rain.
+- Geometry is placed on fixed WORLD block tops. Pattern coordinates derive from absolute block cells, not the camera origin; crossing camera x/z=0 no longer changes material seed. The finite visibility/scan radius still follows the player for bounded work, like ordinary rendering distance. It is not a player-mounted plane. Coordinates repeat at fixed world-aligned 4096-block intervals; this is not a full-world persistent moisture simulation.
+- Reworked depth-tested SSR tracing: scene colour/depth snapshot, above-plane ray start, front-to-back depth crossing, bounded thickness, four-step hit refinement and edge fading. The underlying block texture remains visible instead of being covered with flat dark paint. Reflections require visible scene colour/depth; off-screen/occluded objects cannot be reconstructed by SSR. The sky-colour fallback is not represented as a genuine object reflection. No proprietary System DLC code was accessed or copied, and public implementation details could not be verified.
+- Economy no longer silently turns scene SSR OFF. Budget is 9/18/36 ray steps for economy/balanced/high, with at most four hit-refinement steps; high quality retains roughness blur. Cached per-tile UV/light colour avoids repeated per-frame conversions. No FPS improvement is claimed without a game benchmark. The low-quality optimization setting caps the high tier.
+- To inspect: enable Wet Floor, choose Always and covered surfaces, set reflection about 1.2 and opacity about .65, and view a textured floor near a visible coloured wall from a shallow angle. Compare standing still, moving/turning, crossing x/z=0, indoors, snow biome, rain disabled, and third person. Use 12-16 block radius initially. Missing scene depth or shader-pack incompatibility can still prevent object reflections and needs in-game verification.
+
+## Dance / skin layer repair
+Minecraft1.21.4 hat, jacket, sleeves and pants are CHILDREN of head/body/arms/legs. The previous implementation copied the parent's full transform into the child, applying movement twice and detaching/distorting skin layers. Removed those copies and the redundant pre-setAngles snapshot/restoration hook; vanilla already resets the full model hierarchy at the start of setAngles. Children now inherit parent movement exactly once. No texture, mesh, limb length, pivot, classic/slim geometry or part scale was replaced. Existing hip-centred torso/joint rotation math and local joint order remain. Stale-world/player poses are rejected immediately; playback stops when leaving the ground rather than overriding swimming/flying/jumping poses. Walking/running blending remains.
+
+The production Emotes source was compiled against minimal API stand-ins and exercised for 16 dances x classic/slim x 120 frames. 183,416 checks passed; the PREVIOUS production source fails the SAME regression with `Child skin layer translated by parent TWICE`. This demonstrates the identified regression, not visual certification of every emote inside Minecraft. Real-game custom armour/skin/animation-mod combinations still require testing.
+
+## Block shaders
+The shared colour-setting constructor ignored the requested initial colours and produced white/white. Mixing two equal whites collapses several gradient/stripe patterns. Fixed the Block Overlay palette locally, without globally restyling every module. Added third-colour control, `Различимость узоров` (ON by default) and a palette-reset button. Readability mode supplies a contrasting secondary when old configs have near-identical colours; turn it off only if you deliberately want those same colours. Distinct existing palettes are kept. Third-colour RGB is no longer accidentally used as a face-UV offset. Carbon has actual dark/light fibre shading. Removed undefined reversed smoothstep edges in the shared include.
+
+Software GPU rendering reproduced four genuinely flat old modes (Gradient, Marble, Tiger, Carbon) under the old white/white palette. ALL 19 modes now produce spatially varied output under the new palette AND the legacy-white contrast fallback. Both desktop GLSL shader bodies were compiled after translation to GLSL300ES, not executed in Minecraft's desktop GL driver.
+
+## Evidence and boundaries
+- 213 mod Java sources passed Java21 syntax parsing; Fabric version/log tag now agree at 0.10.4-renderfix-rc1.
+- 12 previous pure Java suites passed again, including pixel crosshair/EU/cape tests and 170,000 rig-matrix checks.
+- 183,416 actual-Emotes/stand-in hierarchy + coordinate/weather/palette checks passed; old Emotes fails the same test.
+- GPU: all 19 block modes + 19 old-palette fallback cases, prior-flat regression, and synthetic textured floor/coloured wall with copied scene depth passed. Enabling SSR changed 4,916 pixels relative to fallback-only rendering in that synthetic scene. This is not a game screenshot or an FPS benchmark.
+- Original 30 recorded textures/wallpapers/assets retain their hashes. No old scarf/wing/wallpaper artwork replaced.
+- All 11 automatic activation backend tests passed again. Automatic first-use service source is retained, not deployed.
+
+NOT EXECUTED: complete Fabric compilation, Windows C#/.NET/Inno build/UI, Minecraft/Iris/NVIDIA rendering, physical hardware fingerprint comparison, public activation hosting or in-game FPS/compatibility testing. Do not advertise this as perfect or bug-free.
+
+Earlier remaining work is still NOT implemented by this repair: genuine 10-character hosted configuration sharing, authenticated remote-user badges, complete CS-quality knife asset/audio/animation replacement, authoritative FunTime calibration, and broad game compatibility/performance QA. Automatic HWID activation cannot operate for players until the owner deploys HTTPS service + persistent database + secure original signing key. No player needs to send an HWID once that service is configured. Never send the private key in chat.

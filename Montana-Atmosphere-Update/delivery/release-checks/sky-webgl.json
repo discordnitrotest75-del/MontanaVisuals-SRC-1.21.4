@@ -1,0 +1,66 @@
+{
+  "compiled": true,
+  "cases": [
+    {
+      "mode": 0,
+      "meanMotionBytes": 0.5424587673611111,
+      "meanLoopSeamBytes": 0
+    },
+    {
+      "mode": 1,
+      "meanMotionBytes": 2.8890950520833334,
+      "meanLoopSeamBytes": 0
+    },
+    {
+      "mode": 2,
+      "meanMotionBytes": 0.5850477430555555,
+      "meanLoopSeamBytes": 0
+    },
+    {
+      "mode": 3,
+      "meanMotionBytes": 0.5767144097222222,
+      "meanLoopSeamBytes": 0
+    },
+    {
+      "mode": 4,
+      "meanMotionBytes": 4.600499131944445,
+      "meanLoopSeamBytes": 0
+    },
+    {
+      "mode": 5,
+      "meanMotionBytes": 2.7452039930555556,
+      "meanLoopSeamBytes": 0
+    },
+    {
+      "mode": 6,
+      "meanMotionBytes": 1.5640190972222223,
+      "meanLoopSeamBytes": 0
+    },
+    {
+      "mode": 7,
+      "meanMotionBytes": 2.359787326388889,
+      "meanLoopSeamBytes": 0
+    },
+    {
+      "mode": 8,
+      "meanMotionBytes": 2.946028645833333,
+      "meanLoopSeamBytes": 0
+    },
+    {
+      "mode": 9,
+      "meanMotionBytes": 3.408669704861111,
+      "meanLoopSeamBytes": 0
+    },
+    {
+      "mode": 10,
+      "meanMotionBytes": 2.064713541666667,
+      "meanLoopSeamBytes": 0
+    },
+    {
+      "mode": 11,
+      "meanMotionBytes": 1.9147026909722222,
+      "meanLoopSeamBytes": 0
+    }
+  ],
+  "scope": "Software WebGL2 GLSL-300-ES translation only; not the original GLSL150 driver, Minecraft or Iris runtime."
+}

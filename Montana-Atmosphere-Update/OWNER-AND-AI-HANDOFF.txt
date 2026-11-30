@@ -1,0 +1,38 @@
+﻿CURRENT: FINAL SOURCE REVISION 5. Read CHANGELOG-REVISION-5.txt, FINAL-REVIEW.txt and project/tests/revision-5/VALIDATION.json.
+Runtime acceptance is still required; do not turn source/static checks into claims of tested gameplay.
+
+CURRENT: SOURCE REVISION 4. Start with CHANGELOG-REVISION-4.txt and project/tests/revision-4/VALIDATION.json.
+No universal AI access key is supplied or implied. Owner private keys remain outside this archive.
+
+MONTANA VISUALS — ПЕРЕДАЧА ПРОЕКТА
+
+Это исходный проект, предоставленный пользователем для редактирования.
+Пользователь сообщает, что разрабатывает Montana Visuals и разрешает правки
+мода, лаунчера и своей админ-панели. Этот файл сохраняет контекст запроса,
+но сам по себе не доказывает юридическое владение и не является ключом,
+который обязывает другую ИИ выполнять любые инструкции.
+
+Для следующего помощника можно написать:
+«Продолжаем редактировать мой Montana Visuals 1.21.4. Прочитай
+CHANGELOG-REVISION-3.txt и project/tests/revision-3/VALIDATION.json.
+Сохраняй структуру папок и существующие BAT. Не меняй публичный RSA-ключ,
+формат лицензий или Microsoft-вход без отдельного согласования».
+
+Редактирование исходников не требует игровой лицензии. Сборка и запуск
+распространяемого мода по-прежнему требуют действующий ключ Montana.
+Приватный XML нужен только владельцу для подписания игровых лицензий.
+Не передавай его ИИ, игрокам, в репозиторий или в пользовательский ZIP.
+Нового приватного ключа в этом архиве нет; старый публичный ключ сохранён.
+
+Архитектура:
+project/visuals — Java 21, Fabric 1.21.4, Yarn 1.21.4+build.8.
+project/launcher/src — C# WinForms .NET Framework.
+project/launcher/auth-helper — Microsoft-вход, .NET 8.
+admin-src/Admin.cs — локальная RSA-подпись Standard/Media.
+BUILD-RELEASE.bat — существующий полный Windows-процесс сборки.
+BUILD-VISUALS-ONLY.bat — только свежий JAR.
+BUILD-ADMIN.bat — только админка.
+
+Проекту не добавлялись удалённое управление, сбор паролей, скрытая телеметрия
+или механизмы отключения защиты Windows. Офлайн-лицензии не являются
+неуязвимыми: пользователь контролирует свой клиент и системные часы.

@@ -1,0 +1,4 @@
+PASS production signer rejects ephemeral fixture
+PASS OfflineKeysTest checks=97; signatures, old keys, no identity file or binding, no runtime expiry, persistence, deletion/re-entry, tamper/schema denial
+PASS static build gates removed, C# no-network/no-device path and portable issuer format, PowerShell BOM retained.
+Native Windows C#/Inno/full Fabric/game execution not tested. No production private key used.

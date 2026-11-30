@@ -1,0 +1,31 @@
+{
+  "relative_to": "delivered-revision-2",
+  "changed": [
+    "BUILD-RELEASE.ps1",
+    "OWNER-AND-AI-HANDOFF.txt",
+    "README.txt",
+    "REVISION.txt",
+    "Release/STATUS.txt",
+    "VALIDATION.json",
+    "admin-src/Admin.cs",
+    "packaging/Montana.iss",
+    "project/launcher/build-launcher.ps1",
+    "project/launcher/src/Core.cs",
+    "project/launcher/src/Engine.cs",
+    "project/launcher/src/License.cs",
+    "project/launcher/src/MainForm.cs",
+    "project/launcher/src/SelfTests.cs",
+    "project/launcher/src/StudioUI.cs",
+    "project/tests/revision-2/RUN-TESTS.ps1",
+    "project/visuals/src/main/java/dev/montana/fx/WinterWorld.java",
+    "project/visuals/src/main/java/dev/montana/modules/Snowfall.java"
+  ],
+  "added": [
+    "CHANGELOG-REVISION-3.txt",
+    "project/tests/revision-3/VALIDATION.json",
+    "project/tests/revision-3/WinterProgressSelfTest.java",
+    "project/visuals/src/main/java/dev/montana/fx/WinterProgress.java"
+  ],
+  "removed": [],
+  "all_bat_files": "byte-for-byte preserved"
+}

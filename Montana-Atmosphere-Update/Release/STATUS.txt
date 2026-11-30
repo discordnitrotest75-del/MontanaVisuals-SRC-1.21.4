@@ -1,0 +1,4 @@
+﻿FINAL SOURCE REVISION 5 / launcher+setup 1.6.4
+BUILD-RELEASE.bat / BUILD-ADMIN.bat сохранены.
+Ошибка Inno SaveStringToUTF8File исправлена в исходнике.
+Новые EXE/JAR здесь не собирались. Читай CHANGELOG-REVISION-5.txt и FINAL-REVIEW.txt.

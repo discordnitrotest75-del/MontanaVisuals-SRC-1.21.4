@@ -1,0 +1,122 @@
+{
+  "ui_click": {
+    "duration_s": 0.13,
+    "source_peak_dbfs": -22.5,
+    "attack_ms": 25,
+    "release_ms": 55,
+    "lowpass_hz": 1500,
+    "decoded_peak_dbfs": -22.41,
+    "decoded_rms_dbfs": -30.95,
+    "energy_above_3khz_fraction": 9.531120337413768e-11
+  },
+  "ui_hover": {
+    "duration_s": 0.11,
+    "source_peak_dbfs": -32.04,
+    "attack_ms": 25,
+    "release_ms": 55,
+    "lowpass_hz": 1500,
+    "decoded_peak_dbfs": -32.02,
+    "decoded_rms_dbfs": -39.74,
+    "energy_above_3khz_fraction": 3.5028970835071505e-09
+  },
+  "ui_slider": {
+    "duration_s": 0.12,
+    "source_peak_dbfs": -26.94,
+    "attack_ms": 25,
+    "release_ms": 55,
+    "lowpass_hz": 1500,
+    "decoded_peak_dbfs": -26.87,
+    "decoded_rms_dbfs": -34.56,
+    "energy_above_3khz_fraction": 8.807057860771295e-10
+  },
+  "ui_toggle_on": {
+    "duration_s": 0.21,
+    "source_peak_dbfs": -23.74,
+    "attack_ms": 25,
+    "release_ms": 55,
+    "lowpass_hz": 1500,
+    "decoded_peak_dbfs": -23.69,
+    "decoded_rms_dbfs": -31.5,
+    "energy_above_3khz_fraction": 1.0003629036248185e-09
+  },
+  "ui_toggle_off": {
+    "duration_s": 0.21,
+    "source_peak_dbfs": -23.74,
+    "attack_ms": 25,
+    "release_ms": 55,
+    "lowpass_hz": 1500,
+    "decoded_peak_dbfs": -23.67,
+    "decoded_rms_dbfs": -31.5,
+    "energy_above_3khz_fraction": 2.779528274210463e-10
+  },
+  "ui_open": {
+    "duration_s": 0.26,
+    "source_peak_dbfs": -25.19,
+    "attack_ms": 25,
+    "release_ms": 55,
+    "lowpass_hz": 1500,
+    "decoded_peak_dbfs": -25.11,
+    "decoded_rms_dbfs": -33.0,
+    "energy_above_3khz_fraction": 4.733956560087904e-10
+  },
+  "ui_close": {
+    "duration_s": 0.23,
+    "source_peak_dbfs": -26.02,
+    "attack_ms": 25,
+    "release_ms": 55,
+    "lowpass_hz": 1500,
+    "decoded_peak_dbfs": -25.95,
+    "decoded_rms_dbfs": -33.81,
+    "energy_above_3khz_fraction": 4.679419074449243e-10
+  },
+  "notify": {
+    "duration_s": 0.32,
+    "source_peak_dbfs": -25.19,
+    "attack_ms": 25,
+    "release_ms": 55,
+    "lowpass_hz": 1500,
+    "decoded_peak_dbfs": -25.18,
+    "decoded_rms_dbfs": -33.08,
+    "energy_above_3khz_fraction": 1.012727013360859e-09
+  },
+  "knife_draw": {
+    "duration_s": 0.28,
+    "source_peak_dbfs": -23.74,
+    "attack_ms": 25,
+    "release_ms": 55,
+    "lowpass_hz": 1500,
+    "decoded_peak_dbfs": -24.22,
+    "decoded_rms_dbfs": -38.34,
+    "energy_above_3khz_fraction": 0.00012385945592541248
+  },
+  "knife_swing": {
+    "duration_s": 0.23,
+    "source_peak_dbfs": -25.19,
+    "attack_ms": 25,
+    "release_ms": 55,
+    "lowpass_hz": 1500,
+    "decoded_peak_dbfs": -25.64,
+    "decoded_rms_dbfs": -37.98,
+    "energy_above_3khz_fraction": 0.0001424663932994008
+  },
+  "knife_hit": {
+    "duration_s": 0.19,
+    "source_peak_dbfs": -23.74,
+    "attack_ms": 25,
+    "release_ms": 55,
+    "lowpass_hz": 1500,
+    "decoded_peak_dbfs": -24.29,
+    "decoded_rms_dbfs": -36.69,
+    "energy_above_3khz_fraction": 0.00020767586829606444
+  },
+  "knife_inspect": {
+    "duration_s": 0.22,
+    "source_peak_dbfs": -26.94,
+    "attack_ms": 25,
+    "release_ms": 55,
+    "lowpass_hz": 1500,
+    "decoded_peak_dbfs": -27.44,
+    "decoded_rms_dbfs": -40.98,
+    "energy_above_3khz_fraction": 0.00010573320469120517
+  }
+}

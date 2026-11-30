@@ -1,0 +1,75 @@
+{
+  "build": "1.6.10-wallpaper",
+  "full_source": true,
+  "base": "1.6.9-trails",
+  "bat_preserved": true,
+  "wallpapers": [
+    "winter forest stream, supplied JPG, 748x421"
+  ],
+  "custom_wallpaper": "opt-in",
+  "removed": [
+    "project/launcher/assets/village.png",
+    "project/visuals/src/main/resources/assets/montana/WALLPAPER-SOURCE.txt",
+    "project/visuals/src/main/resources/assets/montana/textures/gui/winter_village.png"
+  ],
+  "changed": [
+    {
+      "path": "START-HERE-1.6.10.txt",
+      "sha256": "2c6ca83665c8406faa4fdac8d321e769ad0be28b95b46099be51c29ca2385855"
+    },
+    {
+      "path": "packaging/Montana.iss",
+      "sha256": "564b3019603e428f9a09c612b9d4c2be28d02a3725c9ea65e2f60baa6789422a"
+    },
+    {
+      "path": "project/BUILD-NEXT.ps1",
+      "sha256": "d45da03b25d3d7f5a8c61d7800d43bb754a964b75065a786658fc500fdaeec3d"
+    },
+    {
+      "path": "project/launcher/build-launcher.ps1",
+      "sha256": "994035586e8dcce8affd3781db1a79552afc5ababed6328bba6668d6b9b16344"
+    },
+    {
+      "path": "project/launcher/src/BuildStamp.cs",
+      "sha256": "2215dcd9ee69ca593742e67ce52e0cc3643ce47176af9c5121752bff0ed0eadd"
+    },
+    {
+      "path": "project/launcher/src/Core.cs",
+      "sha256": "4630033c70a5fe1fd61ca6214705841078f333cfb0d2b87cdadeccee737af8ab"
+    },
+    {
+      "path": "project/launcher/src/Pages.cs",
+      "sha256": "2a5ed68540ff0c33edd0a51798ce75afa7738bf3af0240f1c74c63cc7870fe9f"
+    },
+    {
+      "path": "project/launcher/src/SelfTests.cs",
+      "sha256": "6a9d4ae8b47edc2c3c273b5bbc11f8abd698e3fb35f13d3aa1acc60c329e2738"
+    },
+    {
+      "path": "project/launcher/src/Visuals.cs",
+      "sha256": "96949a2f4d3aad0ed6c5c8e908d1c9393df71c731f020f35db3edca51f8016a2"
+    },
+    {
+      "path": "project/tests/wallpaper-clean/VALIDATION.json",
+      "sha256": "9dd0c1566ada2496849ecb12f19be868c6ce1bd1866bf953d4a147ee4a1b30fc"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/core/ConfigManager.java",
+      "sha256": "cfe2a2bf27ae783de12ada77e8839825357c0d17903c565e3d4999a5056fa135"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/modules/ThemeModule.java",
+      "sha256": "512f966bc1afb13493998b241724242e8c29321f3b2123d1bdafc109cb397253"
+    },
+    {
+      "path": "project/visuals/src/main/java/dev/montana/render/AnimatedWallpaper.java",
+      "sha256": "fe1484c5fb638a11498df2ee36ae0bd925805bac068e6c2ac937cfdaa872d9b5"
+    },
+    {
+      "path": "project/visuals/src/main/resources/assets/montana/WALLPAPER_CREDITS.txt",
+      "sha256": "af88d1a53e2b93df43bfa9277823416c7d5b114e8569b6397160e45df4edcea5"
+    }
+  ],
+  "validation": "project/tests/wallpaper-clean/VALIDATION.json",
+  "scope": "Wallpaper cleanup and one-time settings migration; cumulative implemented fixes. No new fixes to cape/outer skin layers, Player Glow, Item Zones or Fast Swap since 1.6.9."
+}

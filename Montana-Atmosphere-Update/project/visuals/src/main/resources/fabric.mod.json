@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "montana",
+  "version": "${version}",
+  "name": "Montana Visuals",
+  "description": "Montana Visuals client",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.montana.Montana"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "mixins": [
+    "montana.mixins.json",
+    "montana-winter.mixins.json"
+  ],
+  "icon": "assets/montana/icon.png"
+}

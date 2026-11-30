@@ -1,0 +1,20 @@
+{
+  "separate_hit_color_registered": true,
+  "no_model_color_settings_in_particles": true,
+  "skin_layers_full_transform": true,
+  "emote_neutral_bind_poses": true,
+  "base_skin_retained_with_overlay": true,
+  "no_overlay_sentinel_white_collision": true,
+  "discord_toggle_without_settings": true,
+  "no_galaxy_circle": true,
+  "no_lightning_diamond_in_hit_particles": true,
+  "dollar_and_euro_meshes": true,
+  "currency_floor_lift_and_slide": true,
+  "currency_cached_rotation": true,
+  "radial_exact_sector_and_input": true,
+  "prediction_one_projectile_list": true,
+  "prediction_optional_ready_highlight": true,
+  "zones_both_hands_and_stripes": true,
+  "white_effect_defaults": true,
+  "white_reset_preserves_other_preferences": true
+}

@@ -1,0 +1,249 @@
+{
+  "release": "0.10.1-beta+1.21.4",
+  "java_runtime": "Corretto 25; real javac --release 21",
+  "unit_and_regression_log": "atmosphere-self-tests.log",
+  "java_check": "syntax-only parser, not full dependency/type checking",
+  "json_resources": 32,
+  "licence_unchanged": [
+    "java/dev/montana/License.java",
+    "resources/montana-build.properties"
+  ],
+  "minecraft_runtime": "NOT TESTED",
+  "windows_installer": "NOT BUILT HERE",
+  "discord_live_ipc": "NOT TESTED; owner must upload app/art assets",
+  "full_gradle_build": {
+    "success": false,
+    "reason": "Available Java 25 is incompatible with Gradle 8.12.1: Unsupported class file major version 69",
+    "windows_requirement": "JDK 21",
+    "log": "project/tests/gradle-build.log"
+  },
+  "shader_test": {
+    "tests": [
+      {
+        "mode": 0,
+        "quality": 0.25,
+        "min": 6,
+        "max": 70
+      },
+      {
+        "mode": 0,
+        "quality": 0.65,
+        "min": 6,
+        "max": 70
+      },
+      {
+        "mode": 0,
+        "quality": 1,
+        "min": 6,
+        "max": 69
+      },
+      {
+        "mode": 1,
+        "quality": 0.25,
+        "min": 5,
+        "max": 65
+      },
+      {
+        "mode": 1,
+        "quality": 0.65,
+        "min": 5,
+        "max": 66
+      },
+      {
+        "mode": 1,
+        "quality": 1,
+        "min": 5,
+        "max": 64
+      },
+      {
+        "mode": 2,
+        "quality": 0.25,
+        "min": 33,
+        "max": 118
+      },
+      {
+        "mode": 2,
+        "quality": 0.65,
+        "min": 33,
+        "max": 118
+      },
+      {
+        "mode": 2,
+        "quality": 1,
+        "min": 33,
+        "max": 117
+      },
+      {
+        "mode": 3,
+        "quality": 0.25,
+        "min": 5,
+        "max": 37
+      },
+      {
+        "mode": 3,
+        "quality": 0.65,
+        "min": 5,
+        "max": 36
+      },
+      {
+        "mode": 3,
+        "quality": 1,
+        "min": 6,
+        "max": 37
+      },
+      {
+        "mode": 4,
+        "quality": 0.25,
+        "min": 6,
+        "max": 75
+      },
+      {
+        "mode": 4,
+        "quality": 0.65,
+        "min": 6,
+        "max": 75
+      },
+      {
+        "mode": 4,
+        "quality": 1,
+        "min": 6,
+        "max": 75
+      },
+      {
+        "mode": 5,
+        "quality": 0.25,
+        "min": 84,
+        "max": 199
+      },
+      {
+        "mode": 5,
+        "quality": 0.65,
+        "min": 80,
+        "max": 199
+      },
+      {
+        "mode": 5,
+        "quality": 1,
+        "min": 82,
+        "max": 199
+      },
+      {
+        "mode": 6,
+        "quality": 0.25,
+        "min": 58,
+        "max": 226
+      },
+      {
+        "mode": 6,
+        "quality": 0.65,
+        "min": 58,
+        "max": 226
+      },
+      {
+        "mode": 6,
+        "quality": 1,
+        "min": 58,
+        "max": 226
+      },
+      {
+        "mode": 7,
+        "quality": 0.25,
+        "min": 77,
+        "max": 180
+      },
+      {
+        "mode": 7,
+        "quality": 0.65,
+        "min": 77,
+        "max": 180
+      },
+      {
+        "mode": 7,
+        "quality": 1,
+        "min": 77,
+        "max": 180
+      },
+      {
+        "mode": 8,
+        "quality": 0.25,
+        "min": 94,
+        "max": 206
+      },
+      {
+        "mode": 8,
+        "quality": 0.65,
+        "min": 96,
+        "max": 207
+      },
+      {
+        "mode": 8,
+        "quality": 1,
+        "min": 96,
+        "max": 207
+      },
+      {
+        "mode": 9,
+        "quality": 0.25,
+        "min": 97,
+        "max": 219
+      },
+      {
+        "mode": 9,
+        "quality": 0.65,
+        "min": 100,
+        "max": 227
+      },
+      {
+        "mode": 9,
+        "quality": 1,
+        "min": 98,
+        "max": 225
+      },
+      {
+        "mode": 10,
+        "quality": 0.25,
+        "min": 21,
+        "max": 144
+      },
+      {
+        "mode": 10,
+        "quality": 0.65,
+        "min": 21,
+        "max": 161
+      },
+      {
+        "mode": 10,
+        "quality": 1,
+        "min": 21,
+        "max": 156
+      },
+      {
+        "mode": 11,
+        "quality": 0.25,
+        "min": 69,
+        "max": 218
+      },
+      {
+        "mode": 11,
+        "quality": 0.65,
+        "min": 71,
+        "max": 228
+      },
+      {
+        "mode": 11,
+        "quality": 1,
+        "min": 70,
+        "max": 225
+      }
+    ],
+    "animationDifference": 741629,
+    "rotationDifference": 4023176,
+    "renderer": "WebKit WebGL",
+    "scope": "GLSL 150 shader source adapted only for #version and ES precision; compile/link/render in WebGL2 SwiftShader. NOT native Minecraft/OpenGL runtime testing."
+  },
+  "unit_checks": 30018,
+  "regression_checks": 8424,
+  "java_syntax_files": 176,
+  "new_binary_included": false,
+  "new_binary_substitution_with_old_jar": false
+}

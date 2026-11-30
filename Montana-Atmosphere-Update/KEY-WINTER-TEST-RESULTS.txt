@@ -1,0 +1,8 @@
+PASS production signer rejects ephemeral fixture
+PASS OfflineKeysTest checks=97; signatures, old keys, no identity file or binding, no runtime expiry, persistence, deletion/re-entry, tamper/schema denial
+PASS syntax-only Java 21 parsing files=213
+PASS static installer, launcher and Java mandatory-key gates; no device binding or activation endpoint.
+PASS bundled winter image decodes at 1536x864 in launcher, admin panel and game; installer crops valid.
+PASS all distributed PowerShell sources UTF-8 BOM + CRLF; new native gate runner wired into BUILD-NEXT.
+NOT RUN: native Windows C# verifier/gate regression runner, PowerShell parser, Inno installation, complete Fabric build and gameplay.
+Source release only. Stale generated launchers/installers/admin executables excluded. Production private key not used.

@@ -1,0 +1,64 @@
+{
+  "revision": "0.10.1-beta-source-revision-3",
+  "status": "source-update-requires-windows-build-and-runtime-validation",
+  "latest_requests": {
+    "snow": "Vanilla block layers in Sodium chunk meshes; no camera-local rounded snow renderer; coordinate-stable staged appearance",
+    "admin": "Recipient/creation/expiry/tier/note history, search, date calendar/time presets, copy, remembered owner key via Windows CurrentUser DPAPI",
+    "licensing": "Installer verification page, saved user license, mandatory launcher activation, one-second live check, re-check and install before Java start"
+  },
+  "executed": {
+    "java21_syntax_parsed_files": 182,
+    "feature_self_test_checks": 8424,
+    "atmosphere_self_test_checks": 30018,
+    "revision2_pure_logic_checks": 125055,
+    "winter_world_pure_logic_checks": 652426,
+    "json_syntax": "pass",
+    "csharp_static_check": "Lexical delimiter/literal balance only; not C# compilation",
+    "integration_static_checks": {
+      "csharp_lexical_balance_files": 16,
+      "admin_dpapi_current_user": true,
+      "admin_persist_before_display": true,
+      "admin_no_external_key_path_saved": true,
+      "admin_history_and_copy": true,
+      "admin_security_reference": true,
+      "setup_and_cli_validator_match": true,
+      "setup_key_write_without_bom": true,
+      "launcher_clock_check": true,
+      "launcher_live_gate": true,
+      "launcher_check_before_java": true,
+      "snow_no_local_ground_renderer": true,
+      "snow_vanilla_chunk_mesh_hook": true,
+      "snow_world_coordinate_progress": true
+    }
+  },
+  "added_for_windows_build_not_run_here": [
+    "Admin RSA signing fixtures (existing)",
+    "OwnerStore DPAPI encryption/decryption and atomic replacement",
+    "OwnerStore history append/Unicode/UTC roundtrip",
+    "OwnerStore ephemeral private-key restore and foreign-key rejection",
+    "DPAPI tamper rejection and XML DTD rejection",
+    "Launcher invalid/oversized license rejection and mandatory gate assertions"
+  ],
+  "not_executed": [
+    "C#/.NET Framework compilation",
+    "Windows DPAPI runtime",
+    "Inno Setup compilation/install/activation-page run",
+    "Windows UI visual QA at different DPI",
+    "Full Fabric Loom Minecraft typecheck/remap",
+    "Minecraft/Sodium gameplay and visual test",
+    "Performance/FPS benchmark"
+  ],
+  "limits": [
+    "Ordinary virtual ground snow requires Sodium meshing hooks",
+    "Only loaded chunks within render distance are visible; no server blocks are modified",
+    "Snow appearance is stage-based fixed-world-patch reveal, not continuous alpha blend",
+    "Offline expiration relies on local clock; session-only monotonic protection is not secure online time",
+    "Existing running game process is not killed when launcher license expires",
+    "Admin recipient is a local history label, not account/HWID binding",
+    "History begins with this revision; earlier unrecorded keys cannot be recovered",
+    "DPAPI files are tied to the Windows user profile; retain original owner XML safely"
+  ],
+  "public_rsa_key": "unchanged",
+  "private_owner_key": "not included",
+  "prior_validation_reports": "historical; not proof of current runtime behavior"
+}

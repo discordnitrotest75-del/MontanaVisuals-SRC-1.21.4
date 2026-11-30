@@ -1,0 +1,21 @@
+{
+  "syntax": "PASS syntax-only Java 21 parsing files=197",
+  "CSharpLexicalFiles": 19,
+  "FeatureSelfTest": "PASS dependency-free checks=8424",
+  "AtmosphereSelfTest": "PASS atmosphere/artwork checks=30018",
+  "RevisionSelfTest": "PASS revision checks=125055",
+  "WinterProgressSelfTest": "PASS winter-world checks=652426; world coordinates, monotonic reveal, finite timing",
+  "CombatRevisionSelfTest": "PASS combat revision checks=413228; currency meshes and radial targets",
+  "FinalAuditSelfTest": "PASS final audit checks=5267; config bounds, render math, pooled poses, bounded diagnostics",
+  "HolidaySelfTest": "PASS holiday checks=494764; 16 dances, reused poses, 9 festive weapon meshes",
+  "VisualUpdateSelfTest": "PASS visual update checks=102625; continuous snow height, reversible transition, side-oriented zones",
+  "RibbonSelfTest": "PASS ribbon checks=42019; attached geometry, shared seams, camera independence, stable repeat phase",
+  "scope": "Wallpaper cleanup and one-time settings migration; cumulative implemented fixes. No new fixes to cape/outer skin layers, Player Glow, Item Zones or Fast Swap since 1.6.9.",
+  "runtime_limitations": [
+    "Minecraft/Fabric full build and live rendering not run here",
+    "Windows .NET/Inno/PowerShell not compiled/executed here",
+    "Pure regression suites re-run from their previously compiled unchanged helpers",
+    "Original forest picture is 748x421, not HD; its existing lighting/bloom is unchanged"
+  ],
+  "removedWallpaperSourceReferences": "PASS; all launcher screens and self-tests reference only winter forest"
+}

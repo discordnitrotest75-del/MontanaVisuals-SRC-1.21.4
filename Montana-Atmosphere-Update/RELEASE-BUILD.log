@@ -1,0 +1,30 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261112224432
+Username: PC-ARSENIY\arsen
+RunAs User: PC-ARSENIY\arsen
+Configuration Name: 
+Machine: PC-ARSENIY (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell -NoLogo -NoProfile -ExecutionPolicy Bypass -File C:\Users\arsen\Desktop\MontanaVisuals-Required-Key-Winter-Source\Montana-Atmosphere-Update\BUILD-RELEASE.ps1
+Process ID: 8128
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Собираю отдельную админ-панель...
+
+Собираю новый мод и лаунчер. Старый JAR не будет использован вместо нового.
+Использую установленный Inno Setup: C:\Program Files\Inno Setup 7\ISCC.exe
+Собираю пользовательский Montana-Setup.exe без админки и приватных ключей...
+
+EXE созданы: Release\ForFriend\Montana-Setup.exe и Release\Owner\Montana-Admin.exe.
+Перед распространением проверь установку, запуск, обновление и удаление на чистой Windows. Сертификат издателя не добавлен.
+**********************
+Windows PowerShell transcript end
+End time: 20261112224528
+**********************

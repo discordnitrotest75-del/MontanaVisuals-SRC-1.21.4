@@ -1,0 +1,48 @@
+{
+  "FeatureSelfTest": "PASS dependency-free checks=8424",
+  "AtmosphereSelfTest": "PASS atmosphere/artwork checks=30018",
+  "RevisionSelfTest": "PASS revision checks=125055",
+  "WinterProgressSelfTest": "PASS winter-world checks=652426; world coordinates, monotonic reveal, finite timing",
+  "CombatRevisionSelfTest": "PASS combat revision checks=413228; currency meshes and radial targets",
+  "FinalAuditSelfTest": "PASS final audit checks=5267; config bounds, render math, pooled poses, bounded diagnostics",
+  "HolidaySelfTest": "PASS holiday checks=494764; 16 dances, reused poses, 9 festive weapon meshes",
+  "VisualUpdateSelfTest": "PASS visual update checks=102625; continuous snow height, reversible transition, side-oriented zones",
+  "syntax": "PASS syntax-only Java 21 parsing files=196",
+  "source_contracts": {
+    "no_snow_renderer_reload": true,
+    "galaxy_marker_removed": true,
+    "snow_only_particle_support": true,
+    "no_zone_grid": true,
+    "offhand_20x20": true,
+    "explicit_colour_mode": true,
+    "two_wallpapers_and_custom": true,
+    "no_video_override": true,
+    "no_image_shader_mist": true,
+    "launcher_custom_import": true,
+    "currency_solid_depth": true
+  },
+  "limitations": [
+    "No local Minecraft/Fabric type-check or GL/gameplay test",
+    "No local Windows .NET/Inno/PowerShell compilation or execution",
+    "New flat snow is a local visual overlay, not a server block change; scan budget 1024 columns / 2 ms per tick and draw cap 65536 faces",
+    "Snow overlay currently supports sky-exposed full top faces/leaves; legacy grass-side recolouring, plant burial, winter foliage tint removed from controls",
+    "Item-zone orientation is configurable client preview, not verified for every FunTime item skin",
+    "Original supplied wallpapers are only 748x421 and 700x394; no invented HD detail or sharpening"
+  ],
+  "CSharpLexicalFiles": 19,
+  "CSharpCompiled": false,
+  "MinecraftCompiledLocally": false,
+  "WindowsSetupTestedLocally": false,
+  "original_image_bytes_preserved": true,
+  "original_image_sizes": {
+    "stream": [
+      748,
+      421
+    ],
+    "village": [
+      700,
+      394
+    ]
+  },
+  "clean_build_guard": true
+}

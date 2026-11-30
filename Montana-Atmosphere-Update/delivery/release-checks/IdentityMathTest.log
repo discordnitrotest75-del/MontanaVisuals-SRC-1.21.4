@@ -1,0 +1,1 @@
+PASS IdentityMathTest: golden SHA-256 vector, case/space normalization, changed-device hash, empty/placeholder rejection. Real Windows collector not exercised by this test.

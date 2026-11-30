@@ -1,0 +1,945 @@
+--- revision4/OWNER-AND-AI-HANDOFF.txt
++++ revision5/OWNER-AND-AI-HANDOFF.txt
+@@ -1,3 +1,6 @@
++CURRENT: FINAL SOURCE REVISION 5. Read CHANGELOG-REVISION-5.txt, FINAL-REVIEW.txt and project/tests/revision-5/VALIDATION.json.
++Runtime acceptance is still required; do not turn source/static checks into claims of tested gameplay.
++
+ CURRENT: SOURCE REVISION 4. Start with CHANGELOG-REVISION-4.txt and project/tests/revision-4/VALIDATION.json.
+ No universal AI access key is supplied or implied. Owner private keys remain outside this archive.
+ 
+--- revision4/README.txt
++++ revision5/README.txt
+@@ -1,3 +1,9 @@
++FINAL SOURCE REVISION 5 — 10.11.2026
++Начни с CHANGELOG-REVISION-5.txt и FINAL-REVIEW.txt.
++Исправлена ошибка Inno Setup из лога; проведён аудит рендера/оптимизации/защиты.
++Прежний запуск BUILD-RELEASE.bat, отдельная админка BUILD-ADMIN.bat.
++Исходники, не готовые новые EXE/JAR. Канал: https://t.me/montanavisuals
++
+ REVISION 4 — исходники / 10.11.2026
+ Главный список изменений: CHANGELOG-REVISION-4.txt.
+ Иконки предметов, Telegram, блочные стенки Item Zones, отдельный Hit Color,
+--- revision4/REVISION.txt
++++ revision5/REVISION.txt
+@@ -1,2 +1,2 @@
+-Montana Visuals 0.10.1-beta / source revision 4 / 2026-11-10
+-FT block-wall previews + native item icons + Telegram + emote/render/combat revisions
++Montana Visuals 0.10.1-beta / FINAL source revision 5 / 2026-11-10
++Launcher/installer 1.6.4 — Inno compatibility fix + render/performance/security audit
+--- revision4/Release/STATUS.txt
++++ revision5/Release/STATUS.txt
+@@ -1,3 +1,4 @@
+-REVISION 4 — SOURCE UPDATE
+-Сборка: прежний BUILD-RELEASE.bat; админка: BUILD-ADMIN.bat.
+-Новые EXE/JAR здесь НЕ собирались. Читай CHANGELOG-REVISION-4.txt.
++FINAL SOURCE REVISION 5 / launcher+setup 1.6.4
++BUILD-RELEASE.bat / BUILD-ADMIN.bat сохранены.
++Ошибка Inno SaveStringToUTF8File исправлена в исходнике.
++Новые EXE/JAR здесь не собирались. Читай CHANGELOG-REVISION-5.txt и FINAL-REVIEW.txt.
+--- revision4/VALIDATION.json
++++ revision5/VALIDATION.json
+@@ -1,17 +1,56 @@
+ {
+-  "revision": 4,
++  "revision": 5,
+   "date": "2026-11-10",
+-  "status": "source-only; NOT full Minecraft/Windows build",
+-  "java_syntax": "PASS syntax-only Java 21 parsing files=188",
++  "status": "FINAL SOURCE REVISION; runtime not certified",
++  "java_syntax": "PASS syntax-only Java 21 parsing files=191",
+   "fresh_dependency_free_tests": {
+     "FeatureSelfTest": "PASS dependency-free checks=8424",
+     "AtmosphereSelfTest": "PASS atmosphere/artwork checks=30018",
+     "RevisionSelfTest": "PASS revision checks=125055",
+     "WinterProgressSelfTest": "PASS winter-world checks=652426; world coordinates, monotonic reveal, finite timing",
+-    "CombatRevisionSelfTest": "PASS combat revision checks=356684; currency meshes and radial targets"
++    "CombatRevisionSelfTest": "PASS combat revision checks=356684; currency meshes and radial targets",
++    "FinalAuditSelfTest": "PASS final audit checks=5267; config bounds, render math, pooled poses, bounded diagnostics"
+   },
+-  "structural_checks": {
+-    "csharp_lexical_balance_files": 16,
++  "current_static_invariants": {
++    "inno_unsupported_call_removed": true,
++    "inno_request_ascii_supported_api": true,
++    "inno_license_ascii_without_bom": true,
++    "installer_validator_and_expiry_retained": true,
++    "no_world_render_in_mouse_input": true,
++    "hud_outer_matrix_finally": true,
++    "world_flush_finally_recovery": true,
++    "diagnostics_rate_limited": true,
++    "currency_scratch_reused": true,
++    "emote_scratch_reused": true,
++    "emote_full_skin_transform": true,
++    "emote_named_key_release": true,
++    "separate_hit_color_registered": true,
++    "skin_texture_not_replaced": true,
++    "galaxy_extra_circle_removed": true,
++    "hit_styles_euro_dollar_no_lightning_diamond": true,
++    "white_effect_defaults": true,
++    "white_reset_user_action": true,
++    "only_three_theme_choices": true,
++    "ft_transparent_block_boundaries": true,
++    "ft_dust_ten_blocks_default": true,
++    "prediction_single_selector": true,
++    "prediction_optional_aim_visual": true,
++    "discord_toggle_only": true,
++    "native_item_models_and_resourcepacks": true,
++    "telegram_client_launcher_owner": true,
++    "bounded_config_all_read_paths": true,
++    "bounded_config_decompression": true,
++    "bounded_config_depth": true,
++    "launcher_path_roots_checked": true,
++    "launcher_metadata_under_root": true,
++    "launcher_https_initial_final_check": true,
++    "launcher_download_bounded_and_atomic": true,
++    "launcher_known_hashes_rechecked_for_executables": true,
++    "launcher_user_warning_tag_fixed": true,
++    "release_build_checks_new_classes": true
++  },
++  "retained_structural_checks": {
++    "csharp_lexical_balance_files": 17,
+     "admin_dpapi_current_user": true,
+     "admin_persist_before_display": true,
+     "admin_no_external_key_path_saved": true,
+@@ -26,15 +65,28 @@
+     "snow_vanilla_chunk_mesh_hook": true,
+     "snow_world_coordinate_progress": true
+   },
+-  "literal_icon_references_missing": [],
+-  "not_run": [
+-    "Gradle/Fabric full build",
+-    "Minecraft runtime and mixin application",
+-    "classic/slim skin and armor render",
+-    "Windows .NET compilation and execution",
+-    "Inno Setup compilation/execution",
+-    "FunTime server measurement",
+-    "Discord owner asset verification"
++  "resource_json_files_parsed": 31,
++  "missing_literal_icons": [],
++  "user_report_about_previous_revision": {
++    "revision": 4,
++    "gradle": "BUILD SUCCESSFUL / tasks up-to-date as supplied by user",
++    "launcher": "compiled and isolated UI tests passed as supplied by user",
++    "installer": "failed at SaveStringToUTF8File; that exact call is replaced in revision 5"
++  },
++  "not_run_on_revision5": [
++    "full Gradle/Fabric build",
++    "Minecraft runtime, mixin application and Iris/Sodium compatibility",
++    "classic/slim skin, armor and player glow visual verification",
++    "Windows C# compilation, UI execution and new SafePaths self-tests",
++    "Inno Setup 7 compilation/execution",
++    "live FunTime dimensions and server behavior",
++    "live Microsoft/Xbox login and Discord assets"
+   ],
+-  "technical_preview": "currency-preview.png is a software geometry preview, not a game screenshot"
++  "security_limitations": [
++    "offline DRM is not unbreakable and has no server revocation",
++    "SHA-1 uses upstream metadata checksums; it is not a digital signature",
++    "path containment is lexical and not a defense against a local administrator controlling junctions",
++    "HTTPS endpoint validation is not publisher code-signing",
++    "no measured Minecraft FPS improvement is claimed"
++  ]
+ }--- revision4/packaging/Montana.iss
++++ revision5/packaging/Montana.iss
+@@ -11,7 +11,7 @@
+ [Setup]
+ AppId={{5976BE5A-AC6E-4DC3-83D3-916B73790214}
+ AppName=Montana Launcher
+-AppVersion=1.6.3
++AppVersion=1.6.4
+ AppPublisher=Montana
+ DefaultDirName={localappdata}\Montana\Launcher
+ DefaultGroupName=Montana
+@@ -75,7 +75,7 @@
+   try
+     Verifier := ExpandConstant('{tmp}\Montana-LicenseCheck.exe');
+     if not FileExists(Verifier) then ExtractTemporaryFile('Montana-LicenseCheck.exe');
+-    if not SaveStringToUTF8File(RequestFile, Token, False) then exit;
++    if not SaveStringToFile(RequestFile, AnsiString(Token), False) then exit;
+     if Exec(Verifier, '--validate-license "' + RequestFile + '"', '', SW_HIDE,
+       ewWaitUntilTerminated, Code) then Result := Code = 0;
+   finally
+--- revision4/project/BUILD-NEXT.ps1
++++ revision5/project/BUILD-NEXT.ps1
+@@ -63,7 +63,7 @@
+     Add-Type -AssemblyName System.IO.Compression.FileSystem
+     $zip = [IO.Compression.ZipFile]::OpenRead($mod)
+     try {
+-        foreach ($name in @('META-INF/montana-protection.json','dev/montana/modules/HitColor.class','dev/montana/fx/CurrencyMesh.class','dev/montana/fx/BlockZoneMesh.class','dev/montana/gui/SettingIcons.class','dev/montana/util/SocialLinks.class','dev/montana/cosmetics/EmoteWheelMath.class','dev/montana/modules/ScreenBokeh.class','dev/montana/fx/AtmosphereMath.class','assets/montana/textures/misc/lens_bokeh.png','dev/montana/modules/Emotes.class','dev/montana/modules/ItemZones.class','dev/montana/gui/WallpaperScreen.class','dev/montana/gui/EmoteWheelScreen.class','dev/montana/hud/LyricChunks.class','dev/montana/util/LicenseClock.class','assets/montana/textures/misc/white.png','dev/montana/util/AppearanceUpgrade.class','dev/montana/util/ImageClipboard.class','dev/montana/mixin/ScreenshotClipboardMixin.class','assets/montana/textures/gui/minecraft_morning.png')) {
++        foreach ($name in @('META-INF/montana-protection.json','dev/montana/util/ConfigCodec.class','dev/montana/util/FailureThrottle.class','dev/montana/fx/RenderSafety.class','dev/montana/modules/HitColor.class','dev/montana/fx/CurrencyMesh.class','dev/montana/fx/BlockZoneMesh.class','dev/montana/gui/SettingIcons.class','dev/montana/util/SocialLinks.class','dev/montana/cosmetics/EmoteWheelMath.class','dev/montana/modules/ScreenBokeh.class','dev/montana/fx/AtmosphereMath.class','assets/montana/textures/misc/lens_bokeh.png','dev/montana/modules/Emotes.class','dev/montana/modules/ItemZones.class','dev/montana/gui/WallpaperScreen.class','dev/montana/gui/EmoteWheelScreen.class','dev/montana/hud/LyricChunks.class','dev/montana/util/LicenseClock.class','assets/montana/textures/misc/white.png','dev/montana/util/AppearanceUpgrade.class','dev/montana/util/ImageClipboard.class','dev/montana/mixin/ScreenshotClipboardMixin.class','assets/montana/textures/gui/minecraft_morning.png')) {
+             if (-not $zip.GetEntry($name)) { throw ('В новом JAR отсутствует: ' + $name) }
+         }
+     } finally { $zip.Dispose() }
+--- revision4/project/launcher/build-launcher.ps1
++++ revision5/project/launcher/build-launcher.ps1
+@@ -11,7 +11,7 @@
+ New-Item -ItemType Directory -Force $out | Out-Null
+ Start-Transcript -Path (Join-Path $out 'build.log') -Force | Out-Null
+ try {
+-    Write-Host 'Montana Launcher 1.6.2-license-gate - сборка и локальная проверка' -ForegroundColor Cyan
++    Write-Host 'Montana Launcher 1.6.4-final-audit - сборка и локальная проверка' -ForegroundColor Cyan
+     $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+     if (-not (Test-Path $csc)) { $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework\v4.0.30319\csc.exe' }
+     if (-not (Test-Path $csc)) { throw 'Нужен .NET Framework 4.8 (в Windows 10/11 обычно уже установлен).' }
+--- revision4/project/launcher/src/Controls.cs
++++ revision5/project/launcher/src/Controls.cs
+@@ -94,8 +94,8 @@
+         public bool Primary;
+         public bool Ghost;          // прозрачная (для кнопок окна)
+         public bool Danger;         // красная подсветка (закрыть)
+-        public string Glyph;        // иконка Segoe MDL2
+-        public string Sub;          // вторая строка мелким шрифтом
++        public string Glyph = "";        // иконка Segoe MDL2
++        public string Sub = "";          // вторая строка мелким шрифтом
+         public float Radius = 10;
+         float hover, shine;
+         bool over, down;
+@@ -203,7 +203,7 @@
+     // Кнопка бокового меню
+     class NavButton : Fx
+     {
+-        public string Glyph;
++        public string Glyph = "";
+         bool sel, over;
+         float hl;
+         readonly WTimer anim = new WTimer();
+@@ -317,7 +317,7 @@
+     class FxInput : Fx
+     {
+         public readonly TextBox Box = new TextBox();
+-        public string Glyph;
++        public string Glyph = "";
+         public string Placeholder = "";
+         public FxInput()
+         {
+--- revision4/project/launcher/src/Core.cs
++++ revision5/project/launcher/src/Core.cs
+@@ -19,7 +19,7 @@
+         public const string McVersion = "1.21.4";
+         public const string LoaderVersion = "0.16.10";
+         public const string Brand = "Montana Launcher";
+-        public const string LauncherVersion = "1.6.3";
++        public const string LauncherVersion = "1.6.4";
+         public const string ModVersion = "@@MOD_VERSION@@";
+         public const string ManifestUrl = "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json";
+         public const string JavaAllUrl = "https://launchermeta.mojang.com/v1/products/java-runtime/2ec0cc96c44e5a76b9c8b7c39df7210883d12871/all.json";
+@@ -164,7 +164,10 @@
+         public string Url, Path, Sha1; public long Size;
+         public DlItem(string url, string path, long size, string sha1)
+         {
+-            Url = url; Path = path; Size = size; Sha1 = string.IsNullOrEmpty(sha1) ? null : sha1.ToLowerInvariant();
++            Net.RequireHttps(url);SafePaths.RequireRoot(path);
++            if(size<0||size>2147483648L)throw new IOException("Недопустимый размер загрузки.");
++            if(!string.IsNullOrEmpty(sha1)&&!System.Text.RegularExpressions.Regex.IsMatch(sha1,"^[0-9a-fA-F]{40}$"))throw new IOException("Недопустимая контрольная сумма.");
++            Url = url; Path = System.IO.Path.GetFullPath(path); Size = size; Sha1 = string.IsNullOrEmpty(sha1) ? null : sha1.ToLowerInvariant();
+         }
+     }
+ 
+@@ -174,11 +177,13 @@
+         {
+             protected override WebRequest GetWebRequest(Uri address)
+             {
+-                var req = base.GetWebRequest(address); req.Timeout = 45000;
+-                var http = req as HttpWebRequest; if (http != null) http.ReadWriteTimeout = 45000;
++                RequireHttps(address.AbsoluteUri);var req = base.GetWebRequest(address); req.Timeout = 45000;
++                var http = req as HttpWebRequest; if (http != null){http.ReadWriteTimeout = 45000;http.MaximumAutomaticRedirections=5;}
+                 return req;
+             }
+-        }
++            protected override WebResponse GetWebResponse(WebRequest request){var response=base.GetWebResponse(request);try{RequireHttps(response.ResponseUri.AbsoluteUri);return response;}catch{response.Dispose();throw;}}
++        }
++        internal static void RequireHttps(string address){Uri uri;if(!Uri.TryCreate(address,UriKind.Absolute,out uri)||uri.Scheme!=Uri.UriSchemeHttps||uri.IsLoopback||!string.IsNullOrEmpty(uri.UserInfo)||uri.HostNameType==UriHostNameType.IPv4||uri.HostNameType==UriHostNameType.IPv6)throw new IOException("Загрузки требуют HTTPS-адрес с именем сервера.");}
+         static WebClient Client()
+         {
+             var wc = new TimedClient();
+@@ -192,7 +197,7 @@
+             Exception last = null;
+             for (int i = 0; i < 3; i++)
+             {
+-                try { using (var wc = Client()) return wc.DownloadString(url); }
++                try { RequireHttps(url);using (var wc=Client())using(var response=wc.OpenRead(url))return SafePaths.ReadText(response,32*1024*1024); }
+                 catch (Exception e) { last = e; Thread.Sleep(700 * (i + 1)); }
+             }
+             throw new Exception("нет ответа от " + new Uri(url).Host + " (" + last.Message + ")");
+@@ -220,17 +225,20 @@
+         public static void Download(DlItem it)
+         {
+             Directory.CreateDirectory(System.IO.Path.GetDirectoryName(it.Path));
+-            string tmp = it.Path + ".part";
++            SafePaths.RequireRoot(it.Path);RequireHttps(it.Url);
++            string tmp = it.Path + "."+Guid.NewGuid().ToString("N")+".part";
+             Exception last = null;
+             for (int i = 0; i < 4; i++)
+             {
+                 try
+                 {
+-                    using (var wc = Client()) wc.DownloadFile(it.Url, tmp);
++                    using(var wc=Client())using(var input=wc.OpenRead(it.Url))using(var output=new FileStream(tmp,FileMode.CreateNew,FileAccess.Write,FileShare.None)){
++                        long limit=it.Size>0?it.Size:1073741824L,total=0;byte[] buffer=new byte[65536];int count;
++                        while((count=input.Read(buffer,0,buffer.Length))>0){total+=count;if(total>limit)throw new IOException("Файл превышает ожидаемый размер.");output.Write(buffer,0,count);}output.Flush(true);
++                    }
+                     if (it.Size > 0 && new FileInfo(tmp).Length != it.Size) throw new Exception("Неполный файл при скачивании");
+                     if (it.Sha1 != null && Sha1(tmp) != it.Sha1) throw new Exception("файл повреждён при скачивании");
+-                    if (File.Exists(it.Path)) File.Delete(it.Path);
+-                    File.Move(tmp, it.Path);
++                    if(File.Exists(it.Path))File.Replace(tmp,it.Path,null);else File.Move(tmp,it.Path);
+                     return;
+                 }
+                 catch (Exception e)
+--- revision4/project/launcher/src/Engine.cs
++++ revision5/project/launcher/src/Engine.cs
+@@ -29,7 +29,7 @@
+ 
+         static string FetchCached(string url, string cache, bool preferCache)
+         {
+-            if (preferCache && File.Exists(cache)) return File.ReadAllText(cache, Encoding.UTF8);
++            if (preferCache && File.Exists(cache)) return SafePaths.ReadText(cache,32*1024*1024);
+             try
+             {
+                 string s = Net.GetString(url);
+@@ -40,7 +40,7 @@
+             }
+             catch
+             {
+-                if (File.Exists(cache)) return File.ReadAllText(cache, Encoding.UTF8);
++                if (File.Exists(cache)) return SafePaths.ReadText(cache,32*1024*1024);
+                 throw;
+             }
+         }
+@@ -94,13 +94,17 @@
+         void DownloadAll(List<DlItem> all, string label, bool allowCopy)
+         {
+             var need = new List<DlItem>();
+-            foreach (var it in all) if (ForceVerify ? !Net.Valid(it) : !Net.Exists(it)) need.Add(it);
++            var unique=new Dictionary<string,DlItem>(StringComparer.OrdinalIgnoreCase);
++            foreach(var it in all){DlItem previous;if(unique.TryGetValue(it.Path,out previous)){if(previous.Sha1!=it.Sha1||previous.Size!=it.Size)throw new IOException("Противоречивые метаданные для "+Path.GetFileName(it.Path));continue;}unique.Add(it.Path,it);
++                bool executable=!it.Path.StartsWith(Path.GetFullPath(Cfg.Assets)+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase);
++                if((ForceVerify||executable)?!Net.Valid(it):!Net.Exists(it))need.Add(it);
++            }
+             if (need.Count == 0) return;
+             int done = 0, total = need.Count;
+             var errors = new ConcurrentQueue<string>();
+             R(label + ": 0 / " + total, 0);
+             var opt = new ParallelOptions();
+-            opt.MaxDegreeOfParallelism = 12;
++            opt.MaxDegreeOfParallelism = Math.Min(8,Math.Max(2,Environment.ProcessorCount));
+             Parallel.ForEach(need, opt, it =>
+             {
+                 try { if (!(allowCopy && TryCopyFromMinecraft(it))) Net.Download(it); }
+@@ -126,7 +130,7 @@
+             R("Получаю данные Minecraft " + Cfg.McVersion + "…", -1);
+             string vjPath = Path.Combine(Cfg.Versions, Cfg.McVersion, Cfg.McVersion + ".json");
+             string vjText;
+-            if (File.Exists(vjPath) && !ForceVerify) vjText = File.ReadAllText(vjPath, Encoding.UTF8);
++            if (File.Exists(vjPath) && !ForceVerify) vjText = SafePaths.ReadText(vjPath,32*1024*1024);
+             else
+             {
+                 var man = J.Parse(FetchCached(Cfg.ManifestUrl, Path.Combine(Cfg.Versions, "version_manifest_v2.json"), false));
+@@ -154,7 +158,7 @@
+                 string rel = MavenPath(name);
+                 string baseUrl = J.S(l, "url") ?? "https://maven.fabricmc.net/";
+                 if (!baseUrl.EndsWith("/")) baseUrl += "/";
+-                string p = Path.Combine(Cfg.Libraries, rel.Replace('/', '\\'));
++                string p = SafePaths.Under(Cfg.Libraries,rel);
+                 items.Add(new DlItem(baseUrl + rel, p, J.L(l, "size"), J.S(l, "sha1")));
+                 cp.Add(p);
+             }
+@@ -166,7 +170,7 @@
+                 if (!seen.Add(LibKey(name))) continue;
+                 var art = J.O(J.O(l, "downloads"), "artifact");
+                 if (art == null) continue;
+-                string p = Path.Combine(Cfg.Libraries, J.S(art, "path").Replace('/', '\\'));
++                string p = SafePaths.Under(Cfg.Libraries,J.S(art,"path"));
+                 items.Add(new DlItem(J.S(art, "url"), p, J.L(art, "size"), J.S(art, "sha1")));
+                 cp.Add(p);
+                 if (name.Contains(":natives-windows")) natives.Add(p);
+@@ -184,7 +188,7 @@
+             if (logCl != null && J.O(logCl, "file") != null)
+             {
+                 var lf = J.O(logCl, "file");
+-                string lp = Path.Combine(Cfg.Assets, "log_configs", J.S(lf, "id"));
++                string lp = SafePaths.Under(Path.Combine(Cfg.Assets,"log_configs"),J.S(lf,"id"));
+                 items.Add(new DlItem(J.S(lf, "url"), lp, J.L(lf, "size"), J.S(lf, "sha1")));
+                 logArg = (J.S(logCl, "argument") ?? "-Dlog4j.configurationFile=${path}").Replace("${path}", lp);
+             }
+@@ -194,15 +198,16 @@
+             // 6. Ресурсы (звуки, языки)
+             var ai = J.O(vj, "assetIndex");
+             string assetId = J.S(ai, "id");
+-            var idx = new DlItem(J.S(ai, "url"), Path.Combine(Cfg.Assets, "indexes", assetId + ".json"), J.L(ai, "size"), J.S(ai, "sha1"));
++            var idx = new DlItem(J.S(ai, "url"), SafePaths.Under(Path.Combine(Cfg.Assets,"indexes"),assetId+".json"), J.L(ai, "size"), J.S(ai, "sha1"));
+             if (!Net.Valid(idx)) { if (!TryCopyFromMinecraft(idx)) Net.Download(idx); }
+-            var objs = J.O(J.Parse(File.ReadAllText(idx.Path, Encoding.UTF8)), "objects") ?? new Dictionary<string, object>();
++            var objs = J.O(J.Parse(SafePaths.ReadText(idx.Path,32*1024*1024)), "objects") ?? new Dictionary<string, object>();
+             var assets = new List<DlItem>();
+             var hashes = new HashSet<string>();
+             foreach (var kv in objs)
+             {
+                 string h = J.S(kv.Value, "hash");
+-                if (h == null || h.Length < 2 || !hashes.Add(h)) continue;
++                if(h==null||!System.Text.RegularExpressions.Regex.IsMatch(h,"^[0-9a-fA-F]{40}$"))throw new IOException("Недопустимый хеш ресурса.");
++                if(!hashes.Add(h))continue;
+                 assets.Add(new DlItem(Cfg.AssetsUrl + h.Substring(0, 2) + "/" + h, Path.Combine(Cfg.Assets, "objects", h.Substring(0, 2), h), J.L(kv.Value, "size"), h));
+             }
+             DownloadAll(assets, "Ресурсы игры", true);
+@@ -247,7 +252,7 @@
+                 foreach (var kv in J.O(man, "files") ?? new Dictionary<string, object>())
+                 {
+                     string type = J.S(kv.Value, "type");
+-                    string p = Path.Combine(dir, kv.Key.Replace('/', '\\'));
++                    string p = SafePaths.Under(dir,kv.Key);
+                     if (type == "directory") { Directory.CreateDirectory(p); continue; }
+                     if (type != "file") continue;
+                     var raw = J.O(J.O(kv.Value, "downloads"), "raw");
+@@ -307,7 +312,8 @@
+                     foreach (var e in z.Entries)
+                     {
+                         if (e.FullName.StartsWith("META-INF") || !e.FullName.EndsWith(".dll", StringComparison.OrdinalIgnoreCase)) continue;
+-                        string p = Path.Combine(dir, Path.GetFileName(e.FullName));
++                        string p = SafePaths.Under(dir,Path.GetFileName(e.FullName));
++                        if(e.Length<0||e.Length>256L*1024*1024)throw new IOException("Недопустимый размер native-библиотеки.");
+                         if (!force && File.Exists(p) && new FileInfo(p).Length == e.Length) continue;
+                         try { e.ExtractToFile(p, true); } catch (Exception ex) { throw new IOException("Не удалось распаковать нативную библиотеку: " + Path.GetFileName(p), ex); }
+                     }
+--- revision4/project/launcher/src/Pages.cs
++++ revision5/project/launcher/src/Pages.cs
+@@ -131,7 +131,7 @@
+ 
+     // ---------- главная ----------
+ 
+-    class InfoRow { public string Glyph, Title, Value; public Color Color; public Action Click; }
++    class InfoRow { public string Glyph="", Title="", Value=""; public Color Color=System.Drawing.Color.Empty; public Action Click=null; }
+ 
+     class InfoPanel : Fx
+     {
+--- revision4/project/launcher/src/SelfTests.cs
++++ revision5/project/launcher/src/SelfTests.cs
+@@ -22,6 +22,12 @@
+             {
+                 using (output = new StreamWriter(log, false, new UTF8Encoding(false)))
+                 {
++                    foreach(string bad in new[]{"../escape","..\\escape","C:\\escape","C:escape","/escape","file:stream","CON.jar","folder\\..\\escape"}){bool blocked=false;try{SafePaths.Under(testRoot,bad);}catch(IOException){blocked=true;}Check(blocked,"Unsafe download path rejected: "+bad);}
++                    Check(SafePaths.Under(testRoot,"libraries/test.jar").StartsWith(testRoot,StringComparison.OrdinalIgnoreCase),"Safe child path accepted");
++                    foreach(string badUrl in new[]{"http://example.com/file","file:///C:/file","https://localhost/file","https://user:pass@example.com/file"}){bool blocked=false;try{Net.RequireHttps(badUrl);}catch(IOException){blocked=true;}Check(blocked,"Unsafe download URL rejected");}
++                    Net.RequireHttps("https://libraries.minecraft.net/test.jar");Check(true,"Public HTTPS URL accepted");
++                    using(var small=new MemoryStream(Encoding.UTF8.GetBytes("hello")))Check(SafePaths.ReadText(small,5)=="hello","Bounded response reader");
++                    bool oversized=false;try{using(var large=new MemoryStream(new byte[6]))SafePaths.ReadText(large,5);}catch(IOException){oversized=true;}Check(oversized,"Oversized metadata rejected");
+                     Check(AuthSettings.Valid("00000000-0000-0000-0000-000000000001"), "Application ID format");
+                     Check(!AuthSettings.Valid("@@" + "MS_CLIENT_ID@@") && !AuthSettings.Valid("00000000-0000-0000-0000-000000000000"), "Placeholder ID rejected");
+                     string request = "GET /?code=example&state=test HTTP/1.1\r\nHost: localhost\r\n\r\n";
+--- revision4/project/launcher/src/VersionsPage.cs
++++ revision5/project/launcher/src/VersionsPage.cs
+@@ -13,7 +13,7 @@
+         public VersionsPage()
+         {
+             BackColor = Theme.Bg;
+-            card.Text = "Minecraft " + Cfg.McVersion; card.Tag = "MONTANA · FABRIC";
++            card.Text = "Minecraft " + Cfg.McVersion; card.Badge = "MONTANA · FABRIC";
+             card.Body = "Montana " + Cfg.ModVersion + "\nFabric " + Cfg.LoaderVersion + " · Java 21";
+             card.OnOpen = () => { if (SettingsRequested != null) SettingsRequested(); };
+             card.BackColor = Theme.Bg;
+--- revision4/project/launcher/src/Visuals.cs
++++ revision5/project/launcher/src/Visuals.cs
+@@ -68,7 +68,7 @@
+             Search = "\uE721", Down = "\uE70D", Globe = "\uE774", Game = "\uE7FC", Paste = "\uE77F", Doc = "\uE8A5", Brush = "\uE790";
+     }
+ 
+-    class Star { public float X, Y, S, Sp, Ph, A; }
++    class Star { public float X=0, Y=0, S=0, Sp=0, Ph=0, A=0; }
+     class Flake { public float X, Y, R, Speed, Drift, Phase; public int A; }
+ 
+     // Ночная сцена Montana: небо, сияние, мерцающие звёзды, пиксельные горы, парящие блоки, снег.
+@@ -225,8 +225,8 @@
+     // Карточка новости (как Latest News у Lunar), картинка рисуется кодом.
+     class NewsCard : Fx
+     {
+-        public string Tag = "", Body = "", Glyph = Glyphs.Brush;
+-        public int Style;
++        public string Badge = "", Body = "", Glyph = Glyphs.Brush;
++        public int Style = 0;
+         public Action OnOpen;
+         float hover; bool over;
+         readonly WTimer anim = new WTimer();
+@@ -264,12 +264,12 @@
+                 using (var pen = new Pen(Ui.Mix(Theme.Line, Theme.A1, hover * 0.8f), 1f)) g.DrawPath(pen, p);
+             }
+             float y = Height * 0.40f + 10;
+-            if (Tag.Length > 0)
+-            {
+-                float tw = g.MeasureString(Tag, fTag).Width + 12;
++            if (Badge.Length > 0)
++            {
++                float tw = g.MeasureString(Badge, fTag).Width + 12;
+                 var tr = new RectangleF(12, y, tw, 18);
+                 using (var p = Ui.Round(tr, 9)) using (var b = new SolidBrush(Ui.Alpha(Theme.A1, 50))) g.FillPath(b, p);
+-                using (var b = new SolidBrush(Theme.A2)) g.DrawString(Tag, fTag, b, tr, Ui.Center);
++                using (var b = new SolidBrush(Theme.A2)) g.DrawString(Badge, fTag, b, tr, Ui.Center);
+                 y += 24;
+             }
+             using (var b = new SolidBrush(Theme.Text)) g.DrawString(Text, fTitle, b, new RectangleF(12, y, Width - 24, 20), Ui.Left);
+--- revision4/project/tests/revision-2/RUN-TESTS.ps1
++++ revision5/project/tests/revision-2/RUN-TESTS.ps1
+@@ -13,9 +13,10 @@
+  (Join-Path $project 'tests\AtmosphereSelfTest.java'),
+  (Join-Path $here 'RevisionSelfTest.java'),
+  (Join-Path $project 'tests\revision-3\WinterProgressSelfTest.java'),
+- (Join-Path $project 'tests\revision-4\CombatRevisionSelfTest.java')
++ (Join-Path $project 'tests\revision-4\CombatRevisionSelfTest.java'),
++ (Join-Path $project 'tests\revision-5\FinalAuditSelfTest.java')
+ )
+-foreach($relative in @('knife\KnifeModels.java','knife\Mesh.java','knife\Skin.java','cosmetics\EmoteTimeline.java','util\ImageClipboard.java','util\DiscordArtwork.java','util\LicenseClock.java','fx\AtmosphereMath.java','fx\WinterProgress.java','fx\CurrencyMesh.java','fx\BlockZoneMesh.java','cosmetics\EmoteWheelMath.java','hud\LyricChunks.java','hud\KaraokeTiming.java')){$files+=Join-Path $src ('dev\montana\'+$relative)}
++foreach($relative in @('knife\KnifeModels.java','knife\Mesh.java','knife\Skin.java','cosmetics\EmoteTimeline.java','util\ImageClipboard.java','util\DiscordArtwork.java','util\LicenseClock.java','fx\AtmosphereMath.java','fx\WinterProgress.java','fx\RenderSafety.java','util\ConfigCodec.java','util\FailureThrottle.java','fx\CurrencyMesh.java','fx\BlockZoneMesh.java','cosmetics\EmoteWheelMath.java','hud\LyricChunks.java','hud\KaraokeTiming.java')){$files+=Join-Path $src ('dev\montana\'+$relative)}
+ & $java --module jdk.compiler/com.sun.tools.javac.Main --release 21 -encoding UTF-8 -d $out @files
+ if($LASTEXITCODE -ne 0){throw 'Компиляция независимых тестов не прошла.'}
+ & $java '-Djava.awt.headless=true' -cp $out FeatureSelfTest (Join-Path $out 'candy-mesh.json')
+@@ -30,4 +31,6 @@
+ if($LASTEXITCODE -ne 0){throw 'WinterProgressSelfTest failed'}
+ & $java -cp $out CombatRevisionSelfTest (Join-Path $out 'currency-meshes.json')
+ if($LASTEXITCODE -ne 0){throw 'CombatRevisionSelfTest failed'}
++& $java -cp $out FinalAuditSelfTest
++if($LASTEXITCODE -ne 0){throw 'FinalAuditSelfTest failed'}
+ Write-Host 'Тесты чистой логики прошли. Это НЕ полная сборка Minecraft и не игровая проверка.' -ForegroundColor Green
+--- revision4/project/visuals/src/main/java/dev/montana/Montana.java
++++ revision5/project/visuals/src/main/java/dev/montana/Montana.java
+@@ -160,6 +160,9 @@
+         dev.montana.modules.FreeLook.frame();
+     }
+ 
++    private static final dev.montana.util.FailureThrottle FAILURES=new dev.montana.util.FailureThrottle(256,5_000_000_000L);
++    private static void renderFailure(String stage,Throwable error){if(error instanceof VirtualMachineError fatal)throw fatal;if(error instanceof ThreadDeath fatal)throw fatal;if(FAILURES.allow(stage,System.nanoTime()))LOG.error(stage,error);}
++
+     private static void render3D(Camera camera, float td, boolean skipMedia) {
+         if (!License.allowed()) return;
+         MinecraftClient mc = MinecraftClient.getInstance();
+@@ -172,27 +175,27 @@
+             try {
+                 m.onRender3D(td);
+             } catch (Throwable e) {
+-                LOG.error("render3D " + m.name, e);
++                W3D.restoreState();renderFailure("render3D " + m.name,e);
+             } finally { W3D.blend=W3D.ADD;W3D.solid=false; }
+ 
+         }
+-        W3D.flush();
++        try{W3D.flush();}catch(Throwable error){renderFailure("world batch flush",error);}
+         dev.montana.modules.Marks marks = ModuleManager.get(dev.montana.modules.Marks.class);
+         if (marks != null && marks.isEnabled()) {
+-            try { marks.renderWorldLabels(td); } catch (Throwable e) { LOG.error("world marks", e); }
++            try { marks.renderWorldLabels(td); } catch (Throwable e) { renderFailure("world marks",e); }
+         }
+         var trail=ModuleManager.get(dev.montana.modules.VisualEffects.Trails.class);
+-        if(trail!=null&&trail.isEnabled()){try{trail.renderLabels();}catch(Throwable e){LOG.error("trail text",e);}}
++        if(trail!=null&&trail.isEnabled()){try{trail.renderLabels();}catch(Throwable e){renderFailure("trail text",e);}}
+         dev.montana.hud.MediaHud media = ModuleManager.get(dev.montana.hud.MediaHud.class);
+         if (!skipMedia && media != null && media.isEnabled()) {
+-            try { media.renderWorldText(td); } catch (Throwable e) { LOG.error("world lyrics", e); }
++            try { media.renderWorldText(td); } catch (Throwable e) { renderFailure("world lyrics",e); }
+         }
+     }
+ 
+     private static void renderHud(DrawContext ctx, float td) {
+         if (!License.allowed()) return;
+         MinecraftClient mc = MinecraftClient.getInstance();
+-        dev.montana.modules.ScreenBokeh.draw(ctx, td);
++        try{dev.montana.modules.ScreenBokeh.draw(ctx,td);}catch(Throwable error){renderFailure("screen bokeh",error);}
+         if (mc.options.hudHidden) return;
+         R2D.uiScale = ThemeModule.I != null ? ThemeModule.I.hudScale() : 1f;
+         R2D.begin(ctx);
+@@ -212,7 +215,7 @@
+                     if (m instanceof HudModule h) { if (!editor) h.renderAt(false); }
+                     else m.onRender2D(td);
+                 } catch (Throwable e) {
+-                    LOG.error("hud " + m.name, e);
++                    renderFailure("hud " + m.name,e);
+                 }
+             }
+             Notifications.render();
+@@ -269,9 +272,7 @@
+         MinecraftClient mc = MinecraftClient.getInstance();
+         int code = -100 - button;
+         if (mc.currentScreen != null) {
+-            var trail=ModuleManager.get(dev.montana.modules.VisualEffects.Trails.class);
+-        if(trail!=null&&trail.isEnabled()){try{trail.renderLabels();}catch(Throwable e){LOG.error("trail text",e);}}
+-        dev.montana.hud.MediaHud media = ModuleManager.get(dev.montana.hud.MediaHud.class);
++            dev.montana.hud.MediaHud media = ModuleManager.get(dev.montana.hud.MediaHud.class);
+             if (media != null && media.isEnabled() && media.seekClick(button, action)) return true;
+             if (action == GLFW.GLFW_RELEASE) for (Module m : ModuleManager.all()) if (m.bind.hold && m.bind.get() == code) m.setEnabled(false);
+             return false;
+--- revision4/project/visuals/src/main/java/dev/montana/core/ColorSetting.java
++++ revision5/project/visuals/src/main/java/dev/montana/core/ColorSetting.java
+@@ -70,8 +70,8 @@
+         try { if (o.has("mode")) mode = Mode.valueOf(o.get("mode").getAsString()); } catch (Exception ignored) {}
+         if (o.has("rgb")) rgb = o.get("rgb").getAsInt() & 0xFFFFFF;
+         if (o.has("rgb2")) rgb2 = o.get("rgb2").getAsInt() & 0xFFFFFF;
+-        if (o.has("alpha")) alpha = o.get("alpha").getAsFloat();
+-        if (o.has("speed")) rainbowSpeed = o.get("speed").getAsFloat();
++        if (o.has("alpha")) alpha = dev.montana.fx.RenderSafety.bounded(o.get("alpha").getAsFloat(),defAlpha,0,1);
++        if (o.has("speed")) rainbowSpeed = dev.montana.fx.RenderSafety.bounded(o.get("speed").getAsFloat(),1,.05f,10);
+     }
+ 
+     public void reset() { mode = defMode; rgb = defRgb; alpha = defAlpha; rainbowSpeed = 1f; }
+--- revision4/project/visuals/src/main/java/dev/montana/core/ConfigManager.java
++++ revision5/project/visuals/src/main/java/dev/montana/core/ConfigManager.java
+@@ -31,10 +31,7 @@
+ 
+     public static Path file(String name) { return dir().resolve(sanitize(name) + ".json"); }
+ 
+-    public static String sanitize(String n) {
+-        String s = n.replaceAll("[^\\p{L}\\p{N}_\\- ]", "").trim();
+-        return s.isEmpty() ? "config" : s;
+-    }
++    public static String sanitize(String n){return dev.montana.util.ConfigCodec.filename(n);}
+ 
+     public static JsonObject serialize() {
+         JsonObject root = new JsonObject();
+@@ -105,9 +102,9 @@
+                     }
+                 }
+                 if (m instanceof HudModule h) {
+-                    if (o.has("x")) h.fx = o.get("x").getAsFloat();
+-                    if (o.has("y")) h.fy = o.get("y").getAsFloat();
+-                    if (o.has("scale")) h.scale = o.get("scale").getAsFloat();
++                    if (o.has("x")) h.fx = dev.montana.fx.RenderSafety.bounded(o.get("x").getAsFloat(),h.fx,0,1);
++                    if (o.has("y")) h.fy = dev.montana.fx.RenderSafety.bounded(o.get("y").getAsFloat(),h.fy,0,1);
++                    if (o.has("scale")) h.scale = dev.montana.fx.RenderSafety.bounded(o.get("scale").getAsFloat(),h.scale,.25f,4);
+                 }
+                 if (o.has("enabled")) m.setEnabledSilent(!transientModule(m) && o.get("enabled").getAsBoolean());
+             } catch (Exception ex) {
+@@ -129,6 +126,7 @@
+     private static boolean writeAtomic(Path target, String contents) {
+         Path temp = null;
+         try {
++            if(contents.getBytes(StandardCharsets.UTF_8).length>dev.montana.util.ConfigCodec.MAX_RAW)throw new IOException("Config exceeds 2 MiB");
+             Files.createDirectories(target.getParent());
+             temp = Files.createTempFile(target.getParent(), ".montana-", ".tmp");
+             Files.writeString(temp, contents, StandardCharsets.UTF_8);
+@@ -156,7 +154,7 @@
+         if (!Files.exists(f)) return false;
+         try{if(Files.size(f)>2*1024*1024)return false;}catch(IOException e){return false;}
+         try {
+-            JsonObject root = JsonParser.parseString(Files.readString(f, StandardCharsets.UTF_8)).getAsJsonObject();
++            JsonObject root = JsonParser.parseString(dev.montana.util.ConfigCodec.read(f,dev.montana.util.ConfigCodec.MAX_RAW)).getAsJsonObject();
+             if (!root.has("modules") || !root.get("modules").isJsonObject()) throw new IllegalArgumentException("Missing modules");
+             apply(root);
+             current = sanitize(name);
+@@ -176,7 +174,7 @@
+     /** Export an existing file without changing active settings. */
+     public static String exportFile(String name) {
+         try {
+-            JsonObject root = JsonParser.parseString(Files.readString(file(name), StandardCharsets.UTF_8)).getAsJsonObject();
++            JsonObject root = JsonParser.parseString(dev.montana.util.ConfigCodec.read(file(name),dev.montana.util.ConfigCodec.MAX_RAW)).getAsJsonObject();
+             if (!root.has("modules") || !root.get("modules").isJsonObject()) return null;
+             return "MV1:" + Base64.getEncoder().encodeToString(root.toString().getBytes(StandardCharsets.UTF_8));
+         } catch (Exception e) { Montana.LOG.warn("Config export failed", e); return null; }
+@@ -204,36 +202,12 @@
+         try {
+             JsonObject r = root.deepCopy();
+             r.addProperty("name", sanitize(name));
+-            byte[] raw = r.toString().getBytes(StandardCharsets.UTF_8);
+-            java.util.zip.Deflater d = new java.util.zip.Deflater(java.util.zip.Deflater.BEST_COMPRESSION, true);
+-            d.setInput(raw); d.finish();
+-            java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+-            byte[] buf = new byte[8192];
+-            while (!d.finished()) out.write(buf, 0, d.deflate(buf));
+-            d.end();
+-            return CODE_PREFIX + Base64.getUrlEncoder().withoutPadding().encodeToString(out.toByteArray());
++            return dev.montana.util.ConfigCodec.encode(r.toString());
+         } catch (Exception e) { Montana.LOG.warn("Config code failed", e); return null; }
+     }
+ 
+     private static JsonObject decode(String s) throws Exception {
+-        s = s.trim().replaceAll("\\s+", "");
+-        String json;
+-        if (s.startsWith(CODE_PREFIX)) {
+-            byte[] data = Base64.getUrlDecoder().decode(s.substring(CODE_PREFIX.length()));
+-            java.util.zip.Inflater inf = new java.util.zip.Inflater(true);
+-            inf.setInput(data);
+-            java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+-            byte[] buf = new byte[8192];
+-            while (!inf.finished()) {
+-                int n = inf.inflate(buf);
+-                if (n == 0 && (inf.needsInput() || inf.needsDictionary())) break;
+-                out.write(buf, 0, n);
+-                if (out.size() > 4_000_000) throw new IllegalArgumentException("too big");
+-            }
+-            inf.end();
+-            json = out.toString(StandardCharsets.UTF_8);
+-        } else if (s.startsWith("MV1:")) json = new String(Base64.getDecoder().decode(s.substring(4)), StandardCharsets.UTF_8);
+-        else json = s;
++        String json=dev.montana.util.ConfigCodec.decode(s);
+         JsonObject root = JsonParser.parseString(json).getAsJsonObject();
+         if (!root.has("modules") || !root.get("modules").isJsonObject()) throw new IllegalArgumentException("Missing modules");
+         return root;
+@@ -242,7 +216,7 @@
+     /** Code of a saved config file (does not touch current settings). */
+     public static String shareCode(String name) {
+         try {
+-            JsonObject root = JsonParser.parseString(Files.readString(file(name), StandardCharsets.UTF_8)).getAsJsonObject();
++            JsonObject root = JsonParser.parseString(dev.montana.util.ConfigCodec.read(file(name),dev.montana.util.ConfigCodec.MAX_RAW)).getAsJsonObject();
+             return encode(root, name);
+         } catch (Exception e) { Montana.LOG.warn("Config export failed", e); return null; }
+     }
+@@ -256,9 +230,10 @@
+             if (code == null || code.isBlank()) return null;
+             JsonObject root = decode(code);
+             String base = sanitize(root.has("name") ? root.get("name").getAsString() : "Конфиг друга");
++            if(base.codePointCount(0,base.length())>48)base=base.substring(0,base.offsetByCodePoints(0,48));
+             root.remove("name");
+             String name = base;
+-            for (int i = 2; Files.exists(file(name)); i++) name = base + " " + i;
++            for(int i=2;Files.exists(file(name));i++){if(i>10000)throw new IOException("Too many duplicate config names");name=base+" "+i;}
+             if (!writeAtomic(file(name), GSON.toJson(root))) return null;
+             if (!load(name)) return null;
+             saveState();
+@@ -286,7 +261,7 @@
+         Path st = Montana.dir().resolve("state.json");
+         try {
+             if (Files.exists(st)) {
+-                JsonObject o = JsonParser.parseString(Files.readString(st)).getAsJsonObject();
++                JsonObject o = JsonParser.parseString(dev.montana.util.ConfigCodec.read(st,16384)).getAsJsonObject();
+                 if (o.has("config")) current = o.get("config").getAsString();
+             }
+         } catch (Exception ignored) {
+--- revision4/project/visuals/src/main/java/dev/montana/cosmetics/EmoteTimeline.java
++++ revision5/project/visuals/src/main/java/dev/montana/cosmetics/EmoteTimeline.java
+@@ -4,9 +4,13 @@
+  private EmoteTimeline(){}
+  private static float smooth(double x){float t=(float)Math.max(0,Math.min(1,x));return t*t*(3-2*t);}
+  public static float[] sample(String dance,double seconds,double duration,float speed){
+-  float[] p=new float[18];if(!Double.isFinite(seconds)||!Double.isFinite(duration)||seconds<0||seconds>=duration||duration<=0||!Float.isFinite(speed))return p;
++  float[] p=new float[18];return sampleInto(dance,seconds,duration,speed,p);
++ }
++ public static float[] sampleInto(String dance,double seconds,double duration,float speed,float[] p){
++  if(p==null||p.length!=18)throw new IllegalArgumentException("18 pose values required");java.util.Arrays.fill(p,0);if(!Double.isFinite(seconds)||!Double.isFinite(duration)||seconds<0||seconds>=duration||duration<=0||!Float.isFinite(speed))return p;
+   double t=seconds*Math.max(.5,Math.min(2,speed)),a=t*Math.PI*2;
+   float w=smooth(seconds/.25)*smooth((duration-seconds)/.35),sin=(float)Math.sin(a),cos=(float)Math.cos(a);
++  if(dance==null)return p;
+   switch(dance){
+    case "Волна"->{p[9]=-2.55f;p[11]=-.4f+sin*.5f;p[5]=sin*.07f;p[2]=cos*.06f;p[6]=-.15f;}
+    case "Шаффл"->{p[12]=sin*.65f;p[15]=-sin*.65f;p[14]=cos*.10f;p[17]=-cos*.10f;p[6]=-.35f-sin*.45f;p[9]=-.35f+sin*.45f;p[8]=-.15f;p[11]=.15f;p[1]=sin*.10f;p[2]=cos*.12f;}
+--- revision4/project/visuals/src/main/java/dev/montana/fx/CurrencyMesh.java
++++ revision5/project/visuals/src/main/java/dev/montana/fx/CurrencyMesh.java
+@@ -28,7 +28,8 @@
+   stroke(m,new double[][]{{-.88,.22},{.38,.22}},.15);stroke(m,new double[][]{{-.88,-.17},{.30,-.17}},.15);return m;}
+  private static void cubic(double[][] points,int offset,double x0,double y0,double x1,double y1,double x2,double y2,double x3,double y3){for(int i=0;i<=14;i++){double t=i/14.,u=1-t;points[offset+i][0]=u*u*u*x0+3*u*u*t*x1+3*u*t*t*x2+t*t*t*x3;points[offset+i][1]=u*u*u*y0+3*u*u*t*y1+3*u*t*t*y2+t*t*t*y3;}}
+  private static Mesh dollar(){Mesh m=new Mesh();double[][] curve=new double[29][2];cubic(curve,0,.58,.67,-.4,1.28,-.99,.27,0,.02);cubic(curve,14,0,.02,1.07,-.24,.46,-1.18,-.61,-.64);stroke(m,curve,.23);stroke(m,new double[][]{{0,-1.04},{0,1.04}},.14);return m;}
+- public static double[] rotation(double yaw,double pitch,double roll){double cr=Math.cos(roll),sr=Math.sin(roll),cp=Math.cos(pitch),sp=Math.sin(pitch),cy=Math.cos(yaw),sy=Math.sin(yaw);return new double[]{cy*cr+sy*sp*sr,-cy*sr+sy*sp*cr,sy*cp,cp*sr,cp*cr,-sp,-sy*cr+cy*sp*sr,sy*sr+cy*sp*cr,cy*cp};}
++ public static double[] rotation(double yaw,double pitch,double roll){double[] out=new double[9];rotation(yaw,pitch,roll,out);return out;}
++ public static void rotation(double yaw,double pitch,double roll,double[] out){double cr=Math.cos(roll),sr=Math.sin(roll),cp=Math.cos(pitch),sp=Math.sin(pitch),cy=Math.cos(yaw),sy=Math.sin(yaw);out[0]=cy*cr+sy*sp*sr;out[1]=-cy*sr+sy*sp*cr;out[2]=sy*cp;out[3]=cp*sr;out[4]=cp*cr;out[5]=-sp;out[6]=-sy*cr+cy*sp*sr;out[7]=sy*sr+cy*sp*cr;out[8]=cy*cp;}
+  public static void transform(float[] source,int offset,double yaw,double pitch,double roll,double size,double x,double y,double z,double[] out){transform(source,offset,rotation(yaw,pitch,roll),size,x,y,z,out);}
+  public static void transform(float[] source,int offset,double[] m,double size,double x,double y,double z,double[] out){
+   for(int i=0;i<4;i++){double a=source[offset+i*3],b=source[offset+i*3+1],c=source[offset+i*3+2];out[i*3]=x+(m[0]*a+m[1]*b+m[2]*c)*size;out[i*3+1]=y+(m[3]*a+m[4]*b+m[5]*c)*size;out[i*3+2]=z+(m[6]*a+m[7]*b+m[8]*c)*size;}
+--- revision4/project/visuals/src/main/java/dev/montana/fx/Particles.java
++++ revision5/project/visuals/src/main/java/dev/montana/fx/Particles.java
+@@ -20,9 +20,11 @@
+ 
+     public final ArrayList<P> list = new ArrayList<>();
+     public int max = 1500;
++    private final double[] currencyQuad=new double[12],currencyRotation=new double[9];
+ 
+     public P add(double x, double y, double z, double vx, double vy, double vz, float life, float size, int kind) {
+-        if (list.size() >= max) list.remove(0);
++        int cap=RenderSafety.capacity(max,dev.montana.modules.Optimization.fxScale());
++        if(list.size()>=cap)list.subList(0,list.size()-cap+1).clear();
+         P p = new P();
+         p.x = x; p.y = y; p.z = z; p.vx = vx; p.vy = vy; p.vz = vz; p.life = Math.max(0.05f, life); p.size = size; p.kind = kind;
+         p.offset = RND.nextFloat(); p.spin = (RND.nextFloat() - .5f) * 6;
+@@ -44,15 +46,17 @@
+ 
+     /** Integrate and draw. */
+     public void render(ColorSetting color, float opacity) {
+-        float dt = Math.min(0.1f, Math.max(0.001f, W3D.dt));
++        float dt = net.minecraft.client.MinecraftClient.getInstance().isPaused()?0:RenderSafety.delta(W3D.dt);
+         for (int i = list.size() - 1; i >= 0; i--) {
+             P p = list.get(i);
++            if(!Double.isFinite(p.x)||!Double.isFinite(p.y)||!Double.isFinite(p.z)||!Double.isFinite(p.vx)||!Double.isFinite(p.vy)||!Double.isFinite(p.vz)||!Float.isFinite(p.age)||!Float.isFinite(p.life)||!Float.isFinite(p.size)){list.remove(i);continue;}
+             p.age += dt;
+             if (p.age >= p.life) { list.remove(i); continue; }
+             float k = (float) Math.exp(-p.drag * dt);
+             p.vx *= k; p.vz *= k; p.vy = p.vy * ((p.kind==5||p.kind==6)?(float)Math.exp(-.08f*dt):k) - p.gravity * dt;
+-            if(p.collision)move(p,dt);else {p.x += p.vx * dt;p.y += p.vy * dt;p.z += p.vz * dt;}
++            if(p.collision&&dt>0)move(p,dt);else {p.x += p.vx * dt;p.y += p.vy * dt;p.z += p.vz * dt;}
+             if(p.settled){p.restAge+=dt;if(p.restAge>=p.restLife){list.remove(i);continue;}}
++            if(!W3D.visibleSphere(p.x,p.y,p.z,Math.max(.1,p.size*2)))continue;
+             float t = p.age / p.life;
+             boolean currency=p.kind==5||p.kind==6;
+             float fade = currency?Math.min(1,p.age/.08f):(t < 0.12f ? t / 0.12f : (1 - t) / 0.88f);
+@@ -106,11 +110,11 @@
+             }else{p.x=b.x;p.y=b.y+lift;p.z=b.z;}
+         }
+     }
+-    private static void currency(P p,float size,int color){
++    private void currency(P p,float size,int color){
+         var mesh=CurrencyMesh.get(p.kind==6);double air=p.age-p.restAge;
+         double yaw=p.offset*Math.PI*2+p.spin*air*.45,roll=p.spin*air*.5,pitch=Math.sin(p.offset*19)+p.spin*air*.65;
+         if(p.settled){double t=Math.min(1,p.restAge/.2);t=t*t*(3-2*t);pitch=pitch*(1-t)-Math.PI/2*t;}
+-        double[] q=new double[12],rotation=CurrencyMesh.rotation(yaw,pitch,roll);int previous=W3D.blend;boolean solid=W3D.solid;W3D.blend=W3D.ALPHA;W3D.solid=(color>>>24)>=230;
++        double[] q=currencyQuad,rotation=currencyRotation;CurrencyMesh.rotation(yaw,pitch,roll,rotation);int previous=W3D.blend;boolean solid=W3D.solid;W3D.blend=W3D.ALPHA;W3D.solid=(color>>>24)>=230;
+         try{for(int i=0;i<mesh.n;i++){
+             CurrencyMesh.transform(mesh.pos,i*12,rotation,size,p.x,p.y,p.z,q);
+             double light=.70+.30*Math.abs(mesh.nor[i*3+2]);int c=Colors.lerp(Colors.withAlpha(0xff777777,color>>>24),color,(float)light);
+--- revision4/project/visuals/src/main/java/dev/montana/gui/EmoteWheelScreen.java
++++ revision5/project/visuals/src/main/java/dev/montana/gui/EmoteWheelScreen.java
+@@ -9,20 +9,21 @@
+ /** Eight large radial targets; no tiny rectangular buttons or inherited scale/hitbox mismatch. */
+ public final class EmoteWheelScreen extends Screen {
+  private static final String[] NAMES={"Волна","Шаффл","Робот","Победа","Поклон","Разминка","Даб","Дирижёр"};
++ private final float[] hoverAnim=new float[8];private float entrance;
+  private int hovered=-1;private float cx,cy,r,inner;
+  public EmoteWheelScreen(){super(Text.literal("Эмоции"));}
+  @Override public boolean shouldPause(){return false;}
+  @Override public void renderBackground(DrawContext c,int x,int y,float d){}
+  @Override protected void applyBlur(){}
+  @Override public void render(DrawContext c,int mouseX,int mouseY,float delta){
+-  R2D.uiScale=1;R2D.begin(c);
++  R2D.uiScale=1;float previousAlpha=R2D.alpha;R2D.begin(c);entrance=Anim.to(entrance,1,18);R2D.alpha=previousAlpha*entrance;
+   try{
+    float w=R2D.width(),h=R2D.height();cx=w/2;cy=h/2;r=Math.min(215,Math.min(w*.32f,h*.35f));inner=r*.37f;
+    hovered=EmoteWheelMath.slot(R2D.mx(mouseX)-cx,R2D.my(mouseY)-cy,inner,r);
+    R2D.rect(0,0,w,h,0,0x88060a11);R2D.circle(cx,cy,r+2,0xee10151f);
+    for(int i=0;i<8;i++){
+     double mid=-Math.PI/2+i*Math.PI/4,a0=mid-Math.PI/8+.025,a1=mid+Math.PI/8-.025;
+-    int col=i==hovered?0xff657185:0xff202936;
++    hoverAnim[i]=Anim.to(hoverAnim[i],i==hovered?1:0,20);int col=Colors.lerp(0xff202936,0xff657185,hoverAnim[i]);
+     R2D.sector(cx,cy,inner+3,r-3,a0,a1,col);
+     float iconR=r*.68f,x=cx+(float)Math.cos(mid)*iconR,y=cy+(float)Math.sin(mid)*iconR;
+     figure(i,x,y-3,r*.12f,i==hovered?0xffffffff:0xffd2d8e2);
+@@ -33,7 +34,7 @@
+    Font.BOLD.drawMidCentered("ЭМОЦИИ",cx,cy-r-20,14,0xffffffff);
+    String name=hovered<0?"Выбери жест":NAMES[hovered];Font.SEMIBOLD.drawMidCentered(name,cx,cy+r+18,13,0xffffffff);
+    Font.MEDIUM.drawMidCentered("1–8 или клик · отпусти клавишу колеса для выбора · Esc — назад",cx,cy+r+36,9,0xffbdc5d1);
+-  }finally{R2D.end();}
++  }finally{R2D.alpha=previousAlpha;R2D.end();}
+  }
+  private static void figure(int slot,float x,float y,float s,int color){
+   R2D.circle(x,y-s*.9f,s*.22f,color);R2D.line(x,y-s*.55f,x,y+s*.2f,2,color);
+--- revision4/project/visuals/src/main/java/dev/montana/hud/HudModule.java
++++ revision5/project/visuals/src/main/java/dev/montana/hud/HudModule.java
+@@ -5,6 +5,6 @@
+ public abstract class HudModule extends Module {
+  public float fx,fy,scale=1,w=160,h=36;
+  protected HudModule(String n,String d,String icon,float x,float y){super(n,d,Category.HUD,icon);fx=x;fy=y;}
+- public void renderAt(boolean editor){if(dev.montana.modules.StreamerMode.hideWidget(name))return;float x=fx*R2D.width(),y=fy*R2D.height();R2D.push();R2D.translate(x,y);R2D.scale(scale);draw();if(editor)R2D.outline(0,0,w,h,8,1,0xff4bb9ff);R2D.pop();}
++ public void renderAt(boolean editor){if(dev.montana.modules.StreamerMode.hideWidget(name))return;float x=fx*R2D.width(),y=fy*R2D.height();R2D.push();try{R2D.translate(x,y);R2D.scale(scale);draw();if(editor)R2D.outline(0,0,w,h,8,1,0xff4bb9ff);}finally{R2D.pop();}}
+  protected abstract void draw();
+ }
+--- revision4/project/visuals/src/main/java/dev/montana/modules/Emotes.java
++++ revision5/project/visuals/src/main/java/dev/montana/modules/Emotes.java
+@@ -17,6 +17,7 @@
+  private final BoolSetting thirdPerson=bool("Показывать от третьего лица",true);
+  private final KeySetting wheelKey=key("Колесо эмоций",GLFW.GLFW_KEY_B);
+  private final KeySetting playKey=key("Начать / остановить",GLFW.GLFW_KEY_H);
++ private final float[] pose=new float[18];
+  private long started;private Perspective previous;private boolean movedCamera;
+  public Emotes(){super("Emotes","Локальные танцы в F5 · H начать/остановить · движение отменяет",Category.COSMETICS,"sparkles");I=this;button("Начать танец",()->{setEnabled(true);MinecraftClient.getInstance().setScreen(null);start();});button("Остановить",this::stop);}
+  public boolean isWheelKey(int key){return key==wheelKey.get();}
+@@ -31,9 +32,9 @@
+   var v=p.getVelocity();if(v.x*v.x+v.z*v.z>.0009)stop();
+  }
+  public static void apply(PlayerEntityModel model,PlayerEntityRenderState state){var e=I;var mc=MinecraftClient.getInstance();if(e==null||!e.playing()||mc.player==null||state.id!=mc.player.getId()||state.invisible||state.spectator)return;
+-  float[] p=EmoteTimeline.sample(e.dance.get(),(System.nanoTime()-e.started)/1e9,e.duration.get(),e.speed.f());
++  float[] p=EmoteTimeline.sampleInto(e.dance.get(),(System.nanoTime()-e.started)/1e9,e.duration.get(),e.speed.f(),e.pose);
+   float headYaw=model.head.yaw,headPitch=model.head.pitch;
+-  for(ModelPart part:new ModelPart[]{model.body,model.head,model.leftArm,model.rightArm,model.leftLeg,model.rightLeg})part.resetTransform();
++  model.body.resetTransform();model.head.resetTransform();model.leftArm.resetTransform();model.rightArm.resetTransform();model.leftLeg.resetTransform();model.rightLeg.resetTransform();
+   model.head.yaw=headYaw;model.head.pitch=headPitch;
+   add(model.body,p,0);add(model.head,p,3);add(model.leftArm,p,6);add(model.rightArm,p,9);add(model.leftLeg,p,12);add(model.rightLeg,p,15);
+   sync(model.jacket,model.body);sync(model.hat,model.head);sync(model.leftSleeve,model.leftArm);sync(model.rightSleeve,model.rightArm);sync(model.leftPants,model.leftLeg);sync(model.rightPants,model.rightLeg);
+--- revision4/project/visuals/src/main/java/dev/montana/render/Anim.java
++++ revision5/project/visuals/src/main/java/dev/montana/render/Anim.java
+@@ -11,7 +11,7 @@
+     /** Вызывать раз в кадр. */
+     public static void frame() {
+         long now = System.nanoTime();
+-        dt = Math.min(0.1f, (now - last) / 1e9f);
++        dt = dev.montana.fx.RenderSafety.delta((now - last) / 1e9f);
+         last = now;
+     }
+ 
+@@ -19,9 +19,7 @@
+ 
+     /** Экспоненциальное приближение к цели; speed ~ 10 = быстро. */
+     public static float to(float cur, float target, float speed) {
+-        float k = 1f - (float) Math.exp(-speed * speedMul * dt);
+-        float v = cur + (target - cur) * k;
+-        return Math.abs(target - v) < 0.0005f ? target : v;
++        return dev.montana.fx.RenderSafety.follow(cur,target,speed,speedMul,dt);
+     }
+ 
+     public static float clamp01(float v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
+--- revision4/project/visuals/src/main/java/dev/montana/render/W3D.java
++++ revision5/project/visuals/src/main/java/dev/montana/render/W3D.java
+@@ -35,6 +35,7 @@
+     public static float dt, time;
+     public static int blend = ADD;
+     public static boolean active;
++    private static double effectDistance=192;
+ 
+     private W3D() {}
+ 
+@@ -49,7 +50,8 @@
+         rx = r.x; ry = r.y; rz = r.z;
+         ux = u.x; uy = u.y; uz = u.z;
+         fx = f.x; fy = f.y; fz = f.z;
+-        dt = frameDt;
++        dt = dev.montana.fx.RenderSafety.delta(frameDt);
++        effectDistance=Math.min(net.minecraft.client.MinecraftClient.getInstance().options.getViewDistance().getValue()*16.0,64+128*dev.montana.modules.Optimization.fxScale());
+         time = t;
+         solid = false;
+         blend = ADD;
+@@ -104,6 +106,7 @@
+ 
+     /** Нарисовать всё накопленное. */
+     public static void flush() {
++        try {
+         RenderSystem.enableBlend();
+         RenderSystem.disableCull();
+         if (FILL[2] != null) {
+@@ -151,24 +154,26 @@
+             Shaders.set(p, "GlowParams", 0.32f, 1.9f, 0.55f, 0f);
+             BufferRenderer.drawWithGlobalProgram(bb);
+         }
+-        RenderSystem.defaultBlendFunc();
+-        RenderSystem.depthMask(true);
+-        RenderSystem.enableDepthTest();
+-        RenderSystem.enableCull();
+-        RenderSystem.disableBlend();
+-        active = false;
+-    }
++        } finally {
++            discardPending();restoreState();active=false;solid=false;blend=ADD;
++        }
++    }
++    private static void discard(BufferBuilder b){if(b!=null)try{BuiltBuffer pending=b.endNullable();if(pending!=null)pending.close();}catch(RuntimeException ignored){}}
++    private static void discardPending(){for(int i=0;i<GLOW.length;i++){BufferBuilder b=GLOW[i];GLOW[i]=null;discard(b);}for(int i=0;i<FILL.length;i++){BufferBuilder b=FILL[i];FILL[i]=null;discard(b);}BufferBuilder b=TEX;TEX=null;texId=null;discard(b);}
++    public static void restoreState(){RenderSystem.setShaderColor(1,1,1,1);RenderSystem.defaultBlendFunc();RenderSystem.depthMask(true);RenderSystem.enableDepthTest();RenderSystem.enableCull();RenderSystem.disableBlend();}
+ 
+     /** Шейдерный узор на шести сторонах блока. */
+     public static void patternBox(double x,double y,double z,int type,float scale,float speed,float opacity,int c1,int c2,boolean running,boolean wave){
+         double x0=x-.003,y0=y-.003,z0=z-.003,x1=x+1.003,y1=y+1.003,z1=z+1.003;
+         RenderSystem.enableBlend();RenderSystem.defaultBlendFunc();RenderSystem.disableCull();RenderSystem.enableDepthTest();RenderSystem.depthMask(false);
++        try {
+         ShaderProgram program=Shaders.use(Shaders.PATTERN);Shaders.set(program,"Time",time);Shaders.set(program,"Pattern",type,scale,speed,1);Shaders.setColor(program,"PatColor1",c1);Shaders.setColor(program,"PatColor2",c2);Shaders.set(program,"PatExtra",0,0,0,0);Shaders.set(program,"EdgeParams",.5f,running?1:0,.05f,wave?1:0);
+         int white=Colors.withAlphaF(0xffffffff,opacity);BufferBuilder b=Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS,VertexFormats.POSITION_TEXTURE_COLOR);
+         patternFace(b,x0,y0,z0,x1,y0,z0,x1,y1,z0,x0,y1,z0,white);patternFace(b,x0,y0,z1,x1,y0,z1,x1,y1,z1,x0,y1,z1,white);
+         patternFace(b,x0,y0,z0,x0,y0,z1,x0,y1,z1,x0,y1,z0,white);patternFace(b,x1,y0,z0,x1,y0,z1,x1,y1,z1,x1,y1,z0,white);
+         patternFace(b,x0,y0,z0,x1,y0,z0,x1,y0,z1,x0,y0,z1,white);patternFace(b,x0,y1,z0,x1,y1,z0,x1,y1,z1,x0,y1,z1,white);
+-        BufferRenderer.drawWithGlobalProgram(b.end());RenderSystem.depthMask(true);RenderSystem.enableCull();RenderSystem.disableBlend();
++        BufferRenderer.drawWithGlobalProgram(b.end());
++        } finally {restoreState();}
+     }
+     private static void patternFace(BufferBuilder b,double x0,double y0,double z0,double x1,double y1,double z1,double x2,double y2,double z2,double x3,double y3,double z3,int c){gv(b,x0,y0,z0,0,0,c);gv(b,x1,y1,z1,1,0,c);gv(b,x2,y2,z2,1,1,c);gv(b,x3,y3,z3,0,1,c);}
+ 
+@@ -190,10 +195,8 @@
+     // ------------------------------------------------------------ примитивы
+ 
+     /** Светящаяся точка, всегда повёрнутая к камере. */
+-    private static boolean visibleSprite(double x,double y,double z,float size){
+-        if(!Double.isFinite(x)||!Double.isFinite(y)||!Double.isFinite(z)||!Float.isFinite(size)||size<=0)return false;
+-        return (x-cx)*fx+(y-cy)*fy+(z-cz)*fz>.08;
+-    }
++    public static boolean visibleSphere(double x,double y,double z,double radius){return dev.montana.fx.RenderSafety.sphere(x-cx,y-cy,z-cz,radius,fx,fy,fz,effectDistance);}
++    private static boolean visibleSprite(double x,double y,double z,float size){return Float.isFinite(size)&&size>0&&visibleSphere(x,y,z,size*1.5);}
+     public static void sprite(double x, double y, double z, float size, int color) {
+         if ((color >>> 24) < 2 || !visibleSprite(x,y,z,size)) return;
+         BufferBuilder b = glow();
