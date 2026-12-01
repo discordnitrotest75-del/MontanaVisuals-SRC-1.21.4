@@ -1,53 +1,40 @@
 package dev.montana.render;
 import com.mojang.blaze3d.systems.RenderSystem;
-import dev.montana.Montana;
 import dev.montana.modules.ThemeModule;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.render.*;
-import net.minecraft.client.texture.NativeImage;
-import net.minecraft.client.texture.NativeImageBackedTexture;
-import net.minecraft.util.Identifier;
-import java.nio.file.*;
-import java.io.*;
-/** Bundled Minecraft-style snowy village and an optional local custom PNG. */
+/**
+ * Menu wallpaper, always alive: the bundled snowfall video («Стандартные») or the user's own PNG/JPG/GIF, which drifts
+ * slowly. Weak settings get the light variant (half the video frames), never a frozen picture. Photos get an auto dark tint.
+ */
 public final class AnimatedWallpaper {
- private static final Identifier WINTER=Identifier.of("montana","textures/gui/winter.png");
- private static final Identifier CUSTOM=Identifier.of("montana","dynamic/custom_wallpaper");
- private static long checked,lastModified=Long.MIN_VALUE,lastSize=-1;private static boolean loaded;private static float customAspect=16f/9f;
+ public static final String STANDARD="Стандартные",CUSTOM_MODE="Свой файл";
+ private static final float LOOP=120f;
+ private static float clock;private static long last=System.nanoTime();
  private AnimatedWallpaper(){}
- private static boolean custom(){
-  long now=System.currentTimeMillis();if(now<checked)return loaded;checked=now+1000;
-  Path path=Montana.dir().resolve("wallpaper.png");
-  try{
-   if(!Files.isRegularFile(path)){if(loaded)MinecraftClient.getInstance().getTextureManager().destroyTexture(CUSTOM);loaded=false;lastModified=Long.MIN_VALUE;lastSize=-1;return false;}
-   long stamp=Files.getLastModifiedTime(path).toMillis(),size=Files.size(path);if(stamp==lastModified&&size==lastSize)return loaded;
-   lastModified=stamp;lastSize=size;
-   if(loaded){MinecraftClient.getInstance().getTextureManager().destroyTexture(CUSTOM);loaded=false;}
-   if(size>16L*1024*1024||size<24)throw new IOException("PNG must be under 16 MiB");
-   try(DataInputStream in=new DataInputStream(Files.newInputStream(path))){
-    if(in.readLong()!=0x89504e470d0a1a0aL||in.readInt()!=13||in.readInt()!=0x49484452)throw new IOException("Not a PNG");
-    int width=in.readInt(),height=in.readInt();if(width<1||height<1||width>4096||height>4096)throw new IOException("Image exceeds 4096x4096");
-   }
-   try(InputStream in=Files.newInputStream(path)){
-    NativeImage img=NativeImage.read(in);customAspect=(float)img.getWidth()/img.getHeight();
-    var texture=new NativeImageBackedTexture(img);MinecraftClient.getInstance().getTextureManager().registerTexture(CUSTOM,texture);texture.setFilter(true,false);loaded=true;
-   }
-  }catch(Exception ex){Montana.LOG.warn("Cannot load montana/wallpaper.png; using default wallpaper",ex);loaded=false;}
-  return loaded;
+ /** Seconds of wallpaper time: pauses while the window is unfocused, follows the speed setting, wraps seamlessly every LOOP. */
+ public static float clock(){
+  long now=System.nanoTime();float dt=Math.min(.1f,(now-last)/1e9f);last=now;
+  var t=ThemeModule.I;
+  if(MinecraftClient.getInstance().isWindowFocused())clock=(clock+dt*(t==null?1:t.wallpaperSpeed.f()))%LOOP;
+  return clock;
  }
+ private static boolean lite(){var t=ThemeModule.I;return t!=null&&!t.menuMotion();}
  public static boolean draw(DrawContext ctx,float w,float h){
   if(h<=0)return false;var theme=ThemeModule.I;
-  boolean own=theme!=null&&theme.wallpaper.is("Свои PNG")&&custom();
-  var shader=Shaders.LANDSCAPE;if(Shaders.program(shader)==null)return false;
+  float time=clock();
+  boolean own=theme!=null&&theme.wallpaper.is(CUSTOM_MODE)&&CustomWallpaper.ready();
+  int video=own?-1:VideoWallpaper.texture(time,lite());
+  if((!own&&video<0)||Shaders.program(Shaders.LANDSCAPE)==null)return false;
   RenderSystem.disableDepthTest();RenderSystem.disableCull();RenderSystem.disableBlend();
   try{
    var b=Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS,VertexFormats.POSITION_TEXTURE_COLOR);var m=ctx.getMatrices().peek().getPositionMatrix();
    b.vertex(m,0,0,0).texture(0,0).color(-1);b.vertex(m,0,h,0).texture(0,1).color(-1);b.vertex(m,w,h,0).texture(1,1).color(-1);b.vertex(m,w,0,0).texture(1,0).color(-1);
-   Identifier background=own?CUSTOM:WINTER;
-   boolean motion=theme!=null&&theme.wallpaperMotion.on();
-   RenderSystem.setShaderTexture(0,background);
-   var p=Shaders.use(shader);Shaders.set(p,"SceneParams",motion?Montana.time():0,w/h,own?customAspect:16f/9f,motion?1:0);
+   if(video>=0)RenderSystem.setShaderTexture(0,video);else CustomWallpaper.bind(time,true);
+   var p=Shaders.use(Shaders.LANDSCAPE);
+   Shaders.set(p,"SceneParams",time,w/h,video>=0?VideoWallpaper.aspect():CustomWallpaper.aspect(),video>=0?0:1);
+   Shaders.set(p,"TintParams",1,0,theme==null?0:theme.wallpaperBlur.f(),0);
    BufferRenderer.drawWithGlobalProgram(b.end());return true;
   }finally{RenderSystem.enableBlend();RenderSystem.defaultBlendFunc();RenderSystem.enableCull();RenderSystem.enableDepthTest();}
  }

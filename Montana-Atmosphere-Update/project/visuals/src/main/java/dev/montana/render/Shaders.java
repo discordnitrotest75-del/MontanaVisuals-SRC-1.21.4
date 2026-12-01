@@ -30,6 +30,7 @@ public final class Shaders {
     public static final ShaderProgramKey TARGET_SQUARE = key("target_square", VertexFormats.POSITION_TEXTURE_COLOR);
     public static final ShaderProgramKey LANDSCAPE = key("landscape", VertexFormats.POSITION_TEXTURE_COLOR);
     public static final ShaderProgramKey WALLPAPER = key("wallpaper", VertexFormats.POSITION_TEXTURE_COLOR);
+    public static final ShaderProgramKey ISLAND = key("island", VertexFormats.POSITION_TEXTURE_COLOR);
     public static final ShaderProgramKey LIQUID = key("liquid", VertexFormats.POSITION_TEXTURE_COLOR);
 
     private static final Vector4f V4 = new Vector4f();

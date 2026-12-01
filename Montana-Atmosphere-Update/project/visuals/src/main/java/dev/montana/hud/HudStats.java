@@ -23,11 +23,12 @@ public final class HudStats extends HudModule {
    lastReach=hit.getPos().distanceTo(mc.player.getEyePos()); reachTime=System.currentTimeMillis();
   }
  }
- @Override protected void draw(){var mc=MinecraftClient.getInstance();var p=mc.player;if(p==null)return;long now=System.currentTimeMillis();if(now>=nextRefresh){nextRefresh=now+100;cached=text(mc,p);cachedWidth=Font.MEDIUM.width(cached,14);}String value=cached;
- boolean minimal=ThemeModule.I!=null&&ThemeModule.I.hudStyle.is("Минимализм");w=cachedWidth+(minimal?8:32);h=minimal?20:32;
- if(!minimal){HudStyle.panel(0,0,w,h,9);R2D.circle(12,h/2,2.5f,Colors.accent());}
- Font.MEDIUM.drawMid(value,minimal?4:22,h/2,14,0xffeef4ff);
+ @Override protected void draw(){var mc=MinecraftClient.getInstance();var p=mc.player;if(p==null)return;long now=System.currentTimeMillis();if(now>=nextRefresh){nextRefresh=now+100;cached=text(mc,p);}
+  // Arcanic-style pill: icon, value, softer label (HudKit); bare in "Минимализм".
+  String v=cached;int cut=v.indexOf("  ");String label=cut>0?v.substring(0,cut):"",value=cut>0?v.substring(cut+2):v;
+  float[] s=HudKit.strip(java.util.List.of(new HudKit.Part(icon(),value,label.equals("CPS")||label.equals("Ping")?label:"")),fx);w=s[0];h=s[1];
  }
+ private String icon(){return switch(name){case "FPS"->"cpu";case "CPS"->"mouse";case "Ping"->"wifi";case "Clock"->"clock";case "Speed"->"gauge";case "Direction"->"compass";case "Server IP"->"signal";case "Memory"->"cpu";case "Reach"->"crosshair";case "Item Counter"->"box";case "Resource Pack"->"package";default->"activity";};}
  private String text(MinecraftClient mc,net.minecraft.client.network.ClientPlayerEntity p){return switch(name){
   case "FPS" -> dev.montana.modules.HighFps.fpsLabel(mc.getCurrentFps());
   case "CPS" -> "CPS  "+clicks(left)+" / "+clicks(right);

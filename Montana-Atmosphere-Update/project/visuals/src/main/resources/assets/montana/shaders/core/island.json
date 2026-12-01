@@ -1,0 +1,12 @@
+{"vertex":"montana:core/ptc","fragment":"montana:core/island","samplers":[],"uniforms":[
+{"name":"ModelViewMat","type":"matrix4x4","count":16,"values":[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]},
+{"name":"ProjMat","type":"matrix4x4","count":16,"values":[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]},
+{"name":"ColorModulator","type":"float","count":4,"values":[1,1,1,1]},
+{"name":"Main","type":"float","count":4,"values":[0,0,0,0]},
+{"name":"Left","type":"float","count":4,"values":[0,0,0,0]},
+{"name":"Right","type":"float","count":4,"values":[0,0,0,0]},
+{"name":"Radii","type":"float","count":4,"values":[0,0,0,0]},
+{"name":"Fill","type":"float","count":4,"values":[0,0,0,0.95]},
+{"name":"Glow","type":"float","count":4,"values":[1,1,1,0]},
+{"name":"Fx","type":"float","count":4,"values":[12,0.3,9,3]},
+{"name":"Sweep","type":"float","count":4,"values":[0,0.16,1,0]}]}

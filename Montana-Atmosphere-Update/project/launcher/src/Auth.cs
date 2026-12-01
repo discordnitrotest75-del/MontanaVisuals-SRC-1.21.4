@@ -241,11 +241,11 @@ namespace MontanaLauncher
         static void Reply(Stream ns, bool ok, string text)
         {
             string html = "<!doctype html><html><head><meta charset='utf-8'><title>Montana</title><style>" +
-                "body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:#0e1014;font-family:Segoe UI,sans-serif;color:#dde1e7}" +
-                ".c{background:#15181e;border:1px solid #232833;border-radius:18px;padding:42px 56px;text-align:center;box-shadow:0 20px 60px #0008}" +
-                ".l{font-size:13px;letter-spacing:4px;color:#2e8bff;font-weight:700}" +
-                "h1{margin:14px 0 8px;font-size:26px}p{margin:0;color:#8a92a0}" +
-                ".b{height:3px;margin-top:26px;border-radius:2px;background:linear-gradient(90deg,#2e8bff,#22d3ee)}</style></head><body><div class='c'>" +
+                "body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:#000000;font-family:Segoe UI,sans-serif;color:#f5f5f5}" +
+                ".c{background:#0a0a0a;border:1px solid #262626;border-radius:18px;padding:42px 56px;text-align:center;box-shadow:0 20px 60px #0008}" +
+                ".l{font-size:13px;letter-spacing:4px;color:#ffffff;font-weight:700}" +
+                "h1{margin:14px 0 8px;font-size:26px}p{margin:0;color:#808080}" +
+                ".b{height:3px;margin-top:26px;border-radius:2px;background:linear-gradient(90deg,#ffffff,#8c8c8c)}</style></head><body><div class='c'>" +
                 "<div class='l'>MONTANA</div><h1>" + (ok ? "Вход выполнен ✓" : "Вход не выполнен") + "</h1><p>" + System.Net.WebUtility.HtmlEncode(text) + "</p><div class='b'></div></div>" +
                 "<script>setTimeout(function(){window.close()},2500)</script></body></html>";
             byte[] body = Encoding.UTF8.GetBytes(html);

@@ -37,9 +37,8 @@ public final class ConfigManager {
         JsonObject root = new JsonObject();
         root.addProperty("version", Montana.VERSION);
         if(dev.montana.modules.ThemeModule.I!=null){
-            root.addProperty("menuWallpaperRevision",3);
+            root.addProperty("menuWallpaperRevision",6);
             root.addProperty("menuWallpaper",dev.montana.modules.ThemeModule.I.wallpaper.get());
-            root.addProperty("menuWallpaperMotion",dev.montana.modules.ThemeModule.I.wallpaperMotion.on());
         }
         JsonObject mods = new JsonObject();
         for (Module m : ModuleManager.all()) {
@@ -63,6 +62,13 @@ public final class ConfigManager {
         return root;
     }
 
+    /** Revision 6: only the bundled video ("Стандартные") and the user's own file are left; every older choice maps to one of them. */
+    private static void loadWallpaper(dev.montana.modules.ThemeModule theme, JsonElement e, int revision) {
+        if (e == null || !e.isJsonPrimitive()) return;
+        String v = e.getAsString();
+        theme.wallpaper.set(v.equals("Свои PNG") || v.equals("Свой файл") ? "Свой файл" : "Стандартные");
+    }
+
     private static boolean transientModule(Module m) { return m.name.equals("Zoom") || m.name.equals("Free Look"); }
 
     private static String key(Setting<?> s) { return (s.group != null ? s.group + "/" : "") + s.name; }
@@ -72,10 +78,9 @@ public final class ConfigManager {
         JsonObject mods = root.getAsJsonObject("modules");
         var theme=dev.montana.modules.ThemeModule.I;
         if(theme!=null){
-            if(root.has("menuWallpaper"))theme.wallpaper.load(root.get("menuWallpaper"));
-            else if(mods.has("Theme")){var legacy=mods.getAsJsonObject("Theme");if(legacy.has("settings")){var settings=legacy.getAsJsonObject("settings");if(settings.has("Фон меню"))theme.wallpaper.load(settings.get("Фон меню"));}}
-            if(root.has("menuWallpaperMotion"))theme.wallpaperMotion.load(root.get("menuWallpaperMotion"));
-            // Preserve the user-selected wallpaper and motion preference; no forced theme migration.
+            int revision=root.has("menuWallpaperRevision")?root.get("menuWallpaperRevision").getAsInt():0;
+            if(root.has("menuWallpaper"))loadWallpaper(theme,root.get("menuWallpaper"),revision);
+            else if(mods.has("Theme")){var legacy=mods.getAsJsonObject("Theme");if(legacy.has("settings")){var settings=legacy.getAsJsonObject("settings");if(settings.has("Фон меню"))loadWallpaper(theme,settings.get("Фон меню"),0);}}
         }
         for (Module m : ModuleManager.all()) {
             if (!mods.has(m.name)) continue;

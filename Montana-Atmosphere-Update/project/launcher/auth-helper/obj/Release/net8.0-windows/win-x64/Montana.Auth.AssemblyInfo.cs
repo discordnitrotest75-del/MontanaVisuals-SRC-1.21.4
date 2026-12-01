@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Montana.Auth")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ea24e30263ec6420fd15768eba2a85d52590e4e1")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+15dccb35fb8b094143ac113e5e4ee8b825678d1b")]
 [assembly: System.Reflection.AssemblyProductAttribute("Montana.Auth")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Montana.Auth")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -53,6 +53,8 @@ PASS Duplicate mod moved to backup
 PASS Same-size corrupted mod restored
 PASS Required Montana cannot be disabled
 PASS Minecraft-style snowy village background embedded
+PASS Glow button: 0,113 ms per paint
+PASS Fireflies: 0,146 ms/frame CPU, 42 on screen
 PASS Render activation and rejection
 PASS Native metadata cache hit
 PASS Missing native invalidates cache

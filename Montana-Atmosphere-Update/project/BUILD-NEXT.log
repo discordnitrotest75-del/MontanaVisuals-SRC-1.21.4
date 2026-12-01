@@ -1,12 +1,12 @@
 ﻿**********************
 Windows PowerShell transcript start
-Start time: 20261130201925
+Start time: 20261130233345
 Username: PC-ARSENIY\arsen
 RunAs User: PC-ARSENIY\arsen
 Configuration Name: 
 Machine: PC-ARSENIY (Microsoft Windows NT 10.0.26200.0)
 Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File C:\Users\arsen\Desktop\MontanaVisuals-SRC 1.21.4\Montana-Atmosphere-Update\project\BUILD-NEXT.ps1 -NoLaunch
-Process ID: 8116
+Process ID: 25524
 PSVersion: 5.1.26100.10068
 PSEdition: Desktop
 PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10068
@@ -20,7 +20,7 @@ SerializationVersion: 1.1.0.1
 PASS dependency-free checks=8424
 PASS atmosphere/artwork checks=30018
 PASS revision checks=125055
-PASS syntax-only Java 21 parsing files=213
+PASS syntax-only Java 21 parsing files=224
 PASS winter-world checks=652426; world coordinates, monotonic reveal, finite timing
 PASS combat revision checks=413228; currency meshes and radial targets
 PASS final audit checks=5267; config bounds, render math, pooled poses, bounded diagnostics
@@ -44,7 +44,7 @@ PASS native launcher/verifier gate checks=46; ephemeral signer only
 For more on this, please refer to https://docs.gradle.org/8.12.1/userguide/command_line_interface.html#sec:command_line_
 warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 21s
+BUILD SUCCESSFUL in 23s
 6 actionable tasks: 6 executed
 Визуалы собраны. Теперь собираю лаунчер и Microsoft-модуль...
 Montana Launcher 1.6.13-key-winter - сборка и локальная проверка
@@ -60,5 +60,5 @@ Montana Launcher 1.6.13-key-winter - сборка и локальная пров
 Нужна игровая проверка: метель, 4 неба, экранные блики, Discord, F2/буфер, леденец, косметика, танцы, Microsoft-вход.
 **********************
 Windows PowerShell transcript end
-End time: 20261130202000
+End time: 20261130233425
 **********************

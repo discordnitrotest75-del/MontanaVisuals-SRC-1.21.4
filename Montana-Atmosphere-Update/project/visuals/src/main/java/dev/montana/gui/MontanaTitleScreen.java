@@ -1,9 +1,6 @@
 package dev.montana.gui;
 
-import dev.montana.Montana;
 import dev.montana.core.ConfigManager;
-import dev.montana.core.ModuleManager;
-import dev.montana.hud.MediaHud;
 import dev.montana.render.*;
 import dev.montana.modules.ThemeModule;
 import net.minecraft.client.gui.DrawContext;
@@ -13,87 +10,81 @@ import net.minecraft.client.gui.screen.multiplayer.MultiplayerScreen;
 import net.minecraft.client.gui.screen.multiplayer.MultiplayerWarningScreen;
 import net.minecraft.client.gui.screen.option.OptionsScreen;
 import org.lwjgl.glfw.GLFW;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-import java.util.Locale;
 
-/** Unlocked menu: date, clock, weather, media pill and a row of round glass buttons over the winter wallpaper. */
+/** Unlocked menu: Dynamic Island on top, date and clock, a row of rounded-square buttons, Settings at the top right. */
 public final class MontanaTitleScreen extends TitleScreen {
- private static final Locale RU=Locale.forLanguageTag("ru");
- private static final DateTimeFormatter DATE_FORMAT=DateTimeFormatter.ofPattern("EEEE, d MMMM",RU),CLOCK_FORMAT=DateTimeFormatter.ofPattern("HH:mm");
- private static final String[] LABELS={"Одиночная","Сетевая","Настройки","Выход"};
+ private static final String[] LABELS={"single","multi","options","quit"};
  private static final String[] ICONS={"box","users","settings","x"};
- private final float[] hover=new float[LABELS.length];
- private int selected=-1,hovered=-1;private float entrance,weatherY,rowY,size,gap,rowX,wallX,wallY;private boolean playedOpen,editingCity;private String cityInput="";
- @Override protected void init(){if(!playedOpen){playedOpen=true;}}
+ private static final float TOP_BUTTON=34;
+ private final MenuSurface[] buttons={new MenuSurface(),new MenuSurface(),new MenuSurface(),new MenuSurface()};
+ private final MenuIsland island=new MenuIsland();
+ private final MenuSurface gearButton=new MenuSurface();
+ private int selected=-1,hovered=-1,shownLang=-1;
+ private float entrance,rowY,size,gap,rowX,gearX,topY=14,textFade=1;
+ @Override protected void init(){}// keep vanilla title widgets out of the custom menu
  private boolean disabled(int i){return i==1&&!client.isMultiplayerEnabled();}
  @Override public void render(DrawContext ctx,int mouseX,int mouseY,float delta){
   R2D.uiScale=1;R2D.begin(ctx);
   try{
    float w=R2D.width(),h=R2D.height(),mx=R2D.mx(mouseX),my=R2D.my(mouseY);
-   if(!AnimatedWallpaper.draw(ctx,w,h))R2D.rect(0,0,w,h,0,0xff0e1420);
+   if(!AnimatedWallpaper.draw(ctx,w,h))R2D.rect(0,0,w,h,0,0xff0a0a0c);
    entrance=Anim.to(entrance,1,6);float e=Anim.easeOutCubic(entrance);
-   R2D.rect(0,0,w,h,0,Colors.withAlphaF(0x05080f,.25f+.20f*e));
-   if(dev.montana.modules.ThemeModule.I==null||dev.montana.modules.ThemeModule.I.menuSnow.on())MenuSnow.draw(w,h,1);
+   R2D.rect(0,0,w,h,0,Colors.withAlphaF(0x050506,.25f+.20f*e));
+   if(ThemeModule.I==null||ThemeModule.I.menuSnow.on())MenuSnow.draw(w,h,1);
+   int lang=MenuText.lang();if(shownLang!=lang){if(shownLang>=0)textFade=0;shownLang=lang;}
+   textFade=Anim.to(textFade,1,9);
    R2D.alpha=e;
-   // Media pill (only when something is playing).
-   var media=ModuleManager.get(MediaHud.class);var track=media==null?null:media.musicInfo();
-   if(track!=null){float pw=Math.min(280,w-40),px=(w-pw)/2,py=18;glass(px,py,pw,40,20);Icons.draw("music",px+22,py+20,14,0xffffffff);
-    Font.SEMIBOLD.drawMid(Font.SEMIBOLD.trim(track.title(),12,pw-56),px+40,py+14,12,0xffffffff);Font.MEDIUM.drawMid(Font.MEDIUM.trim(track.artist(),10,pw-56),px+40,py+28,10,0xb3ffffff);}
-   var now=LocalDateTime.now();String date=now.format(DATE_FORMAT);date=date.substring(0,1).toUpperCase(RU)+date.substring(1);
-   float top=h*.20f+(1-e)*16;
-   Font.MEDIUM.drawMidCentered(date,w/2,top,17,0xe6ffffff);
-   Font.ROUNDED.drawMidCentered(now.format(CLOCK_FORMAT),w/2,top+Math.min(58,h*.12f),Math.min(92,h*.19f),0xf5ffffff);
-   weatherY=top+Math.min(58,h*.12f)+Math.min(58,h*.12f);
-   String city=ThemeModule.I==null?"":ThemeModule.I.weatherCity.get();
-   String weather=editingCity?"Город: "+cityInput+"_   Enter — сохранить":LockWeather.display(city);
-   float ww=Math.min(320,Font.MEDIUM.width(weather,12)+34);glass(w/2-ww/2,weatherY-13,ww,26,13);
-   Icons.draw("cloud",w/2-ww/2+15,weatherY,11,0xffffffff);Font.MEDIUM.drawMidCentered(Font.MEDIUM.trim(weather,12,ww-40),w/2+6,weatherY,12,0xf0ffffff);
-   // Round buttons.
+   island.draw(w,mx,my);
+   var now=MenuText.now();float top=h*.22f+(1-e)*16;
+   R2D.alpha=e*(.35f+.65f*textFade);
+   Font.MEDIUM.drawMidCentered(MenuText.date(now),w/2,top,17,0xe6ffffff);
+   R2D.alpha=e;
+   clock(MenuText.clock(now),w/2,top+Math.min(58,h*.12f),Math.min(92,h*.19f));
    int count=LABELS.length;
-   size=Math.min(54,w/9);gap=Math.min(30,size*.55f);float total=count*size+(count-1)*gap;rowX=(w-total)/2;rowY=Math.max(weatherY+48,h*.66f);
-   int nowHovered=-1,slot=0;
-   for(int i=0;i<LABELS.length;i++){
-    float x=rowX+slot++*(size+gap),cx=x+size/2,cy=rowY+size/2;boolean in=(mx-cx)*(mx-cx)+(my-cy)*(my-cy)<=size*size/4,off=disabled(i);
-    if(in&&!off)nowHovered=i;hover[i]=Anim.to(hover[i],(in||selected==i)&&!off?1:0,12);
-    float grow=hover[i]*3;
-    glass(x-grow/2,rowY-grow/2,size+grow,size+grow,(size+grow)/2);
-    if(hover[i]>0.01f)R2D.circle(cx,cy,(size+grow)/2,Colors.withAlphaF(0xffffff,.16f*hover[i]));
+   size=Math.min(54,w/9);gap=Math.min(30,size*.55f);float total=count*size+(count-1)*gap;rowX=(w-total)/2;rowY=Math.max(top+Math.min(116,h*.24f)+40,h*.62f);
+   int nowHovered=-1;
+   for(int i=0;i<count;i++){
+    float x=rowX+i*(size+gap),cx=x+size/2,cy=rowY+size/2;boolean off=disabled(i);
+    boolean in=buttons[i].draw(x,rowY,size,size,size*.28f,selected==i&&!off?cx:mx,selected==i&&!off?cy:my,off);
+    if(in&&inside(mx,my,x,rowY,size,size))nowHovered=i;float glow=buttons[i].hover();
     Icons.draw(ICONS[i],cx,cy,size*.36f,off?0x80ffffff:0xffffffff);
-    Font.MEDIUM.drawMidCentered(LABELS[i],cx,rowY+size+14,11,off?0x80ffffff:Colors.withAlphaF(0xffffff,.78f+.22f*hover[i]));
+    R2D.alpha=e*(.35f+.65f*textFade);
+    Font.MEDIUM.drawMidCentered(MenuText.t(LABELS[i]),cx,rowY+size+14,11,off?0x80ffffff:Colors.withAlphaF(0xffffff,.78f+.22f*glow));
+    R2D.alpha=e;
    }
    if(nowHovered!=hovered){if(nowHovered>=0)dev.montana.util.Sounds.play("ui_hover",1f);hovered=nowHovered;}
-   // Custom wallpaper shortcut (top-right) and version.
-   wallX=w-44;wallY=14;glass(wallX,wallY,30,30,15);Icons.draw("image",wallX+15,wallY+15,12,inside(mx,my,wallX,wallY,30,30)?0xffffffff:0xbfffffff);
+   gearX=w-14-TOP_BUTTON;
+   boolean overGear=gearButton.draw(gearX,topY,TOP_BUTTON,TOP_BUTTON,10,mx,my,false);
+   Icons.draw("settings",gearX+TOP_BUTTON/2,topY+TOP_BUTTON/2,14,overGear?0xffffffff:0xd9ffffff);
    boolean socialHover=inside(mx,my,12,h-28,188,24);Icons.draw("navigation",23,h-16,12,socialHover?0xffffffff:0xaaffffff);
    Font.MEDIUM.drawMid("t.me/montanavisuals",35,h-16,10,socialHover?0xffffffff:0xaaffffff);
-   Font.MEDIUM.drawMidRight("Montana "+Montana.VERSION,w-14,h-12,9,0x80ffffff);
    R2D.alpha=1;
   }finally{R2D.end();}
  }
- private static void glass(float x,float y,float w,float h,float r){
-  if(ThemeModule.I!=null&&ThemeModule.I.needsHudBlur()){Blur.capture();R2D.glass(x,y,w,h,r,0x40ffffff,4,.30f);}
-  else R2D.rect(x,y,w,h,r,0x33ffffff);
-  R2D.outline(x,y,w,h,r,1,0x2effffff);
+ /** The big clock in the chosen font; with "Свечение часов" it gets a soft breathing glow. */
+ static void clock(String text,float cx,float cy,float size){
+  var t=ThemeModule.I;Font f=MenuText.font(t==null?"Rounded":t.clockFont.get());
+  if(t!=null&&t.clockGlow.on()){float b=.5f+.5f*(float)Math.sin(System.nanoTime()/1.4e9);f.drawMidGlow(text,cx-f.width(text,size)/2,cy,size,0xf5ffffff,(.14f+.1f*b)*t.glowStrength.f());}
+  else f.drawMidCentered(text,cx,cy,size,0xf5ffffff);
  }
  private static boolean inside(float mx,float my,float x,float y,float w,float h){return mx>=x&&my>=y&&mx<x+w&&my<y+h;}
- private int buttonAt(float mx,float my){int slot=0;for(int i=0;i<LABELS.length;i++){float cx=rowX+slot++*(size+gap)+size/2,cy=rowY+size/2;if((mx-cx)*(mx-cx)+(my-cy)*(my-cy)<=size*size/4)return i;}return -1;}
+ private int buttonAt(float mx,float my){for(int i=0;i<LABELS.length;i++)if(inside(mx,my,rowX+i*(size+gap),rowY,size,size))return i;return -1;}
  @Override public boolean mouseClicked(double x,double y,int button){
   if(button!=0)return false;float px=R2D.mx(x),py=R2D.my(y);
+  if(island.editing!=null&&!island.contains(px,py))island.editing=null;
   if(inside(px,py,12,R2D.height()-28,188,24)){dev.montana.util.SocialLinks.openTelegram();return true;}
-  if(inside(px,py,wallX,wallY,30,30)){
-   client.setScreen(new WallpaperScreen(this));return true;
-  }
-  if(Math.abs(py-weatherY)<14&&Math.abs(px-R2D.width()/2)<160){editingCity=true;cityInput=ThemeModule.I==null?"":ThemeModule.I.weatherCity.get();return true;}
+  if(inside(px,py,gearX,topY,TOP_BUTTON,TOP_BUTTON)){gearButton.pressed();dev.montana.util.Sounds.play("ui_open",1f);client.setScreen(new MenuSettingsScreen(this));return true;}
+  if(island.contains(px,py)){island.editing=ThemeModule.I==null?"":ThemeModule.I.weatherCity.get();return true;}
   int i=buttonAt(px,py);if(i>=0){selected=i;activate(i);return true;}
   return false;
  }
- @Override public boolean charTyped(char c,int mods){if(editingCity){if(!Character.isISOControl(c)&&cityInput.length()<80)cityInput+=c;return true;}return false;}
+ @Override public boolean charTyped(char c,int mods){if(island.editing!=null){if(!Character.isISOControl(c)&&island.editing.length()<80)island.editing+=c;return true;}return false;}
  @Override public boolean keyPressed(int key,int scan,int modifiers){
-  if(editingCity){
-   if(key==GLFW.GLFW_KEY_BACKSPACE&&!cityInput.isEmpty())cityInput=cityInput.substring(0,cityInput.length()-1);
-   else if(key==GLFW.GLFW_KEY_ESCAPE)editingCity=false;
-   else if(key==GLFW.GLFW_KEY_ENTER||key==GLFW.GLFW_KEY_KP_ENTER){if(ThemeModule.I!=null){ThemeModule.I.weatherCity.set(cityInput.trim());ConfigManager.saveState();}LockWeather.invalidate();editingCity=false;}
+  if(island.editing!=null){
+   String text=island.editing;
+   if(key==GLFW.GLFW_KEY_BACKSPACE&&!text.isEmpty())island.editing=text.substring(0,text.length()-1);
+   else if(key==GLFW.GLFW_KEY_ESCAPE)island.editing=null;
+   else if(key==GLFW.GLFW_KEY_ENTER||key==GLFW.GLFW_KEY_KP_ENTER){if(ThemeModule.I!=null){ThemeModule.I.weatherCity.set(text.trim());ConfigManager.saveState();}LockWeather.invalidate();island.editing=null;}
    return true;
   }
   if(key==GLFW.GLFW_KEY_RIGHT||key==GLFW.GLFW_KEY_TAB){step(1);return true;}

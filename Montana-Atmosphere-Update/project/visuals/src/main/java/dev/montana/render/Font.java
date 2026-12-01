@@ -26,15 +26,21 @@ public final class Font {
     public static final Font SEMIBOLD = new Font("semibold");
     public static final Font BOLD = new Font("bold");
     public static final Font ROUNDED = new Font("rounded");
+    /** Display fonts for the menu clock and Hello (OFL, only digits and greeting letters baked). */
+    public static final Font UNBOUNDED = new Font("unbounded"), CAVEAT = new Font("caveat"), PACIFICO = new Font("pacifico"), PIXEL = new Font("pixel"), MONO = new Font("mono");
+    /** Kana/kanji baked for the menu texts only (Noto Sans JP, OFL); every font falls back to it for U+3000 and above. */
+    private static final Font JP = new Font("jp", 0xA000);
 
     private final String name;
     private final Identifier tex;
     private boolean loaded, failed;
     private float em = 64, ascent, capHeight, atlasW, atlasH, glyphSpread;
-    private final float[][] glyphs = new float[0x2800][]; // x,y,w,h,ox,oy,adv
+    private final float[][] glyphs; // x,y,w,h,ox,oy,adv
 
-    private Font(String name) {
+    private Font(String name) { this(name, 0x2800); }
+    private Font(String name, int range) {
         this.name = name;
+        this.glyphs = new float[range][];
         this.tex = Identifier.of("montana", "textures/font/" + name + ".png");
     }
 
@@ -76,9 +82,24 @@ public final class Font {
         return g != null ? g : glyphs['?'];
     }
 
+    private static boolean hasForeign(String s) { for (int i = 0; i < s.length(); i++) if (s.charAt(i) >= 0x3000) return true; return false; }
+
+    /** Splits s into runs; U+3000+ runs use the JP atlas. Returns the advance. */
+    private float runs(String s, float x, float y, float size, int color, float bold, float glow, float glowSize, boolean draw) {
+        float cx = x;
+        for (int i = 0, j; i < s.length(); i = j) {
+            boolean f = s.charAt(i) >= 0x3000;
+            for (j = i + 1; j < s.length() && (s.charAt(j) >= 0x3000) == f; j++);
+            Font font = f ? JP : this; String run = s.substring(i, j);
+            cx += draw ? font.draw(run, cx, y, size, color, bold, glow, glowSize) : font.width(run, size);
+        }
+        return cx - x;
+    }
+
     public float width(String s, float size) {
         ensure();
         if (!loaded || s == null) return 0;
+        if (this != JP && hasForeign(s)) return runs(s, 0, 0, size, 0, 0, 0, 0, false);
         float k = size / em, w = 0;
         for (int i = 0; i < s.length(); i++) {
             float[] g = glyph(s.charAt(i));
@@ -96,6 +117,7 @@ public final class Font {
     public float draw(String s, float x, float y, float size, int color, float bold, float glow, float glowSize) {
         ensure();
         if (!loaded || s == null || s.isEmpty()) return 0;
+        if (this != JP && hasForeign(s)) return runs(s, x, y, size, color, bold, glow, glowSize, true);
         color = R2D.mul(color);
         if ((color >>> 24) < 3) return width(s, size);
         R2D.flushVanilla();

@@ -3,6 +3,7 @@ import dev.montana.core.*;
 import dev.montana.core.Module;
 import dev.montana.hud.HudModule;
 import dev.montana.hud.HudStyle;
+import dev.montana.hud.HudKit;
 import dev.montana.hud.DynamicIsland;
 import dev.montana.hud.Cooldowns;
 import dev.montana.render.*;
@@ -77,10 +78,10 @@ public final class Modules {
   ModuleManager.register(new Cooldowns());
   ModuleManager.register(new EffectNotify());
   ModuleManager.register(new ArmorAlert());
-  for(String name:new String[]{"Coordinates","Armor HUD","Potions","Inventory HUD","Keystrokes","Saturation","Low HP","Totem Bar","Keybinds"}) ModuleManager.register(new Widget(name));
+  for(String name:new String[]{"Watermark","Coordinates","Armor HUD","Potions","Inventory HUD","Keystrokes","Saturation","Low HP","Totem Bar","Keybinds"}) ModuleManager.register(new Widget(name));
   ModuleManager.register(new dev.montana.hud.HudIndicators());
   for(String name:dev.montana.hud.HudIndicators.NAMES) ModuleManager.register(new dev.montana.hud.HudStats(name));
-  for(String n:new String[]{"Coordinates"})ModuleManager.get(n).setEnabledSilent(true);
+  for(String n:new String[]{"Coordinates","Watermark"})ModuleManager.get(n).setEnabledSilent(true);
  }
  static class Widget extends HudModule {
   private final dev.montana.core.BoolSetting cpsShow;
@@ -141,55 +142,72 @@ public final class Modules {
    float a=keyBox("space",0,sy,full,spaceH,o.jumpKey.isPressed(),false);
    R2D.rect(full/2-16,sy+spaceH/2-1.25f,32,2.5f,1.25f,Colors.lerp(0xc8e9edf3,0xff101318,a));
   }
-  private boolean drawMinimal(MinecraftClient mc,net.minecraft.client.network.ClientPlayerEntity p){
-   switch(name){
-    case "Keystrokes" -> {keystrokes(mc);return true;}
-    case "Armor HUD" -> {w=144;h=30;int i=0;for(var st:p.getArmorItems()){if(!st.isEmpty())R2D.item(st,(i++)*35,2,25);}return true;}
-    case "Inventory HUD" -> {w=198;h=66;for(int i=0;i<27;i++)R2D.item(p.getInventory().getStack(i+9),(i%9)*22,(i/9)*22,19);return true;}
-    case "Potions" -> {var effects=p.getStatusEffects();w=180;h=Math.max(20,effects.size()*20);int i=0;for(var e:effects){float y=10+20*i++;int seconds=Math.max(0,e.getDuration()/20);String t=e.getDuration()<0?"∞":String.format(java.util.Locale.ROOT,"%d:%02d",seconds/60,seconds%60);int col=0xff000000|e.getEffectType().value().getColor();Icons.draw("sparkles",8,y,11,col);Font.MEDIUM.drawMid(Font.MEDIUM.trim(e.getEffectType().value().getName().getString()+" "+(e.getAmplifier()+1),12,125),18,y,12,0xffeef4ff);Font.MEDIUM.drawMidRight(t,w,y,11,0xffc5cddd);}return true;}
-    case "Keybinds" -> {var bound=boundModules();w=160;h=Math.max(20,bound.size()*19);int i=0;for(var m:bound){float y=10+19*i++;Font.MEDIUM.drawMid(m.name,0,y,12,m.isEnabled()?0xffeef4ff:0xffaab5c5);int k=m.bind.get();String label=k<0?"Mouse "+(-100-k+1):org.lwjgl.glfw.GLFW.glfwGetKeyName(k,0);if(label==null)label="Key "+k;Font.MEDIUM.drawMidRight(label.toUpperCase(java.util.Locale.ROOT),w,y,11,0xffc5cddd);}return true;}
-    case "Coordinates","Saturation","Low HP","Totem Bar" -> {String value=switch(name){case "Coordinates"->String.format(java.util.Locale.ROOT,"XYZ  %d  %d  %d",p.getBlockX(),p.getBlockY(),p.getBlockZ());case "Saturation"->String.format(java.util.Locale.ROOT,"Saturation  %.1f",p.getHungerManager().getSaturationLevel());case "Low HP"->String.format(java.util.Locale.ROOT,"Здоровье  %.1f / %.1f",p.getHealth(),p.getMaxHealth());default->{yield "Totems  "+totems(p);}};w=Font.MEDIUM.width(value,14)+6;h=20;Font.MEDIUM.drawMid(value,3,10,14,0xffeef4ff);return true;}
-    default -> {return false;}
+  // Arcanic-format panels (HudKit): list panels for effects and binds, pill strips for the one-line readouts.
+  private final HudKit.ListState listState=new HudKit.ListState();
+  private final Map<String,Integer> fullDuration=new HashMap<>();
+  private static final String[] ROMAN={"I","II","III","IV","V","VI","VII","VIII","IX","X"};
+  private static boolean editing(){return MinecraftClient.getInstance().currentScreen instanceof dev.montana.gui.ClickGui gui&&gui.hudEditor();}
+  private void size(float[] s){w=s[0];h=s[1];}
+  private List<HudKit.Item> effects(net.minecraft.client.network.ClientPlayerEntity p){
+   var out=new ArrayList<HudKit.Item>();var seen=new HashSet<String>();
+   var list=new ArrayList<>(p.getStatusEffects());
+   list.sort((a,b)->Boolean.compare(!a.getEffectType().value().isBeneficial(),!b.getEffectType().value().isBeneficial()));
+   for(var e:list){
+    String key=e.getEffectType().getIdAsString();seen.add(key);int ticks=e.getDuration();
+    int full=Math.max(fullDuration.getOrDefault(key,0),ticks);fullDuration.put(key,full);
+    String name=e.getEffectType().value().getName().getString()+(e.getAmplifier()>0?" "+(e.getAmplifier()<ROMAN.length?ROMAN[e.getAmplifier()]:String.valueOf(e.getAmplifier()+1)):"");
+    boolean inf=e.isInfinite();
+    out.add(new HudKit.Item(key,null,e.getEffectType(),name,inf?"∞":HudKit.clock(ticks/20),HudKit.TIMER_RING,inf?1:ticks/(float)Math.max(1,full),inf?-1:ticks/20f,false,e.getEffectType().value().isBeneficial()?"Положительные":"Отрицательные"));
    }
+   fullDuration.keySet().retainAll(seen);
+   if(out.isEmpty()&&editing())out.add(new HudKit.Item("sample",null,net.minecraft.entity.effect.StatusEffects.SPEED,"Скорость II","1:30",HudKit.TIMER_RING,.6f,90,false,null));
+   return out;
   }
+  private List<HudKit.Item> binds(){
+   var out=new ArrayList<HudKit.Item>();
+   for(var m:boundModules())out.add(new HudKit.Item(m.name,null,null,m.name,dev.montana.gui.ClickGui.keyName(m.bind.get()),HudKit.TIMER_NONE,0,-1,!m.isEnabled(),null));
+   if(out.isEmpty()&&editing())out.add(new HudKit.Item("sample",null,null,"Zoom","C",HudKit.TIMER_NONE,0,-1,false,null));
+   return out;
+  }
+  private static String direction(net.minecraft.client.network.ClientPlayerEntity p){return switch(p.getHorizontalFacing()){case NORTH->"С";case SOUTH->"Ю";case EAST->"В";default->"З";};}
   protected void draw(){
    var mc=MinecraftClient.getInstance();var p=mc.player;if(p==null)return;
-   boolean minimal=ThemeModule.I!=null&&ThemeModule.I.hudStyle.is("Минимализм");
-   if(minimal && drawMinimal(mc,p)) return;
-   if(name.equals("Keystrokes")){keystrokes(mc);return;}
-   if(name.equals("Potions")){
-    var effects=p.getStatusEffects();if(effects.isEmpty() && !(mc.currentScreen instanceof dev.montana.gui.ClickGui gui && gui.hudEditor()))return;w=220;h=44+Math.max(1,effects.size())*26;HudStyle.panel(0,0,w,h,10);header("Эффекты","droplet");int row=0;
-    for(var e:effects){int col=0xff000000|e.getEffectType().value().getColor(),ticks=e.getDuration(),seconds=Math.max(0,ticks/20);String t=ticks<0?"∞":String.format(java.util.Locale.ROOT,"%d:%02d",seconds/60,seconds%60);float yy=43+(row++)*26;R2D.rect(10,yy,200,22,5,0x661c2430);R2D.rect(10,yy+3,2,16,1,col);Icons.draw("sparkles",21,yy+11,11,col);String label=e.getEffectType().value().getName().getString()+" "+(e.getAmplifier()+1);Font.MEDIUM.drawMid(Font.MEDIUM.trim(label,12,134),31,yy+11,12,0xffe8f0fa);Font.MEDIUM.drawMidRight(t,201,yy+11,11,0xff97abc1);}
-    if(effects.isEmpty())Font.MEDIUM.drawMid("Нет активных эффектов",12,55,12,0xff8597a9);return;
+   HudStyle.upgradeOnce();
+   float sx=fx;
+   switch(name){
+    case "Keystrokes" -> keystrokes(mc);
+    case "Potions" -> size(HudKit.list(listState,"flask-conical","Эффекты",effects(p),0,sx));
+    case "Keybinds" -> size(HudKit.list(listState,"keyboard","Бинды",binds(),0,sx));
+    case "Coordinates" -> {var parts=new ArrayList<HudKit.Part>();boolean hidden=StreamerMode.hideName();
+     parts.add(new HudKit.Part("navigation",hidden?"••• ••• •••":p.getBlockX()+" "+p.getBlockY()+" "+p.getBlockZ(),direction(p)));
+     parts.add(new HudKit.Part("gauge",String.format(java.util.Locale.ROOT,"%.1f",Math.hypot(p.getX()-p.prevX,p.getZ()-p.prevZ)*20),"бл/с"));
+     size(HudKit.strip(parts,sx));}
+    case "Watermark" -> {var parts=new ArrayList<HudKit.Part>();int ping=-1;
+     if(mc.getNetworkHandler()!=null&&!mc.isInSingleplayer()){var entry=mc.getNetworkHandler().getPlayerListEntry(p.getUuid());if(entry!=null)ping=entry.getLatency();}
+     parts.add(new HudKit.Part("M","Montana",""));
+     parts.add(new HudKit.Part("cpu",String.valueOf(mc.getCurrentFps()),"FPS"));
+     if(ping>=0)parts.add(new HudKit.Part("wifi",String.valueOf(ping),"мс"));
+     parts.add(new HudKit.Part("clock",java.time.LocalTime.now().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm")),""));
+     size(HudKit.strip(parts,sx));}
+    case "Saturation" -> size(HudKit.strip(List.of(new HudKit.Part("apple",String.format(java.util.Locale.ROOT,"%.1f",p.getHungerManager().getSaturationLevel()),"насыщ.")),sx));
+    case "Low HP" -> size(HudKit.strip(List.of(new HudKit.Part("heart",String.format(java.util.Locale.ROOT,"%.1f",p.getHealth()),"/ "+Math.round(p.getMaxHealth()))),sx));
+    case "Totem Bar" -> size(HudKit.strip(List.of(new HudKit.Part("shield-check",String.valueOf(totems(p)),"тотемы")),sx));
+    case "Armor HUD" -> {
+     boolean anyArmor=false;for(var stack:p.getArmorItems())if(!stack.isEmpty())anyArmor=true;if(!anyArmor&&!editing())return;
+     w=4*36+12;h=50;HudKit.panel(0,0,w,h,HudKit.RADIUS);int i=0;
+     for(var st:p.getArmorItems()){float xx=6+(i++)*36;if(HudKit.plates())R2D.rect(xx,5,32,40,6,0x0dffffff);
+      if(!st.isEmpty()){R2D.item(st,xx+7,8,18);if(st.isDamageable()){float k=(st.getMaxDamage()-st.getDamage())/(float)st.getMaxDamage();R2D.rect(xx+5,36,22,3,1.5f,0x26ffffff);R2D.rect(xx+5,36,22*k,3,1.5f,k<.2f?0xffff5a64:0xffffffff);Font.SEMIBOLD.drawMidCentered(Math.round(k*100)+"",xx+16,30.5f,7.5f,0xb3ffffff);}}
+      else Icons.draw("shield",xx+16,22,11,0x40ffffff);}
+     HudKit.glare(0,0,w,h,HudKit.RADIUS,sx);}
+    case "Inventory HUD" -> {
+     boolean minimal=!HudKit.plates();
+     if(minimal){w=198;h=66;for(int i=0;i<27;i++)R2D.item(p.getInventory().getStack(i+9),(i%9)*22,(i/9)*22,19);return;}
+     w=9*24+COLW+8;h=3*24+12;HudKit.panel(0,0,w,h,HudKit.RADIUS);HudKit.iconColumn("box",HudKit.COL,h);
+     for(int i=0;i<27;i++){float xx=COLW+(i%9)*24, yy=6+(i/9)*24;R2D.rect(xx,yy,22,22,5,0x0dffffff);R2D.item(p.getInventory().getStack(i+9),xx+1.5f,yy+1.5f,19);}
+     HudKit.glare(0,0,w,h,HudKit.RADIUS,sx);}
+    default -> size(HudKit.strip(List.of(new HudKit.Part("activity",name,"")),sx));
    }
-   if(name.equals("Keybinds")){
-    var bound=boundModules();w=200;h=44+Math.max(1,bound.size())*23;HudStyle.panel(0,0,w,h,10);header("Keybinds","keyboard");int row=0;
-    for(var m:bound){float yy=47+(row++)*23;Font.MEDIUM.drawMid(m.name,12,yy+5,12,m.isEnabled()?0xffeaf4ff:0xff8192a3);int k=m.bind.get();String keyName=k<0?"Mouse "+(-100-k+1):org.lwjgl.glfw.GLFW.glfwGetKeyName(k,0);if(keyName==null)keyName="Key "+k;Font.MEDIUM.drawMidRight(keyName.toUpperCase(java.util.Locale.ROOT),w-12,yy+5,11,0xffaac4df);}
-    if(bound.isEmpty())Font.MEDIUM.drawMid("Нет назначенных клавиш",12,55,12,0xff8597a9);return;
-   }
-   if(name.equals("Armor HUD")){
-    boolean anyArmor=false;for(var stack:p.getArmorItems())if(!stack.isEmpty())anyArmor=true;if(!anyArmor && !(mc.currentScreen instanceof dev.montana.gui.ClickGui gui && gui.hudEditor()))return;w=214;h=104;HudStyle.panel(0,0,w,h,10);header("Броня","shield");int i=0;
-    for(var st:p.getArmorItems()){float xx=12+(i++)*49;R2D.rect(xx,42,43,45,6,0x661c2430);if(!st.isEmpty()){R2D.item(st,xx+11,44,21);String val=st.isDamageable()?Math.max(0,Math.round(100f*(st.getMaxDamage()-st.getDamage())/st.getMaxDamage()))+"%":"—";Font.MEDIUM.drawMidCentered(val,xx+21.5f,78,10,0xffa9c2da);}else Font.MEDIUM.drawMidCentered("—",xx+21.5f,65,12,0xff506174);}
-    return;
-   }
-   if(name.equals("Inventory HUD")){
-    w=240;h=122;HudStyle.panel(0,0,w,h,10);header("Инвентарь","box");for(int i=0;i<27;i++){float xx=12+(i%9)*24, yy=42+(i/9)*24;R2D.rect(xx,yy,22,22,4,0x661c2430);R2D.item(p.getInventory().getStack(i+9),xx+1.5f,yy+1.5f,19);}return;
-   }
-   if(name.equals("Watermark")){
-    int ping=-1;if(mc.getNetworkHandler()!=null){var entry=mc.getNetworkHandler().getPlayerListEntry(p.getUuid());if(entry!=null)ping=entry.getLatency();}
-    String fps=HighFps.fpsLabel(mc.getCurrentFps()),latency=ping>=0?ping+" ms":"— ms";
-    w=238;h=34;R2D.rect(0,0,w,h,17,0xd91b1b25);R2D.outline(0,0,w,h,17,1,0x3affffff);PixelLogo.draw(11,11,12,Colors.accent());Font.SEMIBOLD.drawMid("MONTANA",29,17,11,0xfff5f2fb);
-    R2D.rect(100,8,1,18,0,0x48ffffff);Font.MEDIUM.drawMid(fps,109,17,11,0xffe7e4ef);R2D.rect(165,8,1,18,0,0x48ffffff);Font.MEDIUM.drawMid(latency,175,17,11,0xffe7e4ef);return;
-   }
-   String value=switch(name){
-    case "Watermark" -> "MONTANA   •   "+HighFps.fpsLabel(mc.getCurrentFps());
-    case "Coordinates" -> String.format(java.util.Locale.ROOT,"XYZ  %d  %d  %d",p.getBlockX(),p.getBlockY(),p.getBlockZ());
-    case "Saturation" -> String.format(java.util.Locale.ROOT,"Saturation  %.1f",p.getHungerManager().getSaturationLevel());
-    case "Low HP" -> String.format(java.util.Locale.ROOT,"Здоровье  %.1f / %.1f",p.getHealth(),p.getMaxHealth());
-    case "Totem Bar" -> {yield "Totems  "+totems(p);}
-    default -> name;
-   };
-   w=Math.max(160,Font.MEDIUM.width(value,15)+44);h=38;HudStyle.panel(0,0,w,h,10);if(name.equals("Watermark"))PixelLogo.draw(12,13,12,Colors.accent());else R2D.circle(17,h/2,3,Colors.accent());Font.MEDIUM.drawMid(value,30,h/2,14,0xffeef4ff);
   }
+  private static final float COLW=HudKit.COL+2;
  }
 }

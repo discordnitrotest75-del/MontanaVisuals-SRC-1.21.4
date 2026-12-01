@@ -75,8 +75,8 @@ namespace MontanaLauncher
             {
                 var ar = new RectangleF(4, 4, Height - 8, Height - 8);
                 Avatar.Draw(g, Acc, ar, 6);
-                using (var b = new SolidBrush(BackColor)) g.FillEllipse(b, ar.Right - 7, ar.Bottom - 7, 10, 10);
-                using (var b = new SolidBrush(Dot)) g.FillEllipse(b, ar.Right - 5, ar.Bottom - 5, 7, 7);
+                using (var b = new SolidBrush(BackColor)) g.FillRectangle(b, ar.Right - 7, ar.Bottom - 7, 10, 10);
+                using (var b = new SolidBrush(Dot)) g.FillRectangle(b, ar.Right - 5, ar.Bottom - 5, 7, 7);
                 x = ar.Right + 8;
                 Fnt.Text(g, Text, Font, Theme.Text, new RectangleF(x, 0, Width - x - 22, Height), Ui.Left);
                 Icons.Draw(g, Glyphs.Down, Ui.Mix(Theme.Dim, Color.White, hover), new RectangleF(Width - 24, 0, 14, Height), 1);
@@ -260,7 +260,7 @@ namespace MontanaLauncher
         int cat, hotCat = -1; bool hotX;
         public event Action RepairRequested, MsRequested, NickRequested, Changed;
         readonly FxSlider ram = new FxSlider();
-        readonly FxToggle hide = new FxToggle(), anim = new FxToggle(), snow = new FxToggle(), smooth = new FxToggle(), fullscreen = new FxToggle();
+        readonly FxToggle hide = new FxToggle(), anim = new FxToggle(), flies = new FxToggle(), smooth = new FxToggle(), fullscreen = new FxToggle();
         readonly FxButton resolution = Button("", Glyphs.Game, false);
         readonly FxButton repair, check, paste, ms, nick, oGame, oLogs, oShots, oCache, ownWallpaper, defaultWallpaper;
         readonly FxInput key = new FxInput();
@@ -325,7 +325,7 @@ namespace MontanaLauncher
             defaultWallpaper.Click += (o, e) => { S.Winter = true; S.CustomWallpaper = false; S.Save(); Fire(); };
             Add(ownWallpaper, Launcher); Add(defaultWallpaper, Launcher);
             Toggle(anim, "Анимации", S.Anim, v => S.Anim = v, Launcher);
-            Toggle(snow, "Частицы в свете", S.Snow, v => S.Snow = v, Launcher);
+            Toggle(flies, "Светлячки на обоях", S.Fireflies, v => S.Fireflies = v, Launcher);
             Toggle(smooth, "60 FPS анимаций", S.Smooth, v => S.Smooth = v, Launcher);
 
             oGame = Button("Папка игры", Glyphs.Folder, false); oGame.Click += (o, e) => Fnt.Open(Cfg.GameDir);
@@ -393,7 +393,7 @@ namespace MontanaLauncher
             check.Location = new Point(x, y + 112); paste.Location = new Point(x + 182, y + 112);
             accs.Bounds = new Rectangle(x, y, cw, Math.Max(60, (int)(Card.Bottom - 90 - y)));
             ms.Bounds = new Rectangle(x, (int)Card.Bottom - 70, (cw - 12) / 2, 42); nick.Bounds = new Rectangle(x + (cw + 12) / 2, (int)Card.Bottom - 70, (cw - 12) / 2, 42);
-            anim.Bounds = new Rectangle(x, y, cw, 32); snow.Bounds = new Rectangle(x, y + 48, cw, 32); smooth.Bounds = new Rectangle(x, y + 96, cw, 32);
+            anim.Bounds = new Rectangle(x, y, cw, 32); flies.Bounds = new Rectangle(x, y + 48, cw, 32); smooth.Bounds = new Rectangle(x, y + 96, cw, 32);
             ownWallpaper.Bounds = new Rectangle(x, y + 152, (cw - 12) / 2, 40); defaultWallpaper.Bounds = new Rectangle(x + (cw + 12) / 2, y + 152, (cw - 12) / 2, 40);
             int bw = (cw - 12) / 2;
             oGame.Bounds = new Rectangle(x, y + 44, bw, 44); oLogs.Bounds = new Rectangle(x + bw + 12, y + 44, bw, 44);

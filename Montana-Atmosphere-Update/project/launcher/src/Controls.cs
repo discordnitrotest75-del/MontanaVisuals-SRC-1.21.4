@@ -1,4 +1,4 @@
-// Montana Launcher - controls in a black / white minimal style (buttons, slider, toggle, input, progress).
+// Montana Launcher - controls in a black / white minimal style (slider, toggle, input, progress; buttons are in GlowButton.cs).
 using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -32,16 +32,11 @@ namespace MontanaLauncher
 
     static class Ui
     {
+        // The launcher has square corners everywhere; `rad` is ignored and kept so callers read unchanged.
         public static GraphicsPath Round(RectangleF r, float rad)
         {
             var p = new GraphicsPath();
-            float d = Math.Min(rad * 2, Math.Min(r.Width, r.Height));
-            if (d <= 0.5f) { p.AddRectangle(r); return p; }
-            p.AddArc(r.X, r.Y, d, d, 180, 90);
-            p.AddArc(r.Right - d, r.Y, d, d, 270, 90);
-            p.AddArc(r.Right - d, r.Bottom - d, d, d, 0, 90);
-            p.AddArc(r.X, r.Bottom - d, d, d, 90, 90);
-            p.CloseFigure();
+            p.AddRectangle(r);
             return p;
         }
         public static void Hq(Graphics g)
@@ -100,102 +95,6 @@ namespace MontanaLauncher
             if (!step(dt)) timer.Stop();
         }
         public void Dispose() { timer.Dispose(); }
-    }
-
-    // Button. Primary = solid white with black label; default = outline; Ghost = window buttons.
-    class FxButton : Fx
-    {
-        public bool Primary;
-        public bool Ghost;
-        public bool Danger;
-        public string Glyph = "";       // key from Glyphs
-        public string Sub = "";
-        public float Radius = 4;
-        float hover, press;
-        bool over, down;
-        readonly Tween anim;
-
-        public FxButton()
-        {
-            Cursor = Cursors.Hand;
-            Font = Theme.Semi(9.75f);
-            anim = new Tween(dt =>
-            {
-                hover = Ui.Approach(hover, over && Enabled ? 1f : 0f, dt, 14f);
-                press = Ui.Approach(press, down ? 1f : 0f, dt, 24f);
-                Invalidate();
-                return hover != (over && Enabled ? 1f : 0f) || press != (down ? 1f : 0f);
-            });
-        }
-
-        public void StartIdle() { Invalidate(); }
-        protected override void OnMouseEnter(EventArgs e) { over = true; anim.Start(); base.OnMouseEnter(e); }
-        protected override void OnMouseLeave(EventArgs e) { over = false; down = false; anim.Start(); base.OnMouseLeave(e); }
-        protected override void OnMouseDown(MouseEventArgs e) { if (e.Button == MouseButtons.Left) { down = true; anim.Start(); } base.OnMouseDown(e); }
-        protected override void OnMouseUp(MouseEventArgs e) { down = false; anim.Start(); base.OnMouseUp(e); }
-        protected override void OnEnabledChanged(EventArgs e) { anim.Start(); Invalidate(); base.OnEnabledChanged(e); }
-        protected override void OnTextChanged(EventArgs e) { Invalidate(); base.OnTextChanged(e); }
-        protected override void OnGotFocus(EventArgs e) { Invalidate(); base.OnGotFocus(e); }
-        protected override void OnLostFocus(EventArgs e) { Invalidate(); base.OnLostFocus(e); }
-        protected override bool IsInputKey(Keys key) { return key == Keys.Enter || key == Keys.Space || base.IsInputKey(key); }
-        protected override void OnKeyDown(KeyEventArgs e) { if (e.KeyCode == Keys.Enter || e.KeyCode == Keys.Space) { OnClick(EventArgs.Empty); e.Handled = true; } base.OnKeyDown(e); }
-        protected override void Dispose(bool disposing) { if (disposing) anim.Dispose(); base.Dispose(disposing); }
-
-        protected override void OnPaint(PaintEventArgs e)
-        {
-            var g = e.Graphics;
-            Ui.Hq(g);
-            g.Clear(BackColor);
-            var r = new RectangleF(0.5f, 0.5f, Width - 1.5f, Height - 1.5f);
-            if (press > 0.01f) r.Inflate(-1.5f * press, -1.5f * press);
-            Color fg;
-            using (var path = Ui.Round(r, Radius))
-            {
-                if (Primary)
-                {
-                    Color fill = Enabled ? Ui.Mix(Color.White, Color.FromArgb(205, 205, 205), hover * 0.6f + press * 0.4f) : Theme.Card2;
-                    using (var b = new SolidBrush(fill)) g.FillPath(b, path);
-                    fg = Enabled ? Color.Black : Theme.Dim;
-                }
-                else if (Ghost)
-                {
-                    if (hover > 0.01f)
-                        using (var b = new SolidBrush(Ui.Alpha(Danger ? Theme.Red : Color.White, (int)((Danger ? 230 : 22) * hover)))) g.FillPath(b, path);
-                    fg = Enabled ? Ui.Mix(Theme.Dim, Color.White, hover) : Theme.Line;
-                }
-                else
-                {
-                    using (var b = new SolidBrush(Ui.Mix(Theme.Card, Theme.Card2, hover))) g.FillPath(b, path);
-                    using (var pen = new Pen(Ui.Mix(Theme.Line, Color.FromArgb(170, 170, 170), hover), 1f)) g.DrawPath(pen, path);
-                    fg = Enabled ? ForeColor : Theme.Dim;
-                }
-                if (Focused && ShowFocusCues && !Ghost)
-                    using (var pen = new Pen(Primary ? Color.Black : Color.White, 1f)) { var fr = RectangleF.Inflate(r, -3, -3); using (var fp = Ui.Round(fr, Math.Max(0, Radius - 2))) g.DrawPath(pen, fp); }
-            }
-
-            float cell = Height >= 40 ? 2 : 1;
-            if (!string.IsNullOrEmpty(Glyph) && string.IsNullOrEmpty(Text)) { Icons.Draw(g, Glyph, fg, r, Ghost ? 1 : cell); return; }
-            using (var b = new SolidBrush(fg))
-            {
-                if (!string.IsNullOrEmpty(Glyph))
-                {
-                    var sz = g.MeasureString(Text, Font);
-                    float iconW = 9 * cell, total = sz.Width + iconW + 10;
-                    float gx = r.X + Math.Max(8, (r.Width - total) / 2);
-                    Icons.Draw(g, Glyph, fg, new RectangleF(gx, r.Y, iconW, r.Height), cell);
-                    g.DrawString(Text, Font, b, new RectangleF(gx + iconW + 10, r.Y, Math.Max(10, r.Right - gx - iconW - 14), r.Height), Ui.Left);
-                    return;
-                }
-                if (string.IsNullOrEmpty(Sub)) g.DrawString(Text, Font, b, r, Ui.Center);
-                else
-                {
-                    var top = new RectangleF(r.X, r.Y + r.Height * 0.12f, r.Width, r.Height * 0.5f);
-                    var bot = new RectangleF(r.X, r.Y + r.Height * 0.55f, r.Width, r.Height * 0.32f);
-                    g.DrawString(Text, Font, b, top, Ui.Center);
-                    using (var b2 = new SolidBrush(Ui.Alpha(fg, 170))) g.DrawString(Sub, Fnt.Small, b2, bot, Ui.Center);
-                }
-            }
-        }
     }
 
     class FxSlider : Fx

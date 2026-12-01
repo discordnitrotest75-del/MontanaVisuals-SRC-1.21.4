@@ -19,13 +19,13 @@ import java.nio.IntBuffer;
 import java.util.concurrent.atomic.AtomicReference;
 
 /**
- * «Зимний вечер» as a real looping video. JPEG frames are packed in assets/montana/wallpaper/winter.mvw
+ * «Снегопад» (default menu wallpaper) as a real looping video. JPEG frames are packed in assets/montana/wallpaper/snowfall.mvw
  * (int magic "MVW1", count, fps, width, height, int[count] lengths, frame data). A daemon thread decodes only the frame
  * that is needed right now; the render thread uploads it into one GL texture. Until the first frame is ready the caller
- * keeps showing the still image, so there is never a black flash.
+ * keeps showing its fallback, so there is never a black flash. The file is a seamless 10 s loop (tools/make_mvw.py).
  */
 public final class VideoWallpaper {
-    private static final String RES = "/assets/montana/wallpaper/winter.mvw";
+    private static final String RES = "/assets/montana/wallpaper/snowfall.mvw";
     private static final int MAGIC = 0x4D565731;
     private static volatile byte[][] frames;
     private static volatile int fps = 30, vw = 16, vh = 9;
@@ -39,14 +39,15 @@ public final class VideoWallpaper {
 
     private VideoWallpaper() {}
 
-    /** GL texture id with the current frame, or -1 while the video is not available (use the still image then). */
-    public static int texture(boolean motion) {
+    /** GL texture id with the frame at {@code seconds}, or -1 while unavailable. lite = every second frame (half the decode work). */
+    public static int texture(float seconds, boolean lite) {
         if (failed) return -1;
         if (!started) start();
         byte[][] fr = frames;
         if (fr == null || fr.length == 0) return -1;
         lastUse = System.currentTimeMillis();
-        want = motion ? (int) ((long) (Montana.time() * fps) % fr.length) : 0;
+        int f = (int) ((long) (seconds * fps) % fr.length);
+        want = lite ? f & ~1 : f;
         Decoded d = READY.getAndSet(null);
         if (d != null) {
             try { upload(d); } finally { STBImage.stbi_image_free(d.pixels()); }

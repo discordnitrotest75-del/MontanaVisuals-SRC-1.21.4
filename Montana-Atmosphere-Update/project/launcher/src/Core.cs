@@ -59,7 +59,7 @@ namespace MontanaLauncher
         public int Ram = 0;
         public string Key = "";
         public bool HideOnPlay = true;
-        public bool Snow = false;
+        public bool Fireflies = true;
         public bool Winter = true;
         public bool CustomWallpaper = false;
         public bool Anim = true;     // анимированные обои
@@ -87,7 +87,7 @@ namespace MontanaLauncher
                         else if (k == "ram") int.TryParse(v, out s.Ram);
                         else if (k == "key") s.Key = ""; // Canonical license file only.
                         else if (k == "hide") s.HideOnPlay = v == "1";
-                        else if (k == "snow") s.Snow = v == "1";
+                        else if (k == "fireflies") s.Fireflies = v == "1";
                         else if (k == "winter") s.Winter = v == "1";
                         else if (k == "customwallpaper") s.CustomWallpaper = v == "1";
                         else if (k == "wallpaper_revision") currentWallpaper = v == "4";
@@ -125,7 +125,7 @@ namespace MontanaLauncher
                     "ram=" + Ram,
                     "key=", // Do not retain an activation copy after uninstall.
                     "hide=" + (HideOnPlay ? "1" : "0"),
-                    "snow=" + (Snow ? "1" : "0"), "winter=" + (Winter ? "1" : "0"),
+                    "fireflies=" + (Fireflies ? "1" : "0"), "winter=" + (Winter ? "1" : "0"),
                     "wallpaper_revision=4",
                     "customwallpaper=" + (CustomWallpaper ? "1" : "0"),
                     "anim=" + (Anim ? "1" : "0"),

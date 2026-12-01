@@ -14,7 +14,7 @@ import java.util.function.Consumer;
 
 /** Small immediate-mode toolkit for Montana editor windows (sliders, toggles, cycles, buttons). */
 public abstract class MiniScreen extends Screen {
-    protected static final int TEXT = 0xffeef3fb, TEXT2 = 0xff9aa6b8, MUTED = 0xff5f6b7d, ACCENT_RED = 0xffd9485f;
+    protected static final int TEXT = 0xfff2f2f5, TEXT2 = 0xff9a9aa2, MUTED = 0xff606068, ACCENT_RED = 0xffd9485f;
     protected final Screen parent;
     protected float mx, my;
     protected final long opened = System.nanoTime();
@@ -30,6 +30,9 @@ public abstract class MiniScreen extends Screen {
 
     protected float uiScale(){return ThemeModule.I != null ? ThemeModule.I.menuScale.f() : 1f;}
 
+    /** Backdrop colour drawn over the parent screen. */
+    protected int dim() { return 0x9a03060c; }
+
     protected float openAnim() { return Anim.easeOutCubic(Math.min(1, (System.nanoTime() - opened) / 240_000_000f)); }
 
     @Override
@@ -41,7 +44,7 @@ public abstract class MiniScreen extends Screen {
             mx = R2D.mx(mouseX); my = R2D.my(mouseY);
             float a = openAnim();
             R2D.alpha = a;
-            R2D.rect(0, 0, R2D.width(), R2D.height(), 0, 0x9a03060c);
+            R2D.rect(0, 0, R2D.width(), R2D.height(), 0, dim());
             R2D.push();
             R2D.scaleAt(.95f + .05f * a, R2D.width() / 2, R2D.height() / 2);
             draw(R2D.width(), R2D.height());
@@ -71,7 +74,7 @@ public abstract class MiniScreen extends Screen {
 
     protected void button(String label, float x, float y, float w, float h, boolean primary, Runnable r) {
         boolean hv = hover(x, y, w, h);
-        R2D.rect(x, y, w, h, 6, primary ? Colors.withAlpha(Colors.accent(), hv ? 105 : 65) : (hv ? 0xff273345 : 0xff172131));
+        R2D.rect(x, y, w, h, 6, primary ? Colors.withAlpha(Colors.accent(), hv ? 105 : 65) : (hv ? 0xff2a2a2f : 0xff18181b));
         R2D.outline(x, y, w, h, 6, 1, primary ? Colors.withAlpha(Colors.accent(), 190) : 0x33ffffff);
         Font.SEMIBOLD.drawMidCentered(label, x + w / 2, y + h / 2, 10.5f, TEXT);
         click(x, y, w, h, () -> { Sounds.play("ui_click", 1); r.run(); });
@@ -82,7 +85,7 @@ public abstract class MiniScreen extends Screen {
         R2D.rect(x + Font.SEMIBOLD.width(name.toUpperCase(), 9.5f) + 8, y + 6, w - Font.SEMIBOLD.width(name.toUpperCase(), 9.5f) - 8, 1, 0, 0x18ffffff);
     }
 
-    /** Slider: label + value on the first line, red track below. Returns the height used. */
+    /** Slider: label + value on the first line, white track below. Returns the height used. */
     protected float slider(NumberSetting s, String label, float x, float y, float w) {
         Font.MEDIUM.drawMid(label.toUpperCase(), x, y + 6, 9.5f, TEXT2);
         Font.MEDIUM.drawMidRight(s.display(), x + w, y + 6, 9.5f, TEXT2);
@@ -90,7 +93,7 @@ public abstract class MiniScreen extends Screen {
         if (Float.isNaN(s.drawValue)) s.drawValue = t;
         s.drawValue = Anim.to(s.drawValue, t, 20);
         R2D.rect(x, ty, w, 3, 1.5f, 0xff2a2d36);
-        R2D.rect(x, ty, w * s.drawValue, 3, 1.5f, Colors.accent());
+        R2D.rect(x, ty, w * s.drawValue, 3, 1.5f, 0xfff5f5f7);
         R2D.circle(x + w * s.drawValue, ty + 1.5f, hover(x - 4, ty - 6, w + 8, 15) ? 5f : 4.2f, 0xffffffff);
         drag(x - 4, ty - 7, w + 8, 16, p -> s.set(s.min + (s.max - s.min) * Math.max(0, Math.min(1, (p[0] - x) / w))));
         return 28;

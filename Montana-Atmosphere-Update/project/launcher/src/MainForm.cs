@@ -53,10 +53,24 @@ namespace MontanaLauncher
         [DllImport("user32.dll")] static extern bool ReleaseCapture();
         [DllImport("user32.dll")] static extern IntPtr SendMessage(IntPtr h, int msg, int wp, int lp);
         [DllImport("dwmapi.dll")] static extern int DwmSetWindowAttribute(IntPtr h, int attr, ref int val, int size);
+        [DllImport("shell32.dll")] static extern void SHChangeNotify(int eventId, uint flags, IntPtr a, IntPtr b);
 
-        public static void Round(IntPtr h)
+        // Explorer caches shortcut icons; after the exe icon changed, ask it once to reload them (SHCNE_ASSOCCHANGED).
+        public static void RefreshShellIconOnce()
         {
-            try { int round = 2; DwmSetWindowAttribute(h, 33, ref round, 4); } catch { }
+            try
+            {
+                string marker = Path.Combine(Cfg.Root, "icon-revision-2");
+                if (File.Exists(marker)) return;
+                SHChangeNotify(0x08000000, 0, IntPtr.Zero, IntPtr.Zero);
+                Directory.CreateDirectory(Cfg.Root); File.WriteAllText(marker, "1");
+            }
+            catch { }
+        }
+
+        public static void Frame(IntPtr h)
+        {
+            try { int square = 1; DwmSetWindowAttribute(h, 33, ref square, 4); } catch { }   // DWMWCP_DONOTROUND
             try { int dark = 1; DwmSetWindowAttribute(h, 20, ref dark, 4); } catch { }
         }
         public static void Drag(Form f, MouseEventArgs e)
@@ -136,7 +150,7 @@ namespace MontanaLauncher
             versions.PlayRequested += Play; versions.SettingsRequested += () => OpenSettings(SettingsOverlay.Game);
             Controls.Add(body); Controls.Add(side); Controls.Add(top);
             home.Hero.Sub = "Minecraft " + Cfg.McVersion + " · Fabric";
-            home.Hero.PlayClick += Play; home.Hero.GearClick += () => OpenSettings(SettingsOverlay.Game);
+            home.Hero.PlayClick += Play;
             home.Profile.OnOpen = OpenAccountMenu;
             home.Build.OnOpen = () => OpenSettings(SettingsOverlay.Game);
             Heads.Updated += HeadsUpdated;
@@ -191,7 +205,7 @@ namespace MontanaLauncher
         }
         protected override CreateParams CreateParams { get { var cp = base.CreateParams; cp.ClassStyle |= 0x20000; cp.Style |= 0x20000; return cp; } }
         protected override void OnHandleCreated(EventArgs e)
-        { base.OnHandleCreated(e); Win.Round(Handle); Heads.Ui = SynchronizationContext.Current ?? new WindowsFormsSynchronizationContext(); }
+        { base.OnHandleCreated(e); Win.Frame(Handle); Win.RefreshShellIconOnce(); Heads.Ui = SynchronizationContext.Current ?? new WindowsFormsSynchronizationContext(); }
         void HeadsUpdated() { if (!IsDisposed) { accPill.Invalidate(); home.Profile.Invalidate(); } }
         protected override bool ProcessCmdKey(ref Message msg, Keys data)
         {
@@ -214,7 +228,7 @@ namespace MontanaLauncher
         void ApplySettings()
         {
             Artwork.SetCustom(S.CustomWallpaper);
-            home.Hero.Animated = S.Anim; home.Hero.Scene.Snow = S.Snow; home.Hero.Scene.Winter = S.Winter;
+            Glow.Motion = S.Anim; home.Hero.Animated = S.Anim; home.Hero.FirefliesOn = S.Fireflies; home.Hero.Scene.Winter = S.Winter;
             home.Hero.SetFps(S.Smooth); home.Hero.UpdateAnimation(); home.Hero.Invalidate();
         }
         void RefreshAll()

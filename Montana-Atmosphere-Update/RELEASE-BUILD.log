@@ -1,12 +1,12 @@
 ﻿**********************
 Windows PowerShell transcript start
-Start time: 20261130201923
+Start time: 20261130233344
 Username: PC-ARSENIY\arsen
 RunAs User: PC-ARSENIY\arsen
 Configuration Name: 
 Machine: PC-ARSENIY (Microsoft Windows NT 10.0.26200.0)
 Host Application: powershell -NoLogo -NoProfile -ExecutionPolicy Bypass -File C:\Users\arsen\Desktop\MontanaVisuals-SRC 1.21.4\Montana-Atmosphere-Update\BUILD-RELEASE.ps1
-Process ID: 14188
+Process ID: 13184
 PSVersion: 5.1.26100.10068
 PSEdition: Desktop
 PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10068
@@ -26,5 +26,5 @@ EXE созданы: Release\ForFriend\Montana-Setup.exe и Release\Owner\Montana
 Перед распространением проверь установку, запуск, обновление и удаление на чистой Windows. Сертификат издателя не добавлен.
 **********************
 Windows PowerShell transcript end
-End time: 20261130202020
+End time: 20261130233449
 **********************

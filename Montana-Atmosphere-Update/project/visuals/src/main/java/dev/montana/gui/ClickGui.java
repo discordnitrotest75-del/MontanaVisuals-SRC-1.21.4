@@ -25,13 +25,21 @@ import java.util.function.BiConsumer;
  */
 public final class ClickGui extends Screen {
     // ------------------------------------------------------------------ palette
-    static final int TEXT = 0xffeff7ff, TEXT2 = 0xffb4c7dc, MUTED = 0xff8ca4bd, LINE = 0x1effffff;
-    static boolean blockStyle() { return ThemeModule.I != null && ThemeModule.I.preset.is("Minecraft"); }
-    static float corner(float radius) { return blockStyle() ? Math.min(2f, radius) : radius; }
-    static int bg() { return ThemeModule.I.panelTint(); }
-    static int card() { return blockStyle() ? 0xff2b3328 : ThemeModule.I.preset.is("Graphite Glass") ? 0x60404d60 : ThemeModule.I.glass.on() ? 0x502a2a2a : 0xff222222; }
-    static int cardHover() { return blockStyle() ? 0xff384532 : ThemeModule.I.preset.is("Graphite Glass") ? 0x8067788c : ThemeModule.I.glass.on() ? 0x78434343 : 0xff383838; }
-    static int field() { return blockStyle() ? 0xff171d16 : ThemeModule.I.glass.on() ? 0x33ffffff : 0xff2b2b2b; }
+    // Montana look on Arcanic's layout: dark, slightly see-through surfaces, white type, white as the accent and a
+    // soft white glow where the pointer is. No coloured accents in the menu itself; colours stay for user settings.
+    static final int TEXT = 0xfff4f5f7, TEXT2 = 0xffa8adb6, MUTED = 0xff6f747d, LINE = 0x14ffffff, INK = 0xff0e0f12;
+    static boolean blockStyle() { return false; }
+    static float corner(float radius) { return radius * (ThemeModule.I == null ? 1 : Math.max(.35f, ThemeModule.I.rounded.f())); }
+    static int acc() { return 0xffffffff; }
+    static int acc2() { return 0xffd5d8de; }
+    static int bg() { return Colors.withAlphaF(0x0b0c0f, .72f + .26f * (ThemeModule.I == null ? .6f : ThemeModule.I.panelOpacity.f())); }
+    static int chrome() { return Colors.withAlphaF(0x07080a, .82f + .16f * (ThemeModule.I == null ? .6f : ThemeModule.I.panelOpacity.f())); }
+    static int card() { return 0x0dffffff; }
+    static int cardHover() { return 0x17ffffff; }
+    static int field() { return 0x12ffffff; }
+    static int hairline(int a) { return (Math.max(0, Math.min(255, a)) << 24) | 0xffffff; }
+    /** Soft white glow around a shape, strength 0..1. */
+    static void glow(float x, float y, float w, float h, float r, float k) { if (k > .01f) R2D.shadow(x, y, w, h, r, 10, Colors.withAlphaF(0xffffff, .10f * k)); }
 
     // ------------------------------------------------------------------ hit regions
     private record Region(float x, float y, float w, float h, float[] clip, Runnable click, BiConsumer<Float, Float> drag, ScrollHandler scroll, Runnable right, boolean blocker) {
@@ -130,6 +138,20 @@ public final class ClickGui extends Screen {
     @Override protected void applyBlur() {}
 
     // ================================================================== render
+    // Layout after Arcanic's menu (GPLv3, arcanic-su/arcanic, gui/ArcanicMenu.java): one centred panel, a sidebar
+    // with grouped navigation and a sliding pill, a header with the search pill, compact module cards in columns,
+    // a hover hint and the settings window beside the panel. Drawn with Montana's own R2D, fonts and icons.
+    private static final String[] NAV_SYSTEM = {"Темы", "Конфиги", "Редактор HUD", "Клиент", "Telegram"};
+    private static final String[] NAV_SYSTEM_ICONS = {"palette", "save", "move", "settings", "navigation"};
+    private float navPillY = Float.NaN, navPillK;
+    private String contentKey = "";
+    private long contentAt = System.currentTimeMillis();
+    private Module tipNow, tipLast, tipShown;
+    private long tipAt;
+    private float tipK;
+    private float anchorY = Float.NaN;
+    private boolean anchorLeft;
+
     @Override
     public void render(DrawContext ctx, int mx, int my, float delta) {
         R2D.uiScale = ThemeModule.I.menuScale.f();
@@ -139,40 +161,41 @@ public final class ClickGui extends Screen {
         try {
             mouseX = R2D.mx(mx); mouseY = R2D.my(my);
             float sw = R2D.width(), sh = R2D.height();
-            float open = Anim.easeOutCubic((System.nanoTime() - opened) * ThemeModule.I.speed.f() / 260_000_000f);
+            float t = Anim.clamp01((System.nanoTime() - opened) * ThemeModule.I.speed.f() / 360_000_000f);
+            float open = 1 - (float) Math.pow(1 - t, 5);
             if (closing > 0) open = 1 - Anim.easeOutCubic((System.nanoTime() - closing) * ThemeModule.I.speed.f() / 160_000_000f);
             if (closing > 0 && open <= 0.01f) { super.close(); return; }
-            // dimmed backdrop
-            R2D.alpha = open;
-            R2D.rect(0, 0, sw, sh, 0, page == Page.HUD_EDITOR ? 0x30000000 : Colors.withAlphaF(0x03060c,ThemeModule.I.dim.f()));
+            R2D.alpha = Math.min(1, open * 1.3f);
+            R2D.rect(0, 0, sw, sh, 0, page == Page.HUD_EDITOR ? 0x58000000 : Colors.withAlphaF(0x020304, ThemeModule.I.dim.f() * open));
             if (page != Page.HUD_EDITOR && ThemeModule.I.menuSnow.on()) MenuSnow.draw(sw, sh, open);
             if (ThemeModule.I.needsHudBlur()) Blur.capture();
-            w = Math.min(760, sw - 60); h = Math.min(440, sh - 120);
+            w = Math.min(820, sw - 40); h = Math.min(500, sh - 64);
             sideLayout = false;
-            x = (sw - w) / 2; y = (sh - h) / 2 - 22;
+            x = Math.round((sw - w) / 2); y = Math.round((sh - h) / 2);
+            String key = page + ":" + category + ":" + visualTab + ":" + search.isBlank();
+            if (!key.equals(contentKey)) { contentKey = key; contentAt = System.currentTimeMillis(); }
             R2D.push();
-            R2D.scaleAt(0.94f + 0.06f * open, sw / 2, sh / 2);
+            if (page != Page.HUD_EDITOR) { R2D.translate(0, (1 - open) * 12); R2D.scaleAt(0.95f + 0.05f * open, sw / 2, sh / 2); }
             layer = 0;
             if (page == Page.HUD_EDITOR) drawHudEditor(sw, sh);
             else {
                 panel(x, y, w, h, 14);
                 blocker(x, y, w, h);
-                boolean side = !blockStyle() && w >= 600 && h >= 330;
+                boolean side = w >= 600 && h >= 330;
                 sideLayout = side;
-                if (!side) R2D.rectH(x + 16, y + 1, w - 32, 2, 1, Colors.withAlpha(Colors.accent(), 135), Colors.withAlpha(Colors.accent2(), 30));
-                float fullX=x, fullW=w;
-                if (side) { drawGlassSidebar(); x+=SIDE; w-=SIDE; drawGlassHeader(); }
+                float fullX = x, fullW = w;
+                if (side) { drawGlassSidebar(); x += SIDE; w -= SIDE; drawGlassHeader(); }
                 else drawHeader();
                 if (page == Page.MODULES) { if (category == Category.COSMETICS && search.isBlank()) drawCosmetics(); else drawModules(); }
                 else if (page == Page.THEMES) drawThemesPage();
                 else drawConfigs();
-                x=fullX; w=fullW;
+                x = fullX; w = fullW;
             }
-            // Sidebar layout (Involve-style) has its own navigation; the dock stays for the classic layout and the HUD editor.
-            if (page == Page.HUD_EDITOR || !sideLayout) drawDock(sw, sh);
+            if (page != Page.HUD_EDITOR && !sideLayout) drawDock(sw, sh);
             R2D.pop();
             if (selected != null && page != Page.HUD_EDITOR) { layer = 1; drawPopover(sw, sh, open); }
             else popAnim = 0;
+            if (page == Page.MODULES) drawTooltip(sw, sh);
             drawToast(sw, sh);
         } finally {
             regions = building;
@@ -184,79 +207,101 @@ public final class ClickGui extends Screen {
     }
 
     private void panel(float px, float py, float pw, float ph, float r) {
-        if (blockStyle()) {
-            R2D.shadow(px, py + 5, pw, ph, 0, 18, 0xa0000000);
-            R2D.rect(px, py, pw, ph, 0, 0xff111610);
-            R2D.rect(px + 2, py + 2, pw - 4, ph - 4, 0, bg());
-            R2D.rect(px + 2, py + 2, pw - 4, 3, 0, 0xff607a4b);
-            R2D.outline(px + 1, py + 1, pw - 2, ph - 2, 0, 1, ThemeModule.I.borderColor());
-            return;
-        }
-        r = Math.min(Math.min(pw,ph)/2,r*ThemeModule.I.rounded.f());
-        R2D.shadow(px, py + 6, pw, ph, r, 28, 0x80000000);
-        if (ThemeModule.I.needsHudBlur()) {
-            R2D.glass(px, py, pw, ph, r, bg(), 7, 0.55f);
-            R2D.outline(px, py, pw, ph, r, 1, ThemeModule.I.borderColor());
-        } else {
-            R2D.rect(px, py, pw, ph, r, bg());
-            R2D.outline(px, py, pw, ph, r, 1, ThemeModule.I.borderColor());
-        }
+        r = Math.min(Math.min(pw, ph) / 2, corner(r));
+        R2D.shadow(px, py + 10, pw, ph, r, 32, 0x8c000000);
+        // Frosted backdrop (plain blur, no refraction), then the dark see-through fill.
+        if (ThemeModule.I.needsHudBlur() && Blur.ready()) R2D.glass(px, py, pw, ph, r, bg(), 0, 0);
+        else R2D.rect(px, py, pw, ph, r, bg());
+        R2D.outline(px, py, pw, ph, r, 1, hairline(22));
+        R2D.rect(px + r, py, pw - 2 * r, 1, 0, 0x1affffff);
     }
 
-    /** Involve-style sidebar: logo, "Основное" categories, "Система" pages and the local profile at the bottom. */
+    /** One sidebar entry: icon and title; hover lifts it a little to the right and shows a faint grip. */
     private void sideItem(String icon, String title, float iy, boolean active, Runnable r) {
-        float ix = x + 10, iw = SIDE - 20, ih = 27;
+        float ix = x + 10, iw = SIDE - 20, ih = 28;
         boolean hv = hover(ix, iy, iw, ih);
-        if (active) { R2D.rect(ix, iy, iw, ih, corner(8), 0x1effffff); R2D.outline(ix, iy, iw, ih, corner(8), 1, 0x10ffffff); }
-        else if (hv) R2D.rect(ix, iy, iw, ih, corner(8), 0x0effffff);
-        int col = active ? TEXT : hv ? 0xffdde1e7 : TEXT2;
-        Icons.draw(icon, ix + 15, iy + ih / 2, 12.5f, col);
-        Font.SEMIBOLD.drawMid(title, ix + 30, iy + ih / 2, 11.5f, col);
+        String id = "nav:" + title;
+        float hk = hoverAnim(id, hv && !active ? 1 : 0, 18);
+        float sk = hoverAnim(id + ":on", active ? 1 : 0, 14);
+        if (active) navTarget = iy;
+        if (hk > .01f) { float pa = R2D.alpha; R2D.alpha = pa * hk; R2D.rect(ix, iy, iw, ih, corner(8), 0x0bffffff); Icons.draw("grip-vertical", ix + 6, iy + ih / 2, 10, MUTED); R2D.alpha = pa; }
+        float shift = 7 * hk;
+        int col = Colors.lerp(Colors.lerp(TEXT2, TEXT, hk), INK, sk);
+        Icons.draw(icon, ix + 17 + shift, iy + ih / 2, 13, Colors.lerp(Colors.lerp(MUTED, TEXT2, hk), INK, sk));
+        Font.MEDIUM.drawMid(Font.MEDIUM.trim(title, 12, iw - 40), ix + 32 + shift, iy + ih / 2, 12, col);
         onClick(ix, iy, iw, ih, () -> { click(); r.run(); });
+    }
+    private float navTarget = Float.NaN;
+    private final Map<String, Float> anims = new HashMap<>();
+    private float hoverAnim(String id, float target, float speed) { float v = Anim.to(anims.getOrDefault(id, target), target, speed); anims.put(id, v); return v; }
+
+    private void caps(String text, float cx, float cy, float size, int color) {
+        String up = text.toUpperCase(Locale.ROOT);
+        float track = Math.max(.6f, size * .12f);
+        for (int i = 0; i < up.length(); i++) { String ch = up.substring(i, i + 1); Font.SEMIBOLD.drawMid(ch, cx, cy, size, color); cx += Font.SEMIBOLD.width(ch, size) + track; }
     }
 
     private void drawGlassSidebar() {
-        float r = Math.min(Math.min(SIDE, h) / 2, 14 * ThemeModule.I.rounded.f());
-        R2D.rect(x + 1, y + 1, SIDE - 1, h - 2, r, 0, 0, r, 0xe0080a0e);
-        R2D.rect(x + SIDE, y + 14, 1, h - 28, 0, 0x16ffffff);
-        PixelLogo.draw(x + 18, y + 19, 16, Colors.accent());
-        Font.BOLD.drawMid("Montana", x + 41, y + 27, 14, TEXT);
-        float bx = x + 46 + Font.BOLD.width("Montana", 14), bw = Font.BOLD.width("VISUALS", 7.5f) + 9;
-        if (bx + bw < x + SIDE - 6) {
-            R2D.rect(bx, y + 21, bw, 12, 3.5f, 0xf0ffffff);
-            Font.BOLD.drawMidCentered("VISUALS", bx + bw / 2, y + 27, 7.5f, 0xff14171c);
+        float r = Math.min(Math.min(SIDE, h) / 2, corner(14));
+        R2D.rect(x, y, SIDE, h, r, 0, 0, r, chrome());
+        R2D.rect(x + SIDE - 1, y + 12, 1, h - 24, 0, 0x12ffffff);
+        // brand: the pixel M on a soft glow, the name and a small tag
+        R2D.glowCircle(x + 28, y + 28, 9, 14, 0x24ffffff);
+        PixelLogo.draw(x + 20, y + 20, 16, 0xffffffff);
+        Font.BOLD.drawMid("Montana", x + 44, y + 28, 14.5f, TEXT);
+        float bx = x + 49 + Font.BOLD.width("Montana", 14.5f), bw = Font.BOLD.width("VISUALS", 7) + 9;
+        if (bx + bw < x + SIDE - 8) { R2D.rect(bx, y + 22, bw, 12, 3.5f, 0x1fffffff); R2D.outline(bx, y + 22, bw, 12, 3.5f, 1, 0x24ffffff); Font.BOLD.drawMidCentered("VISUALS", bx + bw / 2, y + 28, 7, TEXT2); }
+        // the active pill slides between entries
+        navTarget = Float.NaN;
+        float pillX = x + 10, pillW = SIDE - 20, pillH = 28;
+        if (!Float.isNaN(navPillY)) {
+            float pa = R2D.alpha; R2D.alpha = pa * navPillK;
+            R2D.shadow(pillX + 4, navPillY + 4, pillW - 8, pillH - 4, corner(8), 12, 0x2effffff);
+            R2D.rect(pillX, navPillY, pillW, pillH, corner(8), 0xf2ffffff);
+            R2D.alpha = pa;
         }
-        Font.MEDIUM.drawMid("Основное", x + 16, y + 58, 9.5f, MUTED);
-        float yy = y + 67;
+        float yy = y + 58;
+        caps("Функции", x + 22, yy + 4, 8.5f, MUTED);
+        yy += 13;
         for (Category c : Category.values()) {
             final Category cc = c;
             sideItem(c.icon, c.title, yy, page == Page.MODULES && category == c,
                     () -> { category = cc; page = Page.MODULES; scroll = scrollTarget = 0; search = ""; selected = null; });
             yy += 30;
         }
-        yy += 8;
-        Font.MEDIUM.drawMid("Система", x + 16, yy + 4, 9.5f, MUTED);
+        yy += 10;
+        caps("Система", x + 22, yy + 4, 8.5f, MUTED);
         yy += 13;
-        sideItem("palette", "Темы", yy, page == Page.THEMES, () -> { page = Page.THEMES; selected = null; themeScroll = themeScrollTarget = 0; });
-        yy += 30;
-        sideItem("save", "Конфиги", yy, page == Page.CONFIGS, () -> { page = Page.CONFIGS; selected = null; });
-        yy += 30;
-        sideItem("move", "Редактор HUD", yy, false, () -> { page = Page.HUD_EDITOR; selected = null; focus = null; });
-        yy += 30;
-        sideItem("settings", "Клиент", yy, selected == ThemeModule.I, () -> openSettings(ThemeModule.I));
-        yy += 30;
-        sideItem("navigation", "Telegram", yy, false, dev.montana.util.SocialLinks::openTelegram);
-        yy += 30;
-        float py = y + h - 50;
-        if (yy < py - 10) {
-            R2D.rect(x + 14, py - 6, SIDE - 28, 1, 0, 0x14ffffff);
+        for (int i = 0; i < NAV_SYSTEM.length; i++) {
+            if (yy + 28 > y + h - 54) break;
+            final int idx = i;
+            boolean active = switch (i) { case 0 -> page == Page.THEMES; case 1 -> page == Page.CONFIGS; case 3 -> selected == ThemeModule.I; default -> false; };
+            sideItem(NAV_SYSTEM_ICONS[i], NAV_SYSTEM[i], yy, active, () -> {
+                switch (idx) {
+                    case 0 -> { page = Page.THEMES; selected = null; themeScroll = themeScrollTarget = 0; }
+                    case 1 -> { page = Page.CONFIGS; selected = null; }
+                    case 2 -> { page = Page.HUD_EDITOR; selected = null; focus = null; }
+                    case 3 -> openSettings(ThemeModule.I);
+                    default -> dev.montana.util.SocialLinks.openTelegram();
+                }
+            });
+            yy += 30;
+        }
+        navPillK = Anim.to(navPillK, Float.isNaN(navTarget) ? 0 : 1, 14);
+        if (!Float.isNaN(navTarget)) navPillY = Float.isNaN(navPillY) ? navTarget : Anim.to(navPillY, navTarget, 16);
+        // local profile at the foot
+        float py = y + h - 46;
+        if (yy < py - 4) {
+            R2D.rect(x + 14, py - 8, SIDE - 28, 1, 0, 0x10ffffff);
             var mc = client;
-            if (mc != null && mc.player != null) R2D.head(mc.player.getSkinTextures().texture(), x + 16, py + 5, 28, 14);
-            else { R2D.circle(x + 30, py + 19, 14, 0x30ffffff); Icons.draw("user", x + 30, py + 19, 14, TEXT2); }
+            if (mc != null && mc.player != null) { R2D.shadow(x + 16, py + 4, 28, 28, corner(8), 8, 0x22ffffff); R2D.head(mc.player.getSkinTextures().texture(), x + 16, py + 2, 28, corner(8)); }
+            else { R2D.rect(x + 16, py + 2, 28, 28, corner(8), 0x1effffff); Font.BOLD.drawMidCentered("M", x + 30, py + 16, 13, TEXT); }
             String nick = mc != null && mc.getSession() != null ? mc.getSession().getUsername() : "Player";
-            Font.SEMIBOLD.drawMid(Font.SEMIBOLD.trim(nick, 11.5f, SIDE - 84), x + 52, py + 13, 11.5f, TEXT);
-            Font.MEDIUM.drawMid("Локальный профиль", x + 52, py + 26, 9, MUTED);
-            Icons.draw("chevron-up", x + SIDE - 24, py + 19, 11, TEXT2);
+            Font.SEMIBOLD.drawMid(Font.SEMIBOLD.trim(nick, 12, SIDE - 70), x + 52, py + 10, 12, TEXT);
+            String tag = "Montana";
+            float tw = Font.BOLD.width(tag, 7.5f) + 12;
+            R2D.rect(x + 52, py + 18, tw, 13, 4, 0x1affffff); R2D.outline(x + 52, py + 18, tw, 13, 4, 1, 0x26ffffff);
+            Font.BOLD.drawMidCentered(tag, x + 52 + tw / 2, py + 24.5f, 7.5f, TEXT2);
         }
     }
 
@@ -265,30 +310,89 @@ public final class ClickGui extends Screen {
             case VISUALS -> "Мир, погода, частицы и эффекты";
             case HUD -> "Элементы интерфейса поверх игры";
             case UTILITIES -> "Полезные функции и настройки клиента";
-            case COSMETICS -> "Новогодние аксессуары, крылья и шапки";
+            case COSMETICS -> "Аксессуары, крылья и шапки";
             default -> "";
         };
     }
 
     private void drawGlassHeader() {
-        String title, sub, icon;
-        if (page == Page.CONFIGS) { title = "Конфиги"; sub = "Сохранённые наборы модулей, настроек и HUD"; icon = "save"; }
-        else if (page == Page.THEMES) { title = "Темы"; sub = "Цвета интерфейса. Изменения применяются сразу"; icon = "palette"; }
-        else { title = category.title; sub = categorySubtitle(category); icon = category.icon; }
-        Icons.draw(icon, x + 27, y + 27, 15, TEXT);
-        Font.BOLD.drawMid(title, x + 43, y + 27, 15, TEXT);
-        Font.MEDIUM.drawMid(Font.MEDIUM.trim(sub, 10.5f, w - 40), x + 20, y + 47, 10.5f, TEXT2);
+        String title, sub;
+        if (page == Page.CONFIGS) { title = "Конфиги"; sub = "Сохранённые наборы модулей, настроек и HUD"; }
+        else if (page == Page.THEMES) { title = "Темы"; sub = "Цвета интерфейса. Изменения применяются сразу"; }
+        else if (!search.isBlank()) { title = "Поиск"; sub = "По всем разделам"; }
+        else { title = category.title; sub = categorySubtitle(category); }
+        float px = x + 22;
+        Font.BOLD.drawMid(title, px, y + 27, 17, TEXT);
+        Font.MEDIUM.drawMid(Font.MEDIUM.trim(sub, 10.5f, w - 280), px, y + 46, 10.5f, MUTED);
         if (page == Page.MODULES) {
-            float sw2 = 180, sx = x + w - sw2 - 16, sy = y + 14;
-            boolean focused = "search".equals(focus);
-            R2D.rect(sx, sy, sw2, 28, corner(8), focused ? 0x1effffff : 0x10ffffff);
-            R2D.outline(sx, sy, sw2, 28, corner(8), 1, focused ? Colors.withAlpha(Colors.accent(), 150) : 0x12ffffff);
-            Icons.draw("search", sx + 15, sy + 14, 12.5f, TEXT2);
-            String shown = search.isEmpty() && !focused ? "Поиск модулей" : search + (focused && caret() ? "|" : "");
-            Font.MEDIUM.drawMid(Font.MEDIUM.trim(shown, 12, sw2 - 36), sx + 28, sy + 14, 12, search.isEmpty() && !focused ? MUTED : TEXT);
-            onClick(sx, sy, sw2, 28, () -> { focus = "search"; page = Page.MODULES; });
+            float sw2 = Math.min(210, w * .4f), sx = x + w - sw2 - 20, sy = y + 16, sh2 = 30;
+            boolean focused = "search".equals(focus), over = hover(sx, sy, sw2, sh2);
+            float f = hoverAnim("search:f", focused ? 1 : 0, 14), hk = hoverAnim("search:h", over ? 1 : 0, 18);
+            glow(sx, sy, sw2, sh2, corner(8), Math.max(f, hk * .6f));
+            R2D.rect(sx, sy, sw2, sh2, corner(8), Colors.lerp(field(), cardHover(), Math.max(hk, f) * .7f));
+            R2D.outline(sx, sy, sw2, sh2, corner(8), 1, Colors.lerp(hairline(16), 0x8cffffff, f));
+            Icons.draw("search", sx + 16, sy + sh2 / 2, 12.5f, Colors.lerp(MUTED, TEXT2, Math.max(hk, f)));
+            boolean empty = search.isEmpty();
+            Font.MEDIUM.drawMid(Font.MEDIUM.trim(empty ? "Поиск" : search, 12, sw2 - 80), sx + 30, sy + sh2 / 2, 12, empty ? MUTED : TEXT);
+            if (focused && caret()) R2D.rect(sx + 31 + (empty ? 0 : Font.MEDIUM.width(Font.MEDIUM.trim(search, 12, sw2 - 80), 12)), sy + 9, 1, sh2 - 18, 0, TEXT);
+            if (!empty) {
+                boolean xh = hover(sx + sw2 - 28, sy, 28, sh2);
+                Icons.draw("x", sx + sw2 - 15, sy + sh2 / 2, 11, xh ? TEXT : MUTED);
+                onClick(sx + sw2 - 28, sy, 28, sh2, () -> { search = ""; scroll = scrollTarget = 0; click(); });
+            } else if (!focused) {
+                float kw = Font.SEMIBOLD.width("Ctrl F", 9) + 10;
+                R2D.rect(sx + sw2 - kw - 8, sy + 7, kw, 16, 4.5f, 0x12ffffff);
+                R2D.outline(sx + sw2 - kw - 8, sy + 7, kw, 16, 4.5f, 1, 0x14ffffff);
+                Font.SEMIBOLD.drawMidCentered("Ctrl F", sx + sw2 - kw / 2 - 8, sy + 15, 9, MUTED);
+            }
+            onClick(sx, sy, sw2 - (empty ? 0 : 28), sh2, () -> { focus = "search"; page = Page.MODULES; });
         }
-        R2D.rect(x + 18, y + 62, w - 36, 1, 0, LINE);
+        R2D.rect(x + 20, y + 62, w - 40, 1, 0, LINE);
+    }
+
+    /** Hover hint over a module card: the name, the description and the key, rising in after a short rest. */
+    private void drawTooltip(float sw, float sh) {
+        Module m = tipNow; tipNow = null;
+        long now = System.currentTimeMillis();
+        if (m != tipLast) { tipLast = m; tipAt = now; }
+        boolean want = m != null && now - tipAt > 420 && selected == null && activeDrag == null && listening == null && closing < 0;
+        tipK = Anim.to(tipK, want ? 1 : 0, want ? 12 : 24);
+        if (want) tipShown = m;
+        Module s = tipShown;
+        if (s == null || tipK < .01f) return;
+        String desc = description(s);
+        if (desc == null || desc.isBlank()) return;
+        float pad = 11, maxW = 260;
+        List<String> lines = wrap(desc, 10.5f, maxW - pad * 2);
+        float textW = Font.SEMIBOLD.width(s.name, 12);
+        for (String l : lines) textW = Math.max(textW, Font.MEDIUM.width(l, 10.5f));
+        String key = s.bind.get() != KeySetting.NONE ? "Клавиша  " + keyName(s.bind.get()) : null;
+        float tw = Math.min(maxW, textW + pad * 2), th = pad + 14 + lines.size() * 14 + (key != null ? 17 : 0) + pad - 4;
+        float tx = mouseX + 14, ty = mouseY + 16;
+        if (tx + tw > sw - 6) tx = mouseX - tw - 10;
+        if (ty + th > sh - 6) ty = mouseY - th - 8;
+        ty += (1 - tipK) * 5;
+        float pa = R2D.alpha; R2D.alpha = pa * tipK;
+        R2D.shadow(tx, ty + 5, tw, th, corner(9), 16, 0x80000000);
+        R2D.rect(tx, ty, tw, th, corner(9), 0xf0111216);
+        R2D.outline(tx, ty, tw, th, corner(9), 1, hairline(26));
+        float cy = ty + pad + 6;
+        Font.SEMIBOLD.drawMid(s.name, tx + pad, cy, 12, TEXT); cy += 16;
+        for (String l : lines) { Font.MEDIUM.drawMid(l, tx + pad, cy, 10.5f, TEXT2); cy += 14; }
+        if (key != null) Font.MEDIUM.drawMid(key, tx + pad, cy + 3, 9.5f, MUTED);
+        R2D.alpha = pa;
+    }
+
+    private static List<String> wrap(String text, float size, float maxW) {
+        List<String> out = new ArrayList<>();
+        StringBuilder line = new StringBuilder();
+        for (String word : text.split(" ")) {
+            String next = line.length() == 0 ? word : line + " " + word;
+            if (Font.MEDIUM.width(next, size) > maxW && line.length() > 0) { out.add(line.toString()); line = new StringBuilder(word); }
+            else line = new StringBuilder(next);
+        }
+        if (line.length() > 0) out.add(line.toString());
+        return out.size() > 5 ? out.subList(0, 5) : out;
     }
 
     /** Themes page: preset cards with a live mini preview of each palette (Involve "Presets" grid). */
@@ -340,7 +444,7 @@ public final class ClickGui extends Screen {
 
     private void drawHeader() {
         float cy = y + 30;
-        PixelLogo.draw(x + 20, cy - 9, 18, Colors.accent());
+        PixelLogo.draw(x + 20, cy - 9, 18, acc());
         Font.BOLD.drawMid("Montana", x + 48, cy, 16, TEXT);
         float tx = x + 150;
         float activeX = 0, activeW = 0;
@@ -357,14 +461,14 @@ public final class ClickGui extends Screen {
         if (activeW > 0) {
             if (tabAnim < 0) tabAnim = activeX;
             tabAnim = Anim.to(tabAnim, activeX, 16);
-            if (blockStyle()) R2D.rect(tabAnim, y + 46, activeW, 3, 0, Colors.accent());
-            else R2D.rectH(tabAnim, y + 47, activeW, 2.2f, 1.1f, Colors.accent(), Colors.accent2());
+            if (blockStyle()) R2D.rect(tabAnim, y + 46, activeW, 3, 0, acc());
+            else R2D.rectH(tabAnim, y + 47, activeW, 2.2f, 1.1f, acc(), acc2());
         }
         // search
         float sx = x + w - 250, sy = y + 15;
         boolean f = "search".equals(focus);
         R2D.rect(sx, sy, 160, 30, corner(8), f ? cardHover() : field());
-        if (f) R2D.outline(sx, sy, 160, 30, corner(8), 1, Colors.withAlpha(Colors.accent(), 150));
+        if (f) R2D.outline(sx, sy, 160, 30, corner(8), 1, Colors.withAlpha(acc(), 150));
         Icons.draw("search", sx + 16, sy + 15, 13, TEXT2);
         String shown = search.isEmpty() && !f ? "Поиск" : search + (f && caret() ? "|" : "");
         Font.MEDIUM.drawMid(Font.MEDIUM.trim(shown, 12.5f, 125), sx + 29, sy + 15, 12.5f, search.isEmpty() && !f ? MUTED : TEXT);
@@ -376,8 +480,8 @@ public final class ClickGui extends Screen {
         onClick(gx - 15, sy, 30, 30, () -> openSettings(ThemeModule.I));
         var mc = client;
         if (mc != null && mc.player != null) R2D.head(mc.player.getSkinTextures().texture(), x + w - 46, sy + 1, 28, 8);
-        else R2D.circle(x + w - 32, sy + 15, 14, 0xff26364c);
-        R2D.circle(x + w - 21, sy + 26, 4.2f, 0xff0b111b);
+        else R2D.circle(x + w - 32, sy + 15, 14, 0xff2a2c31);
+        R2D.circle(x + w - 21, sy + 26, 4.2f, 0xff0e0f12);
         R2D.circle(x + w - 21, sy + 26, 3, 0xff34d399);
         R2D.rect(x + 18, y + 58, w - 36, 1, 0, LINE);
     }
@@ -454,11 +558,12 @@ public final class ClickGui extends Screen {
         };
     }
     private void drawVisualTabs(){
-        String[] labels={"Все","PvP","Мир","Персонаж","Интерфейс"};float tx=x+18,ty=y+68;
-        for(int i=0;i<labels.length;i++){final int index=i;float tw=Font.SEMIBOLD.width(labels[i],11)+22;boolean selected=visualTab==i;
-            int tabColor = blockStyle() ? (selected ? 0xff3b5032 : hover(tx,ty,tw,24) ? cardHover() : field()) : (selected ? 0x66525d70 : hover(tx,ty,tw,24) ? cardHover() : field());
-            R2D.rect(tx,ty,tw,24,corner(7),tabColor);
-            Font.SEMIBOLD.drawMidCentered(labels[i],tx+tw/2,ty+12,11,selected?TEXT:TEXT2);
+        String[] labels={"Все","PvP","Мир","Персонаж","Интерфейс"};float tx=x+20,ty=y+72;
+        for(int i=0;i<labels.length;i++){final int index=i;float tw=Font.SEMIBOLD.width(labels[i],11)+22;boolean on=visualTab==i,hv=hover(tx,ty,tw,24);
+            float k=hoverAnim("vt:"+i,on?1:0,14),hk=hoverAnim("vth:"+i,hv?1:0,18);
+            if(k>.01f)R2D.shadow(tx,ty+2,tw,22,corner(7),10,Colors.withAlphaF(0xffffff,.16f*k));
+            R2D.rect(tx,ty,tw,24,corner(7),Colors.lerp(Colors.lerp(field(),cardHover(),hk),0xf2ffffff,k));
+            Font.SEMIBOLD.drawMidCentered(labels[i],tx+tw/2,ty+12,11,Colors.lerp(Colors.lerp(TEXT2,TEXT,hk),INK,k));
             onClick(tx,ty,tw,24,()->{visualTab=index;scroll=scrollTarget=0;click();});tx+=tw+6;
         }
     }
@@ -475,7 +580,7 @@ public final class ClickGui extends Screen {
         Font.MEDIUM.drawMid(Font.MEDIUM.trim(atelierLabel,10.5f,atelierW-16),atelierX+8,top+4,10.5f,TEXT);
         onClick(atelierX,top-8,atelierW,24,()->{cosmetics.choose(dev.montana.cosmetics.CapeCatalog.next(cosmetics.selectedStyle(),false));ConfigManager.saveState();click();},()->{cosmetics.choose(dev.montana.cosmetics.CapeCatalog.next(cosmetics.selectedStyle(),true));ConfigManager.saveState();click();});
         String[] tabs={"Плащи","Голова","Очки","Рюкзаки","Оружие","Танцы","Одежда"};
-        float tx=left;for(int j=0;j<tabs.length;j++){final int tab=j;float tw=Font.MEDIUM.width(tabs[j],11)+16;R2D.rect(tx,top+42,tw,22,corner(7),cosmeticsTab==j?(blockStyle()?0xff3b5032:Colors.withAlpha(Colors.accent(),80)):field());Font.MEDIUM.drawMid(tabs[j],tx+8,top+53,11,TEXT);onClick(tx,top+42,tw,22,()->{cosmeticsTab=tab;click();});tx+=tw+5;}
+        float tx=left;for(int j=0;j<tabs.length;j++){final int tab=j;float tw=Font.MEDIUM.width(tabs[j],11)+16;R2D.rect(tx,top+42,tw,22,corner(7),cosmeticsTab==j?(blockStyle()?0xff3b5032:Colors.withAlpha(acc(),80)):field());Font.MEDIUM.drawMid(tabs[j],tx+8,top+53,11,TEXT);onClick(tx,top+42,tw,22,()->{cosmeticsTab=tab;click();});tx+=tw+5;}
         String[] choices=switch(cosmeticsTab){case 1->new String[]{"Нет","Кепка","Корона","Венок","Шляпа","Кошачьи ушки","Кроличьи ушки","Рожки","Шапка","Шапка Санты","Рожки оленя","Наушники","Шляпа мага","Снежная корона","Колпак эльфа","Снеговик на голове"};case 2->new String[]{"Нет","Тёмные","Фиолетовые","Защитные"};case 3->new String[]{"Нет","Классический","Кристалл","Мини-рюкзак","Техно","Подарок","Мини-ёлка","Гирлянда","Шарф","Шарф: Север","Крипер-рюкзак","Пчела","Снеговик-рюкзак","Праздничные сани","Колокольчики"};case 4->new String[]{"Нет","Керамбит","Бабочка","Штык M9","Охотничий","Стилет","Леденец","Ледяной меч","Молот подарков","Посох снежинки"};case 5->dev.montana.cosmetics.EmoteCatalog.choices();case 6->new String[]{"Нет","Дождевик: Лёд","Дождевик: Графит","Парка: Север"};default->dev.montana.cosmetics.CapeCatalog.choices();};
         float areaBottom=y+h-47, areaHeight=Math.max(24,areaBottom-cy);
         int cols=4;cw=(w-36-gap*(cols-1))/cols;ch=92;
@@ -487,11 +592,11 @@ public final class ClickGui extends Screen {
             final int choiceIndex=i;final String choice=choices[i];float cx=left+(i%cols)*(cw+gap), yy=cy+(i/cols)*(ch+gap)-cosmeticsScroll[cosmeticsTab];
             if(yy+ch<cy||yy>areaBottom)continue;
             boolean active=cosmeticsTab==5?(i==0?(dev.montana.modules.Emotes.I==null||!dev.montana.modules.Emotes.I.playing()):(dev.montana.modules.Emotes.I!=null&&dev.montana.modules.Emotes.I.playing()&&dev.montana.modules.Emotes.I.selected().equals(choice))):cosmeticsTab==4?(i==0?(dev.montana.modules.KnifeSkinsModule.I==null||!dev.montana.modules.KnifeSkinsModule.I.isEnabled()):dev.montana.modules.KnifeSkinsModule.isModelEquipped(i-1)):(cosmeticsTab==0?cosmetics.selectedStyle():cosmetics.selectedSlot(cosmeticsTab)).equals(choice),hv=hover(cx,yy,cw,ch);
-            R2D.rect(cx,yy,cw,ch,corner(10),hv?cardHover():card());if(active)R2D.outline(cx,yy,cw,ch,corner(10),1.5f,Colors.accent());
+            R2D.rect(cx,yy,cw,ch,corner(10),hv?cardHover():card());if(active)R2D.outline(cx,yy,cw,ch,corner(10),1.5f,acc());
             String icon= i==0?"x":cosmeticsTab==1?"crown":cosmeticsTab==2?"glasses":cosmeticsTab==3?"backpack":cosmeticsTab==5?"sparkles":cosmeticsTab==4?"sword":"shirt";
-            if(!SettingIcons.cosmetic(cosmeticsTab,choice,cx+cw/2,yy+24)) Icons.draw(icon,cx+cw/2,yy+24,23,active?Colors.accent():TEXT2);
+            if(!SettingIcons.cosmetic(cosmeticsTab,choice,cx+cw/2,yy+24)) Icons.draw(icon,cx+cw/2,yy+24,23,active?acc():TEXT2);
             Font.SEMIBOLD.drawMidCentered(Font.SEMIBOLD.trim(choice,11,cw-10),cx+cw/2,yy+54,11,TEXT);
-            Font.MEDIUM.drawMidCentered(active?"Выбрано":"Выбрать",cx+cw/2,yy+74,10,active?Colors.accent():MUTED);
+            Font.MEDIUM.drawMidCentered(active?"Выбрано":"Выбрать",cx+cw/2,yy+74,10,active?acc():MUTED);
             onClick(cx,Math.max(yy,cy),cw,Math.max(0,Math.min(yy+ch,areaBottom)-Math.max(yy,cy)),()->{if(cosmeticsTab==5){dev.montana.modules.Emotes.choose(choice);}else if(cosmeticsTab==4){if(choiceIndex==0)dev.montana.modules.KnifeSkinsModule.unequip();else dev.montana.modules.KnifeSkinsModule.equipModel(choiceIndex-1);}else if(cosmeticsTab==0)cosmetics.choose(choice);else cosmetics.chooseSlot(cosmeticsTab,choice);click();});
         }
         unclip();
@@ -501,7 +606,7 @@ public final class ClickGui extends Screen {
         if(cosmeticsTab==4){
             float hx=left+201,hw=Math.min(154,Math.max(42,w-237));boolean hands=dev.montana.modules.KnifeSkinsModule.handsEnabled();
             R2D.rect(hx,by,hw,28,corner(7),hover(hx,by,hw,28)?cardHover():field());
-            Icons.draw(hands?"circle-dot":"circle",hx+12,by+14,9,hands?Colors.accent():MUTED);
+            Icons.draw(hands?"circle-dot":"circle",hx+12,by+14,9,hands?acc():MUTED);
             Font.MEDIUM.drawMid(Font.MEDIUM.trim(hands?"Руки: ВКЛ":"Руки: ВЫКЛ",10.5f,hw-28),hx+23,by+14,10.5f,hands?TEXT:MUTED);
             onClick(hx,by,hw,28,()->{dev.montana.modules.KnifeSkinsModule.toggleHands();ConfigManager.saveState();click();});
         }else Font.MEDIUM.drawMid("Только на твоём клиенте",left+201,by+14,10.5f,MUTED);
@@ -516,66 +621,100 @@ public final class ClickGui extends Screen {
 
     private void drawModules() {
         List<Module> list = filtered();
-        boolean showTabs=category==Category.VISUALS&&search.isBlank();if(showTabs)drawVisualTabs();
-        float top = y + (showTabs?102:70), bottom = y + h - 12, left = x + 18, gap = 10, cw = (w - 36 - gap) / 2, ch = 44, rowH = ch + 8;
-        float content = ((list.size() + 1) / 2) * rowH;
+        boolean showTabs = category == Category.VISUALS && search.isBlank(); if (showTabs) drawVisualTabs();
+        float top = y + (showTabs ? 104 : 74), bottom = y + h - 12, left = x + 20, gap = 9;
+        float areaW = w - 40;
+        int cols = areaW >= 640 ? 3 : 2;
+        float cw = (areaW - gap * (cols - 1)) / cols, ch = 40, rowH = ch + gap;
+        float content = ((list.size() + cols - 1) / cols) * rowH;
         float max = Math.max(0, content - (bottom - top));
         scrollTarget = Math.max(0, Math.min(max, scrollTarget));
         scroll = Anim.to(scroll, scrollTarget, 18);
         onScroll(x, top, w, bottom - top, a -> scrollTarget -= a * 60);
-        clip(x + 6, top, w - 12, bottom - top);
+        clip(x + 6, top - 4, w - 12, bottom - top + 4);
+        long now = System.currentTimeMillis();
         for (int i = 0; i < list.size(); i++) {
             Module m = list.get(i);
-            float cx = left + (i % 2) * (cw + gap), cy = top + (i / 2) * rowH - scroll;
+            float cx = left + (i % cols) * (cw + gap), cy = top + 2 + (i / cols) * rowH - scroll;
             if (cy > bottom || cy + ch < top) continue;
+            float app = Anim.easeOutCubic(Math.max(0, (now - contentAt - Math.min(i, 12) * 14L) / 240f));
             boolean hv = hover(cx, cy, cw, ch);
+            if (hv) tipNow = m;
             float ha = hoverAnim.getOrDefault(m, 0f);
-            ha = Anim.to(ha, hv ? 1 : 0, 14);
+            ha = Anim.to(ha, hv ? 1 : 0, 18);
             hoverAnim.put(m, ha);
             m.toggleAnim = Anim.to(m.toggleAnim, m.isEnabled() ? 1 : 0, 14);
             boolean sel = m == selected;
-            R2D.rect(cx, cy, cw, ch, corner(9), Colors.lerp(card(), cardHover(), Math.max(ha, sel ? 1 : 0)));
-            if (sel || ha > .01f) R2D.outline(cx, cy, cw, ch, corner(9), 1, Colors.withAlpha(Colors.accent(), (int)(sel ? 120 : 45*ha)));
-            if (m.toggleAnim > 0.01f) R2D.rectH(cx, cy + 12, 2.5f, ch - 24, 1.2f, Colors.mulAlpha(Colors.accent(), m.toggleAnim), Colors.mulAlpha(Colors.accent2(), m.toggleAnim));
-            Icons.draw(m.icon, cx + 22 + ha*2, cy + ch / 2, 15, Colors.lerp(MUTED, Colors.accent(), Math.max(m.toggleAnim,ha*.5f)));
-            Font.SEMIBOLD.drawMid(Font.SEMIBOLD.trim(m.name, 13.5f, cw - 130), cx + 40 + ha*2, cy + ch / 2, 13.5f, Colors.lerp(0xff8792a3, TEXT, Math.max(m.toggleAnim, ha * 0.6f)));
-            // bind chip
-            if (m.bind.get() != KeySetting.NONE) {
-                String k = keyName(m.bind.get());
-                float kw = Font.MEDIUM.width(k, 10) + 10;
-                R2D.rect(cx + cw - 104 - kw, cy + ch / 2 - 8, kw, 16, 5, 0x14ffffff);
-                Font.MEDIUM.drawMidCentered(k, cx + cw - 104 - kw / 2, cy + ch / 2, 10, TEXT2);
+            float sk = Math.max(ha, sel ? 1 : 0), r = corner(10);
+            float pa = R2D.alpha; R2D.alpha = pa * app;
+            R2D.push(); R2D.translate(0, (1 - app) * 6);
+            glow(cx, cy, cw, ch, r, Math.max(ha, sel ? .8f : 0));
+            R2D.rect(cx, cy, cw, ch, r, Colors.lerp(card(), cardHover(), sk));
+            R2D.outline(cx, cy, cw, ch, r, 1, sel ? 0x80ffffff : Colors.lerp(hairline(14), hairline(36), ha));
+            R2D.rect(cx + r, cy, cw - 2 * r, 1, 0, Colors.withAlphaF(0xffffff, .05f + .06f * ha));
+            // right to left: toggle, settings dots, key chip
+            float tgx = cx + cw - 12 - 34;
+            toggle(tgx, cy + ch / 2 - 9, m.toggleAnim);
+            float gx = tgx - 8 - 24;
+            boolean settings = m.hasSettings();
+            boolean dh = settings && hover(gx - 2, cy + 6, 28, ch - 12);
+            if (settings) {
+                float gk = hoverAnim("dots:" + m.name, dh || sel ? 1 : 0, 18);
+                if (gk > .01f) R2D.rect(gx, cy + ch / 2 - 12, 24, 24, corner(6), Colors.withAlphaF(0xffffff, .09f * gk));
+                Icons.draw("ellipsis", gx + 12, cy + ch / 2, 14, Colors.lerp(MUTED, TEXT, gk));
             }
-            boolean dh = hover(cx + cw - 92, cy + 6, 32, ch - 12);
-            if (dh) R2D.rect(cx + cw - 90, cy + 11, 28, ch - 22, 7, 0x16ffffff);
-            if (m.hasSettings()) Icons.draw("ellipsis", cx + cw - 76, cy + ch / 2, 16, dh || sel ? TEXT : TEXT2);
-            else Font.MEDIUM.drawMidCentered(listening == m.bind ? "..." : "BIND", cx + cw - 76, cy + ch / 2, 9, dh || listening == m.bind ? TEXT : TEXT2);
-            toggle(cx + cw - 50, cy + ch / 2 - 9, m.toggleAnim);
-            final Module mm = m;
-            onClick(cx, cy, cw - 94, ch, () -> { mm.toggle(); }, () -> { if (mm.hasSettings()) openSettings(mm); });
-            if (mm.hasSettings()) onClick(cx + cw - 94, cy, 36, ch, () -> openSettings(mm), () -> openSettings(mm));
-            else onClick(cx + cw - 94, cy, 36, ch, () -> { click(); selected = null; listening = listening == mm.bind ? null : mm.bind; }, () -> { mm.bind.set(KeySetting.NONE); listening = null; });
-            onClick(cx + cw - 58, cy, 58, ch, mm::toggle, () -> openSettings(mm));
+            boolean waiting = listening == m.bind;
+            String kl = waiting ? "Нажми клавишу" : m.bind.get() != KeySetting.NONE ? keyName(m.bind.get()) : "";
+            float kwT = kl.isEmpty() ? 24 : Math.max(24, Font.SEMIBOLD.width(kl, 9.5f) + 14);
+            float kw = hoverAnim("kw:" + m.name, kwT, 16);
+            float kx = (settings ? gx - 4 : tgx - 8) - kw, ky = cy + ch / 2 - 11;
+            boolean kh = hover(kx - 2, ky - 2, kw + 4, 26);
+            if (!kl.isEmpty() || kh || waiting) {
+                R2D.rect(kx, ky, kw, 22, corner(6), kh ? cardHover() : field());
+                if (waiting) R2D.outline(kx, ky, kw, 22, corner(6), 1, Colors.withAlphaF(0xffffff, .55f + .35f * (float) (Math.sin(now / 220.0) * .5 + .5)));
+            }
+            R2D.pushScissor(kx, ky, kw, 22);
+            if (kl.isEmpty()) { if (ha > .01f || kh) Icons.draw("keyboard", kx + kw / 2, ky + 11, 12, kh ? TEXT2 : MUTED); }
+            else Font.SEMIBOLD.drawMidCentered(kl, kx + kw / 2, ky + 11, 9.5f, waiting ? TEXT : kh ? TEXT : TEXT2);
+            R2D.popScissor();
+            // icon and name
+            Icons.draw(m.icon, cx + 21, cy + ch / 2, 13.5f, Colors.lerp(Colors.lerp(MUTED, TEXT2, ha), TEXT, m.toggleAnim));
+            float nameW = kx - 10 - (cx + 36);
+            Font.SEMIBOLD.drawMid(Font.SEMIBOLD.trim(m.name, 12.5f, Math.max(20, nameW)), cx + 36, cy + ch / 2, 12.5f, Colors.lerp(Colors.lerp(TEXT2, TEXT, ha * .7f), TEXT, m.toggleAnim));
+            R2D.pop();
+            R2D.alpha = pa;
+            if (app < .3f) continue;
+            final Module mm = m; final float fcy = cy; final boolean leftCol = (i % cols) * 2 + 1 < cols;
+            Runnable open = () -> { anchorY = fcy; anchorLeft = leftCol; openSettings(mm); };
+            Runnable flip = () -> { mm.toggle(); Sounds.play(mm.isEnabled() ? Sounds.TOGGLE_ON : Sounds.TOGGLE_OFF, 1); };
+            onClick(cx, cy, kx - cx - 2, ch, flip, settings ? open : null);
+            onClick(kx - 2, cy, kw + 4, ch, () -> { click(); listening = listening == mm.bind ? null : mm.bind; }, () -> { mm.bind.set(KeySetting.NONE); listening = null; ConfigManager.saveState(); });
+            if (settings) onClick(gx - 2, cy, 28, ch, open, open);
+            onClick(tgx - 4, cy, cx + cw - tgx + 4, ch, flip, settings ? open : null);
         }
         unclip();
-        if (list.isEmpty()) Font.MEDIUM.drawMidCentered("Ничего не найдено", x + w / 2, top + 60, 14, MUTED);
+        if (list.isEmpty()) {
+            Font.SEMIBOLD.drawMidCentered("Ничего не найдено", x + w / 2, top + 70, 13.5f, TEXT);
+            Font.MEDIUM.drawMidCentered("Попробуй другое слово", x + w / 2, top + 90, 11, MUTED);
+        }
+        // soft fade at the clipped edges and a thin scrollbar
+        if (scroll > 1) R2D.rectV(x + 6, top - 4, w - 12, 14, 0, 0x50000000, 0x00000000);
         if (max > 0) {
+            if (scroll < max - 1) R2D.rectV(x + 6, bottom - 14, w - 12, 14, 0, 0x00000000, 0x50000000);
             float trackH = bottom - top, bh = Math.max(30, trackH * (bottom - top) / content), by = top + (trackH - bh) * (scroll / max);
-            R2D.rect(x + w - 9, by, 3, bh, 1.5f, 0x26ffffff);
+            R2D.rect(x + w - 9, by, 3, bh, 1.5f, 0x30ffffff);
         }
     }
 
+    /** Rounded-square switch, 34 x 18: grey when off, white with a dark knob and a soft glow when on. */
     static void toggle(float tx, float ty, float t) {
-        if (blockStyle()) {
-            R2D.rect(tx, ty, 34, 18, 1, Colors.lerp(0xff40463d, 0xff5b963f, t));
-            float knobX = tx + 3 + 16 * t;
-            R2D.rect(knobX, ty + 3, 12, 12, 0, 0xffedf4e8);
-            return;
-        }
-        int bgc = Colors.lerp(0xff2a3343, Colors.accent(), t);
-        R2D.rect(tx, ty, 34, 18, 9, bgc);
-        if (t > 0.01f) R2D.shadow(tx, ty, 34, 18, 9, 7, Colors.withAlpha(Colors.accent(), (int) (70 * t)));
-        R2D.circle(tx + 9 + 16 * t, ty + 9, 6.5f, 0xffffffff);
+        float r = corner(6.5f);
+        if (t > 0.01f) R2D.shadow(tx, ty, 34, 18, r, 8, Colors.withAlphaF(0xffffff, .22f * t));
+        R2D.rect(tx, ty, 34, 18, r, Colors.lerp(0x24ffffff, 0xffffffff, t));
+        if (t < .99f) R2D.outline(tx, ty, 34, 18, r, 1, Colors.withAlphaF(0xffffff, .10f * (1 - t)));
+        float ks = 12 - 1.5f * (1 - t);
+        float kx = tx + 3 + (34 - 6 - 12) * t + (12 - ks) / 2, ky = ty + 9 - ks / 2;
+        R2D.rect(kx, ky, ks, ks, corner(4), Colors.lerp(0xff8a8f98, INK, t));
     }
 
     private void drawDock(float sw, float sh) {
@@ -590,12 +729,12 @@ public final class ClickGui extends Screen {
             boolean active = (i == 0 && page == Page.MODULES) || (i == 1 && page == Page.HUD_EDITOR) || (i == 3 && page == Page.CONFIGS)
                     || (i == 2 && selected != null && selected.name.equals("Marks")) || (i == 4 && (page == Page.THEMES || selected == ThemeModule.I));
             boolean hv = hover(bx, by, bw, bw);
-            if (active) { R2D.shadow(bx, by, bw, bw, 9, 9, Colors.withAlpha(Colors.accent(), 90)); R2D.rectH(bx, by, bw, bw, 9, Colors.accent(), Colors.accent2()); }
+            if (active) { R2D.shadow(bx, by, bw, bw, 9, 9, Colors.withAlpha(acc(), 90)); R2D.rectH(bx, by, bw, bw, 9, acc(), acc2()); }
             else if (hv) R2D.rect(bx, by, bw, bw, 9, 0x18ffffff);
             Icons.draw(icons[i], bx + bw / 2, by + bw / 2, 17, active ? 0xffffffff : hv ? TEXT : TEXT2);
             if (hv) {
                 float tw = Font.MEDIUM.width(tips[i], 11) + 16;
-                R2D.rect(bx + bw / 2 - tw / 2, dy - 30, tw, 22, 6, 0xf0101722);
+                R2D.rect(bx + bw / 2 - tw / 2, dy - 30, tw, 22, 6, 0xf0121316);
                 Font.MEDIUM.drawMidCentered(tips[i], bx + bw / 2, dy - 19, 11, TEXT);
             }
             final int idx = i;
@@ -628,12 +767,15 @@ public final class ClickGui extends Screen {
         Module m = selected;
         float pw = popW();
         popAnim = Anim.to(popAnim, 1, 16);
-        // place next to the main panel (like Pulse): right side if there is room, else left, else over the panel
+        // beside the main panel, on the side of the card it came from (Arcanic's module popup), level with the card
         if (Float.isNaN(popX)) {
-            if (x + w + 14 + pw < sw - 6) popX = x + w + 14;
-            else if (x - 14 - pw > 6) popX = x - 14 - pw;
+            boolean fitsR = x + w + 12 + pw < sw - 6, fitsL = x - 12 - pw > 6;
+            boolean right = anchorLeft ? !fitsL : fitsR || !fitsL;
+            if (right && fitsR) popX = x + w + 12;
+            else if (!right && fitsL) popX = x - 12 - pw;
             else popX = x + w - pw - 12;
-            popY = y;
+            popY = Float.isNaN(anchorY) ? y : Math.max(y, anchorY - 6);
+            anchorY = Float.NaN;
         }
         float maxH = Math.min(h + 64, sh - 40);
         float headH = 62;
@@ -654,7 +796,7 @@ public final class ClickGui extends Screen {
             float ox = Float.NaN, oy;
             public void accept(Float mx, Float my) { if (Float.isNaN(ox)) { ox = mx - popX; oy = my - popY; } popX = mx - ox; popY = my - oy; }
         });
-        Icons.draw(m.icon, px + 24, py + 24, 16, Colors.accent());
+        Icons.draw(m.icon, px + 24, py + 24, 16, acc());
         Font.BOLD.drawMid(Font.BOLD.trim(m.name, 15, pw - 130), px + 40, py + 24, 15, TEXT);
         Font.MEDIUM.drawMid(Font.MEDIUM.trim(description(m), 11, pw - 36), px + 18, py + 45, 11, TEXT2);
         if (m != ThemeModule.I) {
@@ -727,7 +869,7 @@ public final class ClickGui extends Screen {
             float cy = ry + 18 + (i / 2) * rowH;
             int accent = themeAccent(name);
             boolean active = ThemeModule.I.preset.index() == i;
-            R2D.rect(cx, cy, cardW, cardH, 7, active ? 0x643a4658 : card());
+            R2D.rect(cx, cy, cardW, cardH, 7, active ? 0x40ffffff : card());
             R2D.rect(cx + 5, cy + 5, cardW - 10, 30, 5, themeSurface(name));
             R2D.rect(cx + 8, cy + 8, 11, 24, 3, Colors.withAlpha(accent, 72));
             R2D.rect(cx + 23, cy + 10, Math.max(12, cardW - 54), 3, 1.5f, 0xaaffffff);
@@ -759,7 +901,7 @@ public final class ClickGui extends Screen {
         if (s instanceof NumberSetting slot && selected instanceof dev.montana.modules.FastSwap && (s.name.equals("Слот A")||s.name.equals("Слот B"))) {
             rowBg(rx,ry,rw,65,hv);label(s,rx,ry+15);float bw=(rw-24-8*3)/9;
             for(int i=0;i<9;i++){final int value=i+1;float xx=rx+12+i*(bw+3);boolean on=slot.i()==value;
-             R2D.rect(xx,ry+29,bw,26,5,on?Colors.withAlpha(Colors.accent(),75):field());
+             R2D.rect(xx,ry+29,bw,26,5,on?Colors.withAlpha(acc(),75):field());
              Font.SEMIBOLD.drawMidCentered(""+value,xx+bw/2,ry+42,11,on?TEXT:TEXT2);
              onClick(xx,ry+29,bw,26,()->{slot.set((double)value);click();});
             }return 65;
@@ -771,11 +913,12 @@ public final class ClickGui extends Screen {
             float tx = rx + 12, tw = rw - 24, ty = ry + 33;
             if (Float.isNaN(n.drawValue)) n.drawValue = (float) n.norm();
             n.drawValue = Anim.to(n.drawValue, (float) n.norm(), 22);
-            R2D.rect(tx, ty - 2, tw, 4, 2, 0xff263042);
-            R2D.rectH(tx, ty - 2, Math.max(4, tw * n.drawValue), 4, 2, Colors.accent(), Colors.accent2());
+            R2D.rect(tx, ty - 2, tw, 4, 2, 0x24ffffff);
+            R2D.rectH(tx, ty - 2, Math.max(4, tw * n.drawValue), 4, 2, acc(), acc2());
             float kx = tx + tw * n.drawValue;
-            R2D.shadow(kx - 6, ty - 6, 12, 12, 6, 6, Colors.withAlpha(Colors.accent(), 120));
-            R2D.circle(kx, ty, 6, 0xffffffff);
+            R2D.shadow(kx - 6, ty - 6, 12, 12, corner(4), 8, 0x50ffffff);
+            R2D.rect(kx - 5.5f, ty - 5.5f, 11, 11, corner(4), 0xffffffff);
+            R2D.rect(kx - 2, ty - 2, 4, 4, 1.2f, INK);
             onDrag(rx, ry + 22, rw, 24, (mx, my) -> n.set(n.min + Math.max(0, Math.min(1, (mx - tx) / tw)) * (n.max - n.min)));
             return 46;
         }
@@ -787,13 +930,13 @@ public final class ClickGui extends Screen {
             float listH=rows*32+8+(pages>1?28:0),total=34+listH*Anim.easeOutCubic(e);
             rowBg(rx,ry,rw,total,hv||e>0);label(s,rx,ry+17);
             String current=Font.MEDIUM.trim(md.get(),11,Math.min(132,rw*.43f));
-            Font.MEDIUM.drawMidRight(current,rx+rw-30,ry+17,11,Colors.accent2());
+            Font.MEDIUM.drawMidRight(current,rx+rw-30,ry+17,11,acc2());
             Icons.draw("chevron-down",rx+rw-16,ry+17,12,TEXT2);
             onClick(rx,ry,rw,34,()->{if(expanded!=s)choicePages.put(md,md.index()/6);expanded=expanded==s?null:s;click();});
             if(e>.01f){clip(rx,ry+34,rw,total-34);float cellW=(rw-20)/2;
              for(int j=0;j<amount;j++){final int idx=start+j;float xx=rx+6+(j%2)*(cellW+8),yy=ry+38+(j/2)*32;boolean on=md.index()==idx;
-              R2D.rect(xx,yy,cellW,27,6,on?Colors.withAlpha(Colors.accent(),50):field());
-              if(on)R2D.outline(xx,yy,cellW,27,6,1,Colors.withAlpha(Colors.accent(),130));
+              R2D.rect(xx,yy,cellW,27,6,on?Colors.withAlpha(acc(),50):field());
+              if(on)R2D.outline(xx,yy,cellW,27,6,1,Colors.withAlpha(acc(),130));
               Font.MEDIUM.drawMidCentered(Font.MEDIUM.trim(md.modes[idx],11,cellW-12),xx+cellW/2,yy+13.5f,11,on?TEXT:TEXT2);
               if(expanded==s&&e>.98f)onClick(xx,yy,cellW,27,()->{md.setIndex(idx);click();});
              }
@@ -825,8 +968,8 @@ public final class ClickGui extends Screen {
                     String o = ms.options[i];
                     boolean on = ms.has(o), oh = hover(rx + 6, oy, rw - 12, 24);
                     if (oh) R2D.rect(rx + 6, oy, rw - 12, 24, 6, 0x10ffffff);
-                    R2D.rect(rx + 14, oy + 5, 14, 14, 4, on ? Colors.accent() : 0xff2a3343);
-                    if (on) Icons.draw("check", rx + 21, oy + 12, 10, 0xffffffff);
+                    R2D.rect(rx + 14, oy + 5, 14, 14, corner(4), on ? acc() : 0x24ffffff);
+                    if (on) Icons.draw("check", rx + 21, oy + 12, 10, INK);
                     SettingIcons.choice(o,rx+44,oy+12,on?TEXT:TEXT2);
                     Font.MEDIUM.drawMid(Font.MEDIUM.trim(o,12,rw-72), rx + 58, oy + 12, 12, on ? TEXT : TEXT2);
                     if (expanded == s) onClick(rx + 6, oy, rw - 12, 24, () -> { ms.toggle(o); click(); });
@@ -842,7 +985,7 @@ public final class ClickGui extends Screen {
             boolean l = listening == k;
             String v = l ? "Нажмите клавишу…" : k.get() == KeySetting.NONE ? "Нет" : keyName(k.get());
             float vw = Font.MEDIUM.width(v, 12) + 18;
-            R2D.rect(rx + rw - vw - 66, ry + 6, vw, 22, 6, l ? Colors.withAlpha(Colors.accent(), 60) : field());
+            R2D.rect(rx + rw - vw - 66, ry + 6, vw, 22, 6, l ? Colors.withAlpha(acc(), 60) : field());
             Font.MEDIUM.drawMidCentered(v, rx + rw - vw / 2 - 66, ry + 17, 12, TEXT);
             // hold / toggle switch
             R2D.rect(rx + rw - 60, ry + 6, 52, 22, 6, field());
@@ -857,7 +1000,7 @@ public final class ClickGui extends Screen {
             boolean f = focus == t;
             float fw = Math.min(160, rw * 0.5f);
             R2D.rect(rx + rw - fw - 8, ry + 6, fw, 22, 6, field());
-            if (f) R2D.outline(rx + rw - fw - 8, ry + 6, fw, 22, 6, 1, Colors.withAlpha(Colors.accent(), 160));
+            if (f) R2D.outline(rx + rw - fw - 8, ry + 6, fw, 22, 6, 1, Colors.withAlpha(acc(), 160));
             String v = t.get() + (f && caret() ? "|" : "");
             Font.MEDIUM.drawMid(Font.MEDIUM.trimStart(v, 12, fw - 14), rx + rw - fw, ry + 17, 12, TEXT);
             onClick(rx, ry, rw, 34, () -> focus = t);
@@ -865,8 +1008,8 @@ public final class ClickGui extends Screen {
         }
         if (s instanceof ButtonSetting b) {
             boolean bh = hover(rx, ry, rw, 32);
-            R2D.rect(rx, ry, rw, 32, 8, bh ? Colors.withAlpha(Colors.accent(), 70) : Colors.withAlpha(Colors.accent(), 38));
-            R2D.outline(rx, ry, rw, 32, 8, 1, Colors.withAlpha(Colors.accent(), 90));
+            R2D.rect(rx, ry, rw, 32, 8, bh ? Colors.withAlpha(acc(), 70) : Colors.withAlpha(acc(), 38));
+            R2D.outline(rx, ry, rw, 32, 8, 1, Colors.withAlpha(acc(), 90));
             Icons.draw(SettingIcons.setting(s),rx+18,ry+16,13,TEXT);
             Font.SEMIBOLD.drawMidCentered(Font.SEMIBOLD.trim(s.name,12.5f,rw-62), rx + rw / 2+7, ry + 16, 12.5f, TEXT);
             onClick(rx, ry, rw, 32, () -> { click(); b.run(); });
@@ -876,12 +1019,12 @@ public final class ClickGui extends Screen {
     }
 
     private void rowBg(float rx, float ry, float rw, float rh, boolean hv) {
-        R2D.rect(rx, ry, rw, rh, 8, hv ? 0x0effffff : 0x07ffffff);
+        R2D.rect(rx, ry, rw, rh, corner(8), hv ? 0x10ffffff : 0x08ffffff);
     }
 
     private void label(Setting<?> s, float rx, float cy) {
-        Icons.draw(SettingIcons.setting(s),rx+18,cy,12,0xffbac5d6);
-        Font.MEDIUM.drawMid(Font.MEDIUM.trim(s.name, 12.5f, 138), rx + 32, cy, 12.5f, 0xffd5dde9);
+        Icons.draw(SettingIcons.setting(s),rx+18,cy,12,TEXT2);
+        Font.MEDIUM.drawMid(Font.MEDIUM.trim(s.name, 12.5f, 138), rx + 32, cy, 12.5f, 0xffe6e8ec);
     }
 
     // ------------------------------------------------------------------ colour picker
@@ -931,8 +1074,8 @@ public final class ClickGui extends Screen {
         R2D.rect(bx, by, bw, 24, 7, field());
         for (int i = 0; i < 4; i++) {
             boolean on = c.mode == modes[i];
-            if (on) R2D.rectH(bx + i * tw + 2, by + 2, tw - 4, 20, 6, Colors.accent(), Colors.accent2());
-            Font.MEDIUM.drawMidCentered(names[i], bx + i * tw + tw / 2, by + 12, 11, on ? 0xffffffff : TEXT2);
+            if (on) R2D.rectH(bx + i * tw + 2, by + 2, tw - 4, 20, 6, acc(), acc2());
+            Font.MEDIUM.drawMidCentered(names[i], bx + i * tw + tw / 2, by + 12, 11, on ? INK : TEXT2);
             final ColorSetting.Mode md = modes[i];
             if (live) onClick(bx + i * tw, by, tw, 24, () -> { if(expanded!=c)return;c.setMode(md); editSecond = false;hsv.remove(c);ConfigManager.saveState();click(); });
         }
@@ -971,9 +1114,9 @@ public final class ClickGui extends Screen {
         // rainbow / gradient speed
         Font.MEDIUM.drawMid("Скорость", bx, by + 6, 11, TEXT2);
         float spx = bx + 86, spw = bw - 86 - 34;
-        R2D.rect(spx, by + 3, spw, 6, 3, 0xff263042);
+        R2D.rect(spx, by + 3, spw, 6, 3, 0x24ffffff);
         float sp = clamp((c.rainbowSpeed - 0.1f) / 3.9f);
-        R2D.rectH(spx, by + 3, Math.max(6, spw * sp), 6, 3, Colors.accent(), Colors.accent2());
+        R2D.rectH(spx, by + 3, Math.max(6, spw * sp), 6, 3, acc(), acc2());
         R2D.circle(spx + spw * sp, by + 6, 5.5f, 0xffffffff);
         Font.MEDIUM.drawMidRight(String.format(Locale.ROOT, "%.1f", c.rainbowSpeed), bx + bw, by + 6, 11, TEXT);
         if (live) onDrag(spx - 4, by - 4, spw + 8, 20, (mx, my) -> c.rainbowSpeed = Math.round((0.1f + clamp((mx - spx) / spw) * 3.9f) * 10) / 10f);
@@ -992,7 +1135,7 @@ public final class ClickGui extends Screen {
             for (int k = 0; k < 2; k++) {
                 float sx2 = gx + k * 24;
                 R2D.rect(sx2, by - 1, 20, 20, 6, (k == 0 ? c.rgb() : c.rgb2) | 0xff000000);
-                if ((k == 1) == editSecond) R2D.outline(sx2 - 2, by - 3, 24, 24, 7, 1.5f, Colors.accent());
+                if ((k == 1) == editSecond) R2D.outline(sx2 - 2, by - 3, 24, 24, 7, 1.5f, acc());
                 final boolean sec = k == 1;
                 if (live) onClick(sx2, by - 1, 20, 20, () -> { editSecond = sec; click(); });
             }
@@ -1004,56 +1147,94 @@ public final class ClickGui extends Screen {
     private static float clamp(float v) { return v < 0 ? 0 : Math.min(1, v); }
 
     // ================================================================== HUD editor
+    // After Arcanic's HudEditorScreen + HudDrag (GPLv3): a faint grid, snapping to the centre lines and the edges with
+    // guides, a frame per element, a grip at the corner to resize, the name above, right click toggles an element
+    // (a switched-off one stays in place, dimmed), the wheel scales, and a hint pill at the bottom.
+    private boolean snapX, snapY;
     private void drawHudEditor(float sw, float sh) {
-        R2D.rect(sw / 2 - 0.5f, 0, 1, sh, 0, 0x22ffffff);
-        R2D.rect(0, sh / 2 - 0.5f, sw, 1, 0, 0x22ffffff);
-        String hint = "Перетаскивайте элементы  •  угол или колесо — размер  •  ПКМ — настройки  •  Esc — назад";
-        float hw = Font.MEDIUM.width(hint, 12) + 30;
-        R2D.rect(sw / 2 - hw / 2, 18, hw, 30, 9, 0xd00b111b);
-        Font.MEDIUM.drawMidCentered(hint, sw / 2, 33, 12, TEXT);
+        for (float gx = 0; gx < sw; gx += 40) R2D.rect(gx, 0, 1, sh, 0, 0x0affffff);
+        for (float gy = 0; gy < sh; gy += 40) R2D.rect(0, gy, sw, 1, 0, 0x0affffff);
+        if (draggingHud != null && snapX) { R2D.shadow(sw / 2 - .5f, 0, 1, sh, 0, 6, 0x40ffffff); R2D.rect(sw / 2 - .5f, 0, 1, sh, 0, 0xddffffff); }
+        if (draggingHud != null && snapY) { R2D.shadow(0, sh / 2 - .5f, sw, 1, 0, 6, 0x40ffffff); R2D.rect(0, sh / 2 - .5f, sw, 1, 0, 0xddffffff); }
+        float ratio = ThemeModule.I.hudScale() / ThemeModule.I.menuScale.f();
         for (Module m : ModuleManager.all()) {
-            if (!(m instanceof HudModule hud) || !m.isEnabled() || (m instanceof dev.montana.hud.HudStats stat && !dev.montana.hud.HudIndicators.visible(stat))) continue;
-            float ratio = ThemeModule.I.hudScale() / ThemeModule.I.menuScale.f();
+            if (!(m instanceof HudModule hud)) continue;
+            if (m instanceof dev.montana.hud.HudStats stat && !dev.montana.hud.HudIndicators.visible(stat)) continue;
+            boolean on = m.isEnabled();
             float hx = hud.fx * sw, hy = hud.fy * sh;
-            R2D.push(); R2D.scaleAt(ratio, hx, hy); hud.renderAt(true); R2D.pop();
-            float ww = hud.w * hud.scale * ratio, hh = hud.h * hud.scale * ratio;
-            boolean hv = hover(hx, hy, ww, hh) || draggingHud == hud;
-            R2D.outline(hx - 2, hy - 2, ww + 4, hh + 4, 9, 1, hv ? Colors.accent() : 0x55ffffff);
-            if (hv) {
-                String lab = m.name + "  " + Math.round(hud.scale * 100) + "%";
-                Font.MEDIUM.drawMid(lab, hx, hy - 10, 10.5f, TEXT);
+            float pa = R2D.alpha; R2D.alpha = pa * (on ? 1 : .35f);
+            R2D.push(); R2D.scaleAt(ratio, hx, hy);
+            try { hud.renderAt(true); } catch (Throwable ignored) {}
+            R2D.pop();
+            R2D.alpha = pa;
+            float ww = Math.max(16, hud.w * hud.scale * ratio), hh = Math.max(12, hud.h * hud.scale * ratio);
+            boolean hv = hover(hx, hy, ww, hh), drag = draggingHud == hud;
+            float hk = hoverAnim("hud:" + m.name, hv || drag ? 1 : 0, 16);
+            if (hk > .01f) R2D.shadow(hx - 3, hy - 3, ww + 6, hh + 6, corner(10), 10, Colors.withAlphaF(0xffffff, .10f * hk));
+            R2D.outline(hx - 3, hy - 3, ww + 6, hh + 6, corner(10), 1, drag ? 0xffffffff : Colors.lerp(0x40ffffff, 0xd0ffffff, hk));
+            // corner grip
+            float gs = 13, gx = hx + ww - gs / 2, gy = hy + hh - gs / 2;
+            boolean gh = hover(gx - 4, gy - 4, gs + 8, gs + 8);
+            float gk = hoverAnim("grip:" + m.name, hv || gh || drag ? 1 : 0, 16), ghk = hoverAnim("griph:" + m.name, gh ? 1 : 0, 18);
+            if (gk > .01f) {
+                float a0 = R2D.alpha; R2D.alpha = a0 * gk;
+                float s = gs + 3 * ghk, ox = gx - (s - gs) / 2, oy = gy - (s - gs) / 2;
+                R2D.shadow(ox, oy + 2, s, s, s / 3, 8, 0x60000000);
+                R2D.rect(ox, oy, s, s, s / 3, Colors.lerp(0xe6ffffff, 0xffffffff, ghk));
+                R2D.line(ox + s * .3f, oy + s * .7f, ox + s * .7f, oy + s * .3f, 1.3f, INK);
+                R2D.line(ox + s * .5f, oy + s * .7f, ox + s * .7f, oy + s * .5f, 1.3f, INK);
+                R2D.alpha = a0;
+            }
+            if (hv || drag) {
+                String lab = m.name + (on ? "" : " · выкл") + "   " + Math.round(hud.scale * 100) + "%";
+                float lw = Font.SEMIBOLD.width(lab, 10.5f) + 18, lh = 21, ly = hy - lh - 8 < 0 ? hy + hh + 8 : hy - lh - 8;
+                R2D.rect(hx - 3, ly, lw, lh, corner(7), 0xf0111216);
+                R2D.outline(hx - 3, ly, lw, lh, corner(7), 1, hairline(30));
+                Font.SEMIBOLD.drawMid(lab, hx + 6, ly + lh / 2, 10.5f, on ? TEXT : TEXT2);
             }
             addRegion(hx, hy, ww, hh, null, new BiConsumer<>() {
                 float ox = Float.NaN, oy;
                 public void accept(Float mx, Float my) {
                     if (Float.isNaN(ox)) { ox = mx - hx; oy = my - hy; }
                     draggingHud = hud;
-                    float nx = mx - ox, ny = my - oy;
-                    // snap to the screen centre and edges
-                    if (Math.abs(nx + ww / 2 - sw / 2) < 6) nx = sw / 2 - ww / 2;
-                    if (Math.abs(ny + hh / 2 - sh / 2) < 6) ny = sh / 2 - hh / 2;
-                    if (Math.abs(nx - 8) < 6) nx = 8;
-                    if (Math.abs(nx + ww - (sw - 8)) < 6) nx = sw - 8 - ww;
-                    if (Math.abs(ny - 8) < 6) ny = 8;
+                    float nx = mx - ox, ny = my - oy, snap = 8;
+                    snapX = Math.abs(nx + ww / 2 - sw / 2) < snap; if (snapX) nx = sw / 2 - ww / 2;
+                    snapY = Math.abs(ny + hh / 2 - sh / 2) < snap; if (snapY) ny = sh / 2 - hh / 2;
+                    if (Math.abs(nx - 6) < snap) nx = 6;
+                    if (Math.abs(nx + ww - (sw - 6)) < snap) nx = sw - 6 - ww;
+                    if (Math.abs(ny - 6) < snap) ny = 6;
+                    if (Math.abs(ny + hh - (sh - 6)) < snap) ny = sh - 6 - hh;
                     hud.fx = Math.max(0, Math.min(1 - ww / sw, nx / sw));
                     hud.fy = Math.max(0, Math.min(1 - hh / sh, ny / sh));
                 }
-            }, am -> hud.scale = Math.max(0.5f, Math.min(2.5f, hud.scale + am * 0.05f)), () -> { page = Page.MODULES; openSettings(hud instanceof dev.montana.hud.HudStats ? ModuleManager.get(dev.montana.hud.HudIndicators.class) : hud); }, false);
-            // resize handle in the bottom-right corner: drag to scale
-            float gx = hx + ww - 4, gy = hy + hh - 4;
-            boolean gh = hover(gx - 3, gy - 3, 14, 14);
-            if (hv || gh) { R2D.rect(gx, gy, 8, 8, 2.5f, gh ? Colors.accent() : 0xccffffff); R2D.rect(gx + 2, gy + 2, 4, 4, 1.5f, 0xff0b111b); }
-            addRegion(gx - 3, gy - 3, 14, 14, null, new BiConsumer<>() {
+            }, am -> hud.scale = Math.max(0.5f, Math.min(2.5f, Math.round((hud.scale + am * 0.05f) * 20) / 20f)),
+               () -> { hud.toggle(); ConfigManager.saveState(); click(); }, false);
+            addRegion(gx - 4, gy - 4, gs + 8, gs + 8, null, new BiConsumer<>() {
                 float s0 = Float.NaN, d0;
                 public void accept(Float mx, Float my) {
                     draggingHud = hud;
                     float d = (float) Math.hypot(mx - hx, my - hy);
                     if (Float.isNaN(s0)) { s0 = hud.scale; d0 = Math.max(4f, d); }
-                    float ns = Math.round(s0 * d / d0 * 20f) / 20f;
-                    hud.scale = Math.max(0.5f, Math.min(2.5f, ns));
+                    hud.scale = Math.max(0.5f, Math.min(2.5f, Math.round(s0 * d / d0 * 20f) / 20f));
                 }
             }, null, null, false);
         }
+        // hint pill with a way back for mouse users
+        String hint = "ЛКМ — двигать   ·   угол или колесо — размер   ·   ПКМ — вкл/выкл   ·   Esc — назад";
+        float hw = Font.MEDIUM.width(hint, 11.5f) + 40 + 74, hh = 34, hx = (sw - hw) / 2, hy = sh - hh - 24;
+        R2D.shadow(hx, hy + 4, hw, hh, corner(10), 18, 0x90000000);
+        R2D.rect(hx, hy, hw, hh, corner(10), 0xf0101114);
+        R2D.outline(hx, hy, hw, hh, corner(10), 1, hairline(24));
+        R2D.glowCircle(hx + 20, hy + hh / 2, 6, 8, 0x22ffffff);
+        PixelLogo.draw(hx + 14, hy + hh / 2 - 6, 12, 0xffffffff);
+        Font.MEDIUM.drawMid(hint, hx + 34, hy + hh / 2, 11.5f, TEXT2);
+        float bx = hx + hw - 70, bw = 62;
+        boolean bh = hover(bx, hy + 6, bw, hh - 12);
+        glow(bx, hy + 6, bw, hh - 12, corner(7), bh ? 1 : 0);
+        R2D.rect(bx, hy + 6, bw, hh - 12, corner(7), bh ? 0xffffffff : 0xe6ffffff);
+        Font.SEMIBOLD.drawMidCentered("Готово", bx + bw / 2, hy + hh / 2, 11, INK);
+        blocker(hx, hy, hw, hh);
+        onClick(bx, hy + 6, bw, hh - 12, () -> { page = Page.MODULES; ConfigManager.saveState(); click(); });
     }
 
     // ================================================================== configs
@@ -1067,7 +1248,7 @@ public final class ClickGui extends Screen {
         boolean f = "config".equals(focus);
         float sbw = 112, fw = cw - sbw - 8;
         R2D.rect(cx, cy, fw, 32, corner(9), f ? 0x1affffff : 0x24000000);
-        R2D.outline(cx, cy, fw, 32, corner(9), 1, f ? Colors.withAlpha(Colors.accent(), 150) : 0x12ffffff);
+        R2D.outline(cx, cy, fw, 32, corner(9), 1, f ? Colors.withAlpha(acc(), 150) : 0x12ffffff);
         boolean empty = configName.isEmpty() && !f;
         Font.MEDIUM.drawMid(empty ? "Имя нового конфига" : Font.MEDIUM.trim(configName + (f && caret() ? "|" : ""), 12, fw - 24), cx + 12, cy + 16, 12, empty ? MUTED : TEXT);
         onClick(cx, cy, fw, 32, () -> focus = "config");
@@ -1119,9 +1300,10 @@ public final class ClickGui extends Screen {
 
     private void button(String label, float bx, float by, float bw, float bh, boolean primary, Runnable r) {
         boolean hv = hover(bx, by, bw, bh);
-        if (primary) R2D.rectH(bx, by, bw, bh, 8, hv ? Colors.brighten(Colors.accent(), 1.12f) : Colors.accent(), Colors.accent2());
+        glow(bx, by, bw, bh, corner(8), hv ? 1 : 0);
+        if (primary) R2D.rect(bx, by, bw, bh, corner(8), hv ? 0xffffffff : 0xf0f1f3f6);
         else R2D.rect(bx, by, bw, bh, 8, hv ? 0x22ffffff : 0x14ffffff);
-        Font.SEMIBOLD.drawMidCentered(label, bx + bw / 2, by + bh / 2, 12.5f, 0xffffffff);
+        Font.SEMIBOLD.drawMidCentered(label, bx + bw / 2, by + bh / 2, 12.5f, primary ? INK : TEXT);
         onClick(bx, by, bw, bh, () -> { click(); r.run(); });
     }
 
@@ -1140,8 +1322,9 @@ public final class ClickGui extends Screen {
         float prev = R2D.alpha; R2D.alpha = prev * a;
         float tw = Font.MEDIUM.width(toast, 12.5f) + 44;
         R2D.shadow(sw / 2 - tw / 2, 20, tw, 34, 10, 12, 0x60000000);
-        R2D.rect(sw / 2 - tw / 2, 20, tw, 34, 10, 0xf20f1724);
-        Icons.draw("check", sw / 2 - tw / 2 + 18, 37, 13, Colors.accent());
+        R2D.rect(sw / 2 - tw / 2, 20, tw, 34, corner(10), 0xf2101114);
+        R2D.outline(sw / 2 - tw / 2, 20, tw, 34, corner(10), 1, hairline(24));
+        Icons.draw("check", sw / 2 - tw / 2 + 18, 37, 13, acc());
         Font.MEDIUM.drawMid(toast, sw / 2 - tw / 2 + 32, 37, 12.5f, TEXT);
         R2D.alpha = prev;
     }
@@ -1218,7 +1401,7 @@ public final class ClickGui extends Screen {
     @Override
     public boolean mouseReleased(double mx, double my, int button) {
         if (activeDrag != null) { activeDrag = null; ConfigManager.saveState(); Sounds.play("ui_slider", 1); }
-        draggingHud = null;
+        draggingHud = null; snapX = snapY = false;
         return true;
     }
 

@@ -94,6 +94,18 @@ namespace MontanaLauncher
                     ModSync.Sync(mods); Check(File.ReadAllBytes(installed).SequenceEqual(original), "Same-size corrupted mod restored");
                     ModSync.Off.Add(montana); ModSync.Sync(mods); Check(File.Exists(installed), "Required Montana cannot be disabled"); ModSync.Off.Clear();
                     Check(Artwork.Winter != null, "Minecraft-style snowy village background embedded");
+                    using (var frame = new Bitmap(946, 578, System.Drawing.Imaging.PixelFormat.Format32bppPArgb)) using (var g = Graphics.FromImage(frame))
+                    {
+                        var glow = new GlowAnim(); glow.Step(1, true, false); var clock = System.Diagnostics.Stopwatch.StartNew();
+                        for (int i = 0; i < 300; i++) Glow.Paint(g, new RectangleF(32, 474, 260, 52), glow, true, true, 8);
+                        Check(true, "Glow button: " + (clock.Elapsed.TotalMilliseconds / 300).ToString("0.000") + " ms per paint");
+                        using (var flies = new Fireflies())
+                        {
+                            flies.Layout(frame.Size, 1); clock.Restart();
+                            for (int i = 0; i < 300; i++) { flies.Step(1 / 30f); flies.Draw(g, 1); }
+                            Check(flies.Count > 0, "Fireflies: " + (clock.Elapsed.TotalMilliseconds / 300).ToString("0.000") + " ms/frame CPU, " + flies.Count + " on screen");
+                        }
+                    }
                     MainForm.CheckIconFont();
                     string activationImages = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(log)), "ui-check"); Directory.CreateDirectory(activationImages);
                     using (var activation = new ActivationForm(new Settings()))

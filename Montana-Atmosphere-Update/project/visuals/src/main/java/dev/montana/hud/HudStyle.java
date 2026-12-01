@@ -5,17 +5,20 @@ import dev.montana.modules.ThemeModule;
 public final class HudStyle {
  private HudStyle(){}
  public static void panel(float x,float y,float w,float h,float radius){
-  radius=Math.min(Math.min(w,h)/2,radius*(ThemeModule.I==null?1:ThemeModule.I.rounded.f()));
-  // Graphite glass; one shared blur capture per frame, with a cheap fallback.
-  float opacity=ThemeModule.I==null?.85f:ThemeModule.I.hudOpacity.f();
-  R2D.shadow(x,y+2,w,h,radius,6,0x2a000000);
-  if(ThemeModule.I!=null && ThemeModule.I.needsHudBlur() && ThemeModule.I.hudGlass.on() && Blur.ready())
-   R2D.glass(x,y,w,h,radius,Colors.withAlphaF(0x1c2838,opacity*.52f),5,.22f);
-  else R2D.rectV(x,y,w,h,radius,Colors.withAlphaF(0x2a3644,opacity*.58f),Colors.withAlphaF(0x141b24,opacity*.66f));
-  R2D.outline(x,y,w,h,radius,1,0x10ffffff);
+  // Montana plate (HudKit): dark, slightly see-through, faint rim; snow only when the user turns it on.
+  HudKit.plate(x,y,w,h,radius);
   snowCap(x,y,w,h,radius);
  }
 
+ private static boolean upgraded;
+ /** Once per install: the new plates are the default look, so switch "Минимализм" to "Обычный" a single time. */
+ public static void upgradeOnce(){
+  if(upgraded||ThemeModule.I==null)return;upgraded=true;
+  try{var flag=dev.montana.Montana.dir().resolve("hud-plates-v1.applied");if(java.nio.file.Files.exists(flag))return;
+   ThemeModule.I.hudStyle.set("Обычный");dev.montana.core.ConfigManager.saveState();
+   java.nio.file.Files.createDirectories(flag.getParent());java.nio.file.Files.writeString(flag,"HUD plates on\n");
+  }catch(Exception e){dev.montana.Montana.LOG.warn("HUD style upgrade",e);}
+ }
  /** Legacy overload: assumes a full-height panel. */
  public static void snowCap(float x,float y,float w,float radius){snowCap(x,y,w,40,radius);}
 
@@ -43,5 +46,5 @@ public final class HudStyle {
   for(int i=0;i<ic;i++){float t=hash(seed+i*29+5),cx=x+inset+3+(len-6)*t,lh=Math.min(h*.16f,(2f+hash(seed+i*41)*3.4f)*k);R2D.rect(cx-.7f,y+1.4f*k,1.4f,lh,.7f,0xb4e4f1ff);}
  }
  private static float hash(int n){n=(n<<13)^n;return ((n*(n*n*15731+789221)+1376312589)&0x7fffffff)/2147483647f;}
- public static void separator(float x,float y,float w){R2D.rect(x,y,w,1,0,0x1effffff);}
+ public static void separator(float x,float y,float w){R2D.rect(x,y,w,1,0,0x14ffffff);}
 }

@@ -35,12 +35,12 @@ public final class TargetHud extends HudModule {
   w=214;h=62;R2D.push();
   if(animation.is("Масштаб")){float sc=Math.max(.001f,visibility);R2D.translate(w*.5f,h*.5f);R2D.scale(sc);R2D.translate(-w*.5f,-h*.5f);}
   else if(animation.is("Подъём"))R2D.translate(0,(1-visibility)*18);
-  HudStyle.panel(0,0,w,h,10);R2D.rect(8,8,46,46,6,0x99333b47);
+  HudStyle.panel(0,0,w,h,10);R2D.rect(8,8,46,46,7,0x14ffffff);
   portrait(target);String name=target.getDisplayName().getString();float health=Math.max(0,target.getHealth()),max=Math.max(.01f,target.getMaxHealth());
-  Font.SEMIBOLD.drawMid(Font.SEMIBOLD.trim(name,13,145),62,19,13,0xfff1f4fb);
-  Font.MEDIUM.drawMid(String.format(Locale.ROOT,"%.1f / %.1f HP",health,max),62,36,11.5f,0xffd8e0eb);
+  Font.SEMIBOLD.drawMid(Font.SEMIBOLD.trim(name,13,145),62,19,13,0xfff4f5f7);
+  Font.MEDIUM.drawMid(String.format(Locale.ROOT,"%.1f / %.1f HP",health,max),62,36,11.5f,0xffdcdee2);
   healthBar=Anim.to(healthBar,Math.min(1,health/max),9);
-  R2D.rect(62,48,140,5,2.5f,0xff505864);R2D.rect(62,48,140*healthBar,5,2.5f,Colors.accent());R2D.pop();
+  R2D.rect(62,48,140,5,2.5f,0x26ffffff);R2D.shadow(62,48,140*healthBar,5,2.5f,6,0x30ffffff);R2D.rect(62,48,140*healthBar,5,2.5f,0xffffffff);R2D.pop();
  }
  private void portrait(LivingEntity e){
   Identifier id=null;int u=8,v=8,sw=8,tw=64,th=64;
