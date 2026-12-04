@@ -27,9 +27,12 @@ namespace MontanaLauncher
         public HeroPanel()
         {
             TabStop = true; AccessibleName = "Играть"; AccessibleRole = AccessibleRole.PushButton;
-            timer.Interval = 33; timer.Tick += (s, e) => Frame();
+            timer.Interval = Interval(30); timer.Tick += (s, e) => Frame();
         }
         public void SetFps(bool smooth) { fps = smooth ? 60 : 30; }
+        // WinForms timers tick on the 15.6 ms system clock: 33 ms became 46.9 ms and alternated, so the fireflies stuttered.
+        // Ask for just under a whole number of ticks instead: 60 fps = 1 tick, 30 fps = 2, 15 fps = 4.
+        static int Interval(int rate) { return rate >= 60 ? 15 : rate >= 30 ? 31 : 62; }
         RectangleF ButtonRect { get { return new RectangleF(32, Height - 104, Math.Min(260, Math.Max(120, Width - 132)), 52); } }
         Rectangle ButtonsDirty { get { return Rectangle.Ceiling(RectangleF.Inflate(ButtonRect, 14, 14)); } }
         bool Flying { get { return Animated && FirefliesOn; } }
@@ -41,7 +44,7 @@ namespace MontanaLauncher
             if (want && !timer.Enabled) last = (float)clock.Elapsed.TotalSeconds;
             // only the fireflies left and the launcher in the background: 15 fps is enough
             int rate = !Busy && !Moving && Form.ActiveForm == null ? 15 : fps;
-            if (timer.Interval != 1000 / rate) timer.Interval = 1000 / rate;
+            if (timer.Interval != Interval(rate)) timer.Interval = Interval(rate);
             timer.Enabled = want;
         }
         protected override void OnVisibleChanged(EventArgs e) { base.OnVisibleChanged(e); UpdateAnimation(); }

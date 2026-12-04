@@ -3,14 +3,16 @@ package dev.montana.hud;
 import dev.montana.render.*;
 
 /**
- * Dynamic Island shared by the menu and the in-game HUD (layout after Arcanic Visuals, restyled for Montana): a black
- * capsule with two satellites (left: clock, right: status) that bud off and melt back, spring-driven size, a cross-fade
+ * Dynamic Island shared by the menu and the in-game HUD (layout after Arcanic Visuals, restyled for Montana): a flat,
+ * partly see-through graphite plate with small corners and two satellites (left: clock, right: status) that bud off and melt back, spring-driven size, a cross-fade
  * between views, white glow on hover and a pulse with comets running round the edge on events. Callers fill
  * {@link #view}, {@link #left} and {@link #right} every frame and call {@link #draw}.
  */
 public final class Island {
  public static final int IDLE=0,TOGGLE=1,NOTE=2,MUSIC=3,INFO=4;
  private static final int WHITE=0xffffffff,SOFT=0xffb4b4bc,GREY=0xff8e8e98;
+ /** Corner radius of the island and its satellites: small corners like Arcanic's plates, not a full capsule. */
+ static final float RADIUS=8;
 
  /** Damped spring; the first step snaps to the target. */
  public static final class Spring{
@@ -52,7 +54,7 @@ public final class Island {
   over=contains(mx,my);
   float hv=hover.step(over?1:0,dt,260,26);
   float[] size=size(shown);
-  float W=mw.step(size[0]+4*hv,dt,240,26),H=mh.step(size[1]+hv,dt,240,26),R=mr.step(Math.min(size[1]/2,22),dt,240,31);
+  float W=mw.step(size[0]+4*hv,dt,240,26),H=mh.step(size[1]+hv,dt,240,26),R=mr.step(Math.min(size[1]/2,RADIUS),dt,240,31);
   W=Math.max(0,W);H=Math.max(0,H);
   boolean sats=shown.kind==IDLE||shown.kind==MUSIC,late=age>.15f;
   float lW0=left.isEmpty()?0:Font.SEMIBOLD.width(left,11.5f)+20,rW0=right.isEmpty()?0:Font.MEDIUM.width(right,11)+20+(rightIcon==null?0:14);
@@ -125,8 +127,7 @@ public final class Island {
    default->{
     float px=cx-idleWidth(v)/2+12;
     float breathe=(float)Math.sin(Math.PI*((System.currentTimeMillis()%4200L)/4200f));
-    R2D.glowCircle(px+5.5f,cy,4,9,Colors.withAlphaF(0xffffff,.10f+.16f*breathe*breathe));
-    PixelLogo.draw(px,cy-5.5f,11,WHITE);px+=19;
+    PixelLogo.draw(px,cy-5.5f,11,WHITE,.7f+.6f*breathe*breathe);px+=19;
     px+=Font.SEMIBOLD.drawMid(v.title,px,cy,12,WHITE);
     if(!v.sub.isEmpty()){R2D.circle(px+8.5f,cy,1.3f,0x48ffffff);Font.MEDIUM.drawMid(Font.MEDIUM.trim(v.sub,11.5f,170),px+17,cy,11.5f,SOFT);}
    }

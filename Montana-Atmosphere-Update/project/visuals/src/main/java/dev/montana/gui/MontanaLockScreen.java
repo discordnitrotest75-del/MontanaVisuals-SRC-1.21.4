@@ -16,7 +16,7 @@ public final class MontanaLockScreen extends Screen {
  public MontanaLockScreen(boolean replay){
   super(Text.literal("Montana"));
   var t=dev.montana.modules.ThemeModule.I;
-  intro=t==null||!replay&&(!t.hello.on()||t.animations.is("Выкл"))?null:new HelloIntro(t.helloStyle.is("iOS"),MenuText.font(t.helloFont.get()),t.menuMotion(),t.helloSound.on(),t.speed.f());
+  intro=t==null||!replay&&(!t.hello.on()||t.animations.is("Выкл"))?null:new HelloIntro(t.menuMotion(),t.helloSound.on(),t.speed.f());
  }
  @Override public void render(DrawContext ctx,int mouseX,int mouseY,float delta){
   R2D.uiScale=1;R2D.begin(ctx);

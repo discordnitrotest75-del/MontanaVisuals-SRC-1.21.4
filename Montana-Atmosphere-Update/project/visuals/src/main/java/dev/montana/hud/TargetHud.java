@@ -35,7 +35,7 @@ public final class TargetHud extends HudModule {
   w=214;h=62;R2D.push();
   if(animation.is("Масштаб")){float sc=Math.max(.001f,visibility);R2D.translate(w*.5f,h*.5f);R2D.scale(sc);R2D.translate(-w*.5f,-h*.5f);}
   else if(animation.is("Подъём"))R2D.translate(0,(1-visibility)*18);
-  HudStyle.panel(0,0,w,h,10);R2D.rect(8,8,46,46,7,0x14ffffff);
+  HudStyle.panel(0,0,w,h,10);R2D.rect(8,8,46,46,4,0x14ffffff);
   portrait(target);String name=target.getDisplayName().getString();float health=Math.max(0,target.getHealth()),max=Math.max(.01f,target.getMaxHealth());
   Font.SEMIBOLD.drawMid(Font.SEMIBOLD.trim(name,13,145),62,19,13,0xfff4f5f7);
   Font.MEDIUM.drawMid(String.format(Locale.ROOT,"%.1f / %.1f HP",health,max),62,36,11.5f,0xffdcdee2);

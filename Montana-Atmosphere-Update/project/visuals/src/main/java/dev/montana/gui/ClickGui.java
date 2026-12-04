@@ -32,7 +32,7 @@ public final class ClickGui extends Screen {
     static float corner(float radius) { return radius * (ThemeModule.I == null ? 1 : Math.max(.35f, ThemeModule.I.rounded.f())); }
     static int acc() { return 0xffffffff; }
     static int acc2() { return 0xffd5d8de; }
-    static int bg() { return Colors.withAlphaF(0x0b0c0f, .72f + .26f * (ThemeModule.I == null ? .6f : ThemeModule.I.panelOpacity.f())); }
+    static int bg() { return Colors.withAlphaF(0x0b0c0f, .60f + .30f * (ThemeModule.I == null ? .6f : ThemeModule.I.panelOpacity.f())); }
     static int chrome() { return Colors.withAlphaF(0x07080a, .82f + .16f * (ThemeModule.I == null ? .6f : ThemeModule.I.panelOpacity.f())); }
     static int card() { return 0x0dffffff; }
     static int cardHover() { return 0x17ffffff; }
@@ -92,6 +92,8 @@ public final class ClickGui extends Screen {
     // ------------------------------------------------------------------ state
     private enum Page { MODULES, HUD_EDITOR, CONFIGS, THEMES }
     private static final float SIDE = 168f;
+    /** The menu is drawn at 88 % of the chosen "Масштаб меню". */
+    static final float MENU_SCALE = .88f;
     private boolean sideLayout;
     private float themeScroll, themeScrollTarget, cfgScroll, cfgScrollTarget;
     private static Page rememberedPage = Page.MODULES;
@@ -154,7 +156,8 @@ public final class ClickGui extends Screen {
 
     @Override
     public void render(DrawContext ctx, int mx, int my, float delta) {
-        R2D.uiScale = ThemeModule.I.menuScale.f();
+        // a size smaller than the HUD scale by default: the menu takes less of the screen ("Масштаб меню" still applies)
+        R2D.uiScale = ThemeModule.I.menuScale.f() * MENU_SCALE;
         R2D.begin(ctx);
         building = new ArrayList<>();
         nextLayers.clear();
@@ -179,7 +182,7 @@ public final class ClickGui extends Screen {
             layer = 0;
             if (page == Page.HUD_EDITOR) drawHudEditor(sw, sh);
             else {
-                panel(x, y, w, h, 14);
+                panel(x, y, w, h, 10);
                 blocker(x, y, w, h);
                 boolean side = w >= 600 && h >= 330;
                 sideLayout = side;
@@ -242,11 +245,10 @@ public final class ClickGui extends Screen {
     }
 
     private void drawGlassSidebar() {
-        float r = Math.min(Math.min(SIDE, h) / 2, corner(14));
+        float r = Math.min(Math.min(SIDE, h) / 2, corner(10));
         R2D.rect(x, y, SIDE, h, r, 0, 0, r, chrome());
         R2D.rect(x + SIDE - 1, y + 12, 1, h - 24, 0, 0x12ffffff);
         // brand: the pixel M on a soft glow, the name and a small tag
-        R2D.glowCircle(x + 28, y + 28, 9, 14, 0x24ffffff);
         PixelLogo.draw(x + 20, y + 20, 16, 0xffffffff);
         Font.BOLD.drawMid("Montana", x + 44, y + 28, 14.5f, TEXT);
         float bx = x + 49 + Font.BOLD.width("Montana", 14.5f), bw = Font.BOLD.width("VISUALS", 7) + 9;
@@ -462,7 +464,7 @@ public final class ClickGui extends Screen {
             if (tabAnim < 0) tabAnim = activeX;
             tabAnim = Anim.to(tabAnim, activeX, 16);
             if (blockStyle()) R2D.rect(tabAnim, y + 46, activeW, 3, 0, acc());
-            else R2D.rectH(tabAnim, y + 47, activeW, 2.2f, 1.1f, acc(), acc2());
+            else R2D.rect(tabAnim, y + 47, activeW, 2.2f, 1.1f, acc());
         }
         // search
         float sx = x + w - 250, sy = y + 15;
@@ -698,9 +700,7 @@ public final class ClickGui extends Screen {
             Font.MEDIUM.drawMidCentered("Попробуй другое слово", x + w / 2, top + 90, 11, MUTED);
         }
         // soft fade at the clipped edges and a thin scrollbar
-        if (scroll > 1) R2D.rectV(x + 6, top - 4, w - 12, 14, 0, 0x50000000, 0x00000000);
         if (max > 0) {
-            if (scroll < max - 1) R2D.rectV(x + 6, bottom - 14, w - 12, 14, 0, 0x00000000, 0x50000000);
             float trackH = bottom - top, bh = Math.max(30, trackH * (bottom - top) / content), by = top + (trackH - bh) * (scroll / max);
             R2D.rect(x + w - 9, by, 3, bh, 1.5f, 0x30ffffff);
         }
@@ -729,7 +729,7 @@ public final class ClickGui extends Screen {
             boolean active = (i == 0 && page == Page.MODULES) || (i == 1 && page == Page.HUD_EDITOR) || (i == 3 && page == Page.CONFIGS)
                     || (i == 2 && selected != null && selected.name.equals("Marks")) || (i == 4 && (page == Page.THEMES || selected == ThemeModule.I));
             boolean hv = hover(bx, by, bw, bw);
-            if (active) { R2D.shadow(bx, by, bw, bw, 9, 9, Colors.withAlpha(acc(), 90)); R2D.rectH(bx, by, bw, bw, 9, acc(), acc2()); }
+            if (active) { R2D.shadow(bx, by, bw, bw, 6, 9, Colors.withAlpha(acc(), 60)); R2D.rect(bx, by, bw, bw, 6, 0xf2ffffff); }
             else if (hv) R2D.rect(bx, by, bw, bw, 9, 0x18ffffff);
             Icons.draw(icons[i], bx + bw / 2, by + bw / 2, 17, active ? 0xffffffff : hv ? TEXT : TEXT2);
             if (hv) {
@@ -761,7 +761,10 @@ public final class ClickGui extends Screen {
         popX = Float.NaN;
     }
 
-    private float popW() { return 310; }
+    private float popW() { return 300; }
+    private static final float POP_GAP = 8;
+    /** Which way the settings panel slides in: -1 from the left (it sits right of the panel), 1 from the right, 0 from below. */
+    private float popFrom;
 
     private void drawPopover(float sw, float sh, float open) {
         Module m = selected;
@@ -769,11 +772,12 @@ public final class ClickGui extends Screen {
         popAnim = Anim.to(popAnim, 1, 16);
         // beside the main panel, on the side of the card it came from (Arcanic's module popup), level with the card
         if (Float.isNaN(popX)) {
-            boolean fitsR = x + w + 12 + pw < sw - 6, fitsL = x - 12 - pw > 6;
+            // the side nearest to the card: a card in the left column opens to the left of the panel, right column to the right
+            boolean fitsR = x + w + POP_GAP + pw < sw - 6, fitsL = x - POP_GAP - pw > 6;
             boolean right = anchorLeft ? !fitsL : fitsR || !fitsL;
-            if (right && fitsR) popX = x + w + 12;
-            else if (!right && fitsL) popX = x - 12 - pw;
-            else popX = x + w - pw - 12;
+            if (right && fitsR) { popX = x + w + POP_GAP; popFrom = -1; }
+            else if (!right && fitsL) { popX = x - POP_GAP - pw; popFrom = 1; }
+            else { popX = x + w - pw - POP_GAP; popFrom = 0; }
             popY = Float.isNaN(anchorY) ? y : Math.max(y, anchorY - 6);
             anchorY = Float.NaN;
         }
@@ -787,8 +791,9 @@ public final class ClickGui extends Screen {
         float prevAlpha = R2D.alpha;
         R2D.alpha = prevAlpha * a;
         R2D.push();
-        R2D.translate(0, (1 - a) * 10);
-        panel(px, py, pw, ph, 13);
+        // slides out of the panel edge it is attached to (from below when it has to sit over the panel)
+        if (popFrom != 0) R2D.translate(popFrom * (1 - a) * 18, 0); else R2D.translate(0, (1 - a) * 10);
+        panel(px, py, pw, ph, 10);
         layerRect(px, py, pw, ph);
         blocker(px, py, pw, ph);
         // header (drag to move)
@@ -914,7 +919,7 @@ public final class ClickGui extends Screen {
             if (Float.isNaN(n.drawValue)) n.drawValue = (float) n.norm();
             n.drawValue = Anim.to(n.drawValue, (float) n.norm(), 22);
             R2D.rect(tx, ty - 2, tw, 4, 2, 0x24ffffff);
-            R2D.rectH(tx, ty - 2, Math.max(4, tw * n.drawValue), 4, 2, acc(), acc2());
+            R2D.rect(tx, ty - 2, Math.max(4, tw * n.drawValue), 4, 2, acc());
             float kx = tx + tw * n.drawValue;
             R2D.shadow(kx - 6, ty - 6, 12, 12, corner(4), 8, 0x50ffffff);
             R2D.rect(kx - 5.5f, ty - 5.5f, 11, 11, corner(4), 0xffffffff);
@@ -1074,7 +1079,7 @@ public final class ClickGui extends Screen {
         R2D.rect(bx, by, bw, 24, 7, field());
         for (int i = 0; i < 4; i++) {
             boolean on = c.mode == modes[i];
-            if (on) R2D.rectH(bx + i * tw + 2, by + 2, tw - 4, 20, 6, acc(), acc2());
+            if (on) R2D.rect(bx + i * tw + 2, by + 2, tw - 4, 20, 4, acc());
             Font.MEDIUM.drawMidCentered(names[i], bx + i * tw + tw / 2, by + 12, 11, on ? INK : TEXT2);
             final ColorSetting.Mode md = modes[i];
             if (live) onClick(bx + i * tw, by, tw, 24, () -> { if(expanded!=c)return;c.setMode(md); editSecond = false;hsv.remove(c);ConfigManager.saveState();click(); });
@@ -1116,7 +1121,7 @@ public final class ClickGui extends Screen {
         float spx = bx + 86, spw = bw - 86 - 34;
         R2D.rect(spx, by + 3, spw, 6, 3, 0x24ffffff);
         float sp = clamp((c.rainbowSpeed - 0.1f) / 3.9f);
-        R2D.rectH(spx, by + 3, Math.max(6, spw * sp), 6, 3, acc(), acc2());
+        R2D.rect(spx, by + 3, Math.max(6, spw * sp), 6, 3, acc());
         R2D.circle(spx + spw * sp, by + 6, 5.5f, 0xffffffff);
         Font.MEDIUM.drawMidRight(String.format(Locale.ROOT, "%.1f", c.rainbowSpeed), bx + bw, by + 6, 11, TEXT);
         if (live) onDrag(spx - 4, by - 4, spw + 8, 20, (mx, my) -> c.rainbowSpeed = Math.round((0.1f + clamp((mx - spx) / spw) * 3.9f) * 10) / 10f);
@@ -1156,7 +1161,7 @@ public final class ClickGui extends Screen {
         for (float gy = 0; gy < sh; gy += 40) R2D.rect(0, gy, sw, 1, 0, 0x0affffff);
         if (draggingHud != null && snapX) { R2D.shadow(sw / 2 - .5f, 0, 1, sh, 0, 6, 0x40ffffff); R2D.rect(sw / 2 - .5f, 0, 1, sh, 0, 0xddffffff); }
         if (draggingHud != null && snapY) { R2D.shadow(0, sh / 2 - .5f, sw, 1, 0, 6, 0x40ffffff); R2D.rect(0, sh / 2 - .5f, sw, 1, 0, 0xddffffff); }
-        float ratio = ThemeModule.I.hudScale() / ThemeModule.I.menuScale.f();
+        float ratio = ThemeModule.I.hudScale() / R2D.uiScale;
         for (Module m : ModuleManager.all()) {
             if (!(m instanceof HudModule hud)) continue;
             if (m instanceof dev.montana.hud.HudStats stat && !dev.montana.hud.HudIndicators.visible(stat)) continue;

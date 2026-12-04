@@ -97,9 +97,8 @@ public final class MenuSettingsScreen extends MenuPanel {
  }
  private float fonts(ThemeModule t,float x,float y,float w){
   caption(MenuText.t("font.clock"),x,y);y+=16;
-  y+=fontGrid(t.clockFont,MenuText.clock(MenuText.now()),x,y,w)+10;
-  caption(MenuText.t("font.hello"),x,y);y+=16;
-  return y+fontGrid(t.helloFont,"Hello",x,y,w);
+  // Hello is always handwritten (Pacifico, Apple-style writing), so only the clock font is chosen here
+  return y+fontGrid(t.clockFont,MenuText.clock(MenuText.now()),x,y,w);
  }
  /** Chips that each preview the sample in their own font; four per row. Returns the height used. */
  private float fontGrid(dev.montana.core.ModeSetting s,String sample,float x,float y,float w){
@@ -115,7 +114,6 @@ public final class MenuSettingsScreen extends MenuPanel {
  }
  private float animations(ThemeModule t,float x,float y,float w){
   y+=segment(MenuText.t("anim.level"),labels("anim.",t.animations.modes),t.animations,x,y,w);
-  y+=segment(MenuText.t("anim.style"),labels("anim.",t.helloStyle.modes),t.helloStyle,x,y,w);
   y+=toggle(t.hello,MenuText.t("anim.hello"),x,y,w);
   y+=toggle(t.helloSound,MenuText.t("anim.helloSound"),x,y,w);
   y+=toggle(t.menuSnow,MenuText.t("anim.snow"),x,y,w);

@@ -85,7 +85,12 @@ public final class Modules {
  }
  static class Widget extends HudModule {
   private final dev.montana.core.BoolSetting cpsShow;
-  Widget(String n){super(n,"Перемещаемый виджет HUD","layout-dashboard",defaultX(n),defaultY(n));w=180;h=38;cpsShow=n.equals("Keystrokes")?bool("Показывать CPS",true):null;}
+  /** Watermark only: "Обычный" = one plate with dividers (Rain / Fantasy style), "Раздельный" = a small plate per part. */
+  private final dev.montana.core.ModeSetting watermarkMode;
+  private final dev.montana.core.NumberSetting watermarkSize;
+  Widget(String n){super(n,"Перемещаемый виджет HUD","layout-dashboard",defaultX(n),defaultY(n));w=180;h=38;cpsShow=n.equals("Keystrokes")?bool("Показывать CPS",true):null;
+   watermarkMode=n.equals("Watermark")?mode("Режим","Обычный","Обычный","Раздельный"):null;
+   watermarkSize=n.equals("Watermark")?num("Размер",.7,1.2,.05,.85):null;}
   private static float defaultX(String n){return switch(n){case "Inventory HUD","Saturation","Low HP","Totem Bar" -> .77f; default -> .03f;};}
   private static float defaultY(String n){return switch(n){case "Watermark" -> .05f; case "Coordinates" -> .11f; case "Armor HUD" -> .18f; case "Potions" -> .35f; case "Keystrokes" -> .53f; case "Keybinds" -> .79f; case "Inventory HUD" -> .13f; case "Saturation" -> .32f; case "Low HP" -> .38f; case "Totem Bar" -> .44f; default -> .65f;};}
   private void header(String title,String icon) {Icons.draw(icon,16,19,14,Colors.accent());Font.SEMIBOLD.drawMid(title,29,19,14,0xffeef3fb);HudStyle.separator(12,35,w-24);}
@@ -109,10 +114,10 @@ public final class Modules {
   private static int cps(java.util.ArrayDeque<Long> q,boolean down,boolean was){long now=System.currentTimeMillis();if(down&&!was)q.addLast(now);while(!q.isEmpty()&&now-q.peekFirst()>1000)q.pollFirst();return q.size();}
   private float keyBox(String id,float x,float y,float width,float height,boolean down,boolean cap){
    float a=Anim.to(keyAnims.getOrDefault(id,0f),down?1:0,14);keyAnims.put(id,a);
-   float r=Math.min(7,Math.min(width,height)/2);
-   R2D.shadow(x,y+1.5f,width,height,r,4,Colors.withAlphaF(0x000000,.16f*(1-a)));
-   R2D.rect(x,y,width,height,r,Colors.lerp(0x660c0f14,0xebf4f6fa,a));
-   R2D.outline(x,y,width,height,r,1,Colors.withAlphaF(0xffffff,.09f*(1-a)));
+   float r=Math.min(4,Math.min(width,height)/2);
+   float o=ThemeModule.I==null?.85f:ThemeModule.I.hudOpacity.f();
+   R2D.rect(x,y,width,height,r,Colors.lerp(Colors.withAlphaF(0x101116,.30f+.35f*o),0x52ffffff,a));
+   R2D.outline(x,y,width,height,r,1,Colors.withAlphaF(0xffffff,.09f+.16f*a));
    if(cap)HudStyle.snowCap(x,y,width,height,r);
    return a;
   }
@@ -120,10 +125,10 @@ public final class Modules {
    float a=keyBox(id,x,y,width,height,down,cap);
    if(label.isEmpty())return;
    float fs=label.length()<=2?15:11;
-   Font.SEMIBOLD.drawMidCentered(Font.SEMIBOLD.trim(label,fs,width-6),x+width/2,y+height/2,fs,Colors.lerp(0xffe9edf3,0xff101318,a));
+   Font.SEMIBOLD.drawMidCentered(Font.SEMIBOLD.trim(label,fs,width-6),x+width/2,y+height/2,fs,Colors.lerp(0xffe9edf3,0xffffffff,a));
   }
   private void mouseKey(String id,float x,float y,float width,float height,String label,int clicks,boolean down){
-   float a=keyBox(id,x,y,width,height,down,false);int c=Colors.lerp(0xffe9edf3,0xff101318,a);boolean showCps=cpsShow!=null&&cpsShow.on();
+   float a=keyBox(id,x,y,width,height,down,false);int c=Colors.lerp(0xffe9edf3,0xffffffff,a);boolean showCps=cpsShow!=null&&cpsShow.on();
    Font.SEMIBOLD.drawMidCentered(label,x+width/2,y+height/2-(showCps?5.5f:0),12.5f,c);
    if(showCps)Font.MEDIUM.drawMidCentered(clicks+" CPS",x+width/2,y+height/2+7.5f,9.5f,Colors.withAlphaF(c&0xffffff,.72f));
   }
@@ -140,7 +145,7 @@ public final class Modules {
    mouseKey("lmb",0,2*row,half,mouseH,"LMB",lc,l);
    mouseKey("rmb",half+G,2*row,half,mouseH,"RMB",rc,r);
    float a=keyBox("space",0,sy,full,spaceH,o.jumpKey.isPressed(),false);
-   R2D.rect(full/2-16,sy+spaceH/2-1.25f,32,2.5f,1.25f,Colors.lerp(0xc8e9edf3,0xff101318,a));
+   R2D.rect(full/2-16,sy+spaceH/2-1.25f,32,2.5f,1.25f,Colors.lerp(0xc8e9edf3,0xffffffff,a));
   }
   // Arcanic-format panels (HudKit): list panels for effects and binds, pill strips for the one-line readouts.
   private final HudKit.ListState listState=new HudKit.ListState();
@@ -188,14 +193,14 @@ public final class Modules {
      parts.add(new HudKit.Part("cpu",String.valueOf(mc.getCurrentFps()),"FPS"));
      if(ping>=0)parts.add(new HudKit.Part("wifi",String.valueOf(ping),"мс"));
      parts.add(new HudKit.Part("clock",java.time.LocalTime.now().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm")),""));
-     size(HudKit.strip(parts,sx));}
+     size(HudKit.strip(parts,sx,watermarkSize.f(),!watermarkMode.is("Раздельный")));}
     case "Saturation" -> size(HudKit.strip(List.of(new HudKit.Part("apple",String.format(java.util.Locale.ROOT,"%.1f",p.getHungerManager().getSaturationLevel()),"насыщ.")),sx));
     case "Low HP" -> size(HudKit.strip(List.of(new HudKit.Part("heart",String.format(java.util.Locale.ROOT,"%.1f",p.getHealth()),"/ "+Math.round(p.getMaxHealth()))),sx));
     case "Totem Bar" -> size(HudKit.strip(List.of(new HudKit.Part("shield-check",String.valueOf(totems(p)),"тотемы")),sx));
     case "Armor HUD" -> {
      boolean anyArmor=false;for(var stack:p.getArmorItems())if(!stack.isEmpty())anyArmor=true;if(!anyArmor&&!editing())return;
      w=4*36+12;h=50;HudKit.panel(0,0,w,h,HudKit.RADIUS);int i=0;
-     for(var st:p.getArmorItems()){float xx=6+(i++)*36;if(HudKit.plates())R2D.rect(xx,5,32,40,6,0x0dffffff);
+     for(var st:p.getArmorItems()){float xx=6+(i++)*36;if(HudKit.plates())R2D.rect(xx,5,32,40,3,0x0dffffff);
       if(!st.isEmpty()){R2D.item(st,xx+7,8,18);if(st.isDamageable()){float k=(st.getMaxDamage()-st.getDamage())/(float)st.getMaxDamage();R2D.rect(xx+5,36,22,3,1.5f,0x26ffffff);R2D.rect(xx+5,36,22*k,3,1.5f,k<.2f?0xffff5a64:0xffffffff);Font.SEMIBOLD.drawMidCentered(Math.round(k*100)+"",xx+16,30.5f,7.5f,0xb3ffffff);}}
       else Icons.draw("shield",xx+16,22,11,0x40ffffff);}
      HudKit.glare(0,0,w,h,HudKit.RADIUS,sx);}
@@ -203,7 +208,7 @@ public final class Modules {
      boolean minimal=!HudKit.plates();
      if(minimal){w=198;h=66;for(int i=0;i<27;i++)R2D.item(p.getInventory().getStack(i+9),(i%9)*22,(i/9)*22,19);return;}
      w=9*24+COLW+8;h=3*24+12;HudKit.panel(0,0,w,h,HudKit.RADIUS);HudKit.iconColumn("box",HudKit.COL,h);
-     for(int i=0;i<27;i++){float xx=COLW+(i%9)*24, yy=6+(i/9)*24;R2D.rect(xx,yy,22,22,5,0x0dffffff);R2D.item(p.getInventory().getStack(i+9),xx+1.5f,yy+1.5f,19);}
+     for(int i=0;i<27;i++){float xx=COLW+(i%9)*24, yy=6+(i/9)*24;R2D.rect(xx,yy,22,22,3,0x0dffffff);R2D.item(p.getInventory().getStack(i+9),xx+1.5f,yy+1.5f,19);}
      HudKit.glare(0,0,w,h,HudKit.RADIUS,sx);}
     default -> size(HudKit.strip(List.of(new HudKit.Part("activity",name,"")),sx));
    }

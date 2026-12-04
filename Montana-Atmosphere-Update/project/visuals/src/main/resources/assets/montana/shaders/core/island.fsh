@@ -1,6 +1,6 @@
 #version 150
 // Dynamic Island (idea after Arcanic Visuals, GPLv3): the island and its two satellites melted into one liquid shape by a
-// smooth minimum, so they bud off and merge like drops. Black body, hairline rim lit from above, soft shadow, white glow
+// smooth minimum, so they bud off and merge like drops. Flat see-through body, even hairline rim, soft shadow, white glow
 // on hover and events, and two comets of light that run round the edge when something happens. Units: R2D units, y down.
 uniform vec4 ColorModulator;
 uniform vec4 Main;   // island centre xy, half size zw
@@ -41,16 +41,11 @@ void main() {
     vec2 p = texCoord0;
     float px = max(Sweep.z, 0.2);
     float d = shape(p);
-    vec2 e = vec2(0.5, 0.0);
-    vec2 n = vec2(shape(p + e.xy) - shape(p - e.xy), shape(p + e.yx) - shape(p - e.yx));
-    n /= max(length(n), 1e-4);
     float inside = smoothstep(px, -px, d);
-    float t = clamp((p.y - (Main.y - Main.w)) / max(2.0 * Main.w, 1.0), 0.0, 1.0);
-    vec3 body = Fill.rgb + vec3(0.035) * (1.0 - t) * (1.0 - t);
+    // flat body (no vertical gradient) and an even hairline rim
+    vec3 body = Fill.rgb;
     float ring = clamp(1.0 - abs(d + px * 1.2) / (px * 1.2), 0.0, 1.0);
-    float up = max(-n.y, 0.0);
-    vec3 light = vec3(1.0) * ring * (0.07 + 0.10 * up + 0.35 * Glow.a);
-    light += vec3(1.0) * 0.03 * up * smoothstep(-5.0, -0.4, d) * (1.0 - smoothstep(-0.4, 0.4, d));
+    vec3 light = vec3(1.0) * ring * (0.09 + 0.35 * Glow.a);
     float sweepIn = 0.0, sweepOut = 0.0;
     if (Sweep.w > 0.001) {
         vec2 v = (p - Main.xy) / max(Main.zw, vec2(1.0));

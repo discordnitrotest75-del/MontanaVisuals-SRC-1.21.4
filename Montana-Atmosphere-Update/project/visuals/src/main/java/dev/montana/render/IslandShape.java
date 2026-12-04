@@ -29,17 +29,20 @@ public final class IslandShape {
   Shaders.set(p,"Main",s.mx,s.my,s.mw,s.mh);
   Shaders.set(p,"Left",s.lx,s.ly,s.lw,s.lh);
   Shaders.set(p,"Right",s.rx,s.ry,s.rw,s.rh);
-  Shaders.set(p,"Radii",s.mr,s.lh,s.rh,s.melt);
-  Shaders.set(p,"Fill",0,0,0,.95f);
+  Shaders.set(p,"Radii",s.mr,Math.min(s.lh,s.mr),Math.min(s.rh,s.mr),s.melt);
+  Shaders.set(p,"Fill",.063f,.067f,.086f,fillAlpha());
   Shaders.set(p,"Glow",Colors.r(s.glowColor|0xff000000),Colors.g(s.glowColor|0xff000000),Colors.b(s.glowColor|0xff000000),Math.min(1,s.glow));
   Shaders.set(p,"Fx",13,.32f,9,3);
   Shaders.set(p,"Sweep",s.sweepHead,.16f,.85f/R2D.unit(),Math.min(1,s.sweep));
   BufferRenderer.drawWithGlobalProgram(b.end());
  }
- /** Shader-less fallback: separate capsules, no melt. */
+ /** Body opacity: follows "Непрозрачность HUD" (about 65 % at the default 0.85), never a solid black slab. */
+ static float fillAlpha(){var t=dev.montana.modules.ThemeModule.I;float o=t==null?.85f:t.hudOpacity.f();return Math.min(.92f,.36f+.34f*o);}
+ /** Shader-less fallback: separate plates, no melt. */
  private static void plain(Spec s){
-  R2D.rect(s.mx-s.mw,s.my-s.mh,s.mw*2,s.mh*2,s.mr,0xf2000000);
-  if(s.lw>0)R2D.rect(s.lx-s.lw,s.ly-s.lh,s.lw*2,s.lh*2,s.lh,0xf2000000);
-  if(s.rw>0)R2D.rect(s.rx-s.rw,s.ry-s.rh,s.rw*2,s.rh*2,s.rh,0xf2000000);
+  int c=Colors.withAlphaF(0x101116,fillAlpha());
+  R2D.rect(s.mx-s.mw,s.my-s.mh,s.mw*2,s.mh*2,s.mr,c);
+  if(s.lw>0)R2D.rect(s.lx-s.lw,s.ly-s.lh,s.lw*2,s.lh*2,Math.min(s.lh,s.mr),c);
+  if(s.rw>0)R2D.rect(s.rx-s.rw,s.ry-s.rh,s.rw*2,s.rh*2,Math.min(s.rh,s.mr),c);
  }
 }

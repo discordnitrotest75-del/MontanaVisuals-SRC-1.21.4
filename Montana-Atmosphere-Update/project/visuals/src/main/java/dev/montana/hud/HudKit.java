@@ -21,47 +21,38 @@ import java.util.function.Function;
 public final class HudKit {
     private HudKit() {}
 
-    public static final float RADIUS = 8, COL = 28, ROW = 19.5f, GAP = 2.2f;
+    public static final float RADIUS = 5, COL = 28, ROW = 19.5f, GAP = 2.2f;
     public static final int TEXT = 0xffeef0f3, MUTED = 0xff8d929b;
     private static final int TIMER_WARM = 0xffffaa00, TIMER_HOT = 0xffff4b4b;
-    private static final long GLARE_PERIOD = 3600, GLARE_SWEEP = 1100, EPOCH = System.currentTimeMillis();
 
     /** Is the HUD drawn with plates (Обычный) or bare (Минимализм)? */
     public static boolean plates() { return ThemeModule.I == null || !ThemeModule.I.hudStyle.is("Минимализм"); }
     static float opacity() { return ThemeModule.I == null ? .85f : ThemeModule.I.hudOpacity.f(); }
 
-    /** The plate: shadow, optional frost, the dark fill and a faint rim with a top light. */
+    /**
+     * The plate (Arcanic look): a flat, partly see-through graphite fill, a hairline rim and a faint shadow. Small
+     * corners, no gradients, no glare; "Непрозрачность HUD" sets how much of the world shows through.
+     */
     public static void panel(float x, float y, float w, float h, float r) { if (plates()) plate(x, y, w, h, r); }
     public static void plate(float x, float y, float w, float h, float r) {
-        r = Math.min(Math.min(w, h) / 2, r * (ThemeModule.I == null ? 1 : ThemeModule.I.rounded.f()));
+        r = Math.min(Math.min(w, h) / 2, Math.min(r, RADIUS) * (ThemeModule.I == null ? 1 : ThemeModule.I.rounded.f()));
         float o = opacity();
-        R2D.shadow(x, y + 1.5f, w, h, r, 9, Colors.withAlphaF(0x000000, .30f * o));
-        int fill = Colors.withAlphaF(0x0e0f12, .62f + .32f * o);
+        R2D.shadow(x, y + 1, w, h, r, 6, Colors.withAlphaF(0x000000, .16f * o));
         if (ThemeModule.I != null && ThemeModule.I.needsHudBlur() && ThemeModule.I.hudGlass.on() && Blur.ready())
-            R2D.glass(x, y, w, h, r, Colors.withAlphaF(0x0e0f12, .45f + .35f * o), 0, 0);
-        else R2D.rect(x, y, w, h, r, fill);
-        R2D.outline(x, y, w, h, r, 1, 0x1fffffff);
-        if (w > r * 2) R2D.rect(x + r, y, w - 2 * r, 1, 0, 0x14ffffff);
+            R2D.glass(x, y, w, h, r, fill(.78f), 0, 0);
+        else R2D.rect(x, y, w, h, r, fill(1));
+        R2D.outline(x, y, w, h, r, 1, 0x17ffffff);
     }
+    /** The plate colour at the current opacity (about 60 % at the default 0.85). */
+    static int fill(float k) { return Colors.withAlphaF(0x101116, Math.min(.9f, (.30f + .35f * opacity()) * k)); }
 
-    /** The glare band: 1.1 s across a panel every 3.6 s; later the further right the panel sits. */
-    public static void glare(float x, float y, float w, float h, float r, float screenX) {
-        if (!plates() || ThemeModule.I == null || !ThemeModule.I.menuMotion()) return;
-        long lag = Math.round(520.0 * Math.max(0, Math.min(1, screenX)));
-        long t = Math.floorMod(System.currentTimeMillis() - EPOCH - lag, GLARE_PERIOD);
-        if (t > GLARE_SWEEP) return;
-        float k = (float) t / GLARE_SWEEP; k = k * k * (3 - 2 * k);
-        float bw = Math.min(28, w * .35f), bx = x - bw + (w + bw) * k;
-        R2D.pushScissor(x + 1, y + 1, w - 2, h - 2);
-        R2D.rectH(bx, y, bw / 2, h, 0, 0x00ffffff, 0x10ffffff);
-        R2D.rectH(bx + bw / 2, y, bw / 2, h, 0, 0x10ffffff, 0x00ffffff);
-        R2D.popScissor();
-    }
+    /** Kept for callers; the moving glare band was a gradient and is gone. */
+    public static void glare(float x, float y, float w, float h, float r, float screenX) {}
 
     /** The icon tile down the left of a list panel. */
     public static void iconColumn(String icon, float col, float h) {
         float inset = 3.5f;
-        if (plates()) R2D.rect(inset, inset, col - inset * 2, h - inset * 2, RADIUS - 3, 0x0dffffff);
+        if (plates()) R2D.rect(inset, inset, col - inset * 2, h - inset * 2, RADIUS - 2, 0x0dffffff);
         Icons.draw(icon, col / 2, h / 2, 12.5f, 0xffffffff);
     }
 
@@ -195,27 +186,25 @@ public final class HudKit {
         Font.MEDIUM.drawMid(name, nx, cy, NAME, it.dim() ? Colors.withAlphaF(TEXT, .55f) : TEXT);
         float tw = Font.SEMIBOLD.width(it.badge(), BADGE);
         if (it.timer() == TIMER_NONE) {
-            float k = it.dim() ? .34f : .92f;
-            R2D.rectV(bx, by, bw, bh, 5, Colors.withAlphaF(0xffffff, k), Colors.withAlphaF(0xd9dce2, k));
-            Font.SEMIBOLD.drawMid(it.badge(), bx + (bw - tw) / 2, cy, BADGE, 0xcc0e0f12);
+            R2D.rect(bx, by, bw, bh, 3, it.dim() ? 0x0fffffff : 0x1fffffff);
+            Font.SEMIBOLD.drawMid(it.badge(), bx + (bw - tw) / 2, cy, BADGE, it.dim() ? 0x80ffffff : TEXT);
             R2D.alpha = pa;
             return;
         }
         float sec = it.seconds(), e = timerEmphasis(sec);
         int timer = timerColour(sec);
-        int fill = Colors.lerp(0xebffffff, Colors.withAlpha(Colors.lerp(timer, 0xffffffff, .62f), 0xf0), e);
-        R2D.shadow(bx, by, bw, bh, 5, 6, Colors.withAlphaF(0xffffff, .10f));
-        R2D.rectV(bx, by, bw, bh, 5, fill, Colors.lerp(fill, 0xffc9ccd3, .45f));
+        // flat translucent badge; the last 20 seconds tint it and the ink orange, then red
+        R2D.rect(bx, by, bw, bh, 3, Colors.lerp(0x1fffffff, Colors.withAlpha(timer, 0x38), e));
         float p = Math.max(0, Math.min(1, it.progress())), tx;
-        int ink = Colors.lerp(0xe60e0f12, timer | 0xff000000, e * .8f);
+        int ink = Colors.lerp(TEXT, Colors.lerp(timer | 0xff000000, 0xffffffff, .25f), e);
         if (it.timer() == TIMER_RING) {
             float rx = bx + 4 + 5.25f, ry = cy;
-            R2D.ring(rx, ry, 4.6f, 1.6f, 0x2e000000);
+            R2D.ring(rx, ry, 4.6f, 1.6f, 0x2effffff);
             if (p > .004f) R2D.sector(rx, ry, 3.0f, 4.6f, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * p, Colors.withAlpha(ink, 0xd0));
             tx = rx + 5.25f + 4;
         } else {
             float rx = bx + 5, ry = cy - 2.1f;
-            R2D.rect(rx, ry, 13.5f, 4.2f, 2.1f, 0x26000000);
+            R2D.rect(rx, ry, 13.5f, 4.2f, 2.1f, 0x26ffffff);
             R2D.rect(rx, ry, Math.max(4.2f, 13.5f * p), 4.2f, 2.1f, Colors.withAlpha(ink, 0xd0));
             tx = rx + 13.5f + 4.5f;
         }
@@ -239,23 +228,39 @@ public final class HudKit {
     public record Part(String icon, String value, String label) {}
 
     /** Pills side by side (Arcanic's coordinates / status strip). Returns {width, height}. */
-    public static float[] strip(List<Part> parts, float screenX) {
-        float h = 31, cy = h / 2, size = 10.5f, x = 0, space = Font.SEMIBOLD.width(" ", size);
+    public static float[] strip(List<Part> parts, float screenX) { return strip(parts, screenX, 1, false); }
+
+    /**
+     * A strip at scale {@code k}. Separate (Раздельный): one small plate per part with a gap. Merged (Обычный, like
+     * Rain / Fantasy Visuals): one plate, the parts divided by hairlines. Returns {width, height}.
+     */
+    public static float[] strip(List<Part> parts, float screenX, float k, boolean merged) {
+        float h = 26 * k, cy = h / 2, size = 9.8f * k, icon = 11 * k, pad = 8 * k, gapIcon = 5.5f * k, gap = 4 * k;
+        float space = Font.SEMIBOLD.width(" ", size), x = 0;
+        float[] widths = new float[parts.size()];
+        float total = 0;
         for (int i = 0; i < parts.size(); i++) {
             Part p = parts.get(i);
-            float vw = steady(p.value(), size);
             boolean label = !p.label().isBlank();
-            float w = 9 + 13 + 7 + vw + (label ? space + Font.SEMIBOLD.width(p.label(), size) : 0) + 10;
-            panel(x, 0, w, h, RADIUS);
-            if (p.icon().equals("M")) { R2D.glowCircle(x + 15.5f, cy, 6, 8, 0x22ffffff); PixelLogo.draw(x + 9.5f, cy - 6, 12, 0xffffffff); }
-            else Icons.draw(p.icon(), x + 15.5f, cy, 12.5f, 0xffffffff);
-            float tx = x + 9 + 13 + 7;
+            widths[i] = pad + icon + gapIcon + steady(p.value(), size) + (label ? space + Font.SEMIBOLD.width(p.label(), size) : 0) + pad;
+            total += widths[i] + (i == parts.size() - 1 ? 0 : merged ? 0 : gap);
+        }
+        if (merged) panel(0, 0, total, h, RADIUS);
+        for (int i = 0; i < parts.size(); i++) {
+            Part p = parts.get(i);
+            float w = widths[i], vw = steady(p.value(), size);
+            boolean label = !p.label().isBlank();
+            if (!merged) panel(x, 0, w, h, RADIUS);
+            else if (i > 0) R2D.rect(x, h * .26f, 1, h * .48f, 0, 0x1affffff);
+            float ix = x + pad;
+            if (p.icon().equals("M")) PixelLogo.draw(ix - .5f * k, cy - icon / 2 - .5f * k, icon + k, 0xffffffff);
+            else Icons.draw(p.icon(), ix + icon / 2, cy, icon, 0xffffffff);
+            float tx = ix + icon + gapIcon;
             Font.SEMIBOLD.drawMid(p.value(), tx, cy, size, TEXT);
             if (label) Font.SEMIBOLD.drawMid(p.label(), tx + vw + space, cy, size, Colors.withAlphaF(TEXT, .55f));
-            glare(x, 0, w, h, RADIUS, screenX);
-            x += w + (i == parts.size() - 1 ? 0 : 6);
+            x += w + (i == parts.size() - 1 || merged ? 0 : gap);
         }
-        return new float[]{x, h};
+        return new float[]{total, h};
     }
 
     /** A width that does not breathe as the digits change. */

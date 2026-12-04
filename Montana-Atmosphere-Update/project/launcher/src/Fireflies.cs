@@ -12,7 +12,8 @@ namespace MontanaLauncher
     // is baked once per scale into a small premultiplied bitmap and blitted 1:1.
     sealed class FireflySprites : IDisposable
     {
-        public const int Sizes = 6, Alphas = 16;
+        // 32 alpha steps: a slow fade never visibly steps (16 steps showed as flicker)
+        public const int Sizes = 6, Alphas = 32;
         readonly Bitmap[] cells = new Bitmap[Sizes * Alphas];
         public readonly float Scale;
         public FireflySprites(float scale)
@@ -128,7 +129,8 @@ namespace MontanaLauncher
                 var p = items[i];
                 p.Age += dt; p.Phase += p.Rate * dt;
                 // wander: the heading turns smoothly at a randomly changing rate
-                p.Turn += ((float)random.NextDouble() - 0.5f) * 3f * dt; p.Turn *= 1 - Math.Min(1, dt * 0.8f);
+                p.Turn += ((float)random.NextDouble() - 0.5f) * 0.55f * (float)Math.Sqrt(dt); p.Turn *= 1 - Math.Min(1, dt * 0.8f);
+                p.Turn = Math.Max(-1.2f, Math.Min(1.2f, p.Turn));
                 p.Heading += p.Turn * dt;
                 p.X += (float)Math.Cos(p.Heading) * p.Speed * dt; p.Y += ((float)Math.Sin(p.Heading) * p.Speed - 2 * dpi) * dt;
                 // mouse repulsion (1 - d/r)^2 against a damped spring that brings the offset back
@@ -157,7 +159,8 @@ namespace MontanaLauncher
             if (sprites == null || count == 0) return;
             watch.Restart();
             var state = g.Save();
-            g.InterpolationMode = InterpolationMode.NearestNeighbor; g.PixelOffsetMode = PixelOffsetMode.None;
+            // sub-pixel placement: whole-pixel snapping made slow fireflies hop one pixel every few frames
+            g.InterpolationMode = InterpolationMode.Bilinear; g.PixelOffsetMode = PixelOffsetMode.Half;
             float border = 24 * dpi;
             for (int i = 0; i < count; i++)
             {
@@ -175,8 +178,9 @@ namespace MontanaLauncher
                 float a = master * life * wall * behind * p.Bright * (0.5f + 0.5f * blink);
                 int level = (int)(Math.Min(1, a) * FireflySprites.Alphas + 0.5f) - 1;
                 if (level < 0) continue;
-                var b = sprites.Get((int)(p.Size * (0.8f + 0.3f * blink) + 0.5f), level);
-                g.DrawImage(b, (int)(x - b.Width / 2f + 0.5f), (int)(y - b.Height / 2f + 0.5f), b.Width, b.Height);
+                // fixed size per firefly; it pulses through its brightness only (size steps popped)
+                var b = sprites.Get((int)(p.Size + 0.5f), level);
+                g.DrawImage(b, new RectangleF(x - b.Width / 2f, y - b.Height / 2f, b.Width, b.Height));
             }
             g.Restore(state);
             watch.Stop(); pending += watch.Elapsed.TotalMilliseconds;
